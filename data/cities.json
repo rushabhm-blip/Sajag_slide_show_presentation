@@ -1,0 +1,229 @@
+{
+  "_note": "Every number was read from the NCRB Crime in India Volume I PDFs in data/raw. Nothing is estimated. All figures are registered cases, not actual incidents. Cities: Delhi, Mumbai, Bengaluru, Chennai.",
+  "crime_against_women": {
+    "title": "Crime against women (IPC/BNS + SLL), registered cases",
+    "table": "NCRB Table 3B.1 (Metropolitan Cities)",
+    "sources": {
+      "2020-2022": "Crime in India 2022, Vol I, Table 3B.1 (data/raw/cii2022_vol1.pdf)",
+      "2022-2024": "Crime in India 2024, Vol I, Table 3B.1 (data/raw/cii2024_vol1.pdf)"
+    },
+    "check": "2022 values match across both books for all four cities.",
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "cities": {
+      "Delhi": [
+        9782,
+        13982,
+        14158,
+        13366,
+        13396
+      ],
+      "Mumbai": [
+        4583,
+        5543,
+        6176,
+        6025,
+        6358
+      ],
+      "Bengaluru": [
+        2730,
+        3127,
+        3924,
+        4870,
+        4748
+      ],
+      "Chennai": [
+        576,
+        874,
+        736,
+        745,
+        1093
+      ]
+    }
+  },
+  "heads_2022_vs_2024": {
+    "_source": "2022: Crime in India 2022 Vol I, Table 1B.4 (cases). 2024: Crime in India 2024 Vol I, Table 1B.4 (total cases, IPC+BNS).",
+    "_years": [
+      2022,
+      2024
+    ],
+    "rape": {
+      "Delhi": [
+        1204,
+        1058
+      ],
+      "Mumbai": [
+        370,
+        411
+      ],
+      "Bengaluru": [
+        151,
+        168
+      ],
+      "Chennai": [
+        36,
+        44
+      ]
+    },
+    "stalking": {
+      "Delhi": [
+        337,
+        350
+      ],
+      "Mumbai": [
+        576,
+        676
+      ],
+      "Bengaluru": [
+        70,
+        97
+      ],
+      "Chennai": [
+        14,
+        42
+      ],
+      "_confidence": "Column assignment inferred from continuity with 2022; PDF text order for this page is ambiguous. Check page visually before quoting."
+    },
+    "road_accident_death_by_negligence": {
+      "Delhi": [
+        1420,
+        1521
+      ],
+      "Mumbai": [
+        407,
+        389
+      ],
+      "Bengaluru": [
+        769,
+        877
+      ],
+      "Chennai": [
+        500,
+        533
+      ]
+    },
+    "hit_and_run_death_by_negligence": {
+      "Delhi": [
+        696,
+        642
+      ],
+      "Mumbai": [
+        208,
+        190
+      ],
+      "Bengaluru": [
+        222,
+        204
+      ],
+      "Chennai": [
+        43,
+        20
+      ]
+    },
+    "death_by_negligence_of_civic_bodies": {
+      "_years": [
+        2022,
+        2023,
+        2024
+      ],
+      "Delhi": [
+        15,
+        0,
+        4
+      ],
+      "Mumbai": [
+        0,
+        0,
+        0
+      ],
+      "Bengaluru": [
+        21,
+        19,
+        17
+      ],
+      "Chennai": [
+        3,
+        0,
+        0
+      ],
+      "ALL_INDIA": [
+        70,
+        60,
+        54
+      ],
+      "_source": "NCRB Crime in India 2022/2023/2024 Vol I, Table 1B.4 (cities) and 1A.4 (All India), cases. Column position verified with pdfplumber word coordinates; 2023 Bengaluru 19 cases / 20 victims matches ThePrint & Deccan Herald reports."
+    }
+  },
+  "heads_2024_only": {
+    "_source": "Crime in India 2024 Vol I, Table 1B.4, total cases (IPC+BNS)",
+    "snatching": {
+      "Delhi": 3105,
+      "Mumbai": 117,
+      "Bengaluru": 185,
+      "Chennai": 124,
+      "_note": "BNS-only offence from 2024"
+    },
+    "robbery": {
+      "Delhi": 1510,
+      "Mumbai": 591,
+      "Bengaluru": 675,
+      "Chennai": 259
+    },
+    "vehicle_theft": {
+      "Delhi": 39976,
+      "Mumbai": 2589,
+      "Bengaluru": 5352,
+      "Chennai": 1487
+    },
+    "other_theft_incl_pickpocketing": {
+      "Delhi": 129675,
+      "Mumbai": 7740,
+      "Bengaluru": 3074,
+      "Chennai": 1187,
+      "_note": "NCRB does not publish pickpocketing separately; this is the 'other thefts' head."
+    },
+    "sexual_harassment_public_transport": {
+      "Delhi": 18,
+      "Mumbai": 3,
+      "Bengaluru": 3,
+      "Chennai": 9
+    },
+    "sexual_harassment_public_places": {
+      "Delhi": 17,
+      "Mumbai": 1,
+      "Bengaluru": 26,
+      "Chennai": 15
+    }
+  },
+  "excluded_on_purpose": [
+    "Total IPC crime: Chennai 2020 shows 88,388 cases, inflated by Covid-curfew cases under Sec 188 IPC, so it is not a safety trend.",
+    "Robbery and rash driving for 2022: column assignment could not be confirmed from text alone.",
+    "Assault to outrage modesty / sexual harassment totals: two groups on one page, labels ambiguous; need a visual check."
+  ],
+  "still_missing": [
+    "Road accident counts (not just negligence deaths) by city: NCRB ADSI report, not downloaded",
+    "2019 data (book not downloaded)"
+  ],
+  "pothole_deaths_all_india_morth": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "deaths": [
+      1555,
+      1481,
+      1856,
+      2161,
+      2385
+    ],
+    "_source": "MoRTH figures from the Road Transport minister's written reply to Parliament, reported Feb 2026 (Tribune, Outlook, ThePrint). 2023 also matches MoRTH Road Accidents in India 2023 (2,161). Original parliamentary document not located."
+  }
+}

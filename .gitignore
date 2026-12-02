@@ -1,0 +1,11 @@
+# Only the presentation is published.
+# Copy of the Sajag app project: kept local, not part of this repo
+/sajag/
+# Working renders, crops and checks
+/site/
+# Downloaded NCRB PDFs and their extracted text
+/data/raw/
+/data/text/
+/.claude/
+node_modules/
+*.log
