@@ -22,7 +22,7 @@
     .trk .cap{font:21px/1.35 Inter,sans-serif;color:${INK};margin-top:14px;display:flex;gap:10px;align-items:flex-start}
     .trk .cap span{flex:none;width:34px;height:34px;border-radius:50%;background:#F5BFDF;font:700 16px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center}
     .trk .shot.appshot{border:7px solid #0f172a;border-radius:34px;box-sizing:border-box}
-    .trk .shot{border-radius:18px;box-shadow:0 12px 24px -4px rgba(16,24,40,.14);display:block;background:#fff}
+    .trk .shot{display:block;background:none;border-radius:0;box-shadow:none}
     .trk .arr{position:absolute;font:300 54px Inter,sans-serif;color:#94a3b8}
   </style>`);
 
@@ -125,7 +125,7 @@
           ['explore',1035,810,'Explore area','Keep browsing']],
         edges: [['open','emerg','get help'],['emerg','sos'],['sos','call'],['open','mark'],['mark','hold'],['hold','details'],
           ['details','confirm'],['confirm','onmap'],['open','browse','look around'],['browse','search'],['search','explore']] },
-      screens: [["app/safety-map", 585, 1266, "Nearby alerts on the safety map", [[0.66, 0.02, 0.97, 0.06, "Emergency stays top-right, apart from reporting."], [0.54, 0.61, 0.97, 0.655, "One visible control to mark an area."], [0.03, 0.715, 0.97, 0.9, "Each alert links to its repair status."]], null], ["app/safety-emergency", 585, 1266, "Emergency: call 112 or a contact", [[0.05, 0.515, 0.95, 0.7, "One large action, Call 112; saved contacts as the second option."]], "One SOS button for everything. Getting urgent help and sharing a concern have different next steps, so they are separate."], ["app/safety-mark-start", 585, 1266, "Mark an unsafe area: touch and drag", [[0.25, 0.21, 0.75, 0.27, "Touch and drag a circle to cover the area."]], "Gesture-only marking. Refined: a visible \"Mark unsafe area\" button alongside the gesture. Discoverability is still untested."], ["app/safety-mark-form", 585, 1266, "Type, date and time make it specific", [[0.04, 0.495, 0.96, 0.56, "Date and time: a specific report, not an undated marker."], [0.04, 0.575, 0.96, 0.7, "What happened, in four categories. Description is optional."]], null], ["safety-shortcut", 630, 680, "Proposed: silent shortcut", [], null], ["screen-safety-saved", 440, 825, "Proposed: location saved, report later", [], null]] },
+      screens: [["app/safety-map", 585, 1266, "Nearby alerts on the safety map", [[0.66, 0.02, 0.97, 0.06, "Emergency stays top-right, apart from reporting."], [0.54, 0.61, 0.97, 0.655, "One visible control to mark an area."], [0.03, 0.715, 0.97, 0.9, "Each alert links to its repair status."]], null], ["app/safety-emergency", 585, 1266, "Emergency: call 112 or a contact", [[0.05, 0.515, 0.95, 0.7, "One large action, Call 112; saved contacts as the second option."]], "One SOS button for everything. Getting urgent help and sharing a concern have different next steps, so they are separate."], ["app/safety-mark-start", 585, 1266, "Mark an unsafe area: touch and drag", [[0.25, 0.21, 0.75, 0.27, "Touch and drag a circle to cover the area."]], "Gesture-only marking. Refined: a visible \"Mark unsafe area\" button alongside the gesture. Discoverability is still untested."], ["app/safety-mark-form", 585, 1266, "Type, date and time make it specific", [[0.04, 0.495, 0.96, 0.56, "Date and time: a specific report, not an undated marker."], [0.04, 0.575, 0.96, 0.7, "What happened, in four categories. Description is optional."]], null], ["safety-shortcut", 630, 680, "Proposed: silent shortcut", [], null], ["screen-safety-saved", 440, 855, "Proposed: location saved, report later", [], null]] },
   ];
 
   /* ---------------- scene builders ---------------- */
@@ -251,16 +251,16 @@
     return sc;
   }
 
-  function screens(t, x, y) {
+  function screens(t, x, y, from = 0, to = t.screens.length, gid = 0) {
     // Like the case study: the phone, and each design detail lifted out, enlarged, with the reason above it.
     const H = 600, ZW = 460, ZG = 70, gap = 110, TOP = 200, HI = { w: 1170, h: 2532 };
-    const items = t.screens.map(([img, w, h, cap, zooms, alt]) => {
+    const items = t.screens.slice(from, to).map(([img, w, h, cap, zooms, alt]) => {
       const hh = w / h > 1.2 ? 420 : (h < 500 ? 460 : H);
       return { img, w: Math.round(w * hh / h), h: hh, cap, zooms: zooms || [], alt };
     });
     const span = it => it.w + (it.zooms.length ? ZG + ZW : 0);
     const W = items.reduce((a, it) => a + span(it), 0) + gap * (items.length - 1) + 120;
-    const sc = section(`${t.key}-screens`, x, y, W, 1240, `Screens for problem ${t.n}`);
+    const sc = section(`${t.key}-screens-${gid}`, x, y, W, 1240, `Screens for problem ${t.n}`);
     title(sc, `Problem ${t.n} · the screens`, 'How it works, <em style="font-weight:400">step by step</em>', 60, 30, W - 120);
     const s = base(sc); s.style.zIndex = 5; s.style.pointerEvents = 'none';
     let cx = 60; sc._items = [];
@@ -269,7 +269,7 @@
       sc._items.push([cx, cx + span({ w, zooms })]);
       const app = img.startsWith('app/'), src = app ? `images/${img}.jpg` : `images/site/${img}.jpg`;
       html(sc, cx, top, w, `<img class="shot${app ? ' appshot' : ''}" src="${src}" alt="${cap}" style="width:${w}px;height:${h}px;object-fit:contain">`, 't pop', d);
-      html(sc, cx - 10, TOP + H + 22, w + 60, `<div class="cap"><span>${k + 1}</span><div>${cap}</div></div>`, 't pop', d + .1);
+      html(sc, cx - 10, TOP + H + 22, w + 60, `<div class="cap"><span>${from + k + 1}</span><div>${cap}</div></div>`, 't pop', d + .1);
       // enlarged detail cards, stacked beside the phone
       const zx = cx + w + ZG;
       const cards = zooms.map(([x0, y0, x1, y1, note]) => {
@@ -321,11 +321,10 @@
     steps.push({ t: `Problem ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What we decided, what we deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
     put(flow);
     steps.push({ t: `Problem ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
-    const ss = put(screens), W = ss.offsetWidth, it = ss._items;
-    for (let k = 0; k < it.length; k += 2) {
-      const grp = it.slice(k, k + 2), x0 = Math.max(0, grp[0][0] - 40), x1 = Math.min(W, grp[grp.length - 1][1] + 10);
-      steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${k + grp.length} of ${it.length})`, els: [`${t.key}-screens`], sub: [x0 / W, 0, x1 / W, .82],
-        n: 'Walk through these screens in order; each one appears as you talk.' });
+    const total = t.screens.length;
+    for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
+      const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
+      steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
     }
     if (t.storyboard) {
       steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], sub: [0, 0, 1, .56], n: 'Panels 1 to 3. A broken streetlight makes the walk unsafe. She opens Safety, checks the map, confirms the location and shares a poor-lighting warning.' });

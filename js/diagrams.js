@@ -259,9 +259,9 @@
   };
   function journey(scene) {
     const J = JOURNEYS[scene.id], s = base(scene);
-    const img = html(scene, 30, 0, 0, `<img src="images/site/${J.img}.png" alt="${J.name}" style="height:${J.h}px;display:block">`, 't pop', 0, `top:${580 - J.h}px`);
+    const img = html(scene, 30, 0, 0, `<img src="images/site/${J.img}.png" alt="${J.name}" style="height:${J.h}px;display:block">`, 't pop', 0, `top:${660 - J.h}px`);
     html(scene, 480, 0, 1200, `<div style="font:700 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">${J.name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${J.end.toLowerCase()}</span></div>`, 't');
-    const X = k => 520 + k * 278, Y = k => (k % 2 ? 400 : 235);
+    const X = k => 520 + k * 278, Y = k => (k % 2 ? 470 : 305);
     let d = `M${X(0) - 140},${Y(0) + 60} C${X(0) - 90},${Y(0)} ${X(0) - 40},${Y(0)} ${X(0)},${Y(0)}`;
     for (let k = 1; k < 6; k++) d += ` C${X(k - 1) + 139},${Y(k - 1)} ${X(k) - 139},${Y(k)} ${X(k)},${Y(k)}`;
     path(s, d, { color: '#475569', w: 3.5, dash: '9 9', dur: 3, delay: .2 });
@@ -270,7 +270,7 @@
       dot(s, x, y, 13, '#4b5563', dl);
       const n = svgEl('text', { x: x - 26, y: y - 18, 'font-family': 'Inter,sans-serif', 'font-size': 22, 'font-weight': 700, fill: MUTED, class: 'pop' }, s); n.textContent = k + 1; n.style.setProperty('--dl', dl + 's');
       const box = `<div style="font:700 23px/1.25 Inter,sans-serif;color:${INK}">${t}</div><div style="font:19px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${desc}</div>`;
-      html(scene, x - 125, 0, 250, box, 't pop', dl + .1, up ? `top:auto;bottom:${600 - y + 30}px` : `top:${y + 30}px`);
+      html(scene, x - 125, 0, 250, box, 't pop', dl + .1, up ? `top:auto;bottom:${scene.offsetHeight - y + 30}px` : `top:${y + 30}px`);
     });
     // the hand-drawn red circle around the last step, as in the case study
     const cx = X(5), cy = Y(5) + 80;

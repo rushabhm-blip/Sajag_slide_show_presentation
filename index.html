@@ -83,6 +83,7 @@
   .paper .cap{font-size:9.5px;font-style:italic;color:#444;margin-bottom:6px}
   .paper .bd{font-family:Georgia,serif;font-size:10.5px;line-height:1.35;color:#333;column-count:2;column-gap:10px}
   .paper .feature{display:inline-block;background:#1b1b1b;color:#eee6d2;font-size:9px;letter-spacing:1.5px;padding:1px 5px;margin-bottom:4px}
+  .scene.offstage,.clip.offstage,.detail.offstage,.repzone.offstage{visibility:hidden !important}
   mark.rw{background:linear-gradient(transparent 58%,rgba(197,67,67,.38) 0);color:#C54343;font-weight:700}
   .repzone{position:absolute;width:900px;height:240px;opacity:0;pointer-events:none;transition:none}
   .repzone.on{opacity:1;transition:opacity .4s .85s}
@@ -117,7 +118,7 @@
   #venn{left:1800px;top:1500px;width:1450px;height:1170px}
   /* both chart headings take the same height, so the two charts share one baseline */
   #data2 .chart-head{height:150px;display:flex;flex-direction:column;justify-content:flex-end}
-  #venn .label{position:absolute;left:0;top:0;font-family:var(--serif);font-weight:700;font-size:56px}
+  #venn .label{position:absolute;left:0;top:0;font-family:var(--serif);font-weight:700;font-size:42px;white-space:nowrap}
   #venn svg{overflow:visible;position:absolute;left:0;top:0}
   #plists{left:3300px;top:1560px;width:900px;height:1000px}
   #plists .grp{border-top:3px solid var(--ink);padding:14px 0 22px;opacity:0;transform:translateX(20px);transition:opacity .6s,transform .6s}
@@ -306,6 +307,7 @@
 
   <!-- 1. Title -->
   <section class="scene" id="title">
+    <img src="images/sajag-logo.png" alt="Sajag" style="width:300px;display:block;margin:0 0 44px -6px">
     <p class="kicker">Swacch · Surakshit · Sanchar</p>
     <h1 class="h-xl">Sajag</h1>
     <p class="lede" style="margin-top:30px;max-width:860px">Everyday concerns. Collective action.<br>
@@ -469,9 +471,9 @@
     <p class="kicker">What is the journey now?</p>
     <h2 class="h-l">Every journey ends the same way: <em>unreported</em></h2>
   </section>
-  <section class="scene diag" id="jr-student" style="left:0;top:3380px;width:2050px;height:600px" aria-label="Student journey"></section>
-  <section class="scene diag" id="jr-commuter" style="left:0;top:4010px;width:2050px;height:600px" aria-label="Woman commuter journey"></section>
-  <section class="scene diag" id="jr-vendor" style="left:0;top:4640px;width:2050px;height:600px" aria-label="Street vendor journey"></section>
+  <section class="scene diag" id="jr-student" style="left:0;top:3380px;width:2050px;height:680px" aria-label="Student journey"></section>
+  <section class="scene diag" id="jr-commuter" style="left:0;top:4100px;width:2050px;height:680px" aria-label="Woman commuter journey"></section>
+  <section class="scene diag" id="jr-vendor" style="left:0;top:4820px;width:2050px;height:680px" aria-label="Street vendor journey"></section>
 
   <!-- Options considered -->
   <section class="scene" id="options">
@@ -523,7 +525,7 @@
     <p class="kicker">The destination</p>
     <h2 class="h-l">Sajag, working</h2>
     <p class="lede" style="width:740px;font-size:28px">The live prototype from the case study. Plan a trip, report a problem, ask for help, all from one home screen.</p>
-    <p class="note" style="width:720px">Transit · Safety · Parking · Civic reporting · Voice · Kannada, Hindi and English</p>
+    <p class="note" style="width:720px">Transit · Safety · Parking · Civic reporting · Voice · Kannada lessons</p>
     <p class="src" style="width:700px;margin-top:30px">Needs an internet connection. If it does not load, open rushworks.in/projects/sajag/demo/</p>
     <div class="phone"><iframe data-src="https://rushworks.in/projects/sajag/demo/" title="Sajag live prototype" loading="lazy"></iframe></div>
   </section>
@@ -554,7 +556,7 @@
       <tr><td>The report goes into a void</td><td>Visible status: received, assigned, updated.<span class="src-tag">case study</span></td></tr>
       <tr><td>No network at the stop</td><td>Offline tickets; save and resume reports.<span class="src-tag">case study</span></td></tr>
       <tr><td>No time to type</td><td>Voice reporting, silent shortcuts, SOS.<span class="src-tag">case study</span></td></tr>
-      <tr><td>Not comfortable in English</td><td>Kannada, Hindi and English.<span class="src-tag">case study</span></td></tr>
+      <tr><td>Not comfortable in English</td><td>Kannada lessons and spoken Kannada today; Kannada and Hindi listening is planned.<span class="src-tag">prototype</span></td></tr>
       <tr class="open"><td>A leg of the combined trip fails</td><td>Re-route live; refund the unused leg.<span class="src-tag">open question</span></td></tr>
       <tr class="open"><td>The phone dies mid-journey</td><td>SMS ticket or a ticket ID to check.<span class="src-tag">open question</span></td></tr>
     </table>
@@ -586,9 +588,7 @@
   if (/[?&]static\b/.test(location.search))
     document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{transition:none!important;animation:none!important}</style>');
 </script>
-<script src="js/diagrams.js"></script>
-<script src="js/tracks.js"></script>
-<script src="js/extras.js"></script>
+<script>['diagrams','tracks','extras'].forEach(function(n){document.write('<script src="js/'+n+'.js?v='+Date.now()+'"><\/script>');});</script>
 <script>
 /* ================= DATA (copied from data/cities.json; all from NCRB) ================= */
 const CAW = { years:[2020,2021,2022,2023,2024], cities:{
@@ -890,16 +890,13 @@ const STEPS=[
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. We follow three of them closely.'},
   {t:'The journey now: a student', els:['journey','jr-student'], n:'Six moments from my research. Watch where the path ends: she stops using the lane, and the stretch stays unreported.'},
-  {t:'The journey now: a woman commuter', els:['jr-commuter'], n:'Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
-  {t:'The journey now: a street vendor', els:['jr-vendor'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
+  {t:'The journey now: a woman commuter', els:['jr-commuter'], keep:['jr-student'], n:'Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
+  {t:'The journey now: a street vendor', els:['jr-vendor'], keep:['jr-student','jr-commuter'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
   {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones we followed. Three different people, three different problems, one ending: unreported.'},
-  {t:'Sketching the ideas', els:['sketches'], reveal:1, sub:[.05,0,.95,.96], n:'The notebook opens on the workflow of the app: emergency services, safety, City Makers and transportation. Every page is a sketch on the left and what it meant on the right.'},
-  {t:'Sketch: press and hold for intensity', els:['sketches'], reveal:2, sub:[.05,0,.95,.96], n:'Unsecure Area Marker, step 1. Press and hold to set how unsafe a place feels; the colour changes as you hold. Slide to decide the range.'},
-  {t:'Sketch: pin comments about the space', els:['sketches'], reveal:3, sub:[.05,0,.95,.96], n:'Step 2. Pin a note or a voice comment about a space; the police can see those notes to track places in the city.'},
-  {t:'Sketch: submit anonymously', els:['sketches'], reveal:4, sub:[.05,0,.95,.96], n:'Step 3. Submit complaints or suggestions anonymously, as text, recorded voice or robotic voice, with control over your level of anonymity.'},
-  {t:'Sketch: alert responders', els:['sketches'], reveal:5, sub:[.05,0,.95,.96], n:'Report an incident. Alert responders for faster help, help bystanders seek assistance, share details with police for diversions.'},
-  {t:'Sketch: only when it matters', els:['sketches'], reveal:6, sub:[.05,0,.95,.96], n:'Officers are notified only when an issue is reported by several people, prioritised by urgency.'},
-  {t:'Sketch: one ticket, one wallet, one QR', els:['sketches'], reveal:7, sub:[.05,0,.95,.96], n:'Transportation. One ticket for the whole trip across participating services, paid from a shared wallet, with one QR code for bus and metro.'},
+  {t:'Ideas & Solutions: the first sketches', els:['sk-a'], n:'Smart solutions for a smart city: safety and transportation. Press and hold for intensity (the colour changes as you hold; slide to set the range). Police track the notes and voice comments users pin to places.'},
+  {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108), then Safety, City Makers and Transportation.'},
+  {t:'Ideas & Solutions: marker and incidents', els:['sk-c'], n:'Unsecure area marker: 1 press and hold, 2 pin comments or voice about the space, 3 submit anonymously. Report an incident: 2 and 3 alert responders, 4 officers are notified only when several people report, prioritised by urgency.'},
+  {t:'Ideas & Solutions: transportation', els:['sk-d'], n:'Transportation: suggest combined transport when there is no direct route, one ticket for the whole trip, pay through a shared wallet, one QR code for bus and metro.'},
   {t:'The paths I could have taken', els:['options'], n:'Three paths. DRAFT: confirm these are the options you actually weighed.'},
   {t:'The choice', els:['options'], cls:'show-choice', n:'Why C: the problems live at the overlaps. A and B both leave the citizen to stitch the city together.'},
   {t:'Why I chose this one', els:['decision'], n:'Three reasons, then every incident maps to a feature. The board closes the loop.'},
@@ -910,6 +907,8 @@ const STEPS=[
   {t:'Testing it', els:['testing'], n:'User testing turned questions into decisions.'},
   {t:'Edge cases', els:['edges'], n:'Seven answered in the case study; two open questions.'},
   {t:'Then, and now', els:['then-now'], n:'The same everyday moments, before and after: a broken road, a garbage heap, a confusing route, a dark street. Then: frustration. Now: one place to report, plan and get help.'},
+  {t:"What's next: five additions", els:['next'], n:'Five things to add, in the same style as the app: walk with a co-passenger, a radial call for help, reporting by driving over it, a one-tap Still here, and points you can spend. Concept screens, not in the prototype yet.'},
+  {t:'Nearby Help: the radial call', els:['next-help'], n:'If someone is in trouble, nearby verified people are alerted in widening rings, alongside 112, so help can arrive before the emergency services. One accepts; the rest stand down.'},
   {t:'Less uncertainty. More confidence to report.', els:['closing'], n:'Close on confidence. Thank you.'},
 ];
 // Story order: the news, the word that keeps coming up, the question, the numbers, the Venn, then the project.
@@ -930,6 +929,29 @@ let cur=0, overview=false, lastRect=null, arcTimer=null;
 function rectOf(id){ const e=document.getElementById(id); return {x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}; }
 function union(rs){ const x=Math.min(...rs.map(r=>r.x)), y=Math.min(...rs.map(r=>r.y));
   return {x,y,w:Math.max(...rs.map(r=>r.x+r.w))-x,h:Math.max(...rs.map(r=>r.y+r.h))-y}; }
+// The frame follows what is actually drawn, not the scene's box, so every page has the same margin on all sides.
+function contentRect(id){
+  const e=document.getElementById(id), base=rectOf(id);
+  if(!e.classList.contains('scene')) return base;
+  const sr=e.getBoundingClientRect(); if(!sr.width||!e.offsetWidth) return base;
+  const S=sr.width/e.offsetWidth; let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;
+  const SKIP=new Set(['mask','defs','clippath','pattern','lineargradient','stop','style','title','tspan','marker']);
+  e.querySelectorAll('*').forEach(el=>{
+    const tag=el.tagName.toLowerCase();
+    if(SKIP.has(tag)||el.closest('mask,defs,clipPath,pattern,marker')) return;
+    if(el.children.length){
+      const hasText=[...el.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());
+      const cs=getComputedStyle(el);
+      const filled=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||cs.backgroundImage!=='none';
+      if(!hasText&&!filled) return;
+    }
+    const r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
+    if(tag!=='img'&&r.width>=sr.width*.98&&r.height>=sr.height*.98) return;   // a backdrop, not content (images always count)
+    x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); n++;
+  });
+  if(!n) return base;
+  return {x:base.x+(x0-sr.left)/S, y:base.y+(y0-sr.top)/S, w:(x1-x0)/S, h:(y1-y0)/S};
+}
 function frame(r, pad=0.88){
   const st=$('#stage'), vw=st.clientWidth, vh=st.clientHeight;
   const s=Math.min(vw*pad/r.w, vh*pad/r.h);
@@ -972,7 +994,7 @@ function go(i){
   const s=STEPS[cur];
   // 1) the information goes first (cards and the word), so nothing sits on top of the newspaper that arrives next
   document.querySelectorAll('.detail.on,.repzone.on').forEach(e=>e.classList.remove('on'));
-  let r=union(s.els.map(rectOf));
+  let r=(s.sub||s.rw)?union(s.els.map(rectOf)):union(s.els.map(contentRect));
   if(s.sub){ const [a,b,c,d]=s.sub; r={x:r.x+r.w*a,y:r.y+r.h*b,w:r.w*(c-a),h:r.h*(d-b)}; }
   if(s.rw){ r={x:r.x-40,y:r.y-55,w:r.w+80,h:r.h+80}; }   // breathing room around the opened clipping
   const same = lastRect && ['x','y','w','h'].every(k=>Math.abs(r[k]-lastRect[k])<1);
@@ -987,6 +1009,9 @@ function go(i){
       const c=$('#clip-'+s.clip); c.classList.add('active'); c.style.transform='rotate(0deg) scale(1.18)';
       $('#detail-'+s.clip).classList.add('on');
     }
+    const show=new Set([...s.els,...(s.keep||[])]), clips=s.els.includes('pile')||!!s.clip;
+    document.querySelectorAll('.scene').forEach(e=>e.classList.toggle('offstage',!show.has(e.id)));
+    document.querySelectorAll('.clip,.detail,.repzone').forEach(e=>e.classList.toggle('offstage',!(clips||show.has(e.id))));
     world.style.transition='none'; frame(r); lastRect=r;
     document.querySelectorAll('.repzone').forEach(z=>z.classList.toggle('on', s.els.includes(z.id)));
     if(s.rw) flyWord(s.rw);
@@ -1002,6 +1027,7 @@ function toggleOverview(){
   overview=true;
   dissolve(()=>{
     setBody('show-threads show-lists show-choice'); if(window.onStepChange) onStepChange(null);
+    document.querySelectorAll('.offstage').forEach(e=>e.classList.remove('offstage'));
     world.style.transition='none'; lastRect=boardRect(); frame(lastRect,0.94);
   });
   $('#stepTitle').textContent='Overview: click any part of the board';

@@ -21,7 +21,7 @@ const send = (method, params = {}) => new Promise(r => { const i = ++id; pending
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const DESK = process.env.DESK === '1';
-await send('Emulation.setDeviceMetricsOverride', DESK ? { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false } : { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
+await send('Emulation.setDeviceMetricsOverride', DESK ? { width: +(process.env.W||1600), height: +(process.env.H||900), deviceScaleFactor: 1, mobile: false } : { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 
 if (cmd === 'nav') {
