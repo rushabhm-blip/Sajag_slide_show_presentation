@@ -322,7 +322,6 @@
   <section class="scene diag" id="problem" style="left:1900px;top:0;width:1800px;height:932px" aria-label="Defining the challenge: what, why, how"></section>
 
   <!-- Opening: everyday compromises (case study 04) -->
-  <section class="scene imgscene" id="ev-city" style="left:0;top:-2900px;width:1797px;height:800px"><img src="images/site/everyday-city.jpg" alt="A city is experienced through everyday moments"></section>
   <section class="scene imgscene" id="ev-comp" style="left:2250px;top:-3150px;width:1797px;height:1180px"><img src="images/site/everyday-compromises.jpg" alt="An ordinary day, familiar compromises"></section>
   <section class="scene imgscene" id="ev-normal" style="left:4500px;top:-3050px;width:1797px;height:1040px"><img src="images/site/everyday-normal.jpg" alt="When did that become normal?"></section>
 
@@ -850,7 +849,6 @@ function buildRings(){
 /* ================= camera + steps ================= */
 const STEPS=[
   {t:'Sajag', els:['title'], n:'Open with the question, not the app. This is the story of how I found the problem, the paths I could have taken, and why I chose this one.'},
-  {t:'A city is experienced through everyday moments', els:['ev-city'], n:'The streets we walk on, the transport we depend on, the public spaces we share.'},
   {t:'An ordinary day, familiar compromises', els:['ev-comp'], n:'You see a pothole, get frustrated, move on. You wait for a bus, you are late again. You see garbage piling up, you walk past.'},
   {t:'When did that become normal?', els:['ev-normal'], n:'"What can I do?" turned into "That is just how it is." That is where Sajag comes in.'},
   {t:'Defining the challenge', els:['problem'], n:'What: people navigate disconnected systems. Why: information and access are spread across providers. How: connect mobility, public services, safety and civic participation.'},
@@ -916,7 +914,7 @@ const STEPS=[
     ...['We live in cities. But are we really safe?','Crimes against women, 2020–2024','The gap in the record',
         'Every incident pulls a thread','Safety does not stand alone','What we find at the overlaps',
         'Defining the challenge',
-        'A city is experienced through everyday moments','An ordinary day, familiar compromises','When did that become normal?',
+        'An ordinary day, familiar compromises','When did that become normal?',
         'One city, different experiences','How I researched it','What they think and say','What they feel and do',
         'Recognised risk. Unreported places.','What feels unsafe, ranked'].map(pick)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag');
@@ -992,7 +990,7 @@ function go(i){
   const s=STEPS[cur];
   // 1) the information goes first (cards and the word), so nothing sits on top of the newspaper that arrives next
   document.querySelectorAll('.detail.on,.repzone.on').forEach(e=>e.classList.remove('on'));
-  let r=(s.sub||s.rw)?union(s.els.map(rectOf)):union(s.els.map(contentRect));
+  let r=(s.sub||s.rw||s.els.includes('pile'))?union(s.els.map(rectOf)):union(s.els.map(contentRect));
   if(s.sub){ const [a,b,c,d]=s.sub; r={x:r.x+r.w*a,y:r.y+r.h*b,w:r.w*(c-a),h:r.h*(d-b)}; }
   if(s.rw){ r={x:r.x-40,y:r.y-55,w:r.w+80,h:r.h+80}; }   // breathing room around the opened clipping
   const same = lastRect && ['x','y','w','h'].every(k=>Math.abs(r[k]-lastRect[k])<1);
