@@ -25,7 +25,7 @@ await send('Emulation.setDeviceMetricsOverride', DESK ? { width: 1600, height: 9
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 
 if (cmd === 'nav') {
-  await send('Page.enable');
+  await send('Page.enable'); await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true });
   await send('Page.navigate', { url: arg });
   await sleep(+extra || 4000);
   console.log('navigated', arg);

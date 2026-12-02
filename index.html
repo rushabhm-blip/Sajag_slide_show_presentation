@@ -63,7 +63,7 @@
 
   /* ---------- newspaper pile ---------- */
   #pile{left:0;top:1500px;width:1400px;height:1060px}
-  #pile .label{position:absolute;left:0;top:0;font-family:var(--serif);font-weight:700;font-size:56px}
+  #pile .label{position:absolute;left:0;top:0;width:1400px;text-align:center;font-family:var(--serif);font-weight:700;font-size:56px;transition:opacity .3s}
   .clip{position:absolute;width:330px;height:440px;cursor:pointer;
     transition:transform .8s var(--ease),box-shadow .8s var(--ease),filter .6s;
     box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:2}
@@ -83,12 +83,21 @@
   .paper .cap{font-size:9.5px;font-style:italic;color:#444;margin-bottom:6px}
   .paper .bd{font-family:Georgia,serif;font-size:10.5px;line-height:1.35;color:#333;column-count:2;column-gap:10px}
   .paper .feature{display:inline-block;background:#1b1b1b;color:#eee6d2;font-size:9px;letter-spacing:1.5px;padding:1px 5px;margin-bottom:4px}
-  body.focus-clip .clip:not(.active){filter:grayscale(1) opacity(.14)}
-  .clip.active{z-index:20;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+  mark.rw{background:linear-gradient(transparent 58%,rgba(197,67,67,.38) 0);color:#C54343;font-weight:700}
+  .repzone{position:absolute;width:900px;height:240px;opacity:0;pointer-events:none;transition:none}
+  .repzone.on{opacity:1;transition:opacity .4s .85s}
+  /* a clipping that is no longer the open one drops back at once, so it never lingers over the next step */
+  .clip:not(.active){transition:none}
+  .repword{position:absolute;left:0;top:10px;font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:1;color:#C54343;white-space:nowrap;transform-origin:left center}
+  @keyframes clipIn{from{opacity:0;translate:0 -90px}to{opacity:1;translate:0 0}}
+  body.pile-in .clip{animation:clipIn .75s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * .42s)}
+  body.focus-clip #venn,body.focus-clip #plists,body.focus-clip #threads,body.focus-clip #pile .label{opacity:0}
+  body.focus-clip .clip:not(.active){filter:grayscale(1) opacity(.07)}
+  .clip.active{z-index:40;box-shadow:0 22px 50px rgba(0,0,0,.35)}
 
   .detail{position:absolute;width:520px;background:#fff;border:1px solid var(--faint);padding:26px 30px 22px;z-index:30;
-    opacity:0;transform:translateY(16px);transition:opacity .6s .5s,transform .6s .5s;pointer-events:none;border-radius:20px;box-shadow:var(--shadow)}
-  .detail.on{opacity:1;transform:none;pointer-events:auto}
+    opacity:0;transform:translateY(16px);transition:none;pointer-events:none;border-radius:20px;box-shadow:var(--shadow)}
+  .detail.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .85s,transform .6s .85s}
   .detail h3{font-family:var(--serif);font-size:30px;margin:0 0 4px;line-height:1.15}
   .detail .when{font-size:15px;color:var(--ink2);margin-bottom:14px}
   .detail dt{font-family:var(--hand);font-size:24px;color:var(--red);margin-top:10px}
@@ -174,11 +183,11 @@
 
   /* ---------- safe ---------- */
   #safe{left:4000px;top:0;width:1700px;height:900px}
-  .safe-l{position:absolute;left:0;top:90px;width:760px}
-  .safe-l h2{font-family:var(--display);font-size:110px;font-weight:800;letter-spacing:-4px;line-height:.95;margin:0 0 40px}
+  .safe-l{position:absolute;left:0;top:130px;width:740px}
+  .safe-l h2{font-family:var(--display);font-size:92px;font-weight:800;letter-spacing:-3px;line-height:1;margin:0 0 40px}
   .safe-l p{font-family:var(--display);font-size:36px;line-height:1.25;color:var(--ink2);margin:0 0 22px;font-weight:500}
   .safe-l .go{color:var(--blue);font-size:30px;margin-top:40px}
-  .safe-r{position:absolute;left:820px;top:150px;width:880px}
+  .safe-r{position:absolute;left:760px;top:130px;width:1000px}
 
   /* ---------- journey today ---------- */
   #journey{left:0;top:3150px;width:2050px;height:190px}
@@ -321,7 +330,7 @@
   <section class="scene diag" id="sys-leverage" style="left:1700px;top:10500px;width:1800px;height:1000px" aria-label="Leverage points"></section>
   <section class="scene diag" id="sys-eco" style="left:8000px;top:9200px;width:1800px;height:1602px" aria-label="Current stakeholder ecosystem"></section>
   <section class="scene diag" id="sys-intervene" style="left:3800px;top:9200px;width:1800px;height:1308px" aria-label="Where does Sajag intervene"></section>
-  <section class="scene diag" id="brief" style="left:5900px;top:9200px;width:1800px;height:1699px" aria-label="Design brief"></section>
+  <section class="scene diag" id="brief" style="left:0;top:19400px;width:1600px;height:1080px" aria-label="Design brief"></section>
 
   <!-- With Sajag: the case-study storyboard (16) -->
   <section class="scene imgscene" id="storyboard" style="left:5400px;top:6700px;width:1797px;height:2060px"><img src="images/site/ux-storyboard.jpg" alt="User experience storyboard: reporting a broken streetlight"></section>
@@ -330,12 +339,14 @@
   <section class="scene" id="safe">
     <div class="safe-l">
       <p class="kicker">01 / The question</p>
-      <h2>Are we really safe?</h2>
+      <h2>We live in cities.<br><span style="color:var(--blue)">But are we really safe?</span></h2>
       <p>Are we aware of what is happening around us?</p>
-      <p>Are we really living in urban areas?</p>
-      <p class="go">How does it really begin? &rarr;</p>
+      <p class="go">What does the record say? &rarr;</p>
     </div>
-    <img class="safe-r rimg" src="images/news-pile-hero.jpg" alt="A pile of reconstructed newspaper clippings of real incidents" style="box-shadow:var(--shadow)">
+    <div class="safe-r" style="display:flex;flex-direction:column;justify-content:center;height:640px">
+      <div style="font:800 215px/1 var(--display);letter-spacing:-.045em;color:#C54343">reporting</div>
+      <div style="font:600 28px Inter,sans-serif;color:var(--ink2);margin-top:56px">the one thing missing from every story</div>
+    </div>
   </section>
 
   <!-- 4. Data: crimes against women trend -->
@@ -367,7 +378,7 @@
   </section>
 
   <!-- 6. Newspaper pile (clips are injected by JS) -->
-  <section class="scene" id="pile"><div class="label">It is already in <em style="font-weight:400">the news.</em></div></section>
+  <section class="scene" id="pile"><div class="label">Read the news. <em style="font-weight:400">Look closer.</em></div></section>
 
   <!-- 7. Venn -->
   <section class="scene" id="venn">
@@ -597,7 +608,7 @@ const INCIDENTS = [
    title:'The parked bus', when:'Swargate depot, Pune · 25 Feb 2025',
    happened:'A woman waiting at the depot was misled about her bus and taken to a parked bus in the yard, where she was assaulted. The accused was arrested on 28 Feb; the state ordered an inquiry into depot officials.',
    reading:'An unattended bus in a busy depot is something people can see. There was no simple way to flag it, and no one clearly answerable for the yard.',
-   missing:'A quick way to flag an unsafe spot or vehicle, and a clear owner who must respond.',
+   missing:'A quick way of <mark class="rw">reporting</mark> an unsafe spot or vehicle, and a clear owner who must respond.',
    tag:'Safety × Transportation', src:'Business Standard, 28 Feb 2025 · Scroll' },
  { id:'pothole', img:'clip-pothole', x:390, y:110, r:5, region:'TC',
    dl:'BENGALURU · 29 SEPTEMBER 2025', hl:'Student, 22, Run Over by Lorry While Avoiding Pothole',
@@ -606,7 +617,7 @@ const INCIDENTS = [
    title:'The pothole', when:'Budigere Cross, Bengaluru · 29 Sep 2025',
    happened:'A 22-year-old student on a scooter was run over by a tipper lorry; the driver was arrested. Early reports said she fell while avoiding a pothole. Police said the lorry hit her from behind and were checking CCTV.',
    reading:'Whatever the exact sequence, potholes were present on that road, and her death set off public anger over road conditions. Whether they were ever reported, we could not confirm.',
-   missing:'A one-tap report with photo and location, and a way to see it get fixed.',
+   missing:'One-tap <mark class="rw">reporting</mark> with photo and location, and a way to see it get fixed.',
    tag:'Transportation × Civic amenities', src:'Deccan Herald, Sep 2025 · Free Press Journal · PTI (police account)' },
  { id:'pit', img:'clip-pit', x:740, y:170, r:-4, region:'CS',
    dl:'NEW DELHI · 6 FEBRUARY 2026', hl:'Biker, 25, Dies After Falling Into Jal Board Pit in Janakpuri',
@@ -615,7 +626,7 @@ const INCIDENTS = [
    title:'The open pit', when:'Janakpuri, Delhi · night of 5–6 Feb 2026',
    happened:'A 25-year-old on a motorcycle fell into a deep pit dug for Delhi Jal Board work and died. Three engineers were suspended, an FIR was registered and a DJB inquiry later found safety lapses.',
    reading:'The DJB says the pit was barricaded; the family says it was not. With no shared, time-stamped record of the site, no one can settle it.',
-   missing:'A public, time-stamped report of a hazard, visible to the agency and to residents.',
+   missing:'Public, time-stamped <mark class="rw">reporting</mark> of a hazard, visible to the agency and to residents.',
    tag:'Civic amenities × Safety', src:'Business Standard, 6 Feb 2026 · Business Today · Outlook' },
  { id:'dark', img:'clip-dark-road', x:200, y:500, r:6, region:'CS',
    dl:'PUNE · JULY 2025', hl:'Woman Molested on Dark Lohgaon Road; No Lights, No CCTV',
@@ -624,7 +635,7 @@ const INCIDENTS = [
    title:'The dark stretch', when:'Lohgaon Road, Pune · July 2025',
    happened:'A woman said she was molested by a rider on a road with no streetlights or CCTV. She said police declined to register it because she could not identify him. She asked the civic body for lighting.',
    reading:'Two reports failed here: the broken lights, and then the incident itself.',
-   missing:'A way to mark a dark stretch before something happens, and to report without fear of being turned away.',
+   missing:'A way of <mark class="rw">reporting</mark> a dark stretch before something happens, without fear of being turned away.',
    tag:'Safety × Civic amenities', src:'The Bridge Chronicle, 16 Jul 2025 · Punekar News' },
  { id:'lastmile', img:'clip-last-mile', x:570, y:540, r:-5, region:'TS', feature:true,
    dl:'FEATURE · BENGALURU', hl:'After the Last Bus, the Walk Home Begins',
@@ -633,7 +644,7 @@ const INCIDENTS = [
    title:'The last mile', when:'Reported pattern, Bengaluru (not a single incident)',
    happened:'Reporting describes women leaving a bus on the main road with no transport for the last stretch, through areas with few streetlights. Night-shift workers describe walking it alone.',
    reading:'This is the traveller on my board: she lives on the outskirts, works late shifts, and has no last-mile connection.',
-   missing:'Last-mile transport built into the same ticket as the main journey.',
+   missing:'Last-mile transport on the same ticket, and a way of <mark class="rw">reporting</mark> the walk when it feels unsafe.',
    tag:'Transportation × Safety', src:'Deccan Herald · Feminism in India, 18 Feb 2026 · The Wire' },
  { id:'moshi', img:'clip-moshi', x:1000, y:470, r:8, region:'C',
    dl:'PIMPRI-CHINCHWAD · 8 JULY 2026', hl:'Garbage Mound Collapses on Waste Plant Building; Nine Dead',
@@ -642,7 +653,7 @@ const INCIDENTS = [
    title:'When waste is left to grow', when:'Moshi, Pimpri-Chinchwad · 8 Jul 2026',
    happened:'After heavy rain, part of a legacy waste mound slid into the administrative building of the waste-to-energy plant. Nine people died; the rescue took about 84 hours. The cause was under inquiry.',
    reading:'Garbage that piles up is not only a nuisance. Left long enough, neglect becomes a disaster.',
-   missing:'A way to flag a failing waste site early, and to see who is responsible.',
+   missing:'A way of <mark class="rw">reporting</mark> a failing waste site early, and of seeing who is responsible.',
    tag:'Civic amenities', src:'Outlook, Jul 2026 · Free Press Journal timeline' },
 ];
 
@@ -711,7 +722,7 @@ function buildClips(){
     const c=document.createElement('div');
     c.className='clip'; c.id='clip-'+it.id;
     c.style.left=(pile.offsetLeft+it.x)+'px'; c.style.top=(pile.offsetTop+it.y)+'px';
-    c.style.transform=`rotate(${it.r}deg)`;
+    c.style.transform=`rotate(${it.r}deg)`; c.style.setProperty('--i', INCIDENTS.indexOf(it));
     c.innerHTML=`<div class="paper">
         <div class="mast">THE CITY CHRONICLE</div>
         <div class="dl">${it.dl}</div>
@@ -738,6 +749,12 @@ function buildClips(){
     const cx=pile.offsetLeft+it.x;
     d.style.left=(it.x>=740 ? cx-560 : cx+370)+'px';
     d.style.top=(pile.offsetTop+it.y-10)+'px';
+    // where the word 'reporting' lands: to the right of the card, or of the clip when the card sits on its left
+    const n=INCIDENTS.indexOf(it)+1, op=[.1,.26,.43,.62,.8,1][n-1];
+    const z=document.createElement('div'); z.className='repzone'; z.id='repzone-'+it.id;
+    z.style.left=(it.x>=740 ? cx-560 : cx)+'px'; z.style.top=(pile.offsetTop+it.y+475)+'px';
+    z.innerHTML=`<div class="repword" style="font-size:150px;opacity:${op}">reporting</div>`;
+    world.appendChild(z);
     c.addEventListener('click',e=>{ e.stopPropagation(); go(STEPS.findIndex(s=>s.clip===it.id)); });
   }
 }
@@ -843,12 +860,12 @@ const STEPS=[
   {t:'What they feel and do', els:['empathy'], sub:[0,.48,1,1], n:'Feel: frustrated by slow responses, concerned for others. Do: place stones near a hole, give first aid, notice hazards but avoid reporting.'},
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
-  {t:'Are we really safe?', els:['safe'], n:'Pause. Ask the room. Then: what does the record say?'},
+  {t:'We live in cities. But are we really safe?', els:['safe'], n:'Six stories, and the same word missing from each. Pause. Ask the room. Then: what does the record say?'},
   {t:'Crimes against women, 2020–2024', els:['data1'], n:'Registered cases from NCRB. Bengaluru +74%, Chennai +90%, Mumbai +39%, Delhi +37%. Registered, not all incidents.'},
   {t:'The gap in the record', els:['data2'], n:'Potholes killed 1,856 people in 2022, 2,161 in 2023 and 2,385 in 2024 (MoRTH). In the same years NCRB registered only 70, 60 and 54 cases of death due to negligence of civic bodies across all of India. In the four metros, Bengaluru records most (17 to 21 a year); Mumbai records none. The measures are not identical, but the gap shows how rarely these deaths are put on record against anyone.'},
-  {t:'It is already in the news', els:['pile'], n:'Real incidents, reconstructed as clippings, each credited. Click any clipping to open it.'},
-  ...INCIDENTS.map(it=>({t:it.title+' · '+it.when, els:['clip-'+it.id,'detail-'+it.id], clip:it.id,
-     n:`${it.title}. Facts only from the source (${it.src}). Then what I noticed, and what was missing. It belongs at ${it.tag}.`})),
+  {t:'Read the news. Look closer.', els:['pile'], cls:'pile-in', n:'After the introduction, the news. Real incidents, reconstructed as clippings, each credited, arriving one by one. Then open each one and look at what was missing.'},
+  ...INCIDENTS.map((it,i)=>({t:it.title+' · '+it.when, els:['clip-'+it.id,'detail-'+it.id,'repzone-'+it.id], clip:it.id, rw:it.id,
+     n:`${it.title}. Facts only from the source (${it.src}). Then: what was missing. Pick out the word "reporting": it drops below the clipping, a little more visible each time. Story ${i+1} of ${INCIDENTS.length}.`})),
   {t:'Every incident pulls a thread', els:['pile','venn'], cls:'show-threads', n:'Each incident pulls a thread. None of them lands on safety alone.'},
   {t:'Safety does not stand alone', els:['venn'], cls:'show-threads quiet-threads', n:'Safety goes hand in hand with transportation and civic amenities. The incidents cluster at the overlaps.'},
   {t:'What we find at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Last mile, infrastructure, accidents; broken streetlights, accident-prone areas, garbage, spots that become an adda.'},
@@ -867,8 +884,8 @@ const STEPS=[
   {t:'Leverage: proactive assessment', els:['sys-leverage'], reveal:4, n:'Design: changing how problems are found, not just how they are fixed.'},
   {t:'Leverage: verified solution', els:['sys-leverage'], reveal:5, n:'Design: a fix only counts when citizens can confirm it.'},
   {t:'Leverage: civic participation & shared ownership', els:['sys-leverage'], reveal:6, n:'Intent: the furthest from the pivot, so it moves the system most. When people share ownership of their streets, the seesaw tips the other way. This is where Sajag aims.'},
-  {t:'Current stakeholder ecosystem', els:['sys-eco'], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
-  {t:'Where Sajag intervenes', els:['sys-intervene'], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
+  {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
+  {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
   {t:'How might we build confidence?', els:['core'], n:'Three how-might-we questions, one core idea: confidence.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. We follow three of them closely.'},
@@ -876,7 +893,13 @@ const STEPS=[
   {t:'The journey now: a woman commuter', els:['jr-commuter'], n:'Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
   {t:'The journey now: a street vendor', els:['jr-vendor'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
   {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones we followed. Three different people, three different problems, one ending: unreported.'},
-  {t:'Sketching the ideas', els:['sketches'], n:'Before any screen, the ideas were sketched by hand: severity colours, the marking gesture, map markers, early app flows.'},
+  {t:'Sketching the ideas', els:['sketches'], reveal:1, sub:[.05,0,.95,.96], n:'The notebook opens on the workflow of the app: emergency services, safety, City Makers and transportation. Every page is a sketch on the left and what it meant on the right.'},
+  {t:'Sketch: press and hold for intensity', els:['sketches'], reveal:2, sub:[.05,0,.95,.96], n:'Unsecure Area Marker, step 1. Press and hold to set how unsafe a place feels; the colour changes as you hold. Slide to decide the range.'},
+  {t:'Sketch: pin comments about the space', els:['sketches'], reveal:3, sub:[.05,0,.95,.96], n:'Step 2. Pin a note or a voice comment about a space; the police can see those notes to track places in the city.'},
+  {t:'Sketch: submit anonymously', els:['sketches'], reveal:4, sub:[.05,0,.95,.96], n:'Step 3. Submit complaints or suggestions anonymously, as text, recorded voice or robotic voice, with control over your level of anonymity.'},
+  {t:'Sketch: alert responders', els:['sketches'], reveal:5, sub:[.05,0,.95,.96], n:'Report an incident. Alert responders for faster help, help bystanders seek assistance, share details with police for diversions.'},
+  {t:'Sketch: only when it matters', els:['sketches'], reveal:6, sub:[.05,0,.95,.96], n:'Officers are notified only when an issue is reported by several people, prioritised by urgency.'},
+  {t:'Sketch: one ticket, one wallet, one QR', els:['sketches'], reveal:7, sub:[.05,0,.95,.96], n:'Transportation. One ticket for the whole trip across participating services, paid from a shared wallet, with one QR code for bus and metro.'},
   {t:'The paths I could have taken', els:['options'], n:'Three paths. DRAFT: confirm these are the options you actually weighed.'},
   {t:'The choice', els:['options'], cls:'show-choice', n:'Why C: the problems live at the overlaps. A and B both leave the citizen to stitch the city together.'},
   {t:'Why I chose this one', els:['decision'], n:'Three reasons, then every incident maps to a feature. The board closes the loop.'},
@@ -889,6 +912,20 @@ const STEPS=[
   {t:'Then, and now', els:['then-now'], n:'The same everyday moments, before and after: a broken road, a garbage heap, a confusing route, a dark street. Then: frustration. Now: one place to report, plan and get help.'},
   {t:'Less uncertainty. More confidence to report.', els:['closing'], n:'Close on confidence. Thank you.'},
 ];
+// Story order: the news, the word that keeps coming up, the question, the numbers, the Venn, then the project.
+(function(){
+  const pick=t=>{ const s=STEPS.find(x=>x.t===t); if(!s) throw new Error('missing step '+t); return s; };
+  const moved=[pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip),
+    ...['We live in cities. But are we really safe?','Crimes against women, 2020–2024','The gap in the record',
+        'Every incident pulls a thread','Safety does not stand alone','What we find at the overlaps',
+        'Defining the challenge',
+        'A city is experienced through everyday moments','An ordinary day, familiar compromises','When did that become normal?',
+        'One city, different experiences','How I researched it','What they think and say','What they feel and do',
+        'Recognised risk. Unreported places.','What feels unsafe, ranked'].map(pick)];
+  const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag');
+  STEPS.splice(0,STEPS.length,pick('Sajag'),...moved,...rest);
+})();
+
 let cur=0, overview=false, lastRect=null, arcTimer=null;
 function rectOf(id){ const e=document.getElementById(id); return {x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}; }
 function union(rs){ const x=Math.min(...rs.map(r=>r.x)), y=Math.min(...rs.map(r=>r.y));
@@ -917,12 +954,27 @@ function dissolve(apply, instant){
   world.style.transition='opacity .3s ease'; world.style.opacity=0;
   dissolveTimer=setTimeout(()=>{ apply(); void world.offsetWidth; world.style.transition='opacity .45s ease'; world.style.opacity=1; },300);
 }
+// the word "reporting" is picked out of the card's "What was missing" and flies to the right, bigger each time
+function flyWord(id){
+  const mark=document.querySelector('#detail-'+id+' mark.rw'), w=document.querySelector('#repzone-'+id+' .repword');
+  if(!mark||!w) return;
+  const S=new DOMMatrix(getComputedStyle(world).transform).a||1, a=mark.getBoundingClientRect(), b=w.getBoundingClientRect();
+  const dx=(a.left-b.left)/S, dy=((a.top+a.height/2)-(b.top+b.height/2))/S-16, k=Math.max(.08,a.height/b.height);
+  w.getAnimations().forEach(x=>x.cancel());
+  const op=parseFloat(w.style.opacity)||1;
+  w.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:0},{opacity:op,offset:.12},{transform:'translate(0,0) scale(1)',opacity:op}],
+    {duration:1400,delay:1700,easing:'cubic-bezier(.5,0,.2,1)',fill:'backwards'});
+  mark.animate([{background:'rgba(253,224,71,.0)'},{background:'rgba(253,224,71,.9)'},{background:'rgba(253,224,71,0)'}],{duration:900,delay:1500});
+}
 function go(i){
   overview=false;
   cur=Math.max(0,Math.min(STEPS.length-1,i));
   const s=STEPS[cur];
+  // 1) the information goes first (cards and the word), so nothing sits on top of the newspaper that arrives next
+  document.querySelectorAll('.detail.on,.repzone.on').forEach(e=>e.classList.remove('on'));
   let r=union(s.els.map(rectOf));
   if(s.sub){ const [a,b,c,d]=s.sub; r={x:r.x+r.w*a,y:r.y+r.h*b,w:r.w*(c-a),h:r.h*(d-b)}; }
+  if(s.rw){ r={x:r.x-40,y:r.y-55,w:r.w+80,h:r.h+80}; }   // breathing room around the opened clipping
   const same = lastRect && ['x','y','w','h'].every(k=>Math.abs(r[k]-lastRect[k])<1);
   dissolve(()=>{
     setBody(s.cls);
@@ -932,10 +984,12 @@ function go(i){
     document.querySelectorAll('.clip').forEach(c=>{ const it=INCIDENTS.find(x=>'clip-'+x.id===c.id); c.style.transform=`rotate(${it.r}deg)`; });
     if(s.clip){
       document.body.classList.add('focus-clip');
-      const c=$('#clip-'+s.clip); c.classList.add('active'); c.style.transform='rotate(0deg) scale(1.08)';
+      const c=$('#clip-'+s.clip); c.classList.add('active'); c.style.transform='rotate(0deg) scale(1.18)';
       $('#detail-'+s.clip).classList.add('on');
     }
     world.style.transition='none'; frame(r); lastRect=r;
+    document.querySelectorAll('.repzone').forEach(z=>z.classList.toggle('on', s.els.includes(z.id)));
+    if(s.rw) flyWord(s.rw);
   }, !lastRect || same);
   $('#notesText').textContent=s.n||'';
   $('#stepTitle').textContent=s.t;

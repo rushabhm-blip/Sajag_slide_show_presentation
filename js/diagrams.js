@@ -216,14 +216,21 @@
 
   /* ---------------- 5. Design brief ---------------- */
   function brief(scene) {
-    const s = base(scene);
-    html(scene, 80, 40, 600, `<h2 style="font-size:100px;line-height:.95;position:static">Design<br>Brief</h2>`, 't');
-    path(s, 'M220,440 C300,250 700,120 1060,112 C1500,100 1720,420 1520,600 C1360,740 1010,520 860,640 C760,720 800,860 900,880 C1100,925 1400,860 1700,910', { dur: 2.6 });
-    [[220, 440, .3], [1060, 112, .9], [860, 640, 1.6], [900, 880, 2.1]].forEach(([x, y, d]) => dot(s, x, y, 14, INK, d));
-    html(scene, 190, 470, 380, `<div class="lab">For whom</div><div class="txt"><b>Residents, commuters and visitors</b></div>`, 't pop', .5);
-    html(scene, 1095, 130, 460, `<div class="lab">What</div><div class="txt"><b>An inclusive companion</b></div>`, 't pop', 1.1);
-    html(scene, 885, 655, 470, `<div class="lab">To enable</div><div class="txt"><b>Informed travel choices,</b> accessible city services and safer public spaces</div>`, 't pop', 1.8);
-    html(scene, 935, 905, 680, `<div class="lab">Through</div><div class="txt"><b>Identifying</b> emerging needs. <b>Resolve</b> concerns with verified outcomes. <b>Build</b> participation and shared responsibility</div>`, 't pop', 2.3);
+    const s = base(scene), k = 1.1, ox = 70, oy = 20;
+    const T = d => d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g, (m, x, y) => `${ox + x * k},${oy + y * k}`);
+    const P = (x, y) => [ox + x * k, oy + y * k];
+    html(scene, ox + 175 * k, oy + 20 * k, 700, `<div style="font:800 96px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-3px">Design<br>Brief</div>`, 't');
+    // upper strand: For whom → a small loop → To enable → What → off to the right
+    path(s, T('M209,290 C240,250 330,240 420,320 C500,390 580,398 650,400 C720,405 725,450 690,478 C670,490 655,488 646,483 C600,450 560,300 600,180 C625,100 660,70 703,66 C800,30 1000,20 1130,90 C1250,150 1315,270 1280,380'), { color: '#555', w: 2.6, dash: '4 5', dur: 3.4, delay: .3 });
+    // lower strand: For whom → round the left → Through → off to the right, joining the first
+    path(s, T('M209,290 C150,320 120,420 170,480 C230,540 330,538 400,545 C520,560 600,610 630,690 C640,725 650,735 656,733 C720,760 800,730 870,714 C960,700 1020,770 1100,760 C1200,745 1290,640 1295,520 C1298,460 1290,420 1280,380'), { color: '#555', w: 2.6, dash: '4 5', dur: 3.4, delay: .3 });
+    const L = (x, y, w, lab, txt, dl) => html(scene, ox + x * k, oy + y * k, w * k,
+      `<div style="font:500 19px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#111">${lab}</div><div style="font:500 27px/1.3 Inter,sans-serif;color:#111;margin-top:${lab ? 14 : 0}px">${txt}</div>`, 't pop', dl);
+    [[209, 290, .3], [703, 66, 1.6], [646, 483, 2.3], [656, 733, 3]].forEach(([x, y, d]) => { const [px, py] = P(x, y); dot(s, px, py, 13, '#000', d); });
+    L(205, 306, 190, 'For whom', '<b>Residents, commuters and visitors</b>', .6);
+    L(718, 62, 220, 'What', '<b>An inclusive companion</b>', 1.8);
+    L(662, 484, 300, 'To enable', '<b>Informed travel choices,</b> accessible city services and safer public spaces', 2.5);
+    L(548, 722, 360, 'Through', '<b>Identifying</b> emerging needs. <b>Resolve</b> concerns with verified outcomes. <b>Build</b> participation and shared responsibility', 3.2);
   }
 
   /* ---------------- 6. Persona journeys (case study: "User journey and their problems") ---------------- */
@@ -343,9 +350,73 @@
   const original = (src, alt) => scene => html(scene, 0, 0, scene.offsetWidth,
     `<img src="images/site/${src}.svg" alt="${alt}" style="width:${scene.offsetWidth}px;display:block">`, 't pop', .15);
   const builders = { problem: original('challenge', 'Defining the challenge: what, why, how'), 'sys-iceberg': iceberg,
-    'sys-leverage': leverage, 'sys-eco': original('ecosystem', 'Current stakeholder ecosystem'), 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
-    brief: original('brief', 'Design brief'),
+    'sys-leverage': leverage, 'sys-eco': ecosystem, 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
+    brief,
     'jr-student': journey, 'jr-commuter': journey, 'jr-vendor': journey, 'sys-loops-live': loops };
+  /* ---------------- Stakeholders: current ecosystem → where Sajag intervenes (positions from the originals) ---------------- */
+  function ecosystem(scene) {
+    const K = scene.offsetWidth / 921, Y1 = 2590, Y2 = 3351;
+    const BLUE = '#0656F4', s = base(scene); s.style.zIndex = 3; s.style.pointerEvents = 'none';
+    // id: [cx, cy, r] in the case-study SVG, before (ecosystem) and after (intervene)
+    const N = {
+      '01': [[136, 3066, 96], [162, 3834, 96], 'People & communities', 'residents, commuters<br>visitors, vendors<br>community groups'],
+      '02': [[381, 3104, 62], [447, 3842, 83], 'Existing channels', 'counters, portals<br>Helplines, separate apps'],
+      '03': [[616, 2888, 76], [689, 3790, 61], 'Civic departments', 'Ward offices, sanitation<br>Roads, grievance team'],
+      '04': [[346, 2871, 78], [613, 3683, 63], 'Mobility & amenities', 'Buses, metro, parking<br>Public facilities'],
+      '05': [[284, 3288, 58], [689, 3912, 52], 'Safety & emergency', 'Police, fire, ambulance'],
+      '06': [[580, 3271, 57], [605, 3987, 52], 'Payment & access', 'Tickets, passes<br>Banks, merchants'],
+      '07': [[807, 3088, 64], [815, 3657, 57], 'Governance & oversight', 'Leaders, regulators<br>Funders, auditors'],
+    };
+    const at = (id, st) => { const [cx, cy, r] = N[id][st]; return [cx * K, (cy - (st ? Y2 : Y1)) * K, r * K]; };
+    const titles = html(scene, 0, 215, scene.offsetWidth, `<div style="text-align:center;position:relative;height:150px">
+      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Current stakeholder</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">ecosystem</div></div>
+      <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Where does SAJAG</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">intervene?</div></div></div>`, 't');
+
+    // The arrows and labels are the exact original drawings, one crop per state, under the live bubbles.
+    const mk = (cls, f, y0, base, cover) => { const w = document.createElement('div'); w.className = 'eco-img ' + cls;
+      w.style.cssText = `position:absolute;left:0;top:${(y0 - base) * K}px;width:${scene.offsetWidth}px;z-index:1`;
+      w.innerHTML = `<img src="images/site/${f}.svg" alt="" style="display:block;width:100%">` + (cover ? `<div style="position:absolute;left:${cover[0] * K}px;top:0;width:${cover[1] * K}px;height:${cover[2] * K}px;background:#fff"></div>` : '');
+      scene.appendChild(w); };
+    mk('eco-a', 'eco-a', 2760, Y1); mk('eco-b', 'eco-b', 3585, Y2, [300, 290, 36]);
+    // the bubbles: html circles that move between the two layouts
+    const nodes = {};
+    Object.entries(N).forEach(([id, [, , name, sub]]) => {
+      const d = document.createElement('div');
+      d.className = 'eco-node';
+      d.innerHTML = `<div class="eco-in"><b class="eco-num">${id}</b><div class="eco-name">${name}</div><div class="eco-sub">${sub}</div></div>`;
+      scene.appendChild(d); nodes[id] = d;
+    });
+    const hub = nodes['02']; hub.classList.add('eco-hub-host');
+    hub.insertAdjacentHTML('beforeend', `<div class="eco-in eco-hub"><b class="eco-num">02</b><div class="eco-name">SAJAG</div><div class="eco-sub">Connect, Coordinate, Inform</div></div>`);
+    scene._setLevel = lvl => {
+      const st = lvl >= 2 ? 1 : 0;
+      Object.keys(N).forEach(id => {
+        const [x, y, r] = at(id, st), d = nodes[id];
+        Object.assign(d.style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px', fontSize: (r * 0.11) + 'px' });
+      });
+      scene.classList.toggle('eco-on', !!st);
+    };
+    scene._setLevel(1);
+  }
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .eco-node{position:absolute;border:2.5px solid #0f172a;border-radius:50%;background:#fff;transition:left 1.1s cubic-bezier(.65,0,.35,1),top 1.1s cubic-bezier(.65,0,.35,1),width 1.1s cubic-bezier(.65,0,.35,1),height 1.1s cubic-bezier(.65,0,.35,1),font-size 1.1s,border-color .6s .5s;z-index:2}
+    .eco-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8%;transition:opacity .5s .4s}
+    .eco-num{font:700 2.4em/1 'Plus Jakarta Sans',sans-serif}
+    .eco-name{font:700 1.15em/1.2 'Plus Jakarta Sans',sans-serif;margin:.3em 0 .25em}
+    .eco-sub{font:.95em/1.4 Inter,sans-serif;color:#334155}
+    .eco-hub{opacity:0;color:#0656F4}.eco-hub .eco-sub{color:#0656F4}
+    .eco-on .eco-node:nth-of-type(n){}
+    .eco-on .eco-hub{opacity:1}
+    .eco-on .eco-hub-host > .eco-in:first-child{opacity:0}
+    .eco-on .eco-hub-host{border-color:#0656F4}
+    .eco-t2{opacity:0}
+    .eco-on .eco-t1{opacity:0}.eco-on .eco-t2{opacity:1}
+    .eco-img{transition:opacity .5s}
+    .eco-b{opacity:0}
+    .eco-on .eco-a{opacity:0}
+    .eco-on .eco-b{opacity:1;transition:opacity .7s .9s}
+  </style>`);
+
   window.DG = { svgEl, path, dot, html, base, C, INK, MUTED };
   window.buildDiagrams = function () {
     for (const id in builders) { const sc = document.getElementById(id); if (sc) builders[id](sc); }
