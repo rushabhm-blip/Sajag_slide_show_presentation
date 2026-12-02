@@ -941,7 +941,14 @@ function contentRect(id){
       const filled=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||cs.backgroundImage!=='none';
       if(!hasText&&!filled) return;
     }
-    const r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
+    let r=el.getBoundingClientRect();
+    // only what is visible counts: crop by any clipping box between the element and the scene
+    for(let p=el.parentElement;p&&p!==e;p=p.parentElement){
+      if(getComputedStyle(p).overflow!=='visible'){ const q=p.getBoundingClientRect();
+        r={left:Math.max(r.left,q.left),top:Math.max(r.top,q.top),right:Math.min(r.right,q.right),bottom:Math.min(r.bottom,q.bottom)};
+        r.width=r.right-r.left; r.height=r.bottom-r.top; }
+    }
+    if(r.width<2||r.height<2) return;
     if(tag!=='img'&&r.width>=sr.width*.98&&r.height>=sr.height*.98) return;   // a backdrop, not content (images always count)
     x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); n++;
   });
