@@ -161,24 +161,9 @@
     <div style="font:600 13px Inter,sans-serif;color:${A.mut};letter-spacing:1px;margin:14px 4px 8px">SPEND</div>
     <div style="display:flex;gap:10px"><div style="flex:1">${card(`<div style="font:800 17px Inter,sans-serif">₹20 off</div><div style="font:13px Inter,sans-serif;color:${A.mut}">parking</div>`, 'padding:12px 14px')}</div><div style="flex:1">${card(`<div style="font:800 17px Inter,sans-serif">₹15 off</div><div style="font:13px Inter,sans-serif;color:${A.mut}">metro fare</div>`, 'padding:12px 14px')}</div></div>`, 'Home');
 
-  sc = nsec('next', 0, 2100, 1250, 'What is next: five additions');
-  html(sc, 0, 0, 2100, `<div style="text-align:center"><div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">What's next</div>
-    <div style="font:800 62px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-2px">Five things <em style="font-weight:400">to add</em></div>
-    <div style="font:500 22px Inter,sans-serif;color:#53616C;margin-top:12px">Designed in the app's own style. Concept screens, not in the prototype yet.</div></div>`, 't');
-  [['1', 'Walk with someone from your bus', 'Ask co-passengers who got off at your stop; they accept or decline.', S1],
-   ['2', 'A radial call for help', 'Verified people nearby are alerted in rings, alongside 112.', S2],
-   ['3', 'Report by driving over it', 'The phone feels the jolt and drafts the report; you confirm.', S3],
-   ['4', 'Still here?', 'A one-tap check as you pass an existing report.', S4],
-   ['5', 'Green points that mean something', 'Earn them for helping; spend them on parking and fares.', S5]].forEach(([n, t, d, ph], i) => {
-    const x = 20 + i * 410;
-    html(sc, x, 230, 330, ph, 't pop', .3 + i * .3);
-    html(sc, x, 880, 340, `<div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#F5BFDF;color:#0f172a;border-radius:999px;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:800 20px 'Plus Jakarta Sans',sans-serif">${n}</div>
-      <div><div style="font:800 26px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px">${t}</div><div style="font:500 18px/1.4 Inter,sans-serif;color:#53616C;margin-top:8px">${d}</div></div></div>`, 't pop', .5 + i * .3);
-  });
-
   /* ---- Nearby Help: the radial call, drawn live ---- */
-  sc = nsec('next-help', 2500, 1800, 1040, 'Nearby Help: the radial call for help');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">What's next · Nearby Help</div>
+  sc = nsec('next-help', 0, 1800, 1040, 'Nearby Help: the radial call for help');
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · going further</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Help from the people <em style="font-weight:400">already there</em></div>`, 't');
   { const D = window.DG, sv = D.base(sc), cx = 470, cy = 590;
     [[360, '1 km'], [250, '300 m'], [130, '100 m']].forEach(([r, l], i) => {
