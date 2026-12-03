@@ -50,8 +50,12 @@
   }
 
   /* ---- ranking matrix (original) ---- */
-  sc = section('ranking', 4200, 1800, 1100, 'What feels unsafe, ranked');
+  sc = section('ranking', 4200, 1800, 1260, 'What feels unsafe, ranked');
   img(sc, 0, 20, 1800, 'images/site/ranking.svg', 'Ranking of what feels unsafe');
+  html(sc, 40, 730, 540, `<div style="font:700 18px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">What I asked</div>
+    <div style="font:800 46px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px;color:${INK};margin-top:12px">What makes a street feel <em style="font-weight:400">unsafe?</em></div>
+    <div style="font:500 20px/1.45 Inter,sans-serif;color:#53616C;margin-top:16px">Each person put five things in order. A number is how many people gave it that rank; the darker the circle, the more votes.</div>`, 't pop', .2);
+  html(sc, 60, 1130, 1680, `<div style="border-top:2px solid #e2e8f0;padding-top:22px;font:500 24px/1.45 Inter,sans-serif;color:#53616C"><b style="color:${INK}">Narrow streets and stray dogs ranked first.</b> Neither has one owner who can fix it, so Sajag does not try to: people mark the spot, and others on that route are warned before they reach it.</div>`, 't pop', .6);
 
   /* ---- stakeholders: the case study's crowd illustration, large ---- */
   sc = section('stakeholders', 6300, 1900, 1180, 'The stakeholders');
@@ -79,9 +83,8 @@
       const y0 = r * 310, d0 = .2 + r * .25;
       html(sc, 30, y0 + 40, 0, `<img src="images/site/fig-${f}.png" alt="${name}" style="height:200px;display:block">`, 't pop', d0);
       html(sc, 330, y0 + 20, 1600, `<div style="font:700 28px 'Plus Jakarta Sans',sans-serif;color:#334155">${name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${end}</span></div>`, 't pop', d0);
-      const X = k => 380 + k * 255, Yk = k => y0 + (k % 2 ? 230 : 150);
-      let d = `M${X(0) - 80},${Yk(0) + 30} C${X(0) - 45},${Yk(0)} ${X(0) - 25},${Yk(0)} ${X(0)},${Yk(0)}`;
-      for (let k = 1; k < 6; k++) d += ` C${X(k - 1) + 127},${Yk(k - 1)} ${X(k) - 127},${Yk(k)} ${X(k)},${Yk(k)}`;
+      const X = k => 380 + k * 255, Yk = k => y0 + 190; // not followed closely: no feelings drawn, just the same ending
+      const d = `M${X(0) - 80},${Yk(0)} L${X(5)},${Yk(5)}`;
       path(s, d, { color: '#64748b', w: 3, dash: '8 9', dur: 1.8, delay: d0 + .2 });
       for (let k = 0; k < 6; k++) dot(s, X(k), Yk(k), 10, '#64748b', d0 + .3 + k * .2);
       const cx = X(5), cy = Yk(5);
@@ -99,6 +102,7 @@
   img(sc, 100, 170, 1300, 'images/site/ideas-a.svg', 'Hand sketches: a city map and the phone ideas');
   sc = frame4('sk-b', 2000, 1500, 501, 'The workflow of the app');
   img(sc, 0, 0, 1500, 'images/site/ideas-b.svg', 'Workflow for the application (safety part)');
+  html(sc, 0, 530, 1500, `<div style="font:500 22px/1.45 Inter,sans-serif;color:#53616C;border-top:2px solid #e2e8f0;padding-top:16px"><b style="color:${INK}">From sketch to app:</b> the sketch lists 101, 100 and 108. In the app these became one button for 112, the single emergency number, so nobody has to remember which to call.</div>`, 't pop', .5);
   sc = frame4('sk-c', 4000, 1500, 841, 'Unsecure area marker and report an incident');
   img(sc, 0, 0, 1500, 'images/site/ideas-c.svg', 'Unsecure area marker, report an incident, and the transport screens');
   sc = frame4('sk-d', 6000, 1500, 1174, 'Transportation screens, with the rest of the workflow for reference');
@@ -248,9 +252,14 @@
       ]],
     ];
     const CW = 520, GAP = 40;
+    // the two diamonds themselves: open out, then narrow down, twice
+    { const D = (x0, lab) => { const w = 2 * CW + GAP, cx = x0 + w / 2;
+        return `<path d="M${x0},290 L${cx},150 L${x0 + w},290 L${cx},400 Z" fill="#eef4ff" stroke="#bcd3ff" stroke-width="2"/>
+          <text x="${cx}" y="136" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" letter-spacing="2.5" fill="#0066ff">${lab}</text>`; };
+      html(sc, 0, 0, 2240, `<svg width="2240" height="420" style="display:block">${D(0, 'THE RIGHT PROBLEM')}${D(2 * CW + 2 * GAP, 'THE RIGHT SOLUTION')}</svg>`, 't pop', .1); }
     PH.forEach(([n, name, img, steps], c) => {
       const x = c * (CW + GAP), d0 = .3 + c * 1.1;
-      html(sc, x, 170, CW, `<div style="height:210px;display:flex;align-items:flex-end;justify-content:center"><img src="images/site/dp-${img}.png" alt="${name}" style="max-height:210px;max-width:${CW - 40}px;display:block"></div>`, 't pop', d0);
+      html(sc, x, 170, CW, `<div style="height:210px;display:flex;align-items:flex-end;justify-content:center"><img src="images/site/dp-${img}.png" alt="${name}" style="mix-blend-mode:multiply;max-height:210px;max-width:${CW - 40}px;display:block"></div>`, 't pop', d0);
       html(sc, x, 410, CW, `<div style="border-top:3px solid ${INK};padding-top:14px;font:800 34px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px;color:${INK}">${n} <span style="font-weight:400;font-style:italic">${name}</span></div>`, 't pop', d0 + .1);
       steps.forEach(([k, t, did, led], r) => html(sc, x, 490 + r * 205, CW,
         `<div style="display:flex;gap:14px;align-items:flex-start">

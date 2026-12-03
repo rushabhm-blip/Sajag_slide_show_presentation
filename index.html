@@ -38,6 +38,9 @@
 
   /* ---------- text scenes ---------- */
   .kicker{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate);margin:0 0 14px}
+  .lockup{display:flex;align-items:center;gap:34px;margin:0}
+  .lockup img{height:170px;width:auto;display:block}
+  .lockup span{font-family:var(--display);font-weight:800;font-size:128px;line-height:1;letter-spacing:14px;text-transform:uppercase;color:#0B204A}
   .h-xl{font-family:var(--display);font-weight:800;font-size:150px;line-height:.95;margin:0;letter-spacing:-4px}
   .h-l{font-family:var(--display);font-weight:700;font-size:64px;line-height:1.08;margin:0 0 24px;letter-spacing:-1.5px}
   .lede{font-size:30px;line-height:1.45;color:var(--ink2);max-width:1200px}
@@ -221,6 +224,9 @@
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;list-style:none;padding:0;margin:0 0 34px}
   .why li{font-size:26px;line-height:1.4;border-top:3px solid var(--ink);padding-top:14px}
   .why li b{font-family:var(--serif);font-size:30px;display:block;margin-bottom:6px}
+  #decision .h-b, #decision .back-note{display:none}
+  body.show-back #decision .h-a, body.show-back #decision .why:not(.back-note){display:none}
+  body.show-back #decision .h-b{display:inline} body.show-back #decision .back-note{display:grid}
   .fixes{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
   .fix{text-align:left}
   /* one reason at a time: each rises in, then its two clippings follow */
@@ -331,9 +337,8 @@
 
   <!-- 1. Title -->
   <section class="scene" id="title">
-    <img src="images/sajag-logo.png" alt="Sajag" style="width:300px;display:block;margin:0 0 44px -6px">
-    <p class="kicker">Swacch · Surakshit · Sanchar</p>
-    <h1 class="h-xl">Sajag</h1>
+    <h1 class="lockup"><img src="images/sajag-mark.png" alt=""><span>Sajag</span></h1>
+    <p class="kicker" style="margin-top:34px">Swacch · Surakshit · Sanchar</p>
     <p class="lede" style="margin-top:30px;max-width:860px">Everyday concerns. Collective action.<br>
       How I found the problem, the paths I could have taken, and why I chose the one I did.</p>
     <img src="images/sajag-welcome.png" alt="Sajag illustration of Bengaluru with metro, auto and commuters"
@@ -377,7 +382,7 @@
   <section class="scene" id="data1">
     <p class="kicker">What the numbers say</p>
     <h2 class="chart-title">Crimes against women, registered cases, 2020–2024</h2>
-    <p class="chart-sub">Four metro cities · NCRB Crime in India, Table 3B.1</p>
+    <p class="chart-sub">Four metro cities · NCRB Crime in India, Table 3B.1 · <b style="color:var(--ink)">registered cases: a rise can also mean more women are reporting</b></p>
     <svg id="lineChart" width="1180" height="620"></svg>
     <div class="callouts" id="lineCallouts"></div>
     <p class="src" style="position:absolute;left:0;bottom:0;width:1150px">Registered cases, not all incidents: a rise can also mean more people reporting. Source: NCRB, Crime in India 2022 Vol I and 2024 Vol I, Table 3B.1 (2022 figures match in both books).</p>
@@ -402,7 +407,7 @@
   </section>
 
   <!-- 6. Newspaper pile (clips are injected by JS) -->
-  <section class="scene" id="pile"><div class="label">Read the news. <em style="font-weight:400">Look closer.</em></div></section>
+  <section class="scene" id="pile"><div class="label">Read the news. <em style="font-weight:400">Look closer.</em><div style="font:500 24px/1.4 Inter,sans-serif;color:var(--ink2);margin-top:14px;letter-spacing:0">Bengaluru, Pune, Delhi, Pimpri-Chinchwad: different cities, the same pattern. My research was in Bengaluru.</div></div></section>
 
   <!-- 7. Venn -->
   <section class="scene" id="venn">
@@ -424,11 +429,21 @@
   <!-- 9. Core questions -->
   <section class="scene" id="core">
     <p class="kicker">What are we solving?</p>
-    <h2>How might we build <em>confidence</em> in the citizens?</h2>
+    <h2>How might we make sure <em>nobody faces the city alone?</em></h2>
     <div class="hmw">
       <div><i>01</i>How can we improve last-mile connectivity?</div>
       <div><i>02</i>How might we report real-world problems, without hesitation or fear?</div>
-      <div><i>03</i>How might we support accident victims, fast?</div>
+      <div><i>03</i>How might we get help to someone fast, whatever the emergency?</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:22px;font:500 21px/1.4 Inter,sans-serif;color:var(--ink2)">
+      <div><b style="color:var(--ink)">Sanchar</b>, moving through the city</div>
+      <div><b style="color:var(--ink)">Swacch</b>, clean: garbage, potholes, broken lights reported and fixed</div>
+      <div><b style="color:var(--ink)">Surakshit</b>, safe: help when it matters</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px;font:500 20px/1.45 Inter,sans-serif;color:var(--ink2)">
+      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>12 of 18 who felt unsafe said it was after 9 PM, and the woman commuter gets off before her stop.</div>
+      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>0 of 23 had reported the spot. "Authorities take too long to respond."</div>
+      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>The first help is someone already nearby: the guard gives first aid before formal help arrives.</div>
     </div>
   </section>
 
@@ -485,12 +500,13 @@
       <div class="ring" data-n="11" data-d="18"><b>Working, but dim</b><span>light during the incident</span></div>
       <div class="ring" data-n="8" data-d="17"><b>Lonely road</b><span>main reason for feeling unsafe</span></div>
     </div>
+    <p class="src" style="margin-top:40px;text-align:center">Counts from a small, qualitative sample, not survey percentages. Each total is the people a question applied to: 12 of the 18 who had felt unsafe said it was after 9 pm.</p>
   </section>
 
   <!-- The journey today: persona journeys from the case study, rebuilt live in js/diagrams.js -->
   <section class="scene" id="journey">
     <p class="kicker">What is the journey now?</p>
-    <h2 class="h-l">Every journey ends the same way: <em>unreported</em></h2>
+    <h2 class="h-l">Every journey ends the same way: <em>unresolved</em></h2>
   </section>
   <section class="scene diag" id="jr-student" style="left:0;top:3380px;width:2050px;height:680px" aria-label="Student journey"></section>
   <section class="scene diag" id="jr-commuter" style="left:0;top:4100px;width:2050px;height:680px" aria-label="Woman commuter journey"></section>
@@ -526,14 +542,19 @@
   <!-- Decision -->
   <section class="scene" id="decision">
     <p class="kicker">Why I chose this one</p>
-    <h2 class="h-l">One companion, built around <em>confidence</em></h2>
+    <h2 class="h-l"><span class="h-a">One companion, so <em>nobody faces it alone</em></span><span class="h-b">Back to the news. <em>Would it have helped?</em></span></h2>
     <ol class="why">
       <li class="rv" data-r="1"><b>Problems live at the overlaps.</b>So the answer sits across them.</li>
       <li class="rv" data-r="2"><b>No reply, no next report.</b>So every report shows what happens next.</li>
       <li class="rv" data-r="3"><b>The last mile is part of the trip.</b>So one ticket covers it.</li>
     </ol>
+    <ol class="why back-note">
+      <li><b>Prevented? No.</b>A pothole is still a pothole, and a crime is still a crime. No app stops either.</li>
+      <li><b>Seen sooner, by more people.</b>Each place would have been on a shared map, reported without fear, and followed until fixed.</li>
+      <li><b>Not alone when it went wrong.</b>Someone nearby to call alongside 112, and the next person warned before they reached it.</li>
+    </ol>
     <div class="fixes">
-      <div class="fix rv" data-r="1"><img src="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Mark an unsafe spot</b></div>
+      <div class="fix rv" data-r="1"><img src="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Unsafe spots, seen earlier</b></div>
       <div class="fix rv" data-r="1"><img src="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
       <div class="fix rv" data-r="2"><img src="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
       <div class="fix rv" data-r="2"><img src="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
@@ -550,9 +571,9 @@
     <p class="kicker">The destination</p>
     <h2 class="h-l">Sajag, working</h2>
     <p class="lede" style="width:740px;font-size:28px">The live prototype. Plan a trip, report a problem, ask for help, all from one home screen.</p>
-    <p class="note" style="width:720px">Transit · Safety · Parking · Civic reporting · Voice · Kannada lessons</p>
-    <p class="src" style="width:700px;margin-top:30px">Needs an internet connection. If it does not load, open rushworks.in/projects/sajag/demo/</p>
-    <div class="phone"><iframe data-src="https://rushworks.in/projects/sajag/demo/" title="Sajag live prototype" loading="lazy"></iframe></div>
+    <p class="note" style="width:720px">Transit · Getting home together · Safety and Nearby Help · Heads-up · Civic reporting · Green points</p>
+    <p class="src" style="width:700px;margin-top:30px">The latest build, with every feature on this board. It runs from this site, so it works wherever the board does. Other people, autos and responders are simulated.</p>
+    <div class="phone"><iframe data-src="demo/index.html" title="Sajag live prototype" loading="lazy"></iframe></div>
   </section>
 
   <!-- User testing -->
@@ -567,6 +588,7 @@
       <div class="chips"><span>Report received</span><i>→</i><span>Assigned to a team</span><i>→</i><span>Follow updates</span></div></div></div>
     <div class="trow"><div class="num">04</div><div><h3>Support everyday situations</h3><div class="qq">"Can I do this my way?"</div>
       <div class="chips"><span>Local language</span><i>+</i><span>Save &amp; resume</span><i>+</i><span>Offline tickets</span></div></div></div>
+    <p class="src" style="margin-top:34px;max-width:1500px"><b style="color:var(--ink)">Not yet tested with people:</b> Getting home together (walk, shared auto, regulars, auto stand), Nearby Help, Heads-up, "Still here?" and spendable points. I built these after this round of testing.</p>
   </section>
 
   <!-- Edge cases -->
@@ -590,7 +612,8 @@
   <!-- Closing -->
   <section class="scene" id="closing">
     <p class="kicker">Sajag · Swacch, Surakshit, Sanchar</p>
-    <h2 class="h-xl" style="font-size:110px">Less uncertainty.<br>More confidence to report.</h2>
+    <h2 class="h-xl" style="font-size:110px">Nobody faces<br>the city alone.</h2>
+    <p class="lede" style="margin-top:40px;font-size:34px;max-width:1300px">Not on the walk home. Not when something breaks. Not when something goes wrong.</p>
   </section>
 
   <svg id="threads"></svg>
@@ -612,7 +635,7 @@
   if (/[?&]static\b/.test(location.search))
     document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{transition:none!important;animation:none!important}</style>');
 </script>
-<script>['diagrams','tracks','extras'].forEach(function(n){document.write('<script src="js/'+n+'.js?v='+Date.now()+'"><\/script>');});</script>
+<script>['diagrams','depth','tracks','extras'].forEach(function(n){document.write('<script src="js/'+n+'.js?v='+Date.now()+'"><\/script>');});</script>
 <script>
 /* ================= DATA (copied from data/cities.json; all from NCRB) ================= */
 const CAW = { years:[2020,2021,2022,2023,2024], cities:{
@@ -708,10 +731,14 @@ function lineChart(){
     vals.forEach((v,i)=>el('circle',{cx:xs(i),cy:ys(v),r:5,fill:COL[c]},svg));
     txt(svg,xs(4)+14,ys(vals[4])+(c==='Bengaluru'?-6:c==='Mumbai'?14:6),c,{'font-size':24,'font-family':'Plus Jakarta Sans,Inter,sans-serif','font-weight':700,fill:COL[c]});
   }
+  // mark the lockdown year on the chart itself
+  el('rect',{x:xs(0)-26,y:m.t,width:52,height:H-m.t-m.b,fill:'#f1f5f9'},svg).parentNode.insertBefore(svg.lastChild,svg.firstChild);
+  txt(svg,xs(0)+32,m.t+22,'2020: lockdown year, a low base',{'font-size':17,'font-family':'Inter,sans-serif','font-weight':600,fill:'#64748b'});
   const box=$('#lineCallouts');
   for(const [c,v] of Object.entries(CAW.cities)){
-    const pct=Math.round((v[4]-v[0])/v[0]*100);
-    box.insertAdjacentHTML('beforeend',`<div class="callout"><b style="color:${COL[c]}">+${pct}%</b><span>${c}: ${fmt(v[0])} → ${fmt(v[4])} cases, 2020 to 2024</span></div>`);
+    // 2020 was a lockdown year, a low base: lead with 2022 to 2024, and give the 2020 figure as context
+    const sg=p=>(p>=0?'+':'−')+Math.abs(p)+'%', p22=Math.round((v[4]-v[2])/v[2]*100), p20=Math.round((v[4]-v[0])/v[0]*100);
+    box.insertAdjacentHTML('beforeend',`<div class="callout"><b style="color:${COL[c]}">${sg(p22)}</b><span>${c}: ${fmt(v[2])} → ${fmt(v[4])} cases, 2022 to 2024. Since 2020: ${sg(p20)}</span></div>`);
   }
 }
 function pairBars(svgSel, data, max, step, legend=['2022','2024'], cols=['#cbd5e1','#0066ff']){
@@ -867,7 +894,7 @@ function buildRings(){
       <circle class="arc" cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"
         stroke-dasharray="${C*n/d} ${C}" style="stroke-dashoffset:${C*n/d};--dl:${i*0.2}s" transform="rotate(-90 90 90)"/>
       <text x="90" y="92" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="40" font-weight="700" fill="${col}">${n}/${d}</text>
-      <text x="90" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" fill="#64748b">${Math.round(n/d*100)}%</text></svg>`);
+      <text x="90" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" fill="#64748b">people</text></svg>`);
   });
 }
 
@@ -883,7 +910,7 @@ const STEPS=[
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
   {t:'We live in cities. But are we really safe?', els:['safe'], n:'Six stories, and the same word missing from each. Pause. Ask the room. Then: what does the record say?'},
-  {t:'Crimes against women, 2020–2024', els:['data1'], n:'Registered cases from NCRB. Bengaluru +74%, Chennai +90%, Mumbai +39%, Delhi +37%. Registered, not all incidents.'},
+  {t:'Crimes against women, 2020–2024', els:['data1'], n:'Registered cases from NCRB. From 2022 to 2024: Chennai +49%, Bengaluru +21%, Mumbai +3%, Delhi −5%. I lead with 2022 because 2020 was a lockdown year with few cases; measured from 2020 the rises look far bigger (Bengaluru +74%). Registered cases, not all incidents.'},
   {t:'The gap in the record', els:['data2'], n:'Potholes killed 1,856 people in 2022, 2,161 in 2023 and 2,385 in 2024 (MoRTH). In the same years NCRB registered only 70, 60 and 54 cases of death due to negligence of civic bodies across all of India. In the four metros, Bengaluru records most (17 to 21 a year); Mumbai records none. The measures are not identical, but the gap shows how rarely these deaths are put on record against anyone.'},
   {t:'Read the news. Look closer.', els:['pile'], cls:'pile-in', n:'After the introduction, the news. Real incidents, reconstructed as clippings, each credited, arriving one by one. Then open each one and look at what was missing.'},
   ...INCIDENTS.map((it,i)=>({t:it.title+' · '+it.when, els:['clip-'+it.id,'detail-'+it.id,'repzone-'+it.id], clip:it.id, rw:it.id,
@@ -896,19 +923,11 @@ const STEPS=[
   {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:3, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
   {t:'The vicious loops: unsafe streets', els:['sys-loops-live'], reveal:4, n:'Feeling unsafe drives people away, isolating others. Empty streets feel even less safe.'},
   {t:'The vicious loops: traffic congestion', els:['sys-loops-live'], reveal:5, n:'Unreliable buses push commuters to private vehicles, worsening congestion.'},
-  {t:'Beneath the events: what we see', els:['sys-iceberg'], reveal:1, n:'Above the waterline: uncollected garbage, delayed buses, unresolved complaints, unsafe streets.'},
-  {t:'Beneath the events: patterns', els:['sys-iceberg'], reveal:2, n:'What keeps repeating: waste builds up, reporting declines, car dependence grows, people avoid public spaces.'},
-  {t:'Beneath the events: structures', els:['sys-iceberg'], reveal:3, n:'What sustains the patterns: fragmented departments, outdated information, missing status updates, unclear responsibility.'},
-  {t:'Beneath the events: mental models', els:['sys-iceberg'], reveal:4, n:'The beliefs underneath: "nothing will change", "no complaints, no problem", "someone else\'s responsibility". Sajag has to change these, not just the events.'},
-  {t:'Leverage points: the problem', els:['sys-leverage'], reveal:1, n:'A seesaw. The recurring problem sits on the left and holds that side down. Leverage points are where a small push moves the most.'},
-  {t:'Leverage: reliable public transport', els:['sys-leverage'], reveal:2, n:'Closest to the pivot, so the smallest shift. A parameter: it changes numbers, not the system.'},
-  {t:'Leverage: safer public spaces', els:['sys-leverage'], reveal:3, n:'Another parameter. The beam moves a little more.'},
-  {t:'Leverage: proactive assessment', els:['sys-leverage'], reveal:4, n:'Design: changing how problems are found, not just how they are fixed.'},
-  {t:'Leverage: verified solution', els:['sys-leverage'], reveal:5, n:'Design: a fix only counts when citizens can confirm it.'},
-  {t:'Leverage: civic participation & shared ownership', els:['sys-leverage'], reveal:6, n:'Intent: the furthest from the pivot, so it moves the system most. When people share ownership of their streets, the seesaw tips the other way. This is where Sajag aims.'},
+  {t:'Beneath the events', els:['sys-iceberg'], n:'Read it top to bottom. What we see: garbage, delayed buses, unresolved complaints. The patterns that repeat. The structures that sustain them: fragmented departments, no status updates, unclear responsibility. And the beliefs underneath: "nothing will change". Sajag has to change those, not just the events.'},
+  {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
-  {t:'How might we build confidence?', els:['core'], n:'Three how-might-we questions, one core idea: confidence.'},
+  {t:'Nobody faces the city alone', els:['core'], n:'One promise, three questions. Every feature later answers one of them: getting home, reporting what is wrong, getting help fast.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
   {t:'The journey now: a student', els:['journey','jr-student'], n:'Six moments from my research. Watch where the path ends: she stops using the lane, and the stretch stays unreported.'},
@@ -916,7 +935,7 @@ const STEPS=[
   {t:'The journey now: a street vendor', els:['jr-vendor'], keep:['jr-student','jr-commuter'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
   {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones I followed. Three different people, three different problems, one ending: unreported.'},
   {t:'Ideas & Solutions: the first sketches', els:['sk-a'], n:'Smart solutions for a smart city: safety and transportation. Press and hold for intensity (the colour changes as you hold; slide to set the range). Police track the notes and voice comments users pin to places.'},
-  {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108), then Safety, City Makers and Transportation.'},
+  {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108; in the app this became 112, the single emergency number), then Safety, City Makers and Transportation.'},
   {t:'Ideas & Solutions: marker and incidents', els:['sk-c'], n:'Unsecure area marker: 1 press and hold, 2 pin comments or voice about the space, 3 submit anonymously. Report an incident: 2 and 3 alert responders, 4 officers are notified only when several people report, prioritised by urgency.'},
   {t:'Ideas & Solutions: transportation', els:['sk-d'], n:'Transportation: suggest combined transport when there is no direct route, one ticket for the whole trip, pay through a shared wallet, one QR code for bus and metro.'},
   {t:'The paths I could have taken', els:['options'], n:'Three paths. DRAFT: confirm these are the options you actually weighed.'},
@@ -925,34 +944,52 @@ const STEPS=[
   {t:'Why I chose this one: no reply, no next report', els:['decision'], reveal:2, n:'Second: when nobody replies, nobody reports again, so every report shows what happens next. The open pit and the dark stretch: many reports raise priority; report dim lights and stay anonymous.'},
   {t:'Why I chose this one: the last mile', els:['decision'], reveal:3, n:'Third: the last mile is part of the trip, so one ticket covers it. The walk home and the waste mound: one ticket to the doorstep; City Makers to report and clean up. Every incident now maps to a feature.'},
   ...(window.trackSteps ? trackSteps() : []),
-  {t:'Every incident now has an answer', els:['decision'], n:'Back to the clippings: each one maps to a feature we just walked through.'},
+  {t:'Back to the news', els:['decision'], cls:'show-back', n:'Back to the clippings. Careful here: Sajag would not have prevented these. It would have made each problem visible earlier, and given the next person a way to act.'},
   {t:'The destination', els:['demo'], n:'The live prototype. Show one flow. Needs internet.'},
   {t:'Testing it', els:['testing'], n:'User testing turned questions into decisions.'},
-  {t:'Edge cases', els:['edges'], n:'Seven answered; two open questions.'},
   {t:'Then, and now', els:['then-now'], n:'The same everyday moments, before and after: a broken road, a garbage heap, a confusing route, a dark street. Then: frustration. Now: one place to report, plan and get help.'},
   {t:'How I got here: the design process', els:['process'], n:'The Double Diamond, as in the case study. Discover: explore, map the system with the reinforcing loops and iceberg, make sense of the interviews. Define: frame with personas and empathy maps, then find the gaps between systems. Develop: ideate, structure, design. Deliver: build, validate, reflect. For each step, what it led to.'},
-  {t:'Design process 1.1 Explore', els:['pd-explore'], n:'Secondary research: what already exists, and why each covers one slice.'},
-  {t:'Design process 1.2 Mapping', els:['pd-mapping'], n:'The vicious loops: this is where I navigated the problem, and where reporting breaks the loop.'},
-  {t:'Design process 1.3 Sense making', els:['pd-sense'], n:'The interviews, grouped and ranked.'},
-  {t:'Design process 2.1 Frame', els:['pd-frame'], n:'Empathy mapping: think, say, feel, do.'},
-  {t:'Design process 3.1 Ideate', els:['pd-ideate'], n:'The first hand sketches.'},
-  {t:'Design process 3.2 Structure', els:['pd-structure'], n:'The information design: one home, connected paths.'},
-  {t:'Design process 3.3 Design', els:['pd-design'], n:'Task flows before screens.'},
   {t:'How I used AI, and where I did not', els:['ai-use'], n:'Where AI helped, what I weighed, and where I kept it out to keep the work authentic. DRAFT: confirm each item matches how you actually worked.'},
-  {t:'Less uncertainty. More confidence to report.', els:['closing'], n:'Close on confidence. Thank you.'},
+  {t:'Closing: nobody faces the city alone', els:['closing'], n:'Close on the promise, and name the three parts of it: the walk home, the thing that breaks, the moment something goes wrong. Thank you.'},
 ];
 // Story order: the news, the word that keeps coming up, the question, the numbers, the Venn, then the project.
 (function(){
   const pick=t=>{ const s=STEPS.find(x=>x.t===t); if(!s) throw new Error('missing step '+t); return s; };
-  const moved=[pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip),
+  const CLIPORDER=['pothole','lastmile','swargate','pit','dark','moshi'];   // the Bengaluru stories first
+  // open on the everyday (you walk past it), then the news (what that costs), then the record
+  const moved=[pick('An ordinary day, familiar compromises'),pick('When did that become normal?'),
+    pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip).sort((a,b)=>CLIPORDER.indexOf(a.clip)-CLIPORDER.indexOf(b.clip)),
     ...['We live in cities. But are we really safe?','Crimes against women, 2020–2024','The gap in the record',
         'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps',
         'Defining the challenge',
-        'An ordinary day, familiar compromises','When did that become normal?',
-        'One city, different experiences','How I researched it','Empathy mapping, and what I inferred',
-        'Recognised risk. Unreported places.','What feels unsafe, ranked'].map(pick)];
-  const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag');
+        'How I researched it','Empathy mapping, and what I inferred',
+        'Recognised risk. Unreported places.','What feels unsafe, ranked',
+        // the people, right after what they told me, before the analysis
+        'One city, different experiences','The journey now: a student','The journey now: a woman commuter','The journey now: a street vendor','Every journey ends the same way'].map(pick)];
+  // repeats of something shown elsewhere: the same crowd illustration, and sketches the next page shows again
+  const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents'];
+  const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
   STEPS.splice(0,STEPS.length,pick('Sajag'),...moved,...rest);
+  // the deep-dive pages that sit between existing ones (js/depth.js)
+  const G=window.depthGlobalSteps||{after:{},before:{}};
+  Object.entries(G.after).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i+1,0,...list); });
+  Object.entries(G.before).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i,0,...list); });
+  // after the closing: the process and the then-and-now sketches, for anyone reading on their own
+  ['Then, and now','How I got here: the design process'].forEach(t=>{ const x=pick(t); STEPS.splice(STEPS.indexOf(x),1); STEPS.push(x); });
+  // index.html?short : the 15-minute cut for presenting live; the full board stays for reading on your own
+  if(/[?&]short(&|$)/.test(location.search)){
+    const T=new Set(['Sajag','Read the news. Look closer.','We live in cities. But are we really safe?','The gap in the record',
+      'Safety does not stand alone','Defining the challenge','How I researched it','Recognised risk. Unreported places.',
+      'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Nobody faces the city alone',
+      'Six design principles','What already exists, and the gap','The choice','Why I chose this one: the last mile',
+      'Problem 01: Last-mile connectivity','Problem 01: the service blueprint','Problem 02: Reporting without fear','Problem 02: the lifecycle',
+      'Her walk, with Sajag','Her walk, continued','Problem 03: Help, fast','Marking an area: hold, then drag','Nearby Help: the radial call',
+      'Problem 03: off the happy path','Trust, safety and privacy','What ships first','How it launches, and who pays',
+      'The destination','Testing it','What is still open, and what I would do next','Closing: nobody faces the city alone']);
+    const IDS=new Set(['clip-pothole','clip-lastmile','t1-screens-next-0','t1-screens-next-1','t2-screens-0','t2-screens-next-0','t3-screens-next-1']);
+    const keep=STEPS.filter(x=>T.has(x.t)||IDS.has(x.els[0]));
+    STEPS.splice(0,STEPS.length,...keep);
+  }
 })();
 
 let cur=0, overview=false, lastRect=null, arcTimer=null;
@@ -1072,11 +1109,12 @@ function toggleOverview(){
 
 /* ================= timeline ================= */
 const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','We live in cities. But are we really safe?'],
-  ['The problem','Defining the challenge'],['Research','One city, different experiences'],
-  ['Systems thinking','The vicious loops: waste accumulation'],['The brief','How might we build confidence?'],
-  ['Ideas and options','Ideas & Solutions: the first sketches'],['Problem 01 · Last mile','Problem 01: Last-mile connectivity'],
+  ['The problem','Defining the challenge'],['Research','How I researched it'],['People','One city, different experiences'],
+  ['Systems thinking','The vicious loops: waste accumulation'],['The brief','Nobody faces the city alone'],
+  ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['Problem 01 · Last mile','Problem 01: Last-mile connectivity'],
   ['Problem 02 · Reporting','Problem 02: Reporting without fear'],['Problem 03 · Help, fast','Problem 03: Help, fast'],
-  ['Testing','Testing it'],['Design process','How I got here: the design process'],['AI in the process','How I used AI, and where I did not']];
+  ['Scope and launch','Trust, safety and privacy'],['Testing','Testing it'],['AI in the process','How I used AI, and where I did not'],['Appendix','Then, and now']];
+CHAPTERS.unshift(['Everyday','An ordinary day, familiar compromises']);
 function buildTimeline(){
   const tl=$('#timeline'), tip=$('#tip'), N=STEPS.length;
   const marks=CHAPTERS.map(([lab,t])=>[lab,STEPS.findIndex(s=>s.t===t)]).filter(m=>m[1]>=0);

@@ -112,6 +112,17 @@
       m.style.cssText = `position:absolute;left:${318 * k}px;top:${y0 * k}px;width:${W - 318 * k}px;height:${(y1 - y0) * k + 2}px;background:#fff`;
       scene.appendChild(m);
     });
+    // a fifth column: what Sajag does at each depth (the deeper, the harder, and the more it matters)
+    const ACT = [
+      ['Make it seen', 'A report in seconds, with a photo and an exact pin.'],
+      ['Make it count', 'Many reports on one spot are seen together; a repeat adds weight, not noise.'],
+      ['Make it owned', 'Routed to the right ward and department, on one shared map; the status cannot go quiet.'],
+      ['Make it believable', '"Nothing will change" meets a fix a neighbour has confirmed.'],
+    ];
+    html(scene, 1370, 22, 400, `<div style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#287C55">Where Sajag acts</div>`, 't pop', .3);
+    BANDS.forEach(([y0, y1], i) => html(scene, 1370, (y0 + y1) / 2 * k - 52, 400,
+      `<div style="border-left:4px solid #287C55;padding:4px 0 4px 16px"><div style="font:800 22px 'Plus Jakarta Sans',sans-serif;color:${INK}">${ACT[i][0]}</div>
+        <div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${ACT[i][1]}</div></div>`, 't pop', .4 + i * .2));
   }
 
   /* ---------------- 3. Leverage points ---------------- */
@@ -163,6 +174,13 @@
       upright.forEach(u => u.style.transform = `rotate(${-a}deg)`);
     };
     scene._setLevel(1);
+    // what Sajag puts at each point, in the same colours
+    html(scene, 30, 40, 500, `<div style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED};margin-bottom:12px">What Sajag puts at each point</div>` +
+      [['#2b2bff', 'Reliable public transport', 'one ticket, live timings'], ['#2b2bff', 'Safer public spaces', 'Walk with me, marked unsafe areas'],
+       ['#b5a000', 'Proactive assessment', '"Still here?", Heads-up warnings'], ['#b5a000', 'Verified solution', 'a neighbour confirms the fix'],
+       ['#c0158f', 'Civic participation', 'City Makers, points for helping']]
+        .map(([c, a, b]) => `<div style="display:flex;gap:10px;align-items:baseline;margin-top:8px"><span style="width:12px;height:12px;border-radius:50%;border:3px solid ${c};flex:none"></span><div style="font:500 18px/1.35 Inter,sans-serif;color:${MUTED}"><b style="color:${INK}">${a}</b>: ${b}</div></div>`).join('') +
+      `<div style="font:600 18px/1.4 Inter,sans-serif;color:#c0158f;margin-top:14px">Most of the design sits at the far end, where a small push moves the most.</div>`, 't pop', 1.2);
   }
 
   /* ---------------- 4. Stakeholders: today vs with Sajag ---------------- */
@@ -238,21 +256,21 @@
 
   /* ---------------- 6. Persona journeys (case study: "User journey and their problems") ---------------- */
   const JOURNEYS = {
-    'jr-student': { img: 'char-student', h: 520, name: 'Student', end: 'Stops using the lane after dark', steps: [
+    'jr-student': { img: 'char-student', h: 520, name: 'Student', end: 'Stops using the lane after dark', feel: [.1, -.9, -.3, -.4, -.6, -.8], steps: [
       ['Leaves an evening class', 'The direct route home includes a dark, quiet lane.'],
       ['Notices someone following closely', 'There are few open shops or other people nearby.'],
       ['Enters a shop and calls a friend', 'Reaching safety depends on an informal place to wait.'],
       ['Takes a longer, busier route home', 'Avoiding the lane adds travel time and cost.'],
       ['Considers making a report', 'Fear of being identified and not taken seriously discourages reporting.'],
       ['Stops using the lane after dark', 'The student changes daily life while the unsafe stretch stays unreported.']] },
-    'jr-commuter': { img: 'char-commuter', h: 400, name: 'Woman commuter', end: 'Decides not to make a report', steps: [
+    'jr-commuter': { img: 'char-commuter', h: 400, name: 'Woman commuter', end: 'Decides not to make a report', feel: [-.15, -.6, -.8, -.9, -.45, -.7], steps: [
       ['Boards a crowded bus after work', 'There is little room to choose where to stand.'],
       ['Notices persistent staring and comments', "Another passenger's behaviour makes her feel targeted."],
       ['Moves, but the behaviour continues', 'Crowding limits her ability to create distance.'],
       ['Looks towards staff and passengers', 'She fears a confrontation and is unsure anyone will help.'],
       ['Gets off before her stop', 'Leaving feels safer, but creates an unfamiliar last-mile trip.'],
       ['Decides not to make a report', 'Fear of retaliation or exposure, and an unclear discreet channel, discourage her.']] },
-    'jr-vendor': { img: 'char-vendor', h: 470, name: 'Street vendor', end: 'Returns to the same spot tomorrow', steps: [
+    'jr-vendor': { img: 'char-vendor', h: 470, name: 'Street vendor', end: 'Returns to the same spot tomorrow', feel: [-.1, -.35, -.55, -.95, -.7, -.6], steps: [
       ['Arrives at the usual selling spot', 'Parked cars occupy the space where customers normally queue.'],
       ['Moves the cart onto the footpath', 'Keeping the stall visible leaves less room for pedestrians.'],
       ['A wheelchair user cannot pass', 'The vendor needs space to earn. Others need space to move.'],
@@ -263,21 +281,30 @@
   function journey(scene) {
     const J = JOURNEYS[scene.id], s = base(scene);
     const img = html(scene, 30, 0, 0, `<img src="images/site/${J.img}.png" alt="${J.name}" style="height:${J.h}px;display:block">`, 't pop', 0, `top:${660 - J.h}px`);
-    html(scene, 480, 0, 1200, `<div style="font:700 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">${J.name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${J.end.toLowerCase()}</span></div>`, 't');
-    const X = k => 520 + k * 278, Y = k => (k % 2 ? 470 : 305);
-    let d = `M${X(0) - 140},${Y(0) + 60} C${X(0) - 90},${Y(0)} ${X(0) - 40},${Y(0)} ${X(0)},${Y(0)}`;
-    for (let k = 1; k < 6; k++) d += ` C${X(k - 1) + 139},${Y(k - 1)} ${X(k) - 139},${Y(k)} ${X(k)},${Y(k)}`;
+    html(scene, 480, 0, 1200, `<div style="font:700 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">${J.name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${J.end.toLowerCase()}</span></div><div style="font:500 19px Inter,sans-serif;color:#94a3b8;margin-top:6px">The line is how safe they felt at each moment, from their own account</div>`, 't');
+    // the line is how safe they felt at each moment, not a decoration: higher is at ease, lower is unsafe
+    const F = J.feel, CALM = 345, yOf = v => CALM - v * 170, LB = 296; // LB: the labels sit in one row above the curve
+    const X = k => 520 + k * 278, Y = k => yOf(F[k]);
+    const P = [[X(0) - 150, CALM], ...F.map((v, k) => [X(k), Y(k)])];
+    let d = `M${P[0][0]},${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`; }
+    // the at-ease line, for reference
+    path(s, `M${X(0) - 150},${CALM} L${X(5) + 120},${CALM}`, { color: '#cbd5e1', w: 1.5, dash: '3 7', dur: .6, delay: 0 });
+    const cl = svgEl('text', { x: X(5) + 120, y: CALM + 24, 'text-anchor': 'end', 'font-family': 'Inter,sans-serif', 'font-size': 15, 'font-weight': 700, 'letter-spacing': 1.5, fill: '#94a3b8', class: 'pop' }, s); cl.textContent = 'AT EASE';
+    const ul = svgEl('text', { x: X(5) + 120, y: yOf(-1) + 6, 'text-anchor': 'end', 'font-family': 'Inter,sans-serif', 'font-size': 15, 'font-weight': 700, 'letter-spacing': 1.5, fill: '#e5484d', class: 'pop' }, s); ul.textContent = 'UNSAFE';
     path(s, d, { color: '#475569', w: 3.5, dash: '9 9', dur: 3, delay: .2 });
     J.steps.forEach(([t, desc], k) => {
-      const x = X(k), y = Y(k), dl = .4 + k * .45, up = k % 2 === 0;
-      dot(s, x, y, 13, '#4b5563', dl);
-      const n = svgEl('text', { x: x - 26, y: y - 18, 'font-family': 'Inter,sans-serif', 'font-size': 22, 'font-weight': 700, fill: MUTED, class: 'pop' }, s); n.textContent = k + 1; n.style.setProperty('--dl', dl + 's');
+      const x = X(k), y = Y(k), dl = .4 + k * .45;
+      path(s, `M${x},${LB + 6} L${x},${y - 16}`, { color: '#cbd5e1', w: 1.5, dash: '2 5', dur: .3, delay: dl });
+      dot(s, x, y, 13, F[k] <= -.75 ? '#e5484d' : F[k] <= -.4 ? '#c2410c' : '#4b5563', dl);
+      const n = svgEl('text', { x: x + 16, y: y + 30, 'font-family': 'Inter,sans-serif', 'font-size': 22, 'font-weight': 700, fill: MUTED, class: 'pop' }, s); n.textContent = k + 1; n.style.setProperty('--dl', dl + 's');
       const box = `<div style="font:700 23px/1.25 Inter,sans-serif;color:${INK}">${t}</div><div style="font:19px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${desc}</div>`;
-      html(scene, x - 125, 0, 250, box, 't pop', dl + .1, up ? `top:auto;bottom:${scene.offsetHeight - y + 30}px` : `top:${y + 30}px`);
+      html(scene, x - 125, 0, 250, box, 't pop', dl + .1, `top:auto;bottom:${scene.offsetHeight - LB}px`);
     });
     // the hand-drawn red circle around the last step, as in the case study
-    const cx = X(5), cy = Y(5) + 80;
-    path(s, `M${cx - 168},${cy - 8} C${cx - 172},${cy - 95} ${cx + 160},${cy - 108} ${cx + 170},${cy - 15} C${cx + 182},${cy + 75} ${cx - 140},${cy + 108} ${cx - 170},${cy + 25} C${cx - 178},${cy - 8} ${cx - 135},${cy - 50} ${cx - 70},${cy - 72}`, { color: '#e5484d', w: 3, dash: '', dur: .9, delay: 3.2 });
+    const cx = X(5) + 12, cy = LB - 80, v = q => Math.round(q * 1.25);
+    path(s, `M${cx - 168},${cy - v(8)} C${cx - 172},${cy - v(95)} ${cx + 160},${cy - v(108)} ${cx + 170},${cy - v(15)} C${cx + 182},${cy + v(75)} ${cx - 140},${cy + v(108)} ${cx - 170},${cy + v(25)} C${cx - 178},${cy - v(8)} ${cx - 135},${cy - v(50)} ${cx - 70},${cy - v(72)}`, { color: '#e5484d', w: 3, dash: '', dur: .9, delay: 3.2 });
   }
 
   /* ---------------- 7. Vicious loops: the five loops, then each loop's actual cycle ---------------- */
@@ -294,6 +321,13 @@
     ['loop-traffic', 'Traffic congestion', 'Unreliable buses push commuters to private vehicles, worsening congestion.', C.pink,
       ['Traffic congestion', 'Bus delays', 'Unreliable commute', 'Car dependence', 'More vehicles']],
   ];
+  const BREAKS = {
+    'Waste accumulation': [2, 'Reported in City Makers, and cleared before it can grow.'],
+    'Data blind spots': [1, 'A report in one tap; many reports on one spot are seen together.'],
+    'Reporting distrust': [1, 'Every report shows its status, and a neighbour confirms the fix.'],
+    'Unsafe streets': [1, 'Walk with me: go together, instead of going around.'],
+    'Traffic congestion': [2, 'One ticket and live timings make the bus the easy choice.'],
+  };
   function loops(scene) {
     const s = base(scene), W = scene.offsetWidth;
     html(scene, 0, 0, W, `<div style="text-align:center"><h2 style="font-size:66px;position:static">The Vicious <em>Loops</em></h2>
@@ -344,6 +378,14 @@
       });
       html(sbox, X - 90, Y - 92, 180, `<img src="images/site/${img}.png" alt="" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto">
         <div style="text-align:center;font:700 22px 'Plus Jakarta Sans',sans-serif;color:${col};margin-top:6px">${t}</div>`, 't pop', .1);
+      // where Sajag cuts the loop: a mark on that link, and a note
+      { const [k, how] = BREAKS[t], th = (-90 + (k + .5) * 360 / n) * Math.PI / 180, bx = X + R * Math.cos(th), by = Y + R * Math.sin(th);
+        svgEl('circle', { cx: bx, cy: by, r: 22, fill: '#fff', stroke: '#287C55', 'stroke-width': 4, class: 'pop' }, st).style.setProperty('--dl', '2.4s');
+        const cut = svgEl('path', { d: `M${bx - 9},${by - 9} L${bx + 9},${by + 9} M${bx + 9},${by - 9} L${bx - 9},${by + 9}`, stroke: '#287C55', 'stroke-width': 4, 'stroke-linecap': 'round', fill: 'none', class: 'pop' }, st);
+        cut.style.setProperty('--dl', '2.5s');
+        html(sbox, 110, 860, 520, `<div style="border-left:5px solid #287C55;padding:6px 0 6px 16px"><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#287C55">Where Sajag cuts it</div>
+          <div style="font:700 21px/1.3 Inter,sans-serif;color:${INK};margin-top:6px">${nodes[k]} <span style="color:#287C55">✕</span> ${nodes[(k + 1) % n]}</div>
+          <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${how}</div></div>`, 't pop', 2.6); }
       html(sbox, 110, 600, 420, `<div style="font:italic 400 30px/1.35 'Plus Jakarta Sans',sans-serif;color:${INK}">${desc}</div>
         <div style="font:20px/1.4 Inter,sans-serif;color:${MUTED};margin-top:18px">A reinforcing loop: each step makes the next more likely, until the first step comes round again.</div>`, 't pop', .2);
     });
@@ -371,6 +413,9 @@
       '07': [[807, 3088, 64], [815, 3657, 57], 'Governance & oversight', 'Leaders, regulators<br>Funders, auditors'],
     };
     const at = (id, st) => { const [cx, cy, r] = N[id][st]; return [cx * K, (cy - (st ? Y2 : Y1)) * K, r * K]; };
+    html(scene, 1380, 1290, 410, `<div style="position:relative;height:130px">
+      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid #C54343;padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:#C54343">13 links, 3 doors</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">People deal with three of the thirteen links directly. The other ten, where a complaint stalls, they never see.</div></div>
+      <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid ${BLUE};padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">One door</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">The seven groups still do the work. The person no longer has to find out which one, and sees where it stands.</div></div></div>`, 't pop', .8);
     const titles = html(scene, 0, 215, scene.offsetWidth, `<div style="text-align:center;position:relative;height:150px">
       <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Current stakeholder</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">ecosystem</div></div>
       <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Where does SAJAG</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">intervene?</div></div></div>`, 't');

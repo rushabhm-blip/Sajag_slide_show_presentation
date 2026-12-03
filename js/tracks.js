@@ -72,6 +72,7 @@
         ['0 / 23', 'Nobody I interviewed had reported the unsafe spot to the authorities.', ''],
         ['54', 'cases of death due to negligence of civic bodies were registered in all of India in 2024, against 2,385 pothole deaths.', 'NCRB 2024 · MoRTH'],
         ['Afraid to report', 'The student considers reporting. Fear of being identified and not taken seriously discourages her.', ''],
+        ['11 / 18', 'of those who felt unsafe said the light was working, but dim: a fault nobody thinks to report.', ''],
       ],
       saw: true, butterfly: true, storyboard: true,
       decided: [
@@ -97,7 +98,7 @@
         lanes: [['AUTHORITY', 913, 254]] },
       screens: [["app/report-home", 585, 1266, "City Makers: report an issue", [[0.0496, 0.2397, 0.9496, 0.3997, "One clear entry point to report.", 0], [0.05, 0.43, 0.95, 0.585, "The most common issues, one tap away."], [0.05, 0.61, 0.95, 0.69, "See what neighbours already reported."]], "A single free-text complaint box. Without a category and a location, the report has to be explained again."], ["app/report-form", 585, 1266, "Category, photo and pinned location", [[0.041, 0.0999, 0.9598, 0.1797, "Category first: it routes the report to the right department.", 19], [0.041, 0.2022, 0.959, 0.4281, "Photos give the crew evidence to act on.", 46], [0.03, 0.81, 0.97, 0.895, "It says who receives it: municipal maintenance."]], null], ["app/report-tracking", 585, 1266, "A ticket ID and a visible timeline", [[0.04, 0.1, 0.96, 0.2, "A ticket ID and a status badge to follow."], [0.0393, 0.5999, 0.9598, 0.8199, "Reported → acknowledged by the department → crew dispatched.", 19]], "A one-line \"Thank you, your complaint is registered\". Nothing comes back after that, and people stop reporting."], ["app/report-feed", 585, 1266, "Neighbours see and support reports", [[0.04, 0.145, 0.96, 0.18, "Filter by issue type."], [0.04, 0.22, 0.96, 0.445, "Status and urgency on every card; upvote instead of a duplicate."]], null]] },
     { key: 't3', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
-      hmw: 'How might we provide support to accident victims, <em>and anyone in an urgent moment?</em>',
+      hmw: 'How might we get help to someone fast, <em>whatever the emergency?</em>',
       ev: [
         ['First aid', 'The NID guard gives first aid after crashes, before formal help arrives.', ''],
         ['A shop', 'The student, followed home, enters a shop and calls a friend. Safety depends on an informal place to wait.', ''],
@@ -134,8 +135,9 @@
     html(sc, 60, 40, 600, `<span class="pnum" style="box-shadow:inset 0 0 0 2px ${t.col}">Problem ${t.n} of 03 · ${t.short}</span>`, 't');
     html(sc, 60, 120, 1180, `<div class="phmw">${t.hmw}</div>`, 't pop', .1);
     html(sc, 1340, 520 - t.charH, 0, `<img src="images/site/${t.char}.png" alt="" style="height:${t.charH + 60}px;display:block">`, 't pop', .2);
+    const EW = Math.floor(1710 / t.ev.length);   // three cards, or four
     t.ev.forEach(([big, txt, src], i) =>
-      html(sc, 60 + i * 570, 600, 530, `<div class="ev"><b style="color:${t.col}">${big}</b><p>${txt}</p>${src ? `<small>${src}</small>` : ''}</div>`, 't pop', .5 + i * .25));
+      html(sc, 60 + i * EW, 600, EW - 40, `<div class="ev"><b style="color:${t.col}">${big}</b><p>${txt}</p>${src ? `<small>${src}</small>` : ''}</div>`, 't pop', .5 + i * .25));
     return sc;
   }
 
@@ -319,7 +321,7 @@
     ['app/next-auto-stand', 585, 1266, 'A verified auto stand at the stop', [[0.05, 0.243, 0.95, 0.441, 'Permit and licence checked; offered first to women at night.'], [0.05, 0.495, 0.95, 0.72, 'Rated by women riding at night.']], null],
   ];
   TRACKS[0].nextGroups = [3, 3, 3];
-  TRACKS[0].nextHeads = ['The last mile, <em style="font-weight:400">not walked alone</em>', 'The last mile, <em style="font-weight:400">not ridden alone</em>', 'People you know, <em style="font-weight:400">autos you can trust</em>'];
+  TRACKS[0].nextHeads = ['Getting home together · <em style="font-weight:400">walk with someone</em>', 'Getting home together · <em style="font-weight:400">share an auto</em>', 'Getting home together · <em style="font-weight:400">regulars and verified autos</em>'];
   TRACKS[0].nextNotes = [null, 'When home is too far to walk, women who got off the same bus share one auto. Nearest drop first; each pays for the distance she rides, from the same ticket. The auto number goes to an emergency contact, a detour alerts everyone, and each rider confirms she is home.', 'People you know, and autos you can trust. Sajag notices the same women getting off the same night bus and suggests a standing group; everyone has to say yes. The stand at the stop is verified: permits checked, rated by women riding at night, and offered to women riders first.'];
   TRACKS[0].nextHead = 'The last mile, <em style="font-weight:400">not walked alone</em>';
   TRACKS[0].nextNote = 'The last mile does not have to be walked alone. After the bus, ask co-passengers who got off at the same stop; one accepts and you walk together, shared live.';
@@ -365,6 +367,7 @@
     steps.push({ t: `Problem ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What I decided, what I deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
     put(flow);
     steps.push({ t: `Problem ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
+    if (window.DEPTH) DEPTH.before(t, section).forEach(([fn, st]) => { put(fn); steps.push(st); });
     const total = t.screens.length;
     for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
       const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
@@ -387,6 +390,7 @@
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }
+    if (window.DEPTH) DEPTH.after(t, section).forEach(([fn, st]) => { put(fn); steps.push(st); });
   });
   window.trackSteps = () => steps;
 })();
