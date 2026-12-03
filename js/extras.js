@@ -31,8 +31,24 @@
        <div style="font:22px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">${t}</div></div>`, 't pop', 1.2 + i * .2));
 
   /* ---- empathy map (original) ---- */
-  sc = section('empathy', 2100, 1800, 1803, 'Empathy mapping');
-  img(sc, 0, 0, 1800, 'images/site/empathy.svg', 'Empathy mapping: think, says, feel, do');
+  sc = section('empathy', 2100, 1800, 1110, 'Empathy mapping, and what I inferred');
+  // the map, framed to its content (the source file has stray marks at its corners)
+  html(sc, 0, 0, 880, `<div style="width:880px;height:1110px;overflow:hidden"><img src="images/site/empathy.svg" alt="Empathy mapping: think, says, feel, do" style="display:block;width:1108px;max-width:none;margin-left:-128px"></div>`, 't pop', .15);
+  { const INF = [
+      ['Care is there; the channel is not.', 'They put stones by a hole and give first aid, but stay out of reporting.', 'Reporting as quick as the fix they already make.'],
+      ['Slow replies end reporting.', '"Authorities take too long"; reporting "may not be worth the effort".', 'Show who receives a report and what happens next.'],
+      ['Locals already know the risky spots.', '"I know when this street becomes risky."', 'Let people mark places and confirm them.'],
+      ['Risk rises at night.', 'Late-night driving, 2 AM, a street that used to be dark.', 'Night-aware alerts and a safer last mile.'],
+      ['The first help is someone nearby.', 'The guard gives first aid before formal help arrives.', 'Reach people close by, alongside 112.'],
+    ];
+    html(sc, 1000, 110, 800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">What I inferred</div>`, 't pop', .3);
+    INF.forEach(([h, why, so], i) => html(sc, 1000, 175 + i * 180, 800,
+      `<div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="background:#F5BFDF;color:${INK};border-radius:999px;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif">${i + 1}</div>
+        <div><div style="font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</div>
+          <div style="font:500 18px/1.4 Inter,sans-serif;color:#53616C;margin-top:5px">${why}</div>
+          <div style="font:600 18px/1.35 Inter,sans-serif;color:#0066ff;margin-top:6px">→ ${so}</div></div></div>`, 't pop', .5 + i * .25));
+  }
 
   /* ---- ranking matrix (original) ---- */
   sc = section('ranking', 4200, 1800, 1100, 'What feels unsafe, ranked');
@@ -227,6 +243,24 @@
       if (c < PH.length - 1) html(sc, x + CW + 2, 425, GAP, `<div style="font:700 28px Inter,sans-serif;color:#94a3b8;text-align:center">→</div>`, 't pop', d0 + .9);
     });
   }
+
+  /* ---- the process in diagrams: one original diagram per step, briefly ---- */
+  const PD = [
+    ['pd-explore', '1.1 Explore', 'What already exists', 'Apps and sites for reporting city problems, each covering one slice.', 'images/site/audit-apps.jpg'],
+    ['pd-mapping', '1.2 Mapping', 'Vicious loops in the system', 'Waste, blind spots, distrust and unsafe streets feed each other; reporting breaks the loop.', 'images/site/sys-loops.jpg'],
+    ['pd-sense', '1.3 Sense making', 'What feels unsafe, ranked', 'Interview findings grouped and ranked: recognised risks, unreported places.', 'images/site/ranking.svg'],
+    ['pd-frame', '2.1 Frame', 'Empathy mapping', 'What people think, say, feel and do on these streets.', 'images/site/empathy.svg'],
+    ['pd-ideate', '3.1 Ideate', 'Ideas by hand', 'Press and hold to mark an unsafe area, pin a comment or voice note, and let police track them.', 'images/site/sketch-ideas.jpg'],
+    ['pd-structure', '3.2 Structure', 'One home, connected paths', 'Transit, safety, amenities, City Pass, City Makers, voice, parking, profile and the silent shortcut.', 'images/site/info-design.jpg'],
+    ['pd-design', '3.3 Design', 'Task flows', 'Each path drawn as a flow before any screen, here for safety.', 'images/site/flow-safety.jpg'],
+  ];
+  PD.forEach(([id, step, title, txt, src], i) => {
+    const sc = psec(id, 5000 + i * 2200, 1900, 960, `Design process ${step}: ${title}`);
+    html(sc, 0, 300, 560, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">Design process · ${step}</div>
+      <div style="font:800 54px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;color:${INK};margin-top:14px">${title}</div>
+      <div style="font:500 24px/1.45 Inter,sans-serif;color:#53616C;margin-top:18px">${txt}</div>`, 't pop', .1);
+    html(sc, 640, 0, 1260, `<div style="height:960px;display:flex;align-items:center;justify-content:center"><img src="${src}" alt="${title}" style="max-width:1260px;max-height:960px;display:block"></div>`, 't pop', .3);
+  });
 
   /* ---- AI in the process: where it helped, what I weighed, where I kept it out ---- */
   sc = psec('ai-use', 2700, 1900, 920, 'How I used AI, and where I did not');

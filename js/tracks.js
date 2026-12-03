@@ -65,7 +65,7 @@
           ['qr',1615,570,'Open QR ticket','Ticket + validity'], ['scan',1615,810,'Scan & travel','Metro · bus · feeder','e']],
         edges: [['open','set'],['set','dist'],['dist','routes'],['routes','compare'],['compare','pay'],['dist','amen','nearby','R'],
           ['pay','qr'],['existing','qr'],['qr','scan']] },
-      screens: [["app/transit-plan", 585, 1266, "Set where you are going", [[0.05, 0.17, 0.95, 0.49, "From fills in from GPS; one tap swaps the two ends. Frequent places are one tap away."]], null], ["app/transit-route-map", 585, 1266, "The whole route on the map", [[0.05, 0.51, 0.95, 0.81, "Both modes on one map, before choosing a route."], [0.04, 0.82, 0.45, 0.865, "Read Route Aloud: for when you cannot look at the screen."]], null], ["app/transit-options", 585, 1266, "Metro + feeder on one fare", [[0.05, 0.21, 0.95, 0.335, "Walk → metro → feeder as one chain, with one time and one fare."], [0.05, 0.355, 0.95, 0.62, "Expand a route to check each connection before paying."], [0.05, 0.64, 0.95, 0.72, "Buy once, for every leg, including the last mile."]], "A separate ticket for each mode: metro token, bus pass, auto fare. The last mile becomes a second purchase, at night, at the stop."], ["app/transit-purchase", 585, 1266, "One purchase, from the wallet", [[0.05, 0.595, 0.95, 0.67, "Everyone travelling together, on one ticket."], [0.05, 0.69, 0.95, 0.77, "Paid from the Smart Wallet: no card or cash at the gate."]], "Pay each operator in its own app. Three logins and three payments for one trip."], ["app/transit-ticket", 585, 1266, "One QR for metro and bus", [[0.2, 0.36, 0.8, 0.65, "One QR, scanned at metro turnstiles and bus scanners."], [0.05, 0.67, 0.95, 0.81, "Route and destination stay on the ticket."]], null], ["app/home", 585, 1266, "The ticket waits on the home screen", [[0.04, 0.72, 0.96, 0.835, "Boarding names and times turn the ticket into directions."], [0.04, 0.4, 0.96, 0.48, "City Pass: one pass for city services."]], null]] },
+      screens: [["app/transit-plan", 585, 1266, "Set where you are going", [[0.05, 0.17, 0.95, 0.49, "From fills in from GPS; one tap swaps the two ends. Frequent places are one tap away."]], null], ["app/transit-route-map", 585, 1266, "The whole route on the map", [[0.05, 0.51, 0.95, 0.81, "Both modes on one map, before choosing a route."], [0.04, 0.82, 0.45, 0.865, "Read Route Aloud: for when you cannot look at the screen."]], null], ["app/transit-options", 585, 1266, "Metro + feeder on one fare", [[0.05, 0.21, 0.95, 0.335, "Walk → metro → feeder as one chain, with one time and one fare."], [0.05, 0.355, 0.95, 0.62, "Expand a route to check each connection before paying."], [0.05, 0.64, 0.95, 0.72, "Buy once, for every leg, including the last mile."]], "A separate ticket for each mode: metro token, bus pass, auto fare. The last mile becomes a second purchase, at night, at the stop."], ["app/transit-purchase", 585, 1266, "One purchase, from the wallet", [[0.0513, 0.5948, 0.9487, 0.6698, "Everyone travelling together, on one ticket.", 21], [0.0513, 0.6908, 0.9487, 0.769, "Paid from the Smart Wallet: no card or cash at the gate.", 30]], "Pay each operator in its own app. Three logins and three payments for one trip."], ["app/transit-ticket", 585, 1266, "One QR for metro and bus", [[0.2, 0.36, 0.8, 0.65, "One QR, scanned at metro turnstiles and bus scanners."], [0.0513, 0.6706, 0.9487, 0.8096, "Route and destination stay on the ticket.", 24]], null], ["app/home", 585, 1266, "The ticket waits on the home screen", [[0.04, 0.72, 0.96, 0.835, "Boarding names and times turn the ticket into directions."], [0.0462, 0.3997, 0.953, 0.4799, "City Pass: one pass for city services.", 38]], null]] },
     { key: 't2', n: '02', col: C.blue, short: 'Reporting without fear', char: 'char-student', charH: 520,
       hmw: 'How might we report real-world problems, <em>without hesitation or fear?</em>',
       ev: [
@@ -95,7 +95,7 @@
           ['verify','close','yes','R'],['submit','feed','community','R'],['feed','support'],
           ['support','wip','priority + evidence','hv@-35 L'],['verify','wip','no · re-inspect','hv@35 R dash']],
         lanes: [['AUTHORITY', 913, 254]] },
-      screens: [["app/report-home", 585, 1266, "City Makers: report an issue", [[0.05, 0.24, 0.95, 0.4, "One clear entry point to report."], [0.05, 0.43, 0.95, 0.585, "The most common issues, one tap away."], [0.05, 0.61, 0.95, 0.69, "See what neighbours already reported."]], "A single free-text complaint box. Without a category and a location, the report has to be explained again."], ["app/report-form", 585, 1266, "Category, photo and pinned location", [[0.04, 0.1, 0.96, 0.18, "Category first: it routes the report to the right department."], [0.04, 0.2, 0.96, 0.43, "Photos give the crew evidence to act on."], [0.03, 0.81, 0.97, 0.895, "It says who receives it: municipal maintenance."]], null], ["app/report-tracking", 585, 1266, "A ticket ID and a visible timeline", [[0.04, 0.1, 0.96, 0.2, "A ticket ID and a status badge to follow."], [0.04, 0.6, 0.96, 0.82, "Reported → acknowledged by the department → crew dispatched."]], "A one-line \"Thank you, your complaint is registered\". Nothing comes back after that, and people stop reporting."], ["app/report-feed", 585, 1266, "Neighbours see and support reports", [[0.04, 0.145, 0.96, 0.18, "Filter by issue type."], [0.04, 0.22, 0.96, 0.445, "Status and urgency on every card; upvote instead of a duplicate."]], null]] },
+      screens: [["app/report-home", 585, 1266, "City Makers: report an issue", [[0.0496, 0.2397, 0.9496, 0.3997, "One clear entry point to report.", 0], [0.05, 0.43, 0.95, 0.585, "The most common issues, one tap away."], [0.05, 0.61, 0.95, 0.69, "See what neighbours already reported."]], "A single free-text complaint box. Without a category and a location, the report has to be explained again."], ["app/report-form", 585, 1266, "Category, photo and pinned location", [[0.041, 0.0999, 0.9598, 0.1797, "Category first: it routes the report to the right department.", 19], [0.041, 0.2022, 0.959, 0.4281, "Photos give the crew evidence to act on.", 46], [0.03, 0.81, 0.97, 0.895, "It says who receives it: municipal maintenance."]], null], ["app/report-tracking", 585, 1266, "A ticket ID and a visible timeline", [[0.04, 0.1, 0.96, 0.2, "A ticket ID and a status badge to follow."], [0.0393, 0.5999, 0.9598, 0.8199, "Reported → acknowledged by the department → crew dispatched.", 19]], "A one-line \"Thank you, your complaint is registered\". Nothing comes back after that, and people stop reporting."], ["app/report-feed", 585, 1266, "Neighbours see and support reports", [[0.04, 0.145, 0.96, 0.18, "Filter by issue type."], [0.04, 0.22, 0.96, 0.445, "Status and urgency on every card; upvote instead of a duplicate."]], null]] },
     { key: 't3', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
       hmw: 'How might we provide support to accident victims, <em>and anyone in an urgent moment?</em>',
       ev: [
@@ -272,10 +272,10 @@
       html(sc, cx - 10, TOP + H + 22, w + 60, `<div class="cap"><span>${from + k + 1}</span><div>${cap}</div></div>`, 't pop', d + .1);
       // enlarged detail cards, stacked beside the phone
       const zx = cx + w + ZG;
-      const cards = zooms.map(([x0, y0, x1, y1, note]) => {
+      const cards = zooms.map(([x0, y0, x1, y1, note, rad]) => {
         let cw = ZW, ch = cw * ((y1 - y0) * HI.h) / ((x1 - x0) * HI.w);
         if (ch > 300) { cw = cw * 300 / ch; ch = 300; }
-        return { x0, y0, x1, y1, note, cw, ch };
+        return { x0, y0, x1, y1, note, cw, ch, rad: rad ? rad * cw / ((x1 - x0) * HI.w) : 0 };
       });
       const total = cards.reduce((a, c) => a + c.ch + 70, 0) - 18;
       let zy = Math.max(TOP - 10, TOP + H / 2 - total / 2);
@@ -283,7 +283,7 @@
         const nd = d + .45 + m * .35, big = c.cw / (c.x1 - c.x0);
         html(sc, zx, zy, ZW, `<div style="font:700 19px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK}">${c.note}</div>`, 't pop', nd);
         const cy0 = zy + 52;
-        html(sc, zx, cy0, c.cw, `<div style="width:${c.cw}px;height:${c.ch}px;overflow:hidden;border-radius:14px;border:1.5px dashed ${t.col};box-shadow:0 12px 24px -6px rgba(16,24,40,.18);background:#fff">
+        html(sc, zx, cy0, c.cw, `<div style="width:${c.cw}px;height:${c.ch}px;overflow:hidden;${c.rad ? `border-radius:${c.rad.toFixed(1)}px` : `border-radius:14px;background:#fff`};box-shadow:0 12px 24px -6px rgba(16,24,40,.18)">
             <img src="images/${img.replace('app/', 'app/hi/')}.jpg" alt="" style="display:block;width:${big}px;margin-left:${-c.x0 * big}px;margin-top:${-c.y0 * big * HI.h / HI.w}px;max-width:none"></div>`, 't pop', nd + .1);
         // outline the source region on the phone, and connect it to the card
         const rx = cx + c.x0 * w, ry = top + c.y0 * h, rw = (c.x1 - c.x0) * w, rh = (c.y1 - c.y0) * h;
@@ -305,10 +305,10 @@
 
   /* ---------------- more screens per problem, captured from the running prototype ---------------- */
   TRACKS[0].next = [
-    ['app/next-walk-ask', 585, 1266, 'Got off the bus? Ask who is going your way', [[0.03, 0.2, 0.97, 0.355, 'One question, only to people who were on your bus. Women only, if you prefer.'], [0.03, 0.36, 0.97, 0.53, 'They see your direction, never your address.']],
+    ['app/next-walk-ask', 585, 1266, 'Got off the bus? Ask who is going your way', [[0.0299, 0.201, 0.9692, 0.3472, 'One question, only to people who were on your bus. Women only, if you prefer.', 77], [0.03, 0.36, 0.97, 0.53, 'They see your direction, never your address.']],
       'Matching with any stranger nearby. Rejected: the shared bus ride is what makes the offer trustworthy.'],
-    ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.03, 0.235, 0.97, 0.445, 'People accept or decline; you see who said yes.']], null],
-    ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.03, 0.205, 0.97, 0.36, 'A live walk, with the distance left.'], [0.03, 0.37, 0.97, 0.46, 'Your emergency contact can follow it too.']], null],
+    ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.0462, 0.2397, 0.9573, 0.4372, 'People accept or decline; you see who said yes.', 50]], null],
+    ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.0513, 0.2073, 0.9487, 0.3598, 'A live walk, with the distance left.', 36], [0.0513, 0.3756, 0.9487, 0.4538, 'Your emergency contact can follow it too.', 40]], null],
   ];
   TRACKS[0].nextHead = 'The last mile, <em style="font-weight:400">not walked alone</em>';
   TRACKS[0].nextNote = 'The last mile does not have to be walked alone. After the bus, ask co-passengers who got off at the same stop; one accepts and you walk together, shared live.';
@@ -316,16 +316,16 @@
     ['app/next-still-here', 585, 1266, 'Still here? One tap as you pass', [[0.03, 0.26, 0.97, 0.435, 'Within 30 m of a report, the app asks: still here, or fixed?']],
       'Asking people to file new reports. My interviews found 0 of 23 had reported; confirming takes one tap.'],
     ['app/next-still-confirmed', 585, 1266, 'Confirmed: the report stays alive', [[0.22, 0.255, 0.8, 0.325, 'Every confirmation keeps the report current, and earns points.']], null],
-    ['app/next-pothole-draft', 585, 1266, 'Report by driving over it', [[0.03, 0.46, 0.97, 0.71, 'The phone felt the jolt: place and time are already filled in.'], [0.03, 0.78, 0.97, 0.92, 'You only confirm it, or say it was a speed bump.']], null],
-    ['app/next-points', 585, 1266, 'Green points you can spend', [[0.03, 0.1, 0.97, 0.26, 'Earned for helping: confirming, reporting, walking someone home.'], [0.03, 0.6, 0.97, 0.91, 'Spent on getting around: parking, metro, bus.']], null],
+    ['app/next-pothole-draft', 585, 1266, 'Report by driving over it', [[0.03, 0.46, 0.97, 0.71, 'The phone felt the jolt: place and time are already filled in.'], [0.041, 0.7895, 0.9573, 0.9135, 'You only confirm it, or say it was a speed bump.', 56]], null],
+    ['app/next-points', 585, 1266, 'Green points you can spend', [[0.041, 0.1007, 0.959, 0.2599, 'Earned for helping: confirming, reporting, walking someone home.', 35], [0.041, 0.5999, 0.959, 0.91, 'Spent on getting around: parking, metro, bus.', 26]], null],
   ];
   TRACKS[1].nextHead = 'Reporting, <em style="font-weight:400">without filing a report</em>';
   TRACKS[1].nextNote = 'Reporting without reporting. A one-tap "Still here?" as you pass, a pothole drafted by the phone\'s motion sensor, and green points you can spend on parking and fares.';
   TRACKS[2].next = [
     ['app/next-help-entry', 585, 1266, 'Alert people nearby, next to 112', [[0.03, 0.54, 0.97, 0.645, 'Beside Call 112: alert verified people within 1 km.']], null],
-    ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.15, 0.09, 0.85, 0.39, 'Rings widen: 100 m, then 300 m, then 1 km.'], [0.03, 0.495, 0.97, 0.74, 'Who was alerted, but not who they are, until one accepts.']],
+    ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.15, 0.09, 0.85, 0.39, 'Rings widen: 100 m, then 300 m, then 1 km.'], [0.0513, 0.4976, 0.9487, 0.737, 'Who was alerted, but not who they are, until one accepts.', 41]],
       'Broadcasting to everyone nearby. Rejected: verified responders first, identity hidden until someone accepts.'],
-    ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.03, 0.495, 0.97, 0.6, 'The first to accept gets the location and an ETA.'], [0.03, 0.605, 0.97, 0.71, '112 is always called as well.']], null],
+    ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.0513, 0.4976, 0.9487, 0.5948, 'The first to accept gets the location and an ETA.', 40], [0.03, 0.605, 0.97, 0.71, '112 is always called as well.']], null],
   ];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
   TRACKS[2].nextNote = 'Help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';

@@ -255,6 +255,8 @@
   /* ---------- edge cases ---------- */
   #edges{left:5500px;top:4700px;width:1600px;height:900px}
   .etab{width:100%;border-collapse:collapse;margin-top:10px}
+  /* breathing room between a heading and the block under it (subtitles stay close) */
+  .h-l + .opts, .h-l + .why, .h-l + .trow, .h-l + .etab{margin-top:64px}
   .etab th{font-family:var(--hand);font-size:32px;color:var(--red);text-align:left;padding:0 14px 8px}
   .etab td{border-top:1px solid var(--faint);padding:12px 12px;font-size:27px;line-height:1.35;vertical-align:top}
   .etab td:first-child{font-weight:600;width:620px}
@@ -521,8 +523,6 @@
     </div>
   </section>
 
-  <!-- How Sajag works: the case-study information design map (17) -->
-  <section class="scene imgscene" id="flows" style="left:0;top:6700px;width:1797px;height:1980px"><img src="images/site/info-design.jpg" alt="Information design: user flow of Sajag"></section>
 
 
 
@@ -553,7 +553,7 @@
   <!-- Edge cases -->
   <section class="scene" id="edges">
     <p class="kicker">Where it can go wrong</p>
-    <h2 class="h-l" style="margin-bottom:6px">Edge cases, and how the design answers them</h2>
+    <h2 class="h-l">Edge cases, and how the design answers them</h2>
     <table class="etab">
       <tr><th>What happens</th><th>How Sajag handles it</th></tr>
       <tr><td>Fifty people report one pothole</td><td>Duplicate check; repeat reports add weight.</td></tr>
@@ -860,8 +860,7 @@ const STEPS=[
   {t:'Defining the challenge', els:['problem'], n:'Read the problem statement first: separate systems, so problems go unreported and help is hard to find when it is urgent. Then what, why and how.'},
   {t:'One city, different experiences', els:['people'], n:'The people from my research. Start with one: the traveller. Late shifts, outskirts, no last mile. Then the official on the other side who has to respond fast.'},
   {t:'How I researched it', els:['research'], n:'Five phases, kept short. 24 people interviewed, 7 stationary stakeholders like guards and vendors, 18 had felt unsafe.'},
-  {t:'What they think and say', els:['empathy'], sub:[0,0,1,.5], n:'Think: reporting may not be worth the effort; I know when this street becomes risky. Says: authorities take too long to respond; the street used to be dark.'},
-  {t:'What they feel and do', els:['empathy'], sub:[0,.48,1,1], n:'Feel: frustrated by slow responses, concerned for others. Do: place stones near a hole, give first aid, notice hazards but avoid reporting.'},
+  {t:'Empathy mapping, and what I inferred', els:['empathy'], n:'The whole map: think, say, feel, do. Beside it, five inferences: care exists but the channel does not; slow replies end reporting; locals know the risky spots; risk rises at night; the first help is someone nearby. Each points to a part of Sajag.'},
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
   {t:'We live in cities. But are we really safe?', els:['safe'], n:'Six stories, and the same word missing from each. Pause. Ask the room. Then: what does the record say?'},
@@ -906,12 +905,18 @@ const STEPS=[
   {t:'Why I chose this one', els:['decision'], n:'Three reasons, then every incident maps to a feature. The board closes the loop.'},
   ...(window.trackSteps ? trackSteps() : []),
   {t:'Every incident now has an answer', els:['decision'], n:'Back to the clippings: each one maps to a feature we just walked through.'},
-  {t:'How Sajag works', els:['flows'], sub:[0,.2,1,1], n:'One home, connected paths: transit, safety, amenities, city pass, City Makers, voice, parking, profile, and the silent shortcut.'},
   {t:'The destination', els:['demo'], n:'The live prototype. Show one flow. Needs internet.'},
   {t:'Testing it', els:['testing'], n:'User testing turned questions into decisions.'},
   {t:'Edge cases', els:['edges'], n:'Seven answered; two open questions.'},
   {t:'Then, and now', els:['then-now'], n:'The same everyday moments, before and after: a broken road, a garbage heap, a confusing route, a dark street. Then: frustration. Now: one place to report, plan and get help.'},
   {t:'How I got here: the design process', els:['process'], n:'The Double Diamond, as in the case study. Discover: explore, map the system with the reinforcing loops and iceberg, make sense of the interviews. Define: frame with personas and empathy maps, then find the gaps between systems. Develop: ideate, structure, design. Deliver: build, validate, reflect. For each step, what it led to.'},
+  {t:'Design process 1.1 Explore', els:['pd-explore'], n:'Secondary research: what already exists, and why each covers one slice.'},
+  {t:'Design process 1.2 Mapping', els:['pd-mapping'], n:'The vicious loops: this is where I navigated the problem, and where reporting breaks the loop.'},
+  {t:'Design process 1.3 Sense making', els:['pd-sense'], n:'The interviews, grouped and ranked.'},
+  {t:'Design process 2.1 Frame', els:['pd-frame'], n:'Empathy mapping: think, say, feel, do.'},
+  {t:'Design process 3.1 Ideate', els:['pd-ideate'], n:'The first hand sketches.'},
+  {t:'Design process 3.2 Structure', els:['pd-structure'], n:'The information design: one home, connected paths.'},
+  {t:'Design process 3.3 Design', els:['pd-design'], n:'Task flows before screens.'},
   {t:'How I used AI, and where I did not', els:['ai-use'], n:'Where AI helped, what I weighed, and where I kept it out to keep the work authentic. DRAFT: confirm each item matches how you actually worked.'},
   {t:'Less uncertainty. More confidence to report.', els:['closing'], n:'Close on confidence. Thank you.'},
 ];
@@ -923,7 +928,7 @@ const STEPS=[
         'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps',
         'Defining the challenge',
         'An ordinary day, familiar compromises','When did that become normal?',
-        'One city, different experiences','How I researched it','What they think and say','What they feel and do',
+        'One city, different experiences','How I researched it','Empathy mapping, and what I inferred',
         'Recognised risk. Unreported places.','What feels unsafe, ranked'].map(pick)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag');
   STEPS.splice(0,STEPS.length,pick('Sajag'),...moved,...rest);
