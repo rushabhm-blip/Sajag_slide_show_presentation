@@ -44,7 +44,7 @@
       hmw: 'How can we improve <em>last-mile</em> connectivity?',
       ev: [
         ['Many sources', 'Planning a trip means checking different sources for routes, fares and timings; walking distances and transfers stay unclear.', ''],
-        ['Step 5', 'The woman commuter gets off before her stop. Leaving feels safer, but creates an unfamiliar last-mile trip.', ''],
+        ['Gets off early', 'The woman commuter gets off before her stop. Leaving feels safer, but creates an unfamiliar last-mile trip.', ''],
         ['After 9 PM', '12 of 18 people who felt unsafe said it happened after 9 PM, when the last mile is hardest.', ''],
       ],
       decided: [
@@ -71,7 +71,7 @@
       ev: [
         ['0 / 23', 'Nobody I interviewed had reported the unsafe spot to the authorities.', ''],
         ['54', 'cases of death due to negligence of civic bodies were registered in all of India in 2024, against 2,385 pothole deaths.', 'NCRB 2024 · MoRTH'],
-        ['Step 5', 'The student considers reporting. Fear of being identified and not taken seriously discourages her.', ''],
+        ['Afraid to report', 'The student considers reporting. Fear of being identified and not taken seriously discourages her.', ''],
       ],
       saw: true, butterfly: true, storyboard: true,
       decided: [
@@ -309,7 +309,18 @@
       'Matching with any stranger nearby. Rejected: the shared bus ride is what makes the offer trustworthy.'],
     ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.0462, 0.2397, 0.9573, 0.4372, 'People accept or decline; you see who said yes.', 50]], null],
     ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.0513, 0.2073, 0.9487, 0.3598, 'A live walk, with the distance left.', 36], [0.0513, 0.3756, 0.9487, 0.4538, 'Your emergency contact can follow it too.', 40]], null],
+    ['app/next-ride-start', 585, 1266, 'Too far to walk? Share an auto', [[0.04, 0.285, 0.96, 0.35, 'Women only, by default.'], [0.04, 0.362, 0.96, 0.548, 'Only people from your bus and stop; they see your area, never your address.']],
+      'Booking an auto alone through a ride app. Rejected: the shared bus and stop are what make a stranger trustworthy.'],
+    ['app/next-ride-matched', 585, 1266, 'A group, in drop order, fare split', [[0.0513, 0.2429, 0.9487, 0.4846, 'Nearest drop first; each pays for the distance they ride.', 42], [0.0513, 0.4988, 0.9487, 0.6126, 'The auto and driver are known before anyone gets in.', 42], [0.04, 0.718, 0.96, 0.795, 'Paid from the wallet, on the same ticket.']], null],
+    ['app/next-ride-riding', 585, 1266, 'Together until everyone is home', [[0.0513, 0.2429, 0.9487, 0.4846, 'Each rider confirms when she is home.', 42], [0.0504, 0.498, 0.9496, 0.5774, 'A detour alerts everyone in the auto.', 46]], null],
+    ['app/next-regulars-suggest', 585, 1266, 'Same bus, same stop: your regulars', [[0.05, 0.077, 0.95, 0.335, 'The app notices the same women getting off together.'], [0.05, 0.355, 0.95, 0.486, 'Everyone has to say yes; anyone can leave without a reason.']],
+      'Matching strangers fresh every night. Rejected: trust grows with the same faces, week after week.'],
+    ['app/next-regulars-group', 585, 1266, 'Tonight: who is on the bus', [[0.05, 0.323, 0.95, 0.566, 'Who from the group is on the bus tonight.'], [0.05, 0.584, 0.95, 0.646, 'Walk or share an auto, with people you know.']], null],
+    ['app/next-auto-stand', 585, 1266, 'A verified auto stand at the stop', [[0.05, 0.243, 0.95, 0.441, 'Permit and licence checked; offered first to women at night.'], [0.05, 0.495, 0.95, 0.72, 'Rated by women riding at night.']], null],
   ];
+  TRACKS[0].nextGroups = [3, 3, 3];
+  TRACKS[0].nextHeads = ['The last mile, <em style="font-weight:400">not walked alone</em>', 'The last mile, <em style="font-weight:400">not ridden alone</em>', 'People you know, <em style="font-weight:400">autos you can trust</em>'];
+  TRACKS[0].nextNotes = [null, 'When home is too far to walk, women who got off the same bus share one auto. Nearest drop first; each pays for the distance she rides, from the same ticket. The auto number goes to an emergency contact, a detour alerts everyone, and each rider confirms she is home.', 'People you know, and autos you can trust. Sajag notices the same women getting off the same night bus and suggests a standing group; everyone has to say yes. The stand at the stop is verified: permits checked, rated by women riding at night, and offered to women riders first.'];
   TRACKS[0].nextHead = 'The last mile, <em style="font-weight:400">not walked alone</em>';
   TRACKS[0].nextNote = 'The last mile does not have to be walked alone. After the bus, ask co-passengers who got off at the same stop; one accepts and you walk together, shared live.';
   TRACKS[1].next = [
@@ -326,7 +337,13 @@
     ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.15, 0.09, 0.85, 0.39, 'Rings widen: 100 m, then 300 m, then 1 km.'], [0.0513, 0.4976, 0.9487, 0.737, 'Who was alerted, but not who they are, until one accepts.', 41]],
       'Broadcasting to everyone nearby. Rejected: verified responders first, identity hidden until someone accepts.'],
     ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.0513, 0.4976, 0.9487, 0.5948, 'The first to accept gets the location and an ETA.', 40], [0.03, 0.605, 0.97, 0.71, '112 is always called as well.']], null],
+    ['app/next-headsup-walk', 585, 1266, 'Walking: the hazard, spoken', [[0.05, 0.152, 0.95, 0.344, 'A short spoken warning, before you reach it.'], [0.05, 0.447, 0.95, 0.687, "What is ahead on your walk, from people's reports."]], null],
+    ['app/next-headsup-ride', 585, 1266, 'On a two-wheeler: the hazard, felt', [[0.05, 0.152, 0.95, 0.326, 'Felt, not seen: the phone or watch buzzes.'], [0.0496, 0.4739, 0.9496, 0.752, 'One rhythm per hazard, so you know which without looking.', 29]],
+      'A sound or a pop-up on the screen. Rejected: a rider cannot look at the phone, and a helmet muffles sound.'],
   ];
+  TRACKS[2].nextGroups = [3, 2];
+  TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">not after</em>'];
+  TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road.'];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
   TRACKS[2].nextNote = 'Help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';
 
@@ -352,6 +369,8 @@
     for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
       const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
       steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
+      if (t.screens.slice(k, k + 2).some(it => it[0] === 'app/safety-mark-start'))   // the gesture itself, from the case study
+        steps.push({ t: 'Marking an area: hold, then drag', els: ['mark-drag'], n: 'The marking gesture, as in the case study. 1: enter marking mode deliberately. 2: hold, and the longer you hold the more serious it is, yellow to orange to red. 3: drag out to cover how far the concern extends.' });
     }
     if (t.storyboard) {
       steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], sub: [0, 0, 1, .56], n: 'Panels 1 to 3. A broken streetlight makes the walk unsafe. She opens Safety, checks the map, confirms the location and shares a poor-lighting warning.' });
@@ -359,12 +378,12 @@
     }
     if (t.next) {   // the rest of the problem's screens
       const nt = t.next.length;
-      for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = nt - k === 3 ? nt : Math.min(nt, k + 2);
+      for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = t.nextGroups ? Math.min(nt, k + t.nextGroups[g]) : (nt - k === 3 ? nt : Math.min(nt, k + 2));
         const S = t.screens.length;
         const sc = screens(t, x, y, S + k, S + m, 'next-' + g, [...t.screens, ...t.next],
-          [`Problem ${t.n} · the screens`, t.nextHead]);
+          [`Problem ${t.n} · the screens`, (t.nextHeads && t.nextHeads[g]) || t.nextHead]);
         x += sc.offsetWidth + 300;
-        steps.push({ t: `Problem ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: t.nextNote });
+        steps.push({ t: `Problem ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: (t.nextNotes && t.nextNotes[g]) || t.nextNote });
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }

@@ -223,6 +223,11 @@
   .why li b{font-family:var(--serif);font-size:30px;display:block;margin-bottom:6px}
   .fixes{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
   .fix{text-align:left}
+  /* one reason at a time: each rises in, then its two clippings follow */
+  #decision .rv{transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  #decision .rv.on{transform:none}
+  #decision .fix.rv.on{transition-delay:.25s}
+  #decision .fixes .fix.rv.on:nth-child(even){transition-delay:.45s}
   .fix img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);filter:grayscale(.3)}
   .fix span{display:block;font-size:14px;color:var(--ink2);margin-top:10px;text-transform:uppercase;letter-spacing:1px}
   .fix b{display:block;font-family:var(--display);font-size:24px;line-height:1.2;margin-top:4px;color:var(--blue)}
@@ -295,7 +300,7 @@
 
   /* ---------- controls ---------- */
   /* the control bar stays hidden; it fades in only while the mouse is at the bottom edge */
-  #bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;
+  #bar{position:fixed;left:0;right:0;bottom:20px;height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;
     background:rgba(255,255,255,.94);border-top:1px solid var(--faint);font-size:14px;z-index:100;
     opacity:0;transition:opacity .3s}
   #bar:hover,#bar:focus-within{opacity:1}
@@ -303,7 +308,21 @@
   #bar button:hover{background:#ece7dc}
   #bar .t{flex:1;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #bar .n{font-variant-numeric:tabular-nums;color:var(--ink2)}
-  #progress{position:fixed;left:0;bottom:0;height:3px;background:var(--red);transition:width var(--dur) var(--ease);z-index:100}
+  /* timeline: hover to see a slide, click or drag to go there; dots mark the chapters */
+  #timeline{position:fixed;left:0;right:0;bottom:0;height:20px;z-index:101;cursor:pointer;touch-action:none}
+  #timeline .rail{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(15,23,42,.08);transition:height .2s}
+  #timeline:hover .rail,#timeline.drag .rail{height:8px}
+  #progress{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width var(--dur) var(--ease)}
+  #timeline.drag #progress{transition:none}
+  #timeline .mk{position:absolute;bottom:-3px;width:10px;height:10px;margin-left:-5px;padding:0;border-radius:50%;
+    background:#fff;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,bottom .2s,background .15s}
+  #timeline:hover .mk,#timeline.drag .mk{bottom:-1px}
+  #timeline .mk:hover,#timeline .mk.here{background:#0066ff;border-color:#0066ff;transform:scale(1.35)}
+  #tip{position:fixed;bottom:30px;left:0;transform:translateX(-50%);background:#fff;color:var(--ink);font:500 13px/1.35 Inter,sans-serif;
+    padding:7px 11px;border-radius:8px;box-shadow:0 8px 24px -6px rgba(16,24,40,.25);border:1px solid var(--faint);
+    white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+  #tip b{display:block;font:700 11px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#0066ff;margin-bottom:2px}
+  #timeline:hover #tip,#timeline.drag #tip{opacity:1}
   @media (prefers-reduced-motion:reduce){:root{--dur:.01s}}
 </style>
 </head>
@@ -509,17 +528,17 @@
     <p class="kicker">Why I chose this one</p>
     <h2 class="h-l">One companion, built around <em>confidence</em></h2>
     <ol class="why">
-      <li><b>Problems live at the overlaps.</b>So the answer sits across them.</li>
-      <li><b>No reply, no next report.</b>So every report shows what happens next.</li>
-      <li><b>The last mile is part of the trip.</b>So one ticket covers it.</li>
+      <li class="rv" data-r="1"><b>Problems live at the overlaps.</b>So the answer sits across them.</li>
+      <li class="rv" data-r="2"><b>No reply, no next report.</b>So every report shows what happens next.</li>
+      <li class="rv" data-r="3"><b>The last mile is part of the trip.</b>So one ticket covers it.</li>
     </ol>
     <div class="fixes">
-      <div class="fix"><img src="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Mark an unsafe spot</b></div>
-      <div class="fix"><img src="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
-      <div class="fix"><img src="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
-      <div class="fix"><img src="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
-      <div class="fix"><img src="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>One ticket to the doorstep</b></div>
-      <div class="fix"><img src="images/clip-moshi.jpg" alt=""><span>Waste</span><b>City Makers: report and clean up</b></div>
+      <div class="fix rv" data-r="1"><img src="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Mark an unsafe spot</b></div>
+      <div class="fix rv" data-r="1"><img src="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
+      <div class="fix rv" data-r="2"><img src="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
+      <div class="fix rv" data-r="2"><img src="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
+      <div class="fix rv" data-r="3"><img src="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>One ticket to the doorstep</b></div>
+      <div class="fix rv" data-r="3"><img src="images/clip-moshi.jpg" alt=""><span>Waste</span><b>City Makers: report and clean up</b></div>
     </div>
   </section>
 
@@ -578,7 +597,7 @@
 </div></div>
 
 <div id="notes"><b>SPEAKER NOTES</b><div id="notesText"></div></div>
-<div id="progress"></div>
+<div id="timeline" aria-label="Slides"><div class="rail"><div id="progress"></div></div><div id="tip"></div></div>
 <div id="bar">
   <button id="prev" title="Previous (←)">←</button>
   <button id="next" title="Next (→ or Space)">→</button>
@@ -860,7 +879,7 @@ const STEPS=[
   {t:'Defining the challenge', els:['problem'], n:'Read the problem statement first: separate systems, so problems go unreported and help is hard to find when it is urgent. Then what, why and how.'},
   {t:'One city, different experiences', els:['people'], n:'The people from my research. Start with one: the traveller. Late shifts, outskirts, no last mile. Then the official on the other side who has to respond fast.'},
   {t:'How I researched it', els:['research'], n:'Five phases, kept short. 24 people interviewed, 7 stationary stakeholders like guards and vendors, 18 had felt unsafe.'},
-  {t:'Empathy mapping, and what I inferred', els:['empathy'], n:'The whole map: think, say, feel, do. Beside it, five inferences: care exists but the channel does not; slow replies end reporting; locals know the risky spots; risk rises at night; the first help is someone nearby. Each points to a part of Sajag.'},
+  {t:'Empathy mapping, and what I inferred', els:['empathy'], n:'The whole map: think, say, feel, do. Beside it, four inferences: care exists but the channel does not; slow replies end reporting; locals know the risky spots; the first help is someone nearby. Each points to a part of Sajag.'},
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
   {t:'We live in cities. But are we really safe?', els:['safe'], n:'Six stories, and the same word missing from each. Pause. Ask the room. Then: what does the record say?'},
@@ -902,7 +921,9 @@ const STEPS=[
   {t:'Ideas & Solutions: transportation', els:['sk-d'], n:'Transportation: suggest combined transport when there is no direct route, one ticket for the whole trip, pay through a shared wallet, one QR code for bus and metro.'},
   {t:'The paths I could have taken', els:['options'], n:'Three paths. DRAFT: confirm these are the options you actually weighed.'},
   {t:'The choice', els:['options'], cls:'show-choice', n:'Why C: the problems live at the overlaps. A and B both leave the citizen to stitch the city together.'},
-  {t:'Why I chose this one', els:['decision'], n:'Three reasons, then every incident maps to a feature. The board closes the loop.'},
+  {t:'Why I chose this one', els:['decision'], reveal:1, n:'First reason: problems live at the overlaps, so the answer sits across them. The parked bus and the pothole: mark an unsafe spot; photo and pin, then follow the fix.'},
+  {t:'Why I chose this one: no reply, no next report', els:['decision'], reveal:2, n:'Second: when nobody replies, nobody reports again, so every report shows what happens next. The open pit and the dark stretch: many reports raise priority; report dim lights and stay anonymous.'},
+  {t:'Why I chose this one: the last mile', els:['decision'], reveal:3, n:'Third: the last mile is part of the trip, so one ticket covers it. The walk home and the waste mound: one ticket to the doorstep; City Makers to report and clean up. Every incident now maps to a feature.'},
   ...(window.trackSteps ? trackSteps() : []),
   {t:'Every incident now has an answer', els:['decision'], n:'Back to the clippings: each one maps to a feature we just walked through.'},
   {t:'The destination', els:['demo'], n:'The live prototype. Show one flow. Needs internet.'},
@@ -1035,7 +1056,7 @@ function go(i){
   $('#notesText').textContent=s.n||'';
   $('#stepTitle').textContent=s.t;
   $('#stepNum').textContent=(cur+1)+' / '+STEPS.length;
-  $('#progress').style.width=((cur+1)/STEPS.length*100)+'%';
+  $('#progress').style.width=((cur+1)/STEPS.length*100)+'%'; if(window.markHere) markHere();
   history.replaceState(null,'','#'+(cur+1));
 }
 function toggleOverview(){
@@ -1049,11 +1070,39 @@ function toggleOverview(){
   $('#stepTitle').textContent='Overview: click any part of the board';
 }
 
+/* ================= timeline ================= */
+const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','We live in cities. But are we really safe?'],
+  ['The problem','Defining the challenge'],['Research','One city, different experiences'],
+  ['Systems thinking','The vicious loops: waste accumulation'],['The brief','How might we build confidence?'],
+  ['Ideas and options','Ideas & Solutions: the first sketches'],['Problem 01 · Last mile','Problem 01: Last-mile connectivity'],
+  ['Problem 02 · Reporting','Problem 02: Reporting without fear'],['Problem 03 · Help, fast','Problem 03: Help, fast'],
+  ['Testing','Testing it'],['Design process','How I got here: the design process'],['AI in the process','How I used AI, and where I did not']];
+function buildTimeline(){
+  const tl=$('#timeline'), tip=$('#tip'), N=STEPS.length;
+  const marks=CHAPTERS.map(([lab,t])=>[lab,STEPS.findIndex(s=>s.t===t)]).filter(m=>m[1]>=0);
+  marks.forEach(([lab,i])=>{ const m=document.createElement('button'); m.className='mk'; m.style.left=(i/N*100)+'%';
+    m.dataset.i=i; m.dataset.label=lab; m.setAttribute('aria-label',lab); tl.appendChild(m); });
+  const chapterOf=i=>{ let c=null; marks.forEach(m=>{ if(m[1]<=i) c=m[0]; }); return c; };
+  const at=e=>{ const mk=e.target.closest&&e.target.closest('.mk'); if(mk) return +mk.dataset.i;
+    return Math.max(0,Math.min(N-1,Math.floor(e.clientX/innerWidth*N))); };
+  const show=(i,x)=>{ const c=chapterOf(i); tip.innerHTML=(c?`<b>${c}</b>`:'')+(i+1)+' · '+STEPS[i].t;
+    tip.style.left=Math.max(140,Math.min(innerWidth-140,x))+'px'; };
+  let drag=false, pick=0;
+  tl.addEventListener('pointermove',e=>{ const i=at(e); show(i,e.clientX);
+    if(drag){ pick=i; $('#progress').style.width=((i+1)/N*100)+'%'; } });
+  tl.addEventListener('pointerdown',e=>{ drag=true; pick=at(e); tl.classList.add('drag'); tl.setPointerCapture(e.pointerId);
+    show(pick,e.clientX); $('#progress').style.width=((pick+1)/N*100)+'%'; e.preventDefault(); });
+  const end=e=>{ if(!drag) return; drag=false; tl.classList.remove('drag'); go(pick); };
+  tl.addEventListener('pointerup',end); tl.addEventListener('pointercancel',end);
+}
+function markHere(){ document.querySelectorAll('#timeline .mk').forEach(m=>m.classList.toggle('here',
+  +m.dataset.i===[...document.querySelectorAll('#timeline .mk')].map(x=>+x.dataset.i).filter(i=>i<=cur).pop())); }
+
 /* ================= wire up ================= */
 lineChart();
 pairBars('#civicChart',CIVIC,3000,500,['Pothole deaths (MoRTH)','Cases against civic bodies (NCRB)'],['#C54343','#0066ff']);
 pairBars('#roadChart',ROAD,1600,400);
-buildDiagrams(); buildRings(); buildStories(); buildClips(); buildVenn(); buildThreads();
+buildDiagrams(); buildRings(); buildStories(); buildClips(); buildVenn(); buildThreads(); buildTimeline();
 
 $('#next').onclick=()=>go(cur+1);
 $('#prev').onclick=()=>go(cur-1);

@@ -38,11 +38,10 @@
       ['Care is there; the channel is not.', 'They put stones by a hole and give first aid, but stay out of reporting.', 'Reporting as quick as the fix they already make.'],
       ['Slow replies end reporting.', '"Authorities take too long"; reporting "may not be worth the effort".', 'Show who receives a report and what happens next.'],
       ['Locals already know the risky spots.', '"I know when this street becomes risky."', 'Let people mark places and confirm them.'],
-      ['Risk rises at night.', 'Late-night driving, 2 AM, a street that used to be dark.', 'Night-aware alerts and a safer last mile.'],
       ['The first help is someone nearby.', 'The guard gives first aid before formal help arrives.', 'Reach people close by, alongside 112.'],
     ];
     html(sc, 1000, 110, 800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">What I inferred</div>`, 't pop', .3);
-    INF.forEach(([h, why, so], i) => html(sc, 1000, 175 + i * 180, 800,
+    INF.forEach(([h, why, so], i) => html(sc, 1000, 185 + i * 210, 800,
       `<div style="display:flex;gap:14px;align-items:flex-start">
         <div style="background:#F5BFDF;color:${INK};border-radius:999px;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif">${i + 1}</div>
         <div><div style="font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</div>
@@ -177,6 +176,25 @@
     <div style="font:600 13px Inter,sans-serif;color:${A.mut};letter-spacing:1px;margin:14px 4px 8px">SPEND</div>
     <div style="display:flex;gap:10px"><div style="flex:1">${card(`<div style="font:800 17px Inter,sans-serif">₹20 off</div><div style="font:13px Inter,sans-serif;color:${A.mut}">parking</div>`, 'padding:12px 14px')}</div><div style="flex:1">${card(`<div style="font:800 17px Inter,sans-serif">₹15 off</div><div style="font:13px Inter,sans-serif;color:${A.mut}">metro fare</div>`, 'padding:12px 14px')}</div></div>`, 'Home');
 
+  /* ---- marking an area: hold, then drag (the case study's interaction, animated) ---- */
+  sc = nsec('mark-drag', 2300, 1800, 1000, 'Marking an unsafe area: hold, then drag');
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · marking an area</div>
+    <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Hold to set how bad, <em style="font-weight:400">drag to set how far</em></div>`, 't');
+  { const K = 1700 / 1460, TOPY = 190, CUT = 57;   // CUT: a stray dotted line at the top of the source   // the illustration is 1460 x 660; shown 1700 wide
+    // three panels of the same image, each popping in on its own
+    [[0, 560], [560, 1110], [1110, 1460]].forEach(([x0, x1], i) => html(sc, 50 + x0 * K, TOPY, (x1 - x0) * K,
+      `<div style="width:${(x1 - x0) * K}px;height:${(660 - CUT) * K}px;overflow:hidden"><img src="images/site/safety-hold-steps.jpg" alt="" style="display:block;width:1700px;max-width:none;margin-left:${-x0 * K}px;margin-top:${-CUT * K}px"></div>`, 't pop', .3 + i * .7));
+    // the gestures, on loop: hold pulses (phone 2), the circle grows along the drag (phone 3)
+    const at = (x, y) => [50 + x * K, TOPY + (y - CUT) * K];
+    const [hx, hy] = at(733, 405), [dx, dy] = at(1277, 400);
+    html(sc, hx - 60, hy - 60, 120, `<div class="md-hold"></div>`, 't pop', 1.2);
+    html(sc, dx - 60, dy - 60, 120, `<div class="md-drag"></div>`, 't pop', 1.9);
+    html(sc, 50, TOPY + (660 - CUT) * K + 26, 1700, `<div style="display:grid;grid-template-columns:${560 * K}px ${550 * K}px 1fr;font:500 20px/1.4 Inter,sans-serif;color:#53616C">
+      <div>A deliberate mode, so nothing is marked by accident.</div>
+      <div>The longer you hold, the more serious: yellow, then orange, then red.</div>
+      <div>Drag out to cover the stretch that feels unsafe.</div></div>`, 't pop', 2.4);
+  }
+
   /* ---- Nearby Help: the radial call, drawn live ---- */
   sc = nsec('next-help', 0, 1800, 1040, 'Nearby Help: the radial call for help');
   html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · how help is found</div>
@@ -292,5 +310,16 @@
     });
   }
 
+  { const st = document.createElement('style');
+    st.textContent = `
+    .md-hold,.md-drag{position:relative;width:120px;height:120px}
+    .md-hold::before,.md-hold::after{content:'';position:absolute;inset:30px;border-radius:50%;border:4px solid #f59e0b;animation:mdHold 1.8s ease-out infinite}
+    .md-hold::after{animation-delay:.9s}
+    @keyframes mdHold{0%{transform:scale(.6);opacity:.9;border-color:#facc15}60%{border-color:#f97316}100%{transform:scale(1.8);opacity:0;border-color:#ef4444}}
+    .md-drag::before{content:'';position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;
+      border:4px dashed #ea580c;background:rgba(249,115,22,.12);animation:mdDrag 2.6s ease-in-out infinite}
+    @keyframes mdDrag{0%{transform:scale(.25);opacity:0}15%{opacity:1}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1.25);opacity:0}}
+    .static .md-hold::before,.static .md-hold::after,.static .md-drag::before{animation:none}`;
+    document.head.appendChild(st); }
   window.extraScenes = true;
 })();

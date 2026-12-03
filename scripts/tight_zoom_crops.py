@@ -15,6 +15,12 @@ edits = []
 for m in z_re.finditer(s):
     im = [n for q, n in imgs if q < m.start()][-1]
     x0, y0, x1, y1 = map(float, m.groups()[:4])
+    # already cropped to its element (a corner radius follows the note): leave it
+    qq, kk = m.group(5), m.end()
+    while not (s[kk] == qq and s[kk - 1] != chr(92)):
+        kk += 1
+    if re.match(r'\s*,\s*\d+\s*\]', s[kk + 1:kk + 12]):
+        continue
     I = np.asarray(Image.open(f"images/{im.replace('app/', 'app/hi/')}.jpg").convert('RGB')).astype(int)
     H, W, _ = I.shape
     X0, Y0, X1, Y1 = int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)
@@ -47,6 +53,8 @@ for a, b, nb, rad, note in reversed(edits):
 
 # render: a tight card takes the element's own corners, with no dashed frame or white margin
 old = """      const cards = zooms.map(([x0, y0, x1, y1, note]) => {"""
+if s.count(old) == 0:
+    open(p, 'w', encoding='utf-8').write(s); print(len(edits), 'cards cropped to their element'); raise SystemExit
 assert s.count(old) == 1
 s = s.replace(old, """      const cards = zooms.map(([x0, y0, x1, y1, note, rad]) => {""")
 old = """        return { x0, y0, x1, y1, note, cw, ch };"""
