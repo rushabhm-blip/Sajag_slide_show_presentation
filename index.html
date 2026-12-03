@@ -199,7 +199,10 @@
   .jrow figcaption b{font-family:var(--display);display:block;font-size:28px}
 
   /* ---------- options ---------- */
-  #options{left:10600px;top:3150px;width:2000px;height:820px}
+  #options{left:10600px;top:3150px;width:2000px;height:1180px}
+  .opt{display:flex;flex-direction:column}
+  .opt .wf{margin-top:auto;padding-top:26px;height:330px;display:flex;align-items:center;justify-content:center;border-top:1px dashed var(--faint)}
+  .opt .wfcap{text-align:center;font:600 17px Inter,sans-serif;color:var(--ink2);margin-top:12px}
   .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
   .opt{border:1px solid var(--faint);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:30px 32px;position:relative}
   .opt .lbl{font-family:var(--hand);font-size:30px;color:var(--ink2)}
@@ -312,14 +315,13 @@
     <h1 class="h-xl">Sajag</h1>
     <p class="lede" style="margin-top:30px;max-width:860px">Everyday concerns. Collective action.<br>
       How I found the problem, the paths I could have taken, and why I chose the one I did.</p>
-    <p class="note" style="margin-top:40px">Rushabh Mahore · rushworks.in</p>
     <img src="images/sajag-welcome.png" alt="Sajag illustration of Bengaluru with metro, auto and commuters"
       style="position:absolute;right:0;top:90px;height:720px;border-radius:28px">
 
   </section>
 
   <!-- 2. Problem statement: the case study's "Defining the challenge" diagram -->
-  <section class="scene diag" id="problem" style="left:1900px;top:0;width:1800px;height:932px" aria-label="Defining the challenge: what, why, how"></section>
+  <section class="scene diag" id="problem" style="left:1900px;top:0;width:1800px;height:720px" aria-label="Defining the challenge: the problem statement, then what, why, how"></section>
 
   <!-- Opening: everyday compromises (case study 04) -->
   <section class="scene imgscene" id="ev-comp" style="left:2250px;top:-3150px;width:1797px;height:1180px"><img src="images/site/everyday-compromises.jpg" alt="An ordinary day, familiar compromises"></section>
@@ -375,7 +377,7 @@
       <p class="chart-sub">Registered cases, 2022 vs 2024 · NCRB Table 1B.4</p></div>
       <svg id="roadChart" width="860" height="500"></svg>
     </div>
-    <p class="src" style="position:absolute;left:0;bottom:0;width:1700px">Sources: MoRTH pothole deaths as reported from the minister's reply to Parliament, Feb 2026 (Tribune, Outlook); NCRB Crime in India 2022, 2023, 2024 Vol I, Tables 1A.4 and 1B.4 (Causing death by negligence). The two measures differ: not every pothole death involves a civic body, and the NCRB head covers more than potholes. The gap is our reading, not an NCRB finding.</p>
+    <p class="src" style="position:absolute;left:0;bottom:0;width:1700px">Sources: MoRTH pothole deaths as reported from the minister's reply to Parliament, Feb 2026 (Tribune, Outlook); NCRB Crime in India 2022, 2023, 2024 Vol I, Tables 1A.4 and 1B.4 (Causing death by negligence). The two measures differ: not every pothole death involves a civic body, and the NCRB head covers more than potholes. The gap is my reading, not an NCRB finding.</p>
   </section>
 
   <!-- 6. Newspaper pile (clips are injected by JS) -->
@@ -389,7 +391,7 @@
 
   <!-- 8. Problems at the intersections (from the board) -->
   <section class="scene" id="plists">
-    <p class="kicker" style="font-size:40px">What we find at the overlaps</p>
+    <p class="kicker" style="font-size:40px">What I found at the overlaps</p>
     <div class="grp"><h4>Transportation</h4><ol>
       <li>Last-mile connectivity</li><li>Infrastructure: roads, buses</li><li>Accidents, road jams</li></ol></div>
     <div class="grp"><h4>Safety × Civic amenities</h4><ol>
@@ -462,7 +464,6 @@
       <div class="ring" data-n="11" data-d="18"><b>Working, but dim</b><span>light during the incident</span></div>
       <div class="ring" data-n="8" data-d="17"><b>Lonely road</b><span>main reason for feeling unsafe</span></div>
     </div>
-    <p class="src" style="margin-top:50px">Source: Sajag field interviews, Bengaluru (from the case study).</p>
   </section>
 
   <!-- The journey today: persona journeys from the case study, rebuilt live in js/diagrams.js -->
@@ -480,18 +481,24 @@
     <h2 class="h-l">The paths I could <em>have taken</em></h2>
     <div class="opts">
       <div class="opt"><div class="lbl">Option A</div><h3>Fix one service</h3>
-        <div class="eg">A better complaint form for one civic body.</div>
+        <div class="eg">Improve just one department's complaint form, for example road repairs.</div>
         <div class="pro">Quick, one clear owner.</div>
-        <div class="con">Solves one slice; the problems sit at the overlaps.</div></div>
+        <div class="con">Solves one slice; the problems sit at the overlaps.</div>
+        <div class="wf"><div style="width:170px;height:300px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Road complaint</div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:26px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Category</div><div style="height:26px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Location</div><div style="height:56px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Photo</div><div style="height:28px;border-radius:8px;background:#94a3b8;margin-top:10px;font:700 12px Inter;color:#fff;display:flex;align-items:center;justify-content:center">Submit</div></div></div>
+        <div class="wfcap">One form, for one department</div></div>
       <div class="opt"><div class="lbl">Option B</div><h3>An app for each need</h3>
-        <div class="eg">Transit app, SOS app, complaints app.</div>
+        <div class="eg">Build several separate apps: one for transit, one for SOS, one for complaints.</div>
         <div class="pro">Each one stays simple.</div>
-        <div class="con">That is the city today: disconnected systems.</div></div>
+        <div class="con">That is the city today: disconnected systems.</div>
+        <div class="wf"><div style="display:flex;gap:12px;align-items:center"><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Transit</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">SOS</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Complaints</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div></div></div>
+        <div class="wfcap">Three apps, three logins, nothing shared</div></div>
       <div class="opt chosen"><div class="stamp">chosen</div><div class="lbl">Option C</div><h3>One connected companion</h3>
         <div class="eg">Transit, safety, civic reporting and parking, one pass.</div>
         <div class="pro">Works across the overlaps.</div>
         <div class="pro">Many reports on one spot are seen together.</div>
-        <div class="con">Bigger scope; agencies must take part.</div></div>
+        <div class="con">Bigger scope; agencies must take part.</div>
+        <div class="wf"><div style="width:170px;height:300px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Sajag</div><div style="width:55%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0"><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Transit</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Safety</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Report</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Parking</div></div><div style="height:34px;border-radius:8px;border:2px dashed #94a3b8;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">One pass</div></div></div>
+        <div class="wfcap">One app, one pass, every need</div></div>
     </div>
   </section>
 
@@ -523,7 +530,7 @@
   <section class="scene" id="demo">
     <p class="kicker">The destination</p>
     <h2 class="h-l">Sajag, working</h2>
-    <p class="lede" style="width:740px;font-size:28px">The live prototype from the case study. Plan a trip, report a problem, ask for help, all from one home screen.</p>
+    <p class="lede" style="width:740px;font-size:28px">The live prototype. Plan a trip, report a problem, ask for help, all from one home screen.</p>
     <p class="note" style="width:720px">Transit · Safety · Parking · Civic reporting · Voice · Kannada lessons</p>
     <p class="src" style="width:700px;margin-top:30px">Needs an internet connection. If it does not load, open rushworks.in/projects/sajag/demo/</p>
     <div class="phone"><iframe data-src="https://rushworks.in/projects/sajag/demo/" title="Sajag live prototype" loading="lazy"></iframe></div>
@@ -549,13 +556,13 @@
     <h2 class="h-l" style="margin-bottom:6px">Edge cases, and how the design answers them</h2>
     <table class="etab">
       <tr><th>What happens</th><th>How Sajag handles it</th></tr>
-      <tr><td>Fifty people report one pothole</td><td>Duplicate check; repeat reports add weight.<span class="src-tag">case study</span></td></tr>
-      <tr><td>A false or malicious report</td><td>Officers alerted only when several people report it.<span class="src-tag">case study</span></td></tr>
-      <tr><td>Afraid of being identified</td><td>Choose your anonymity; see who receives it.<span class="src-tag">case study</span></td></tr>
-      <tr><td>The report goes into a void</td><td>Visible status: received, assigned, updated.<span class="src-tag">case study</span></td></tr>
-      <tr><td>No network at the stop</td><td>Offline tickets; save and resume reports.<span class="src-tag">case study</span></td></tr>
-      <tr><td>No time to type</td><td>Voice reporting, silent shortcuts, SOS.<span class="src-tag">case study</span></td></tr>
-      <tr><td>Not comfortable in English</td><td>Kannada lessons and spoken Kannada today; Kannada and Hindi listening is planned.<span class="src-tag">prototype</span></td></tr>
+      <tr><td>Fifty people report one pothole</td><td>Duplicate check; repeat reports add weight.</td></tr>
+      <tr><td>A false or malicious report</td><td>Officers alerted only when several people report it.</td></tr>
+      <tr><td>Afraid of being identified</td><td>Choose your anonymity; see who receives it.</td></tr>
+      <tr><td>The report goes into a void</td><td>Visible status: received, assigned, updated.</td></tr>
+      <tr><td>No network at the stop</td><td>Offline tickets; save and resume reports.</td></tr>
+      <tr><td>No time to type</td><td>Voice reporting, silent shortcuts, SOS.</td></tr>
+      <tr><td>Not comfortable in English</td><td>Kannada lessons and spoken Kannada today; Kannada and Hindi listening is planned.</td></tr>
       <tr class="open"><td>A leg of the combined trip fails</td><td>Re-route live; refund the unused leg.<span class="src-tag">open question</span></td></tr>
       <tr class="open"><td>The phone dies mid-journey</td><td>SMS ticket or a ticket ID to check.<span class="src-tag">open question</span></td></tr>
     </table>
@@ -565,7 +572,6 @@
   <section class="scene" id="closing">
     <p class="kicker">Sajag · Swacch, Surakshit, Sanchar</p>
     <h2 class="h-xl" style="font-size:110px">Less uncertainty.<br>More confidence to report.</h2>
-    <p class="note" style="margin-top:40px">rushworks.in/projects/sajag</p>
   </section>
 
   <svg id="threads"></svg>
@@ -615,7 +621,7 @@ const INCIDENTS = [
    bd:'The student, a second-year B.Com student, was riding to college when she fell. A tipper lorry then ran over her. The driver was arrested.',
    title:'The pothole', when:'Budigere Cross, Bengaluru · 29 Sep 2025',
    happened:'A 22-year-old student on a scooter was run over by a tipper lorry; the driver was arrested. Early reports said she fell while avoiding a pothole. Police said the lorry hit her from behind and were checking CCTV.',
-   reading:'Whatever the exact sequence, potholes were present on that road, and her death set off public anger over road conditions. Whether they were ever reported, we could not confirm.',
+   reading:'Whatever the exact sequence, potholes were present on that road, and her death set off public anger over road conditions. Whether they were ever reported, I could not confirm.',
    missing:'One-tap <mark class="rw">reporting</mark> with photo and location, and a way to see it get fixed.',
    tag:'Transportation × Civic amenities', src:'Deccan Herald, Sep 2025 · Free Press Journal · PTI (police account)' },
  { id:'pit', img:'clip-pit', x:740, y:170, r:-4, region:'CS',
@@ -851,7 +857,7 @@ const STEPS=[
   {t:'Sajag', els:['title'], n:'Open with the question, not the app. This is the story of how I found the problem, the paths I could have taken, and why I chose this one.'},
   {t:'An ordinary day, familiar compromises', els:['ev-comp'], n:'You see a pothole, get frustrated, move on. You wait for a bus, you are late again. You see garbage piling up, you walk past.'},
   {t:'When did that become normal?', els:['ev-normal'], n:'"What can I do?" turned into "That is just how it is." That is where Sajag comes in.'},
-  {t:'Defining the challenge', els:['problem'], n:'What: people navigate disconnected systems. Why: information and access are spread across providers. How: connect mobility, public services, safety and civic participation.'},
+  {t:'Defining the challenge', els:['problem'], n:'Read the problem statement first: separate systems, so problems go unreported and help is hard to find when it is urgent. Then what, why and how.'},
   {t:'One city, different experiences', els:['people'], n:'The people from my research. Start with one: the traveller. Late shifts, outskirts, no last mile. Then the official on the other side who has to respond fast.'},
   {t:'How I researched it', els:['research'], n:'Five phases, kept short. 24 people interviewed, 7 stationary stakeholders like guards and vendors, 18 had felt unsafe.'},
   {t:'What they think and say', els:['empathy'], sub:[0,0,1,.5], n:'Think: reporting may not be worth the effort; I know when this street becomes risky. Says: authorities take too long to respond; the street used to be dark.'},
@@ -866,7 +872,7 @@ const STEPS=[
      n:`${it.title}. Facts only from the source (${it.src}). Then: what was missing. Pick out the word "reporting": it drops below the clipping, a little more visible each time. Story ${i+1} of ${INCIDENTS.length}.`})),
   {t:'Every incident pulls a thread', els:['pile','venn'], cls:'show-threads', n:'Each incident pulls a thread. None of them lands on safety alone.'},
   {t:'Safety does not stand alone', els:['venn'], cls:'show-threads quiet-threads', n:'Safety goes hand in hand with transportation and civic amenities. The incidents cluster at the overlaps.'},
-  {t:'What we find at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Last mile, infrastructure, accidents; broken streetlights, accident-prone areas, garbage, spots that become an adda.'},
+  {t:'What I found at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Last mile, infrastructure, accidents; broken streetlights, accident-prone areas, garbage, spots that become an adda.'},
   {t:'The vicious loops: waste accumulation', els:['sys-loops-live'], reveal:1, n:'Uncollected waste normalizes neglect and encourages littering. The more it piles up, the more normal it looks.'},
   {t:'The vicious loops: data blind spots', els:['sys-loops-live'], reveal:2, n:'Missing reports overlook neighbourhoods, widening gaps in services. No report, no record, no fix.'},
   {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:3, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
@@ -886,11 +892,11 @@ const STEPS=[
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
   {t:'How might we build confidence?', els:['core'], n:'Three how-might-we questions, one core idea: confidence.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
-  {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. We follow three of them closely.'},
+  {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
   {t:'The journey now: a student', els:['journey','jr-student'], n:'Six moments from my research. Watch where the path ends: she stops using the lane, and the stretch stays unreported.'},
   {t:'The journey now: a woman commuter', els:['jr-commuter'], keep:['jr-student'], n:'Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
   {t:'The journey now: a street vendor', els:['jr-vendor'], keep:['jr-student','jr-commuter'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
-  {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones we followed. Three different people, three different problems, one ending: unreported.'},
+  {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones I followed. Three different people, three different problems, one ending: unreported.'},
   {t:'Ideas & Solutions: the first sketches', els:['sk-a'], n:'Smart solutions for a smart city: safety and transportation. Press and hold for intensity (the colour changes as you hold; slide to set the range). Police track the notes and voice comments users pin to places.'},
   {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108), then Safety, City Makers and Transportation.'},
   {t:'Ideas & Solutions: marker and incidents', els:['sk-c'], n:'Unsecure area marker: 1 press and hold, 2 pin comments or voice about the space, 3 submit anonymously. Report an incident: 2 and 3 alert responders, 4 officers are notified only when several people report, prioritised by urgency.'},
@@ -903,8 +909,10 @@ const STEPS=[
   {t:'How Sajag works', els:['flows'], sub:[0,.2,1,1], n:'One home, connected paths: transit, safety, amenities, city pass, City Makers, voice, parking, profile, and the silent shortcut.'},
   {t:'The destination', els:['demo'], n:'The live prototype. Show one flow. Needs internet.'},
   {t:'Testing it', els:['testing'], n:'User testing turned questions into decisions.'},
-  {t:'Edge cases', els:['edges'], n:'Seven answered in the case study; two open questions.'},
+  {t:'Edge cases', els:['edges'], n:'Seven answered; two open questions.'},
   {t:'Then, and now', els:['then-now'], n:'The same everyday moments, before and after: a broken road, a garbage heap, a confusing route, a dark street. Then: frustration. Now: one place to report, plan and get help.'},
+  {t:'How I got here: the design process', els:['process'], n:'The Double Diamond, as in the case study. Discover: explore, map the system with the reinforcing loops and iceberg, make sense of the interviews. Define: frame with personas and empathy maps, then find the gaps between systems. Develop: ideate, structure, design. Deliver: build, validate, reflect. For each step, what it led to.'},
+  {t:'How I used AI, and where I did not', els:['ai-use'], n:'Where AI helped, what I weighed, and where I kept it out to keep the work authentic. DRAFT: confirm each item matches how you actually worked.'},
   {t:'Less uncertainty. More confidence to report.', els:['closing'], n:'Close on confidence. Thank you.'},
 ];
 // Story order: the news, the word that keeps coming up, the question, the numbers, the Venn, then the project.
@@ -912,7 +920,7 @@ const STEPS=[
   const pick=t=>{ const s=STEPS.find(x=>x.t===t); if(!s) throw new Error('missing step '+t); return s; };
   const moved=[pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip),
     ...['We live in cities. But are we really safe?','Crimes against women, 2020–2024','The gap in the record',
-        'Every incident pulls a thread','Safety does not stand alone','What we find at the overlaps',
+        'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps',
         'Defining the challenge',
         'An ordinary day, familiar compromises','When did that become normal?',
         'One city, different experiences','How I researched it','What they think and say','What they feel and do',

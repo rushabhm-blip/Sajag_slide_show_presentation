@@ -1,5 +1,5 @@
 /* Problem → solution tracks. One row on the board per problem:
-   problem → (what we saw) → decisions (chosen / avoided / to validate) → user flow → feature screens.
+   problem → (what I saw) → decisions (chosen / avoided / to validate) → user flow → feature screens.
    Content comes from the Sajag case study (rushworks.in/projects/sajag); items marked DRAFT in the
    speaker notes are my framing and need the author's confirmation. */
 (function () {
@@ -43,9 +43,9 @@
     { key: 't1', n: '01', col: C.teal, short: 'Last-mile connectivity', char: 'char-commuter', charH: 430,
       hmw: 'How can we improve <em>last-mile</em> connectivity?',
       ev: [
-        ['Many sources', 'Planning a trip means checking different sources for routes, fares and timings; walking distances and transfers stay unclear.', 'Case study, Transit'],
-        ['Step 5', 'The woman commuter gets off before her stop. Leaving feels safer, but creates an unfamiliar last-mile trip.', 'Case study, user journeys'],
-        ['After 9 PM', '12 of 18 people who felt unsafe said it happened after 9 PM, when the last mile is hardest.', 'Sajag field interviews'],
+        ['Many sources', 'Planning a trip means checking different sources for routes, fares and timings; walking distances and transfers stay unclear.', ''],
+        ['Step 5', 'The woman commuter gets off before her stop. Leaving feels safer, but creates an unfamiliar last-mile trip.', ''],
+        ['After 9 PM', '12 of 18 people who felt unsafe said it happened after 9 PM, when the last mile is hardest.', ''],
       ],
       decided: [
         ['One ticket for the whole trip', 'Metro, feeder bus and auto on one QR, paid once.'],
@@ -69,9 +69,9 @@
     { key: 't2', n: '02', col: C.blue, short: 'Reporting without fear', char: 'char-student', charH: 520,
       hmw: 'How might we report real-world problems, <em>without hesitation or fear?</em>',
       ev: [
-        ['0 / 23', 'Nobody we interviewed had reported the unsafe spot to the authorities.', 'Sajag field interviews'],
+        ['0 / 23', 'Nobody I interviewed had reported the unsafe spot to the authorities.', ''],
         ['54', 'cases of death due to negligence of civic bodies were registered in all of India in 2024, against 2,385 pothole deaths.', 'NCRB 2024 · MoRTH'],
-        ['Step 5', 'The student considers reporting. Fear of being identified and not taken seriously discourages her.', 'Case study, user journeys'],
+        ['Step 5', 'The student considers reporting. Fear of being identified and not taken seriously discourages her.', ''],
       ],
       saw: true, butterfly: true, storyboard: true,
       decided: [
@@ -99,9 +99,9 @@
     { key: 't3', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
       hmw: 'How might we provide support to accident victims, <em>and anyone in an urgent moment?</em>',
       ev: [
-        ['First aid', 'The NID guard gives first aid after crashes, before formal help arrives.', 'Case study, empathy map'],
-        ['A shop', 'The student, followed home, enters a shop and calls a friend. Safety depends on an informal place to wait.', 'Case study, user journeys'],
-        ['18 / 24', 'people we interviewed had felt unsafe, or wanted to leave a place.', 'Sajag field interviews'],
+        ['First aid', 'The NID guard gives first aid after crashes, before formal help arrives.', ''],
+        ['A shop', 'The student, followed home, enters a shop and calls a friend. Safety depends on an informal place to wait.', ''],
+        ['18 / 24', 'people I interviewed had felt unsafe, or wanted to leave a place.', ''],
       ],
       decided: [
         ['Separate two intentions', 'Getting urgent help and sharing a concern have different next steps.'],
@@ -135,13 +135,13 @@
     html(sc, 60, 120, 1180, `<div class="phmw">${t.hmw}</div>`, 't pop', .1);
     html(sc, 1340, 520 - t.charH, 0, `<img src="images/site/${t.char}.png" alt="" style="height:${t.charH + 60}px;display:block">`, 't pop', .2);
     t.ev.forEach(([big, txt, src], i) =>
-      html(sc, 60 + i * 570, 600, 530, `<div class="ev"><b style="color:${t.col}">${big}</b><p>${txt}</p><small>${src}</small></div>`, 't pop', .5 + i * .25));
+      html(sc, 60 + i * 570, 600, 530, `<div class="ev"><b style="color:${t.col}">${big}</b><p>${txt}</p>${src ? `<small>${src}</small>` : ''}</div>`, 't pop', .5 + i * .25));
     return sc;
   }
 
   function saw(t, x, y) {
-    const sc = section(`${t.key}-saw`, x, y, 1800, 960, 'What we saw in interviews');
-    title(sc, 'What we saw in the interviews', 'People fix it themselves, <em style="font-weight:400">but don\'t report it</em>');
+    const sc = section(`${t.key}-saw`, x, y, 1800, 960, 'What I saw in interviews');
+    title(sc, 'What I saw in the interviews', 'People fix it themselves, <em style="font-weight:400">but don\'t report it</em>');
     const DO = [
       ['Places stones near a footpath hole', 'The fruit seller creates a makeshift warning.'],
       ['Gives first aid after crashes', 'The NID guard helps before formal help arrives.'],
@@ -152,7 +152,7 @@
     const SAYS = [['"Authorities take too long to respond."', 'Tea-stall vendor'], ['"Reporting may not be worth the effort."', 'What people think'], ['"The street used to be dark; a nearby light helped."', 'Fruit seller']];
     SAYS.forEach(([q, who], i) => html(sc, 60 + i * 570, 610, 530, `<div style="font:italic 400 32px/1.3 'Plus Jakarta Sans',sans-serif">${q}</div>
       <div style="font:18px Inter,sans-serif;color:${MUTED};margin-top:10px">${who}</div>`, 't pop', 1.2 + i * .3));
-    html(sc, 60, 860, 1700, `<div style="font:22px Inter,sans-serif;color:${MUTED}">From the case study's empathy map: care is already there. What is missing is a channel that feels worth using.</div>`, 't pop', 2.2);
+    html(sc, 60, 860, 1700, `<div style="font:22px Inter,sans-serif;color:${MUTED}">From the empathy map: care is already there. What is missing is a channel that feels worth using.</div>`, 't pop', 2.2);
     return sc;
   }
 
@@ -193,7 +193,7 @@
   function decisions(t, x, y) {
     const sc = section(`${t.key}-decisions`, x, y, 1800, 1000, `Decisions for problem ${t.n}`);
     title(sc, `Problem ${t.n} · ${t.short}`, 'Design decisions');
-    const cols = [['We decided', '✓', GREEN, t.decided], ['We avoided', '✕', RED, t.avoided], ['Still to validate', '?', AMBER, t.validate]];
+    const cols = [['I decided', '✓', GREEN, t.decided], ['I avoided', '✕', RED, t.avoided], ['Still to validate', '?', AMBER, t.validate]];
     let d = .2;
     cols.forEach(([h, ic, col, items], ci) => {
       const x0 = 60 + ci * 580;
@@ -295,7 +295,7 @@
       });
       if (alt) html(sc, cx, Math.max(TOP + H + 100, zy + 20), span({ w, zooms }),
         `<div style="border:1.5px dashed #cbd5e1;border-radius:16px;padding:14px 18px;background:#f8fafc">
-          <div style="font:700 14px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:${RED};margin-bottom:6px">Alternative we considered</div>
+          <div style="font:700 14px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:${RED};margin-bottom:6px">Alternative I considered</div>
           <div style="font:18px/1.4 Inter,sans-serif;color:#334155">${alt}</div></div>`, 't pop', d + 1.4);
       if (k < items.length - 1) html(sc, cx + span({ w, zooms }) + gap / 2 - 30, TOP + H / 2 - 40, 60, '→', 'arr pop', d + .3);
       cx += span({ w, zooms }) + gap;
@@ -303,29 +303,32 @@
     return sc;
   }
 
-  /* ---------------- going further: new in the app, captured from the running prototype ---------------- */
+  /* ---------------- more screens per problem, captured from the running prototype ---------------- */
   TRACKS[0].next = [
     ['app/next-walk-ask', 585, 1266, 'Got off the bus? Ask who is going your way', [[0.03, 0.2, 0.97, 0.355, 'One question, only to people who were on your bus. Women only, if you prefer.'], [0.03, 0.36, 0.97, 0.53, 'They see your direction, never your address.']],
       'Matching with any stranger nearby. Rejected: the shared bus ride is what makes the offer trustworthy.'],
     ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.03, 0.235, 0.97, 0.445, 'People accept or decline; you see who said yes.']], null],
     ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.03, 0.205, 0.97, 0.36, 'A live walk, with the distance left.'], [0.03, 0.37, 0.97, 0.46, 'Your emergency contact can follow it too.']], null],
   ];
-  TRACKS[0].nextNote = 'New in the app: the last mile does not have to be walked alone. After the bus, ask co-passengers who got off at the same stop; one accepts and you walk together, shared live.';
+  TRACKS[0].nextHead = 'The last mile, <em style="font-weight:400">not walked alone</em>';
+  TRACKS[0].nextNote = 'The last mile does not have to be walked alone. After the bus, ask co-passengers who got off at the same stop; one accepts and you walk together, shared live.';
   TRACKS[1].next = [
     ['app/next-still-here', 585, 1266, 'Still here? One tap as you pass', [[0.03, 0.26, 0.97, 0.435, 'Within 30 m of a report, the app asks: still here, or fixed?']],
-      'Asking people to file new reports. Our interviews found 0 of 23 had reported; confirming takes one tap.'],
+      'Asking people to file new reports. My interviews found 0 of 23 had reported; confirming takes one tap.'],
     ['app/next-still-confirmed', 585, 1266, 'Confirmed: the report stays alive', [[0.22, 0.255, 0.8, 0.325, 'Every confirmation keeps the report current, and earns points.']], null],
     ['app/next-pothole-draft', 585, 1266, 'Report by driving over it', [[0.03, 0.46, 0.97, 0.71, 'The phone felt the jolt: place and time are already filled in.'], [0.03, 0.78, 0.97, 0.92, 'You only confirm it, or say it was a speed bump.']], null],
     ['app/next-points', 585, 1266, 'Green points you can spend', [[0.03, 0.1, 0.97, 0.26, 'Earned for helping: confirming, reporting, walking someone home.'], [0.03, 0.6, 0.97, 0.91, 'Spent on getting around: parking, metro, bus.']], null],
   ];
-  TRACKS[1].nextNote = 'New in the app: reporting without reporting. A one-tap "Still here?" as you pass, a pothole drafted by the phone\'s motion sensor, and green points you can spend on parking and fares.';
+  TRACKS[1].nextHead = 'Reporting, <em style="font-weight:400">without filing a report</em>';
+  TRACKS[1].nextNote = 'Reporting without reporting. A one-tap "Still here?" as you pass, a pothole drafted by the phone\'s motion sensor, and green points you can spend on parking and fares.';
   TRACKS[2].next = [
     ['app/next-help-entry', 585, 1266, 'Alert people nearby, next to 112', [[0.03, 0.54, 0.97, 0.645, 'Beside Call 112: alert verified people within 1 km.']], null],
     ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.15, 0.09, 0.85, 0.39, 'Rings widen: 100 m, then 300 m, then 1 km.'], [0.03, 0.495, 0.97, 0.74, 'Who was alerted, but not who they are, until one accepts.']],
       'Broadcasting to everyone nearby. Rejected: verified responders first, identity hidden until someone accepts.'],
     ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.03, 0.495, 0.97, 0.6, 'The first to accept gets the location and an ETA.'], [0.03, 0.605, 0.97, 0.71, '112 is always called as well.']], null],
   ];
-  TRACKS[2].nextNote = 'New in the app: help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';
+  TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
+  TRACKS[2].nextNote = 'Help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';
 
   /* ---------------- lay out the three rows ---------------- */
   const ROW0 = 12200, ROWGAP = 1400, steps = [];
@@ -342,25 +345,26 @@
       steps.push({ t: 'When it is reported, and heard back', els: [`${t.key}-butterfly`], reveal: 2, n: 'The same light, reported: routed to the right service, repaired, and the person who reported it hears back. Visible care supports confidence.' });
     }
     put(decisions);
-    steps.push({ t: `Problem ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What we decided, what we deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
+    steps.push({ t: `Problem ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What I decided, what I deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
     put(flow);
     steps.push({ t: `Problem ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
     const total = t.screens.length;
     for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
       const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
-      steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
+      steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
     }
     if (t.storyboard) {
       steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], sub: [0, 0, 1, .56], n: 'Panels 1 to 3. A broken streetlight makes the walk unsafe. She opens Safety, checks the map, confirms the location and shares a poor-lighting warning.' });
       steps.push({ t: 'Her walk, continued', els: ['storyboard'], sub: [0, .48, 1, 1], n: 'Panels 4 to 6. She submits and tracks the report, takes a better route while others see the alert, and later hears the light is working.' });
     }
-    if (t.next) {   // going further: new features built into the app for this problem
+    if (t.next) {   // the rest of the problem's screens
       const nt = t.next.length;
       for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = nt - k === 3 ? nt : Math.min(nt, k + 2);
-        const sc = screens(t, x, y, k, m, 'next-' + g, t.next,
-          [`Problem ${t.n} · going further`, 'New in the app, <em style="font-weight:400">built since the case study</em>']);
+        const S = t.screens.length;
+        const sc = screens(t, x, y, S + k, S + m, 'next-' + g, [...t.screens, ...t.next],
+          [`Problem ${t.n} · the screens`, t.nextHead]);
         x += sc.offsetWidth + 300;
-        steps.push({ t: `Problem ${t.n}: going further (${k + 1}–${m} of ${nt})`, els: [sc.id], n: t.nextNote });
+        steps.push({ t: `Problem ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: t.nextNote });
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }

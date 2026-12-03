@@ -86,14 +86,17 @@
 
   /* ---------------- 1. Defining the challenge ---------------- */
   function challenge(scene) {
-    const s = base(scene);
-    html(scene, 70, 40, 900, `<h2 style="font-size:84px;position:static">Defining the <em>challenge</em></h2>`, 't');
-    path(s, 'M-20,780 C120,780 200,640 330,612 C520,572 600,520 660,440 C720,360 690,300 765,300 C850,300 840,420 880,520 C960,700 1100,705 1250,702 C1400,700 1500,770 1600,690 C1680,630 1740,640 1820,640', { dur: 2.2 });
-    const pts = [[330, 612, .5], [765, 300, 1.1], [1250, 702, 1.7]];
-    pts.forEach(([x, y, d]) => dot(s, x, y, 14, INK, d));
-    html(scene, 300, 645, 440, `<div class="lab">What</div><div class="txt"><b>People navigate disconnected systems for transport and public services,</b> complicating decisions and urgent situations.</div>`, 't pop', .7);
-    html(scene, 935, 225, 470, `<div class="lab">Why</div><div class="txt"><b>Information, access credentials and bookings may be spread across providers.</b> Unclear availability can lead to repeated efforts and confusion.</div>`, 't pop', 1.3);
-    html(scene, 1230, 735, 540, `<div class="lab">How</div><div class="txt"><b>How can we connect mobility, public services, safety and civic participation</b> for clearer, more convenient city movement?</div>`, 't pop', 1.9);
+    // the problem statement first, then what / why / how as cards
+    html(scene, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">Defining the challenge · problem statement</div>`, 't');
+    html(scene, 0, 60, 1560, `<div style="font:800 60px/1.14 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.6px;color:${INK}">Transport, public services and safety work as separate systems. So everyday problems <span style="color:#C54343">go unreported</span>, and help is hard to find <em style="font-weight:400">when it is urgent.</em></div>`, 't pop', .2);
+    const card = (x, lab, lead, txt, dl) => html(scene, x, 440, 560,
+      `<div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:30px 32px;height:256px;box-sizing:border-box">
+        <div style="font:700 18px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">${lab}</div>
+        <div style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:14px">${lead}</div>
+        <div style="font:500 22px/1.45 Inter,sans-serif;color:#53616C;margin-top:10px">${txt}</div></div>`, 't pop', dl);
+    card(0, 'What', 'People navigate disconnected systems for transport and public services.', 'It complicates everyday decisions and urgent situations.', 1.1);
+    card(620, 'Why', 'Information, access and bookings are spread across providers.', 'Unclear availability leads to repeated effort and confusion.', 1.4);
+    card(1240, 'How', 'Connect mobility, public services, safety and civic participation.', 'For clearer, more convenient movement through the city.', 1.7);
   }
 
   /* ---------------- 2. Iceberg: the exact vector diagram from rushworks.in, uncovered layer by layer ---------------- */
@@ -349,7 +352,7 @@
   // the exact diagrams from rushworks.in (vector, cropped from the case-study section SVGs), faded in
   const original = (src, alt) => scene => html(scene, 0, 0, scene.offsetWidth,
     `<img src="images/site/${src}.svg" alt="${alt}" style="width:${scene.offsetWidth}px;display:block">`, 't pop', .15);
-  const builders = { problem: original('challenge', 'Defining the challenge: what, why, how'), 'sys-iceberg': iceberg,
+  const builders = { problem: challenge, 'sys-iceberg': iceberg,
     'sys-leverage': leverage, 'sys-eco': ecosystem, 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
     brief,
     'jr-student': journey, 'jr-commuter': journey, 'jr-vendor': journey, 'sys-loops-live': loops };

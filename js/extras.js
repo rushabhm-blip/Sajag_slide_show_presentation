@@ -22,7 +22,7 @@
 
   /* ---- interviews ---- */
   let sc = section('interviews', 0, 1800, 1000, 'The interviews');
-  head(sc, '03 / Research · interviews', 'We met people <em style="font-weight:400">where it happens</em>');
+  head(sc, '03 / Research · interviews', 'I met people <em style="font-weight:400">where it happens</em>');
   [['interview-cut-1', 691, 60], ['interview-cut-3', 391, 840], ['interview-cut-5', 391, 1320]].forEach(([f, w, x], i) =>
     img(sc, x, 230, w, `images/site/${f}.png`, 'Interview in the field', .2 + i * .3, 'height:520px;object-fit:contain'));
   [['24', 'people interviewed on the street'], ['07', 'stationary stakeholders along the path: guards, vendors, drivers'], ['18 / 24', 'had felt unsafe, or wanted to leave a place']]
@@ -163,7 +163,7 @@
 
   /* ---- Nearby Help: the radial call, drawn live ---- */
   sc = nsec('next-help', 0, 1800, 1040, 'Nearby Help: the radial call for help');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · going further</div>
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · how help is found</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Help from the people <em style="font-weight:400">already there</em></div>`, 't');
   { const D = window.DG, sv = D.base(sc), cx = 470, cy = 590;
     [[360, '1 km'], [250, '300 m'], [130, '100 m']].forEach(([r, l], i) => {
@@ -186,6 +186,77 @@
     ['Safe by design', 'The alert says "call or stay on the line" before "go there". Identity stays hidden until someone accepts. Misuse is flagged and limited.'],
     ['Walk with me uses the same system', 'The same offer, asked quietly after a bus ride, from people who shared your ticket.']
   ].map(([h, t], i) => `<div style="border-top:3px solid #0f172a;padding:12px 0 22px;opacity:1"><div style="font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px">${h}</div><div style="font:500 20px/1.45 Inter,sans-serif;color:#53616C;margin-top:6px">${t}</div></div>`).join(''), 't pop', 1.2);
+
+  /* ---- the design process, step by step: what I did, and what each step led to ---- */
+  const PY = 25000;
+  const psec = (id, x, w, h, label) => { const e = section(id, x, w, h, label); e.style.top = PY + 'px'; return e; };
+  sc = psec('process', 0, 2240, 1240, 'The design process');
+  head(sc, 'How I got here · Double Diamond', 'The design <em style="font-weight:400">process</em>', 0, 0, 2200);
+  { const PH = [
+      ['01', 'Discover', 'discover', [
+        ['1.1', 'Explore', 'Everyday city needs: keywords, the news, NCRB data.', 'safety, amenities and transport overlap'],
+        ['1.2', 'Mapping', 'System mapping, reinforcing loops, iceberg, leverage points.', 'the loops that keep problems unreported'],
+        ['1.3', 'Sense making', 'Street interviews, observations, affinity mapping, how might we.', '0 of 23 had reported'],
+      ]],
+      ['02', 'Define', 'define', [
+        ['2.1', 'Frame', 'As-is and to-be mapping, personas, empathy mapping.', 'the student, the commuter, the vendor'],
+        ['2.2', 'Evaluate', 'Competitor analysis, existing journeys, gap analysis.', 'the gaps between disconnected systems'],
+      ]],
+      ['03', 'Develop', 'develop', [
+        ['3.1', 'Ideate', 'Brainstorming by hand, solution mapping, why Sajag.', 'one connected companion'],
+        ['3.2', 'Structure', 'Site map, content sorting, information architecture.', 'one home for transit, safety, reporting, parking'],
+        ['3.3', 'Design', 'User journeys, task flows, low- and mid-fidelity wireframes.', 'the flows and screens for three problems'],
+      ]],
+      ['04', 'Deliver', 'deliver', [
+        ['4.1', 'Build', 'Prototyping the experience.', 'a working app'],
+        ['4.2', 'Validate', 'Usability testing, then folding in the feedback.', 'questions turned into decisions'],
+        ['4.3', 'Reflect', 'Learnings and next steps.', 'walk with me, still here, nearby help'],
+      ]],
+    ];
+    const CW = 520, GAP = 40;
+    PH.forEach(([n, name, img, steps], c) => {
+      const x = c * (CW + GAP), d0 = .3 + c * 1.1;
+      html(sc, x, 170, CW, `<div style="height:210px;display:flex;align-items:flex-end;justify-content:center"><img src="images/site/dp-${img}.png" alt="${name}" style="max-height:210px;max-width:${CW - 40}px;display:block"></div>`, 't pop', d0);
+      html(sc, x, 410, CW, `<div style="border-top:3px solid ${INK};padding-top:14px;font:800 34px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px;color:${INK}">${n} <span style="font-weight:400;font-style:italic">${name}</span></div>`, 't pop', d0 + .1);
+      steps.forEach(([k, t, did, led], r) => html(sc, x, 490 + r * 205, CW,
+        `<div style="display:flex;gap:14px;align-items:flex-start">
+          <div style="background:#F5BFDF;color:${INK};border-radius:999px;min-width:50px;height:34px;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif">${k}</div>
+          <div><div style="font:800 26px/1.15 'Plus Jakarta Sans',sans-serif;color:${INK}">${t}</div>
+            <div style="font:500 19px/1.42 Inter,sans-serif;color:#53616C;margin-top:7px">${did}</div>
+            <div style="font:600 18px/1.35 Inter,sans-serif;color:#0066ff;margin-top:9px">→ ${led}</div></div></div>`, 't pop', d0 + .25 + r * .25));
+      if (c < PH.length - 1) html(sc, x + CW + 2, 425, GAP, `<div style="font:700 28px Inter,sans-serif;color:#94a3b8;text-align:center">→</div>`, 't pop', d0 + .9);
+    });
+  }
+
+  /* ---- AI in the process: where it helped, what I weighed, where I kept it out ---- */
+  sc = psec('ai-use', 2700, 1900, 920, 'How I used AI, and where I did not');
+  head(sc, 'Authenticity', 'Where AI helped, <em style="font-weight:400">and where it did not belong</em>', 0, 0, 1900);
+  { const COLS = [
+      ['Where I used AI', '#0066ff', [
+        ['Illustrating real incidents', 'The newspaper clippings are AI-made reconstructions of real, credited reports, and labelled as reconstructions.'],
+        ['Building the prototype', 'AI coding tools turned my screens and flows into a working app, faster.'],
+        ['Reading long sources, assembling the board', 'Pulling figures out of NCRB PDFs and laying out this presentation; every number checked against the source.'],
+      ]],
+      ['What I weighed', '#b45309', [
+        ['Honesty', 'Anything generated is labelled. Nothing generated is shown as evidence.'],
+        ['Privacy', 'No victims\' names, no real faces in the reconstructions.'],
+        ['Accuracy', 'Every figure traces to NCRB, MoRTH or my interviews.'],
+        ['People\'s voices', 'Quotes come from interviews, never written for them.'],
+      ]],
+      ['Where I kept AI out', '#287C55', [
+        ['Talking to people', '24 interviews and field observation, in person.'],
+        ['Making sense of it', 'Insights, journeys and the problem statement came from that research.'],
+        ['Sketching and deciding', 'Ideas drawn by hand; design decisions made by me.'],
+        ['Testing', 'Real people used the prototype; their reactions changed it.'],
+      ]],
+    ];
+    COLS.forEach(([title, col, rows], c) => {
+      const x = c * 640, d0 = .3 + c * .8;
+      html(sc, x, 200, 580, `<div style="border-top:4px solid ${col};padding-top:16px;font:800 30px 'Plus Jakarta Sans',sans-serif;color:${col}">${title}</div>`, 't pop', d0);
+      rows.forEach(([h, t], r) => html(sc, x, 290 + r * 150, 580,
+        `<div style="font:700 23px/1.25 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</div><div style="font:500 19px/1.45 Inter,sans-serif;color:#53616C;margin-top:6px">${t}</div>`, 't pop', d0 + .2 + r * .15));
+    });
+  }
 
   window.extraScenes = true;
 })();
