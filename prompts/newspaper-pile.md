@@ -1,4 +1,109 @@
-# Newspaper pile: ChatGPT image prompts (v3, real incidents)
+# Newspaper pile: ChatGPT image prompts
+
+## v4 (2026-12-04): a fresh newspaper, headline first
+
+What changed from v3: the pages looked like old, torn, yellowed paper, and the photo, body text and "What was missing" box competed with the headline. v4 is a clean, current newspaper cutting where **the headline is the first and biggest thing you read**. Everything else is quieter. The "What was missing" box is gone from the image, because the card next to each clipping on the board already says it.
+
+**Save each image in `images/` with these names** (new names, so the browser does not show the old cached ones). The board uses them automatically and falls back to the old images until they exist:
+
+| Clipping | File name |
+|---|---|
+| Swargate depot | `images/news-swargate.jpg` |
+| Pothole, Bengaluru | `images/news-pothole.jpg` |
+| Janakpuri pit | `images/news-pit.jpg` |
+| Dark road, Lohgaon | `images/news-dark.jpg` |
+| Last mile (feature) | `images/news-lastmile.jpg` |
+| Moshi waste mound | `images/news-moshi.jpg` |
+
+The ground rules from v3 still apply: made-up masthead only, our own headline wording, no victim names, no people shown in incident photos, and a source line on the slide.
+
+**Tip:** make all six in the **same ChatGPT chat**, one after another, and start each with "Same style as the last one." That keeps the masthead, paper and type consistent. If a word is wrong, reply: *"Same image, fix the spelling. The headline must read exactly: '...'. Change nothing else."*
+
+### STYLE ANCHOR v4 (paste at the start of every prompt)
+
+> A single newspaper cutting from today's paper, photographed straight from above on a plain pure-white background with a soft, even shadow. Fresh, clean, bright off-white newsprint (not yellow, not aged, no stains, no torn or burnt edges): the cutting has straight, neatly scissor-cut edges and lies perfectly flat. Modern broadsheet design, crisp black ink, generous white space, a clear grid. Portrait 3:4.
+>
+> Hierarchy, from loudest to quietest:
+> 1. HEADLINE: the dominant element, very large, heavy black serif (like a modern broadsheet front page), spanning the full width, taking about a quarter of the page, tightly leaded, perfectly sharp and spelled exactly as given.
+> 2. A thin red rule above the headline and a small red kicker label (given below), the only colour on the page apart from the photo.
+> 3. Subhead: one line or two in a lighter italic serif, clearly smaller than the headline.
+> 4. Photo: one sharp, modern, full-colour but muted news photograph, below the subhead, no larger than a third of the page.
+> 5. Caption and body text: small and grey, only a few short lines, deliberately quiet so they never compete with the headline.
+>
+> Masthead at the top, small and slim (not dominant): "THE CITY CHRONICLE" in a clean modern serif, with the dateline under a hairline rule. No other logos, no adverts, no extra headlines, no side boxes.
+
+---
+
+### 1. Swargate depot, Pune: `news-swargate.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "PUNE"
+> Dateline (small, under the masthead): "PUNE · 25 FEBRUARY 2025"
+> Headline: "Woman Assaulted Inside Parked Bus at Swargate Depot"
+> Subhead: "Accused arrested three days later; inquiry ordered into depot lapses"
+> Photo: a lone state-transport bus parked at the far end of a dim depot yard at dusk, windows dark, no people visible.
+> Caption (tiny, grey): "A parked bus inside the depot yard."
+> Body (tiny, grey, three short lines): "A woman waiting for a bus home was misled about where it was and taken to a parked bus inside the depot. The accused was arrested on 28 February."
+
+### 2. Pothole, Bengaluru: `news-pothole.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "BENGALURU"
+> Dateline: "BENGALURU · 29 SEPTEMBER 2025"
+> Headline: "Student, 22, Run Over by Lorry While Avoiding Pothole"
+> Subhead: "Scooter fell near Budigere Cross; public anger over road conditions"
+> Photo: a scooter lying beside a deep, water-filled pothole on a city road in daylight, a heavy tipper lorry blurred in the background, no people shown.
+> Caption: "She fell while trying to avoid the pothole."
+> Body: "The student, a second-year B.Com student, was riding to college when she fell. A tipper lorry then ran over her. The driver was arrested."
+
+### 3. Janakpuri pit, Delhi: `news-pit.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "NEW DELHI"
+> Dateline: "NEW DELHI · 6 FEBRUARY 2026"
+> Headline: "Biker, 25, Dies After Falling Into Jal Board Pit in Janakpuri"
+> Subhead: "Three engineers suspended; probe ordered"
+> Photo: an open excavation beside a city road at night under a streetlight, a single loose strip of mesh and tape in front of it, no people shown.
+> Caption: "The pit was dug for pipeline work."
+> Body: "The rider fell into the pit overnight and died. The Delhi Jal Board says the site was barricaded. The family alleges negligence."
+
+### 4. Dark road, Lohgaon, Pune: `news-dark.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "PUNE"
+> Dateline: "PUNE · JULY 2025"
+> Headline: "Woman Molested on Dark Lohgaon Road; No Lights, No CCTV"
+> Subhead: "She says police declined to register a complaint as she could not identify the rider"
+> Photo: a long, empty, unlit road at night beside a perimeter fence, the only light far in the distance, no people or vehicles.
+> Caption: "The stretch has no streetlights or cameras."
+> Body: "The woman has asked the civic body to light the road. She says the darkness left her unable to identify the man."
+
+### 5. Last mile, Bengaluru (feature): `news-lastmile.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "FEATURE"
+> Dateline: "FEATURE · BENGALURU"
+> Headline: "After the Last Bus, the Walk Home Begins"
+> Subhead: "Night-shift workers say no transport covers the final stretch, and the lights are few"
+> Photo: a lit bus shelter on a main road late at night, one woman seen from behind walking away from it into a dim side street, face not visible.
+> Caption: "The bus stops on the main road. Home is a walk away."
+> Body: "Women who work late say buses end at the main road and the last stretch has no transport and little light."
+
+### 6. Moshi waste mound, Pimpri-Chinchwad: `news-moshi.jpg`
+
+> [STYLE ANCHOR v4]
+> Red kicker: "PIMPRI-CHINCHWAD"
+> Dateline: "PIMPRI-CHINCHWAD · 8 JULY 2026"
+> Headline: "Garbage Mound Collapses on Waste Plant Building; Nine Dead"
+> Subhead: "Rescue lasted about 84 hours; cause under inquiry"
+> Photo: a large slumped mound of waste pressing against a damaged low industrial building after rain, overcast sky, no people shown.
+> Caption: "Heavy rain destabilised the waste mound."
+> Body: "A section of the old waste mound slid into the plant's administrative building after heavy rain. The last missing worker was found on 12 July."
+
+---
+
+# Earlier versions (kept for the verified facts and sources)
+
 
 ## Read this first
 

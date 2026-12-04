@@ -106,6 +106,9 @@
   .detail .when{font-size:15px;color:var(--ink2);margin-bottom:14px}
   .detail dt{font-family:var(--hand);font-size:24px;color:var(--red);margin-top:10px}
   .detail dd{margin:0;font-size:17px;line-height:1.45}
+  .detail dd.f1,.detail dd.f2{border-radius:14px;padding:12px 16px;font-size:20px;font-weight:600;line-height:1.35;margin-top:6px}
+  .detail dd.f1{background:#fdf1f1}.detail dd.f2{background:#eef4ff}
+  .detail dd.farrow{text-align:center;font-size:26px;color:var(--ink2);line-height:1;margin:8px 0 -4px}
   .detail .tag{display:inline-block;margin-top:14px;border:1.5px solid var(--ink);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600}
   .detail .src{margin-top:12px;font-size:12.5px}
 
@@ -115,6 +118,12 @@
   #threads circle{opacity:0;transition:opacity .7s}
   #vennSvg .kw{opacity:0;transition:opacity .7s}
   body.show-threads #vennSvg .kw{opacity:1}
+  #vennSvg .zone,#vennSvg .ztag{opacity:0;transition:opacity .8s}
+  body.show-lists #vennSvg .zone,body.show-lists #vennSvg .ztag{opacity:1}
+  #vennSvg .side{transition:opacity .8s}
+  body.show-lists #vennSvg .side{opacity:.28}
+  #vennSvg .slab{transition:fill .8s}
+  body.show-lists #vennSvg .slab{fill:#0066ff}
   body.show-threads #threads path, body.show-threads #threads circle{opacity:1}
   body.quiet-threads #threads path{opacity:.14}
 
@@ -133,6 +142,16 @@
 
   #core{left:4600px;top:1550px;width:1800px;height:900px;display:flex;flex-direction:column;justify-content:center}
   #core h2{font-family:var(--display);font-size:92px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 60px;max-width:1500px}
+  .htree{display:block;width:100%;margin:26px 0 0;height:70px}
+  .hbr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .hb{border-radius:24px;background:#fff;box-shadow:var(--shadow);border-top:8px solid var(--c);overflow:hidden}
+  .hb-top{display:flex;align-items:center;gap:14px;padding:24px 30px 0;font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--c)}
+  .hb-top i{font-style:normal;display:flex;width:42px;height:42px;border-radius:50%;background:var(--pink);color:var(--ink);align-items:center;justify-content:center;font:800 17px var(--display);letter-spacing:0}
+  .hb-key{padding:16px 30px 0;font:800 44px/1.1 var(--display);letter-spacing:-1px;color:var(--ink)}
+  .hb-q{padding:10px 30px 26px;font:500 23px/1.35 Inter,sans-serif;color:var(--ink2)}
+  .hb-ev{background:var(--bg);padding:20px 30px;display:flex;align-items:center;gap:18px}
+  .hb-ev strong{font:800 40px/1 var(--display);color:var(--c);white-space:nowrap}
+  .hb-ev span{font:600 19px/1.35 Inter,sans-serif;color:var(--ink)}
   .hmw{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
   .hmw div{border:1px solid var(--faint);border-radius:22px;padding:30px 32px;box-shadow:var(--shadow);font-size:28px;line-height:1.35;font-family:var(--display);font-weight:600}
   .hmw i{display:flex;width:52px;height:52px;border-radius:50%;background:var(--pink);align-items:center;justify-content:center;font-style:normal;font-size:20px;font-weight:700;margin-bottom:18px}
@@ -148,9 +167,15 @@
   .band::before,.band::after{content:'';position:absolute;left:0;right:0;height:90px;background-repeat:no-repeat;background-size:100% 100%}
   .band::before{top:-1px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1600 V10 C1150 95 520 105 0 0 Z' fill='white'/%3E%3C/svg%3E")}
   .band::after{bottom:-1px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 V70 C520 -10 1150 5 1600 70 V90 Z' fill='white'/%3E%3C/svg%3E")}
-  .band .lab{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .band .lab{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.85}
   .band h2{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-1.5px;margin:10px 0 12px}
   .band p{font-size:27px;line-height:1.45;margin:0;max-width:1300px;opacity:.92}
+  /* plain header, like the rest of the board (no slate band, no wave edges) */
+  .band{background:none;color:var(--ink);padding:0;margin-bottom:56px}
+  .band::before,.band::after{display:none}
+  .band .lab{color:var(--slate);opacity:1;margin-bottom:14px}
+  .band h2{margin:0 0 14px;line-height:1.08}
+  .band p{color:var(--ink2);opacity:1;font-size:26px}
   .indigo{color:#4b4f9b}
   .rimg{display:block;border-radius:28px;object-fit:cover}
 
@@ -163,17 +188,70 @@
 
   /* ---------- research ---------- */
   #research{left:4100px;top:-1450px;width:1900px;height:1000px}
-  .res-body{display:grid;grid-template-columns:760px 1fr;gap:60px;padding:0 10px}
-  .phase{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--faint)}
+  .res-body{display:grid;grid-template-columns:720px 1fr;gap:70px;align-items:stretch}
+  .res-body>div:first-child{display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid var(--faint)}
+  .phase{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:center;padding:0;flex:1;border-top:1px solid var(--faint)}
   .phase .n{width:50px;height:50px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:19px}
   .phase b{font-family:var(--display);font-size:31px;display:block}
   .phase span{font-size:23px;color:var(--ink2)}
   .photos{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:20px;height:430px}
   .photos img{width:100%;height:100%}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
-  .stat{border:1.5px solid var(--ink);border-radius:26px;padding:22px;text-align:center}
+  .stat{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:22px 20px;text-align:left;box-shadow:0 5px 18px rgba(15,23,42,.06)}
   .stat b{font-family:var(--display);font-size:72px;font-weight:700;display:block;line-height:1}
-  .stat span{font-size:19px;color:var(--ink2)}
+  .stat span{font-size:19px;color:var(--ink2);display:block;margin-top:8px}
+
+  /* ---------- secondary research: two pages, a positioning map and a gap matrix ---------- */
+  #secondary{left:6500px;top:-2750px;width:1900px;height:1100px}
+  #secondary2{left:8700px;top:-2750px;width:1900px;height:1100px}
+  #secondary h2,#secondary2 h2{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-1.5px;line-height:1.08;margin:0 0 12px}
+  #secondary h2 em,#secondary2 h2 em{font-style:italic;font-weight:400}
+  .sec-sub{font-size:25px;color:var(--ink2);margin:0}
+  .logo{display:block;width:84px;height:84px;border-radius:20px;object-fit:cover;box-shadow:0 6px 18px rgba(15,23,42,.16);background:#fff}
+  /* the map */
+  .pmap{position:absolute;left:150px;top:250px;width:1000px;height:700px}
+  .pmap .q{position:absolute;width:50%;height:50%;box-sizing:border-box;border:1.5px solid var(--faint)}
+  .pmap .q i{position:absolute;font:700 15px var(--display);letter-spacing:2px;text-transform:uppercase;color:#94a3b8;font-style:normal}
+  .pmap .q.hot{background:rgba(0,102,255,.06);border:2.5px dashed var(--blue)}
+  .pmap .q.hot i{color:var(--blue)}
+  .pmap .ax{position:absolute;font:600 19px Inter,sans-serif;color:var(--slate)}
+  .pmap .pt{position:absolute;display:flex;flex-direction:column;align-items:center;width:150px;margin-left:-75px;margin-top:-42px;text-align:center}
+  .pmap .pt b{font:700 18px var(--display);margin-top:8px;color:var(--ink)}
+  .pmap .us{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 30px var(--display);box-shadow:0 0 0 14px rgba(0,102,255,.14)}
+  .pmap .us span{font:600 14px Inter,sans-serif;opacity:.9;margin-top:2px}
+  .reads{position:absolute;left:1260px;top:250px;width:560px}
+  .reads .r{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--faint)}
+  .reads .r:last-child{border-bottom:1px solid var(--faint)}
+  .reads .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);font:800 18px/44px var(--display);text-align:center}
+  .reads .r.us .n{background:var(--blue);color:#fff}
+  .reads b{display:block;font:800 25px/1.25 var(--display)}
+  .reads span{display:block;font-size:19px;line-height:1.4;color:var(--ink2);margin-top:4px}
+  /* the matrix: logo cards across the top, needs down the side, Sajag as a solid column */
+  .cm{position:absolute;left:60px;top:250px;display:grid;grid-template-columns:270px repeat(6,190px) 236px;column-gap:12px;row-gap:12px}
+  .cm .app{background:#fff;border:1.5px solid var(--faint);border-radius:22px;padding:18px 14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+  .cm .app .logo{width:68px;height:68px;border-radius:17px}
+  .cm .app b{font:700 20px var(--display);margin-top:10px}
+  .cm .app span{font:600 14.5px/1.3 Inter,sans-serif;color:#b23b3b;margin-top:6px}
+  .cm .need{display:flex;align-items:center;gap:12px;font:700 20px/1.2 var(--display);color:var(--ink);padding-left:4px}
+  .cm .need i{flex:none;width:44px;height:44px;border-radius:14px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-style:normal}
+  .cm .need.gapr i{background:#fbeaea}
+  .cm .need em{display:block;font:700 12px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);font-style:normal;margin-top:3px}
+  .cm .c{height:86px;border-radius:18px;background:#f7f9fb;display:flex;align-items:center;justify-content:center}
+  .cm .c.gapr{background:#fcf3f3}
+  .cm .chip{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:7px 14px;font:700 15px Inter,sans-serif}
+  .cm .chip.y{background:#e3f3ea;color:#1f6b47}
+  .cm .chip.h{background:#fdf1dc;color:#9a5b00}
+  .cm .chip.n{color:#a8b3c0;font-weight:600}
+  .cm .us{grid-column:8;grid-row:1 / span 6;background:var(--blue);border-radius:28px;box-shadow:0 18px 40px -10px rgba(0,102,255,.45);position:relative}
+  .cm .ushead{grid-column:8;grid-row:1;z-index:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 14px}
+  .cm .ushead b{font:800 34px var(--display)}
+  .cm .ushead span{font:600 16px/1.3 Inter,sans-serif;opacity:.9;margin-top:8px}
+  .cm .usc{grid-column:8;z-index:1;display:flex;align-items:center;justify-content:center}
+  .cm .usc .tick{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+  .cm-foot{position:absolute;left:60px;top:985px;width:1780px;display:flex;align-items:center;gap:24px}
+  .cm-foot .take{flex:1;background:#fbeaea;border-radius:16px;padding:14px 22px;font:700 21px/1.35 var(--display);color:#7f1d1d}
+  .cm-foot .take b{color:var(--red)}
+  .cm-foot small{flex:none;width:430px;font-size:14px;line-height:1.4;color:var(--ink2)}
 
   /* ---------- insight ---------- */
   #insight{left:6300px;top:-1300px;width:1700px;height:760px;text-align:center}
@@ -204,7 +282,7 @@
   /* ---------- options ---------- */
   #options{left:10600px;top:3150px;width:2000px;height:1180px}
   .opt{display:flex;flex-direction:column}
-  .opt .wf{margin-top:auto;padding-top:26px;height:330px;display:flex;align-items:center;justify-content:center;border-top:1px dashed var(--faint)}
+  .opt .wf{margin:10px 0 18px;padding:24px 0;height:340px;display:flex;align-items:center;justify-content:center;border-top:1px dashed var(--faint);border-bottom:1px dashed var(--faint)}
   .opt .wfcap{text-align:center;font:600 17px Inter,sans-serif;color:var(--ink2);margin-top:12px}
   .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
   .opt{border:1px solid var(--faint);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:30px 32px;position:relative}
@@ -368,9 +446,9 @@
   <section class="scene" id="safe">
     <div class="safe-l">
       <p class="kicker">01 / The question</p>
-      <h2>We live in cities.<br><span style="color:var(--blue)">But are we really safe?</span></h2>
-      <p>Are we aware of what is happening around us?</p>
-      <p class="go">What does the record say? &rarr;</p>
+      <h2>At home,<br>we are safe.<br><span style="color:var(--blue)">In the city,<br>we are not.</span></h2>
+      <p>Because nobody reports.</p>
+      <p class="go">Can we keep it safe, together? &rarr;</p>
     </div>
     <div class="safe-r" style="display:flex;flex-direction:column;justify-content:center;height:640px">
       <div style="font:800 215px/1 var(--display);letter-spacing:-.045em;color:#C54343">reporting</div>
@@ -418,38 +496,44 @@
   <!-- 8. Problems at the intersections (from the board) -->
   <section class="scene" id="plists">
     <p class="kicker" style="font-size:40px">What I found at the overlaps</p>
-    <div class="grp"><h4>Transportation</h4><ol>
-      <li>Last-mile connectivity</li><li>Infrastructure: roads, buses</li><li>Accidents, road jams</li></ol></div>
-    <div class="grp"><h4>Safety × Civic amenities</h4><ol>
-      <li>Broken streetlights (dark areas)</li><li>Accident-prone areas</li><li>Garbage piling up</li><li>Spots that become someone's "adda"</li></ol></div>
-    <div class="grp"><h4>Where problems arise</h4><ol>
-      <li>Late nights · outskirts of the city</li><li>Places that are difficult to access</li><li>Silent areas, hardly used by people</li></ol></div>
+    <div class="grp"><h4>Where people feel unsafe</h4><ol>
+      <li>Late nights · outskirts of the city</li><li>Silent places, hardly used by people</li><li>The last stretch home, after the bus</li><li>Spots that become someone's "adda"</li></ol></div>
+    <div class="grp"><h4>What makes a street unsafe</h4><ol>
+      <li>Broken streetlights (dark areas)</li><li>Open pits and potholes</li><li>Accident-prone stretches</li><li>Garbage piling up</li></ol></div>
+    <div class="grp"><h4>What happens after</h4><ol>
+      <li>Nobody reports it: 0 of 23 had</li><li>Unsure anyone nearby will help</li></ol></div>
   </section>
 
   <!-- 9. Core questions -->
   <section class="scene" id="core">
     <p class="kicker">What are we solving?</p>
     <h2>How might we make sure <em>nobody faces the city alone?</em></h2>
-    <div class="hmw">
-      <div><i>01</i>How can we improve last-mile connectivity?</div>
-      <div><i>02</i>How might we report real-world problems, without hesitation or fear?</div>
-      <div><i>03</i>How might we get help to someone fast, whatever the emergency?</div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:22px;font:500 21px/1.4 Inter,sans-serif;color:var(--ink2)">
-      <div><b style="color:var(--ink)">Sanchar</b>, moving through the city</div>
-      <div><b style="color:var(--ink)">Swacch</b>, clean: garbage, potholes, broken lights reported and fixed</div>
-      <div><b style="color:var(--ink)">Surakshit</b>, safe: help when it matters</div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px;font:500 20px/1.45 Inter,sans-serif;color:var(--ink2)">
-      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>12 of 18 who felt unsafe said it was after 9 PM, and the woman commuter gets off before her stop.</div>
-      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>0 of 23 had reported the spot. "Authorities take too long to respond."</div>
-      <div style="border-top:2px solid #e2e8f0;padding-top:16px"><span style="font:700 14px Inter,sans-serif;letter-spacing:2px;color:#C54343">BECAUSE</span><br>The first help is someone already nearby: the guard gives first aid before formal help arrives.</div>
+    <svg class="htree" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M150,0 V30 M50,70 V30 H250 V70 M150,30 V70" fill="none" stroke="#cbd5e1" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <div class="hbr">
+      <div class="hb" style="--c:#287C55;--bg:#eaf6ef">
+        <div class="hb-top"><i>01</i><b>Sanchar · moving</b></div>
+        <div class="hb-key">The last mile</div>
+        <div class="hb-q">Get home without walking it alone</div>
+        <div class="hb-ev"><strong>12 / 18</strong><span>who felt unsafe said it was after 9 PM</span></div>
+      </div>
+      <div class="hb" style="--c:#0066ff;--bg:#eef4ff">
+        <div class="hb-top"><i>02</i><b>Swacch · clean</b></div>
+        <div class="hb-key">Reporting</div>
+        <div class="hb-q">Report a problem without fear</div>
+        <div class="hb-ev"><strong>0 / 23</strong><span>had ever reported the unsafe spot</span></div>
+      </div>
+      <div class="hb" style="--c:#C54343;--bg:#fbefef">
+        <div class="hb-top"><i>03</i><b>Surakshit · safe</b></div>
+        <div class="hb-key">Help, fast</div>
+        <div class="hb-q">Get help fast, whatever happened</div>
+        <div class="hb-ev"><strong>First aid</strong><span>came from a guard nearby, before formal help</span></div>
+      </div>
     </div>
   </section>
 
   <!-- People: illustration from the case study (06_people_and_journeys) -->
   <section class="scene" id="people">
-    <div class="band"><div class="lab">02 / People</div><h2>One city, different experiences</h2>
+    <div class="band"><div class="lab">People</div><h2>One city, different experiences</h2>
       <p>The personas and journeys make differences in needs and circumstances visible before features are considered.</p></div>
     <div class="people-body">
       <img src="images/site/people-crowd.jpg" alt="Line illustration of Bengaluru residents: vendor, student, older adult, commuter, delivery worker, shopkeeper, office worker, parent, sanitation worker" style="width:1260px;display:block">
@@ -462,8 +546,42 @@
   </section>
 
   <!-- Research: methodology + field interviews (07, 08 of the case study) -->
+  <!-- Secondary research, 1 of 2: where the apps and sites that exist today sit -->
+  <section class="scene" id="secondary">
+    <p class="kicker">Secondary research · apps and websites in use today</p>
+    <h2>Six tools, <em>and one empty corner</em></h2>
+    <p class="sec-sub">Where each one sits: when it helps, and who it involves.</p>
+    <div class="pmap">
+      <div class="q" style="left:0;top:0"><i style="left:18px;top:16px">Shared records</i></div>
+      <div class="q hot" style="left:50%;top:0"><i style="right:18px;top:16px">Nobody here</i></div>
+      <div class="q" style="left:0;top:50%"><i style="left:18px;bottom:16px">Complaints to an office</i></div>
+      <div class="q" style="left:50%;top:50%"><i style="right:18px;bottom:16px">SOS to the police</i></div>
+      <div class="ax" style="left:0;top:716px">&larr; After it happens: a record</div>
+      <div class="ax" style="right:0;top:716px">In the moment: help now &rarr;</div>
+      <div class="ax" style="left:-40px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0;white-space:nowrap">People nearby take part &rarr;</div>
+      <div class="ax" style="left:-40px;top:700px;transform:rotate(-90deg);transform-origin:0 0;white-space:nowrap">&larr; You tell an office</div>
+      <div class="pt" style="left:170px;top:434px"><img class="logo" src="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b></div><div class="pt" style="left:350px;top:588px"><img class="logo" src="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b></div><div class="pt" style="left:140px;top:140px"><img class="logo" src="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b></div><div class="pt" style="left:340px;top:231px"><img class="logo" src="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b></div><div class="pt" style="left:660px;top:462px"><img class="logo" src="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b></div><div class="pt" style="left:840px;top:588px"><img class="logo" src="images/logos/112india.png" alt="112 India logo"><b>112 India</b></div>
+      <div class="us" style="left:760px;top:180px">Sajag<span>aims here</span></div>
+    </div>
+    <div class="reads">
+      <div class="r"><div class="n">1</div><div><b>Reporting only keeps a record</b><span>ichangemycity and Sahaaya send it to an office; nobody nearby is told.</span></div></div>
+      <div class="r"><div class="n">2</div><div><b>Safety maps look back</b><span>Safecity and SafeYelli show where it happened, not what to avoid tonight.</span></div></div>
+      <div class="r"><div class="n">3</div><div><b>Help means the police</b><span>Suraksha and 112 reach a control room, minutes away.</span></div></div>
+      <div class="r us"><div class="n">&rarr;</div><div><b>In the moment, with people nearby</b><span>No one is in that corner. That is where Sajag sits.</span></div></div>
+    </div>
+  </section>
+
+  <!-- Secondary research, 2 of 2: where each one falls short -->
+  <section class="scene" id="secondary2">
+    <p class="kicker">Secondary research · where each one falls short</p>
+    <h2>Five things a person needs. <em>Nobody does all five.</em></h2>
+    <div class="cm"><div style="grid-row:1;grid-column:1"></div><div class="app" style="grid-row:1;grid-column:2"><img class="logo" src="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b><span>Wrong street; one pothole, many complaints</span></div><div class="app" style="grid-row:1;grid-column:3"><img class="logo" src="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b><span>Closed as "resolved", nothing fixed</span></div><div class="app" style="grid-row:1;grid-column:4"><img class="logo" src="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b><span>Unchecked; mostly from workshops</span></div><div class="app" style="grid-row:1;grid-column:5"><img class="logo" src="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b><span>Thin, and repeats other maps</span></div><div class="app" style="grid-row:1;grid-column:6"><img class="logo" src="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b><span>Only the police, minutes away</span></div><div class="app" style="grid-row:1;grid-column:7"><img class="logo" src="images/logos/112india.png" alt="112 India logo"><b>112 India</b><span>Logged out when it matters</span></div><div class="us"></div><div class="ushead"><b>Sajag</b><span>as designed: all five, in one place</span></div><div class="need" style="grid-row:2"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div>Exact place</div></div><div class="c" style="grid-row:2;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:3"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:6"><span class="chip y">&#10003; Does it</span></div><div class="c" style="grid-row:2;grid-column:7"><span class="chip y">&#10003; Does it</span></div><div class="usc" style="grid-row:2"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need" style="grid-row:3"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></i><div>One record</div></div><div class="c" style="grid-row:3;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:3;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:3"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:4"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></i><div>Proof of the fix<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:4;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:4"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:5"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></i><div>Warns the next person<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:5;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:5"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:6"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2-5 4.5-5S21 17 21 20"/></svg></i><div>Help nearby<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:6;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:6"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:6;grid-column:7"><span class="chip h">&#9680; Partly</span></div><div class="usc" style="grid-row:6"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div></div>
+    <div class="cm-foot"><div class="take">Three needs nobody meets: <b>proof of the fix</b>, <b>a warning for the next person</b>, and <b>help from people nearby</b>.</div>
+      <small>My reading of each service, from its own pages and store reviews, Deccan Herald, Public TV, DataKind, Nesta and Citizen Matters.</small></div>
+  </section>
+
   <section class="scene" id="research">
-    <div class="band"><div class="lab">03 / Research</div><h2>Built a view from several sources</h2>
+    <div class="band"><div class="lab">Research</div><h2>Built a view from several sources</h2>
       <p>Secondary research, observations, interviews and spatial mapping, each adding a different kind of evidence.</p></div>
     <div class="res-body">
       <div>
@@ -518,24 +636,17 @@
     <h2 class="h-l">The paths I could <em>have taken</em></h2>
     <div class="opts">
       <div class="opt"><div class="lbl">Option A</div><h3>Fix one service</h3>
-        <div class="eg">Improve just one department's complaint form, for example road repairs.</div>
-        <div class="pro">Quick, one clear owner.</div>
-        <div class="con">Solves one slice; the problems sit at the overlaps.</div>
-        <div class="wf"><div style="width:170px;height:300px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Road complaint</div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:26px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Category</div><div style="height:26px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Location</div><div style="height:56px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Photo</div><div style="height:28px;border-radius:8px;background:#94a3b8;margin-top:10px;font:700 12px Inter;color:#fff;display:flex;align-items:center;justify-content:center">Submit</div></div></div>
-        <div class="wfcap">One form, for one department</div></div>
+        <div class="wf"><svg viewBox="0 0 420 300" width="420" height="300" style="overflow:visible"><defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker></defs><circle cx="210" cy="30" r="18" fill="#F5BFDF"/><text x="210" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="#0f172a">You</text><path d="M210,48 L210,106" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="1"><rect x="145.0" y="108.0" width="130" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="210" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">One form</text></g><path d="M210,152 L210,226" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="0.55"><rect x="11.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><text x="70" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#94a3b8">Transport</text></g><g opacity="1"><rect x="151.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="210" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Upkeep</text></g><g opacity="0.55"><rect x="291.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><text x="350" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#94a3b8">Safety</text></g><text x="70" y="214" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#94a3b8">?</text><text x="350" y="214" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#94a3b8">?</text></svg></div>
+        <div class="pro">One clear owner.</div>
+        <div class="con">The problems sit at the overlaps.</div></div>
       <div class="opt"><div class="lbl">Option B</div><h3>An app for each need</h3>
-        <div class="eg">Build several separate apps: one for transit, one for SOS, one for complaints.</div>
-        <div class="pro">Each one stays simple.</div>
-        <div class="con">That is the city today: disconnected systems.</div>
-        <div class="wf"><div style="display:flex;gap:12px;align-items:center"><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Transit</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">SOS</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div><div style="width:112px;height:220px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Complaints</div><div style="width:70%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:24px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center">Log in</div><div style="width:90%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="width:60%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="height:40px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font:600 12px Inter,sans-serif;color:#94a3b8;display:flex;align-items:center;justify-content:center"></div></div></div></div>
-        <div class="wfcap">Three apps, three logins, nothing shared</div></div>
+        <div class="wf"><svg viewBox="0 0 420 300" width="420" height="300" style="overflow:visible"><defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker></defs><circle cx="210" cy="30" r="18" fill="#F5BFDF"/><text x="210" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="#0f172a">You</text><path d="M193.2,48 L70,106" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M210.0,48 L210,106" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M226.8,48 L350,106" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="1"><rect x="18.0" y="108.0" width="104" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="70" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Transit</text></g><g opacity="1"><rect x="158.0" y="108.0" width="104" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="210" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">SOS</text></g><g opacity="1"><rect x="298.0" y="108.0" width="104" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="350" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Complaints</text></g><path d="M70,152 L70,226" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M210,152 L210,226" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M350,152 L350,226" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="1"><rect x="11.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="70" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Transport</text></g><g opacity="1"><rect x="151.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="210" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Upkeep</text></g><g opacity="1"><rect x="291.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="350" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Safety</text></g><text x="140" y="137" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#C54343">✕</text><text x="280" y="137" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#C54343">✕</text></svg></div>
+        <div class="pro">Each app stays simple.</div>
+        <div class="con">The city today: nothing shared.</div></div>
       <div class="opt chosen"><div class="stamp">chosen</div><div class="lbl">Option C</div><h3>One connected companion</h3>
-        <div class="eg">Transit, safety, civic reporting and parking, one pass.</div>
+        <div class="wf"><svg viewBox="0 0 420 300" width="420" height="300" style="overflow:visible"><defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker></defs><circle cx="210" cy="30" r="18" fill="#F5BFDF"/><text x="210" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="#0f172a">You</text><path d="M210,48 L210,106" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="1"><rect x="135.0" y="108.0" width="150" height="44" rx="12" fill="#0066ff" stroke="#0066ff" stroke-width="2"/><text x="210" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#fff">Sajag</text></g><path d="M168.0,152 L70,226" stroke="#0066ff" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M210.0,152 L210,226" stroke="#0066ff" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><path d="M252.0,152 L350,226" stroke="#0066ff" stroke-width="2.5" fill="none" marker-end="url(#oa)"/><g opacity="1"><rect x="11.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#0066ff" stroke-width="2"/><text x="70" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Transport</text></g><g opacity="1"><rect x="151.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#0066ff" stroke-width="2"/><text x="210" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Upkeep</text></g><g opacity="1"><rect x="291.0" y="228.0" width="118" height="44" rx="12" fill="#fff" stroke="#0066ff" stroke-width="2"/><text x="350" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#334155">Safety</text></g><path d="M30,282 H390" stroke="#0066ff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><text x="210" y="304" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="#0066ff">one shared map underneath</text></svg></div>
         <div class="pro">Works across the overlaps.</div>
-        <div class="pro">Many reports on one spot are seen together.</div>
-        <div class="con">Bigger scope; agencies must take part.</div>
-        <div class="wf"><div style="width:170px;height:300px;border:3px solid #94a3b8;border-radius:20px;padding:12px 11px;box-sizing:border-box;background:#fff;flex:none"><div style="font:700 13px Inter,sans-serif;color:#475569;text-align:center;padding-bottom:7px;border-bottom:2px solid #e2e8f0;margin-bottom:6px">Sajag</div><div style="width:55%;height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0"><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Transit</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Safety</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Report</div><div style="height:52px;border:2px solid #cbd5e1;border-radius:10px;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">Parking</div></div><div style="height:34px;border-radius:8px;border:2px dashed #94a3b8;font:700 12px Inter,sans-serif;color:#475569;display:flex;align-items:center;justify-content:center">One pass</div></div></div>
-        <div class="wfcap">One app, one pass, every need</div></div>
+        <div class="con">Agencies must take part.</div></div>
     </div>
   </section>
 
@@ -546,7 +657,7 @@
     <ol class="why">
       <li class="rv" data-r="1"><b>Problems live at the overlaps.</b>So the answer sits across them.</li>
       <li class="rv" data-r="2"><b>No reply, no next report.</b>So every report shows what happens next.</li>
-      <li class="rv" data-r="3"><b>The last mile is part of the trip.</b>So one ticket covers it.</li>
+      <li class="rv" data-r="3"><b>The last stretch is walked alone.</b>So someone from the bus goes with you.</li>
     </ol>
     <ol class="why back-note">
       <li><b>Prevented? No.</b>A pothole is still a pothole, and a crime is still a crime. No app stops either.</li>
@@ -558,7 +669,7 @@
       <div class="fix rv" data-r="1"><img src="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
       <div class="fix rv" data-r="2"><img src="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
       <div class="fix rv" data-r="2"><img src="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
-      <div class="fix rv" data-r="3"><img src="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>One ticket to the doorstep</b></div>
+      <div class="fix rv" data-r="3"><img src="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>Walk with someone from your bus</b></div>
       <div class="fix rv" data-r="3"><img src="images/clip-moshi.jpg" alt=""><span>Waste</span><b>City Makers: report and clean up</b></div>
     </div>
   </section>
@@ -570,8 +681,8 @@
   <section class="scene" id="demo">
     <p class="kicker">The destination</p>
     <h2 class="h-l">Sajag, working</h2>
-    <p class="lede" style="width:740px;font-size:28px">The live prototype. Plan a trip, report a problem, ask for help, all from one home screen.</p>
-    <p class="note" style="width:720px">Transit · Getting home together · Safety and Nearby Help · Heads-up · Civic reporting · Green points</p>
+    <p class="lede" style="width:740px;font-size:28px">The live prototype. Get home with someone, report a problem, ask for help, all from one home screen.</p>
+    <p class="note" style="width:720px">Getting home together · Safety and Nearby Help · Fall check · Heads-up · Civic reporting with photo checks · Green points</p>
     <p class="src" style="width:700px;margin-top:30px">The latest build, with every feature on this board. It runs from this site, so it works wherever the board does. Other people, autos and responders are simulated.</p>
     <div class="phone"><iframe data-src="demo/index.html" title="Sajag live prototype" loading="lazy"></iframe></div>
   </section>
@@ -587,8 +698,8 @@
     <div class="trow"><div class="num">03</div><div><h3>Make progress visible</h3><div class="qq">"What happens next?"</div>
       <div class="chips"><span>Report received</span><i>→</i><span>Assigned to a team</span><i>→</i><span>Follow updates</span></div></div></div>
     <div class="trow"><div class="num">04</div><div><h3>Support everyday situations</h3><div class="qq">"Can I do this my way?"</div>
-      <div class="chips"><span>Local language</span><i>+</i><span>Save &amp; resume</span><i>+</i><span>Offline tickets</span></div></div></div>
-    <p class="src" style="margin-top:34px;max-width:1500px"><b style="color:var(--ink)">Not yet tested with people:</b> Getting home together (walk, shared auto, regulars, auto stand), Nearby Help, Heads-up, "Still here?" and spendable points. I built these after this round of testing.</p>
+      <div class="chips"><span>Local language</span><i>+</i><span>Save &amp; resume</span><i>+</i><span>Voice</span></div></div></div>
+    <p class="src" style="margin-top:34px;max-width:1500px"><b style="color:var(--ink)">Not yet tested with people:</b> Getting home together (walk, shared auto, regulars, auto stand), Nearby Help, Heads-up, "Still here?", spendable points, the fall check and the photo checks. I built these after this round of testing.</p>
   </section>
 
   <!-- Edge cases -->
@@ -601,11 +712,11 @@
       <tr><td>A false or malicious report</td><td>Officers alerted only when several people report it.</td></tr>
       <tr><td>Afraid of being identified</td><td>Choose your anonymity; see who receives it.</td></tr>
       <tr><td>The report goes into a void</td><td>Visible status: received, assigned, updated.</td></tr>
-      <tr><td>No network at the stop</td><td>Offline tickets; save and resume reports.</td></tr>
+      <tr><td>No network at the stop</td><td>Save and resume reports; SOS falls back to a call.</td></tr>
       <tr><td>No time to type</td><td>Voice reporting, silent shortcuts, SOS.</td></tr>
       <tr><td>Not comfortable in English</td><td>Kannada lessons and spoken Kannada today; Kannada and Hindi listening is planned.</td></tr>
-      <tr class="open"><td>A leg of the combined trip fails</td><td>Re-route live; refund the unused leg.<span class="src-tag">open question</span></td></tr>
-      <tr class="open"><td>The phone dies mid-journey</td><td>SMS ticket or a ticket ID to check.<span class="src-tag">open question</span></td></tr>
+      <tr class="open"><td>Nobody from the bus is free</td><td>Offer the verified auto stand; how soon?<span class="src-tag">open question</span></td></tr>
+      <tr class="open"><td>The phone dies on the way home</td><td>Tell her contact on its own?<span class="src-tag">open question</span></td></tr>
     </table>
   </section>
 
@@ -655,17 +766,19 @@ const INCIDENTS = [
    title:'The parked bus', when:'Swargate depot, Pune · 25 Feb 2025',
    happened:'A woman waiting at the depot was misled about her bus and taken to a parked bus in the yard, where she was assaulted. The accused was arrested on 28 Feb; the state ordered an inquiry into depot officials.',
    reading:'An unattended bus in a busy depot is something people can see. There was no simple way to flag it, and no one clearly answerable for the yard.',
-   missing:'A quick way of <mark class="rw">reporting</mark> an unsafe spot or vehicle, and a clear owner who must respond.',
+   brief:'Misled to a parked bus in the depot yard, and assaulted.',
+   missing:'A quick way of <mark class="rw">reporting</mark> an unsafe spot, and an owner who must respond.',
    tag:'Safety × Transportation', src:'Business Standard, 28 Feb 2025 · Scroll' },
- { id:'pothole', img:'clip-pothole', x:390, y:110, r:5, region:'TC',
+ { id:'pothole', img:'clip-pothole', x:390, y:110, r:5, region:'TCS',
    dl:'BENGALURU · 29 SEPTEMBER 2025', hl:'Student, 22, Run Over by Lorry While Avoiding Pothole',
    sh:'Scooter fell near Budigere Cross; public anger over road conditions', cap:'She fell while trying to avoid the pothole.',
    bd:'The student, a second-year B.Com student, was riding to college when she fell. A tipper lorry then ran over her. The driver was arrested.',
    title:'The pothole', when:'Budigere Cross, Bengaluru · 29 Sep 2025',
    happened:'A 22-year-old student on a scooter was run over by a tipper lorry; the driver was arrested. Early reports said she fell while avoiding a pothole. Police said the lorry hit her from behind and were checking CCTV.',
    reading:'Whatever the exact sequence, potholes were present on that road, and her death set off public anger over road conditions. Whether they were ever reported, I could not confirm.',
-   missing:'One-tap <mark class="rw">reporting</mark> with photo and location, and a way to see it get fixed.',
-   tag:'Transportation × Civic amenities', src:'Deccan Herald, Sep 2025 · Free Press Journal · PTI (police account)' },
+   brief:'A student on a scooter was run over; early reports blamed a pothole.',
+   missing:'One-tap <mark class="rw">reporting</mark>, and a way to see it fixed.',
+   tag:'Safety × Transportation × Street upkeep', src:'Deccan Herald, Sep 2025 · Free Press Journal · PTI (police account)' },
  { id:'pit', img:'clip-pit', x:740, y:170, r:-4, region:'CS',
    dl:'NEW DELHI · 6 FEBRUARY 2026', hl:'Biker, 25, Dies After Falling Into Jal Board Pit in Janakpuri',
    sh:'Three engineers suspended; probe ordered', cap:'The pit was dug for pipeline work.',
@@ -673,8 +786,9 @@ const INCIDENTS = [
    title:'The open pit', when:'Janakpuri, Delhi · night of 5–6 Feb 2026',
    happened:'A 25-year-old on a motorcycle fell into a deep pit dug for Delhi Jal Board work and died. Three engineers were suspended, an FIR was registered and a DJB inquiry later found safety lapses.',
    reading:'The DJB says the pit was barricaded; the family says it was not. With no shared, time-stamped record of the site, no one can settle it.',
-   missing:'Public, time-stamped <mark class="rw">reporting</mark> of a hazard, visible to the agency and to residents.',
-   tag:'Civic amenities × Safety', src:'Business Standard, 6 Feb 2026 · Business Today · Outlook' },
+   brief:'A rider fell into an open pit dug for pipe work, and died.',
+   missing:'Public, time-stamped <mark class="rw">reporting</mark> of the hazard.',
+   tag:'Street upkeep × Safety', src:'Business Standard, 6 Feb 2026 · Business Today · Outlook' },
  { id:'dark', img:'clip-dark-road', x:200, y:500, r:6, region:'CS',
    dl:'PUNE · JULY 2025', hl:'Woman Molested on Dark Lohgaon Road; No Lights, No CCTV',
    sh:'She says police declined to register a complaint as she could not identify the rider', cap:'The stretch has no streetlights or cameras.',
@@ -682,8 +796,9 @@ const INCIDENTS = [
    title:'The dark stretch', when:'Lohgaon Road, Pune · July 2025',
    happened:'A woman said she was molested by a rider on a road with no streetlights or CCTV. She said police declined to register it because she could not identify him. She asked the civic body for lighting.',
    reading:'Two reports failed here: the broken lights, and then the incident itself.',
-   missing:'A way of <mark class="rw">reporting</mark> a dark stretch before something happens, without fear of being turned away.',
-   tag:'Safety × Civic amenities', src:'The Bridge Chronicle, 16 Jul 2025 · Punekar News' },
+   brief:'Molested on a road with no streetlights or CCTV.',
+   missing:'Safe <mark class="rw">reporting</mark> of a dark stretch, before anything happens.',
+   tag:'Safety × Street upkeep', src:'The Bridge Chronicle, 16 Jul 2025 · Punekar News' },
  { id:'lastmile', img:'clip-last-mile', x:570, y:540, r:-5, region:'TS', feature:true,
    dl:'FEATURE · BENGALURU', hl:'After the Last Bus, the Walk Home Begins',
    sh:'Night-shift workers say no transport covers the final stretch, and the lights are few', cap:'The bus stops on the main road. Home is a walk away.',
@@ -691,7 +806,8 @@ const INCIDENTS = [
    title:'The last mile', when:'Reported pattern, Bengaluru (not a single incident)',
    happened:'Reporting describes women leaving a bus on the main road with no transport for the last stretch, through areas with few streetlights. Night-shift workers describe walking it alone.',
    reading:'This is the traveller on my board: she lives on the outskirts, works late shifts, and has no last-mile connection.',
-   missing:'Last-mile transport on the same ticket, and a way of <mark class="rw">reporting</mark> the walk when it feels unsafe.',
+   brief:'Women walk the last stretch home alone, in the dark.',
+   missing:'Someone to walk the last stretch with, and <mark class="rw">reporting</mark> an unsafe walk.',
    tag:'Transportation × Safety', src:'Deccan Herald · Feminism in India, 18 Feb 2026 · The Wire' },
  { id:'moshi', img:'clip-moshi', x:1000, y:470, r:8, region:'C',
    dl:'PIMPRI-CHINCHWAD · 8 JULY 2026', hl:'Garbage Mound Collapses on Waste Plant Building; Nine Dead',
@@ -700,14 +816,15 @@ const INCIDENTS = [
    title:'When waste is left to grow', when:'Moshi, Pimpri-Chinchwad · 8 Jul 2026',
    happened:'After heavy rain, part of a legacy waste mound slid into the administrative building of the waste-to-energy plant. Nine people died; the rescue took about 84 hours. The cause was under inquiry.',
    reading:'Garbage that piles up is not only a nuisance. Left long enough, neglect becomes a disaster.',
-   missing:'A way of <mark class="rw">reporting</mark> a failing waste site early, and of seeing who is responsible.',
-   tag:'Civic amenities', src:'Outlook, Jul 2026 · Free Press Journal timeline' },
+   brief:'A waste mound slid into a building; nine people died.',
+   missing:'Early <mark class="rw">reporting</mark> of a failing site, with a named owner.',
+   tag:'Street upkeep', src:'Outlook, Jul 2026 · Free Press Journal timeline' },
 ];
 
 /* ================= VENN geometry (local to #venn) ================= */
-const VC = { T:{x:760,y:430,r:300,label:'Transportation'}, C:{x:510,y:770,r:300,label:'Civic amenities'}, S:{x:1010,y:770,r:300,label:'Safety'} };
+const VC = { T:{x:760,y:430,r:300,label:'Transportation'}, C:{x:510,y:770,r:300,label:'Street upkeep'}, S:{x:1010,y:770,r:300,label:'Safety'} };
 const mid = (a,b)=>({x:(a.x+b.x)/2, y:(a.y+b.y)/2});
-const REGION = { TC:{x:580,y:575}, TS:{x:940,y:575}, CS:{x:760,y:850}, C:{x:390,y:820} };
+const REGION = { TCS:{x:760,y:655}, TC:{x:580,y:575}, TS:{x:940,y:575}, CS:{x:760,y:850}, C:{x:390,y:820} };
 
 /* ================= helpers ================= */
 const $ = s=>document.querySelector(s);
@@ -782,18 +899,17 @@ function buildClips(){
         <div class="ph"></div><div class="cap">${it.cap}</div>
         <div class="bd">${it.bd}</div></div><img alt="${it.hl}">`;
     world.appendChild(c);
-    // use the ChatGPT image when it exists in images/ (png, then jpg, then webp)
-    const img=c.querySelector('img'), exts=['jpg','png','webp']; let k=0;
+    // use the ChatGPT image when it exists in images/: the v4 fresh-newsprint page (news-<id>) first, then the older one
+    const img=c.querySelector('img'), srcs=[`news-${it.id}`,it.img].flatMap(n=>['jpg','png','webp'].map(e=>`images/${n}.${e}`)); let k=0;
     img.onload=()=>c.classList.add('has-img');
-    img.onerror=()=>{ if(++k<exts.length) img.src=`images/${it.img}.${exts[k]}`; };
-    img.src=`images/${it.img}.${exts[0]}`;
+    img.onerror=()=>{ if(++k<srcs.length) img.src=srcs[k]; };
+    img.src=srcs[0];
 
     const d=document.createElement('div');
     d.className='detail'; d.id='detail-'+it.id;
     d.innerHTML=`<h3>${it.title}</h3><div class="when">${it.when}</div><dl>
-        <dt>What happened</dt><dd>${it.happened}</dd>
-        <dt>What I noticed</dt><dd>${it.reading}</dd>
-        <dt>What was missing</dt><dd>${it.missing}</dd></dl>
+        <dt>What happened</dt><dd class="f1">${it.brief}</dd><dd class="farrow">↓</dd>
+        <dt>What was missing</dt><dd class="f2">${it.missing}</dd></dl>
         <span class="tag">${it.tag}</span><div class="src">Source: ${it.src}</div>`;
     world.appendChild(d);
     // put the card to the right of the clip; the right-most clips get it on the left
@@ -818,21 +934,25 @@ function buildVenn(){
     const c=VC[k];
     el('circle',{cx:c.x,cy:c.y,r:c.r,fill:'rgba(15,23,42,.015)',stroke:'#0f172a','stroke-width':2},svg);
   }
+  // slide 11: the app's zone is the safety circle, including where it overlaps the other two
+  el('circle',{cx:VC.S.x,cy:VC.S.y,r:VC.S.r,fill:'rgba(0,102,255,.08)',stroke:'#0066ff','stroke-width':5,class:'zone'},svg);
   const F='Plus Jakarta Sans,Inter,sans-serif';
-  txt(svg,VC.T.x,VC.T.y-VC.T.r-26,'Transportation',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle'});
-  txt(svg,VC.C.x-120,VC.C.y+VC.C.r+58,'Civic amenities',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle'});
-  txt(svg,VC.S.x+120,VC.S.y+VC.S.r+58,'Safety',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle'});
+  txt(svg,VC.T.x,VC.T.y-VC.T.r-26,'Transportation',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle',class:'side'});
+  txt(svg,VC.C.x-120,VC.C.y+VC.C.r+58,'Street upkeep',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle',class:'side'});
+  txt(svg,VC.S.x+120,VC.S.y+VC.S.r+58,'Safety',{'font-size':44,'font-family':F,'font-weight':700,'text-anchor':'middle',class:'slab'});
+  txt(svg,VC.S.x+120,VC.S.y+VC.S.r+96,'My focus, where it meets the other two',{'font-size':24,'font-family':'Inter,sans-serif','font-weight':600,'text-anchor':'middle',fill:'#0066ff',class:'ztag'});
+  txt(svg,VC.T.x,VC.T.y-150+74,'Parked for now',{'font-size':22,'font-family':'Inter,sans-serif','font-weight':700,'text-anchor':'middle',fill:'#53616C','letter-spacing':2,class:'ztag'});
   // one short keyword pair per region, set below that region's incident dots
   const KW=[
     [VC.T.x, VC.T.y-150, 'Bus timings', 'Fares · routes'],
     [VC.C.x-150, VC.C.y+130, 'Garbage', 'Drains'],
     [VC.S.x+150, VC.S.y+60, 'Harassment', 'Emergencies'],
-    [REGION.TC.x, REGION.TC.y+52, 'Potholes', 'Road works'],
-    [REGION.TS.x, REGION.TS.y+52, 'Last mile', 'Late nights'],
-    [REGION.CS.x, REGION.CS.y+52, 'Dark streets', 'Open pits'],
+    [REGION.TC.x+70, REGION.TC.y+52, 'Potholes', 'Road works'],
+    [REGION.TS.x-80, REGION.TS.y+55, 'Last mile', 'Late nights'],
+    [REGION.CS.x+42, REGION.CS.y-4, 'Dark streets', 'Open pits', 'start'],
   ];
-  KW.forEach(([x,y,a,b],i)=>{
-    const t=el('text',{x,y,'text-anchor':'middle','font-family':'Inter,sans-serif','font-size':24,fill:'#64748b',class:'kw'},svg);
+  KW.forEach(([x,y,a,b,anc='middle'],i)=>{
+    const t=el('text',{x,y,'text-anchor':anc,'font-family':'Inter,sans-serif','font-size':24,fill:'#64748b',class:'kw'+([0,1,3].includes(i)?' side':'')},svg);
     t.style.transitionDelay=(0.3+i*0.1)+'s';
     [a,b].forEach((w,k)=>{ const sp=el('tspan',{x,dy:k?30:0},t); sp.textContent=w; });
   });
@@ -840,8 +960,10 @@ function buildVenn(){
 function buildThreads(){
   const svg=$('#threads'), vx=$('#venn').offsetLeft, vy=$('#venn').offsetTop;
   const used={}, count={};
-  INCIDENTS.forEach(it=>count[it.region]=(count[it.region]||0)+1);
-  INCIDENTS.forEach((it,i)=>{
+  // the app leans towards people's safety in the city, so the garbage case (pure upkeep) gets no dot on the Venn; the pothole sits in the centre: road, upkeep and safety at once
+  const NOTHREAD=['moshi'], SHOWN=INCIDENTS.filter(it=>!NOTHREAD.includes(it.id));
+  SHOWN.forEach(it=>count[it.region]=(count[it.region]||0)+1);
+  SHOWN.forEach((it,i)=>{
     const r=REGION[it.region], n=(used[it.region]=(used[it.region]||0)+1), col=DOT[it.id]||'#0f172a';
     const ex=vx+r.x+(n-1-(count[it.region]-1)/2)*34, ey=vy+r.y;
     const sx=pile.offsetLeft+it.x+330, sy=pile.offsetTop+it.y+120;
@@ -903,21 +1025,25 @@ const STEPS=[
   {t:'Sajag', els:['title'], n:'Open with the question, not the app. This is the story of how I found the problem, the paths I could have taken, and why I chose this one.'},
   {t:'An ordinary day, familiar compromises', els:['ev-comp'], n:'You see a pothole, get frustrated, move on. You wait for a bus, you are late again. You see garbage piling up, you walk past.'},
   {t:'When did that become normal?', els:['ev-normal'], n:'"What can I do?" turned into "That is just how it is." That is where Sajag comes in.'},
-  {t:'Defining the challenge', els:['problem'], n:'Read the problem statement first: separate systems, so problems go unreported and help is hard to find when it is urgent. Then what, why and how.'},
+  {t:'Defining the challenge', els:['problem'], n:'Read the problem statement first: at home we look after our own safety; in the city each of us is on our own. So unsafe places go unreported, and help is hard to find when it is urgent. Then what, why and how. What: the risk comes from three things we cannot control, the street, people we do not know, and the hour. Why: nobody reports it, so nothing changes and the next person is not warned. How: safety shared by all of us, through the three problems that follow.'},
   {t:'One city, different experiences', els:['people'], n:'The people from my research. Start with one: the traveller. Late shifts, outskirts, no last mile. Then the official on the other side who has to respond fast.'},
+  {t:'What exists today, and where it sits', els:['secondary'], n:'Secondary research, before the interviews. Six apps and sites people in Bengaluru already use, placed by when they help and who they involve. Reporting apps keep a record for an office. Safety maps look back. SOS apps reach the police. Nobody is in the corner where it matters most: in the moment, with people nearby. That is where Sajag sits.'},
+  {t:'Where each one falls short', els:['secondary2'], n:'The same six, against five things a person needs. Read down the columns: proof of the fix, warning the next person, and help nearby are the gaps nobody fills. ichangemycity pins can land on the wrong street and one pothole gets many complaints; Sahaaya closes complaints as resolved with nothing fixed; Safecity and SafeYelli are unchecked, thin and repeat each other; Suraksha and 112 only reach the police.'},
   {t:'How I researched it', els:['research'], n:'Five phases, kept short. 24 people interviewed, 7 stationary stakeholders like guards and vendors, 18 had felt unsafe.'},
   {t:'Empathy mapping, and what I inferred', els:['empathy'], n:'The whole map: think, say, feel, do. Beside it, four inferences: care exists but the channel does not; slow replies end reporting; locals know the risky spots; the first help is someone nearby. Each points to a part of Sajag.'},
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
-  {t:'We live in cities. But are we really safe?', els:['safe'], n:'Six stories, and the same word missing from each. Pause. Ask the room. Then: what does the record say?'},
+  {t:'Safety in the city is not in our hands', els:['safe'], n:'At home we look after our own safety. Out in the city it is not in our hands: the road, the lights, the bus yard belong to everyone and no one. What goes wrong is that nobody reports what they see. So the question: can safety be shared, looked after by all of us together?'},
   {t:'Crimes against women, 2020–2024', els:['data1'], n:'Registered cases from NCRB. From 2022 to 2024: Chennai +49%, Bengaluru +21%, Mumbai +3%, Delhi −5%. I lead with 2022 because 2020 was a lockdown year with few cases; measured from 2020 the rises look far bigger (Bengaluru +74%). Registered cases, not all incidents.'},
   {t:'The gap in the record', els:['data2'], n:'Potholes killed 1,856 people in 2022, 2,161 in 2023 and 2,385 in 2024 (MoRTH). In the same years NCRB registered only 70, 60 and 54 cases of death due to negligence of civic bodies across all of India. In the four metros, Bengaluru records most (17 to 21 a year); Mumbai records none. The measures are not identical, but the gap shows how rarely these deaths are put on record against anyone.'},
-  {t:'Read the news. Look closer.', els:['pile'], cls:'pile-in', n:'After the introduction, the news. Real incidents, reconstructed as clippings, each credited, arriving one by one. Then open each one and look at what was missing.'},
+  {t:'Read the news. Look closer.', els:['pile'], cls:'pile-in', n:'After the introduction, the news. Real incidents, reconstructed as clippings, each credited, arriving one by one. Then open two of them, the pothole and the parked bus at Swargate, and look at what was missing. The rest stay in the pile.'},
+  {t:'From small to serious', els:['escalate'], n:'Both cases started small: a pothole left on the road, a bus left unattended in a depot yard. Each step made it worse, until a student died and a woman was assaulted inside that bus. The blue mark is where a report, acted on, would have stopped it. That is the moment Sajag is built for.'},
   ...INCIDENTS.map((it,i)=>({t:it.title+' · '+it.when, els:['clip-'+it.id,'detail-'+it.id,'repzone-'+it.id], clip:it.id, rw:it.id,
      n:`${it.title}. Facts only from the source (${it.src}). Then: what was missing. Pick out the word "reporting": it drops below the clipping, a little more visible each time. Story ${i+1} of ${INCIDENTS.length}.`})),
   {t:'Every incident pulls a thread', els:['pile','venn'], cls:'show-threads', n:'Each incident pulls a thread. None of them lands on safety alone.'},
-  {t:'Safety does not stand alone', els:['venn'], cls:'show-threads quiet-threads', n:'Safety goes hand in hand with transportation and civic amenities. The incidents cluster at the overlaps.'},
-  {t:'What I found at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Last mile, infrastructure, accidents; broken streetlights, accident-prone areas, garbage, spots that become an adda.'},
+  {t:'Safety does not stand alone', els:['venn'], cls:'show-threads quiet-threads', n:'Safety goes hand in hand with transportation and street upkeep: roads, lights, drains, garbage. The incidents cluster at the overlaps.'},
+  {t:'What I found at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Read through one lens, safety. The blue circle is the zone Sajag works in: safety, and where it meets transport and street upkeep. Bus timings and fares on their own are parked. Where people feel unsafe: late nights, silent places, the last stretch home, spots that become an adda. What makes a street unsafe: dark stretches, open pits and potholes, accident-prone roads, garbage. And what happens after: nobody reports it, and nobody is sure help will come.'},
+  {t:'Opportunity map', els:['oppmap'], n:'Everything I found, through one lens: people’s safety in the city. Four opportunity areas sit in that zone, each from a finding: know before you go, report what endangers people, never alone on the way, and help, fast. Each has what Sajag does about it. Transport, ticketing, routes, timings and parking, is parked for now: useful, but not about safety, and the transit apps already cover it.'},
   {t:'The vicious loops: waste accumulation', els:['sys-loops-live'], reveal:1, n:'Uncollected waste normalizes neglect and encourages littering. The more it piles up, the more normal it looks.'},
   {t:'The vicious loops: data blind spots', els:['sys-loops-live'], reveal:2, n:'Missing reports overlook neighbourhoods, widening gaps in services. No report, no record, no fix.'},
   {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:3, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
@@ -937,12 +1063,12 @@ const STEPS=[
   {t:'Ideas & Solutions: the first sketches', els:['sk-a'], n:'Smart solutions for a smart city: safety and transportation. Press and hold for intensity (the colour changes as you hold; slide to set the range). Police track the notes and voice comments users pin to places.'},
   {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108; in the app this became 112, the single emergency number), then Safety, City Makers and Transportation.'},
   {t:'Ideas & Solutions: marker and incidents', els:['sk-c'], n:'Unsecure area marker: 1 press and hold, 2 pin comments or voice about the space, 3 submit anonymously. Report an incident: 2 and 3 alert responders, 4 officers are notified only when several people report, prioritised by urgency.'},
-  {t:'Ideas & Solutions: transportation', els:['sk-d'], n:'Transportation: suggest combined transport when there is no direct route, one ticket for the whole trip, pay through a shared wallet, one QR code for bus and metro.'},
+  {t:'Ideas & Solutions: transportation', els:['sk-d'], n:'Transportation: suggest combined transport when there is no direct route, one ticket for the whole trip, pay through a shared wallet, one QR code for bus and metro. I later parked this: transit apps already cover it, and the real problem was getting home safely.'},
   {t:'The paths I could have taken', els:['options'], n:'Three paths. DRAFT: confirm these are the options you actually weighed.'},
   {t:'The choice', els:['options'], cls:'show-choice', n:'Why C: the problems live at the overlaps. A and B both leave the citizen to stitch the city together.'},
   {t:'Why I chose this one', els:['decision'], reveal:1, n:'First reason: problems live at the overlaps, so the answer sits across them. The parked bus and the pothole: mark an unsafe spot; photo and pin, then follow the fix.'},
   {t:'Why I chose this one: no reply, no next report', els:['decision'], reveal:2, n:'Second: when nobody replies, nobody reports again, so every report shows what happens next. The open pit and the dark stretch: many reports raise priority; report dim lights and stay anonymous.'},
-  {t:'Why I chose this one: the last mile', els:['decision'], reveal:3, n:'Third: the last mile is part of the trip, so one ticket covers it. The walk home and the waste mound: one ticket to the doorstep; City Makers to report and clean up. Every incident now maps to a feature.'},
+  {t:'Why I chose this one: the last mile', els:['decision'], reveal:3, n:'Third: the last stretch is walked alone, so someone from the bus goes with you. The walk home and the waste mound: walk with someone from your bus; City Makers to report and clean up. Every incident now maps to a feature.'},
   ...(window.trackSteps ? trackSteps() : []),
   {t:'Back to the news', els:['decision'], cls:'show-back', n:'Back to the clippings. Careful here: Sajag would not have prevented these. It would have made each problem visible earlier, and given the next person a way to act.'},
   {t:'The destination', els:['demo'], n:'The live prototype. Show one flow. Needs internet.'},
@@ -956,37 +1082,42 @@ const STEPS=[
 (function(){
   const pick=t=>{ const s=STEPS.find(x=>x.t===t); if(!s) throw new Error('missing step '+t); return s; };
   const CLIPORDER=['pothole','lastmile','swargate','pit','dark','moshi'];   // the Bengaluru stories first
+  // told in the talk: two cases, one per kind of overlap; the rest stay in the pile (add a key back here to present it)
+  const CLIPSHOW=['pothole','swargate'];
   // open on the everyday (you walk past it), then the news (what that costs), then the record
-  const moved=[pick('An ordinary day, familiar compromises'),pick('When did that become normal?'),
-    pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip).sort((a,b)=>CLIPORDER.indexOf(a.clip)-CLIPORDER.indexOf(b.clip)),
-    ...['We live in cities. But are we really safe?','Crimes against women, 2020–2024','The gap in the record',
-        'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps',
+  // hidden for now (2026-12-04): 'An ordinary day, familiar compromises' and 'When did that become normal?'; put them back here and remove them from HIDE to restore
+  const moved=[
+    pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip&&CLIPSHOW.includes(s.clip)).sort((a,b)=>CLIPORDER.indexOf(a.clip)-CLIPORDER.indexOf(b.clip)), pick('From small to serious'),
+    ...['Crimes against women, 2020–2024','The gap in the record','Safety in the city is not in our hands',
+        'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps','Opportunity map',
         'Defining the challenge',
-        'How I researched it','Empathy mapping, and what I inferred',
+        'What exists today, and where it sits','Where each one falls short','How I researched it','Empathy mapping, and what I inferred',
         'Recognised risk. Unreported places.','What feels unsafe, ranked',
         // the people, right after what they told me, before the analysis
         'One city, different experiences','The journey now: a student','The journey now: a woman commuter','The journey now: a street vendor','Every journey ends the same way'].map(pick)];
   // repeats of something shown elsewhere: the same crowd illustration, and sketches the next page shows again
-  const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents'];
+  const HIDE=['An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process'];
+  HIDE.forEach(t=>pick(t).els.forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; }));
+  const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
   STEPS.splice(0,STEPS.length,pick('Sajag'),...moved,...rest);
   // the deep-dive pages that sit between existing ones (js/depth.js)
   const G=window.depthGlobalSteps||{after:{},before:{}};
   Object.entries(G.after).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i+1,0,...list); });
   Object.entries(G.before).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i,0,...list); });
-  // after the closing: the process and the then-and-now sketches, for anyone reading on their own
-  ['Then, and now','How I got here: the design process'].forEach(t=>{ const x=pick(t); STEPS.splice(STEPS.indexOf(x),1); STEPS.push(x); });
+  // the process frames the research, so it comes right before it; then-and-now sums up, right before the closing
+  [['Then, and now','Closing: nobody faces the city alone']].forEach(([t,b])=>{ const x=pick(t); STEPS.splice(STEPS.indexOf(x),1); STEPS.splice(STEPS.indexOf(pick(b)),0,x); });
   // index.html?short : the 15-minute cut for presenting live; the full board stays for reading on your own
   if(/[?&]short(&|$)/.test(location.search)){
-    const T=new Set(['Sajag','Read the news. Look closer.','We live in cities. But are we really safe?','The gap in the record',
-      'Safety does not stand alone','Defining the challenge','How I researched it','Recognised risk. Unreported places.',
+    const T=new Set(['Sajag','Read the news. Look closer.','Safety in the city is not in our hands','The gap in the record',
+      'Safety does not stand alone','Defining the challenge','What exists today, and where it sits','Where each one falls short','How I researched it','Recognised risk. Unreported places.',
       'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Nobody faces the city alone',
       'Six design principles','What already exists, and the gap','The choice','Why I chose this one: the last mile',
-      'Problem 01: Last-mile connectivity','Problem 01: the service blueprint','Problem 02: Reporting without fear','Problem 02: the lifecycle',
+      'Problem 01: Getting home safely','Problem 01: the service blueprint','Problem 02: Reporting without fear','Problem 02: the lifecycle',
       'Her walk, with Sajag','Her walk, continued','Problem 03: Help, fast','Marking an area: hold, then drag','Nearby Help: the radial call',
       'Problem 03: off the happy path','Trust, safety and privacy','What ships first','How it launches, and who pays',
       'The destination','Testing it','What is still open, and what I would do next','Closing: nobody faces the city alone']);
-    const IDS=new Set(['clip-pothole','clip-lastmile','t1-screens-next-0','t1-screens-next-1','t2-screens-0','t2-screens-next-0','t3-screens-next-1']);
+    const IDS=new Set(['clip-pothole','clip-swargate','t1-screens-0','t1-screens-1','t1-screens-next-0','t2-screens-0','t2-screens-next-0','t2-screens-next-2','t3-screens-next-1','t3-screens-next-2']);
     const keep=STEPS.filter(x=>T.has(x.t)||IDS.has(x.els[0]));
     STEPS.splice(0,STEPS.length,...keep);
   }
@@ -1087,6 +1218,11 @@ function go(i){
     document.querySelectorAll('.scene').forEach(e=>e.classList.toggle('offstage',!show.has(e.id)));
     document.querySelectorAll('.clip,.detail,.repzone').forEach(e=>e.classList.toggle('offstage',!(clips||show.has(e.id))));
     world.style.transition='none'; frame(r); lastRect=r;
+    // scenario clips: play only while their scene is on screen; ?static keeps the poster still
+    document.querySelectorAll('video.scn-video').forEach(v=>{
+      const on=show.has(v.closest('.scene')?.id) && !/[?&]static/.test(location.search);
+      if(on){ v.currentTime=0; v.play().catch(()=>{}); } else v.pause();
+    });
     document.querySelectorAll('.repzone').forEach(z=>z.classList.toggle('on', s.els.includes(z.id)));
     if(s.rw) flyWord(s.rw);
   }, !lastRect || same);
@@ -1108,12 +1244,12 @@ function toggleOverview(){
 }
 
 /* ================= timeline ================= */
-const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','We live in cities. But are we really safe?'],
-  ['The problem','Defining the challenge'],['Research','How I researched it'],['People','One city, different experiences'],
+const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','Crimes against women, 2020–2024'],
+  ['The problem','Defining the challenge'],['Process','How I got here: the design process'],['Research','How I researched it'],['People','One city, different experiences'],
   ['Systems thinking','The vicious loops: waste accumulation'],['The brief','Nobody faces the city alone'],
-  ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['Problem 01 · Last mile','Problem 01: Last-mile connectivity'],
+  ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['Problem 01 · Getting home','Problem 01: Getting home safely'],
   ['Problem 02 · Reporting','Problem 02: Reporting without fear'],['Problem 03 · Help, fast','Problem 03: Help, fast'],
-  ['Scope and launch','Trust, safety and privacy'],['Testing','Testing it'],['AI in the process','How I used AI, and where I did not'],['Appendix','Then, and now']];
+  ['Scope and launch','Trust, safety and privacy'],['Testing','Testing it'],['AI in the process','How I used AI, and where I did not'],['Wrap-up','Then, and now']];
 CHAPTERS.unshift(['Everyday','An ordinary day, familiar compromises']);
 function buildTimeline(){
   const tl=$('#timeline'), tip=$('#tip'), N=STEPS.length;

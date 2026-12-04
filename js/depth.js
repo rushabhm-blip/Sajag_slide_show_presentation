@@ -20,14 +20,14 @@
     .dp .bp-col{font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};display:flex;gap:10px;align-items:center}
     .dp .bp-row{font:800 19px/1.25 'Plus Jakarta Sans',sans-serif;letter-spacing:.3px;padding-left:14px;border-left:5px solid}
     .dp .bp-row small{display:block;font:500 15px/1.35 Inter,sans-serif;color:${SOFT};margin-top:6px;letter-spacing:0}
-    .dp .bp-cell{box-sizing:border-box;height:150px;border-radius:16px;padding:14px 16px;font:500 18px/1.38 Inter,sans-serif;color:${INK};border:1px solid ${LINE};background:#fff}
+    .dp .bp-cell{box-sizing:border-box;height:112px;border-radius:12px;padding:12px 16px;display:flex;align-items:center;font:700 21px/1.28 'Plus Jakarta Sans',sans-serif;color:${INK};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08)}
     .dp .bp-line{border-top:2px dashed #94a3b8;height:0}
     .dp .bp-line span{position:absolute;right:0;top:-12px;background:#fff;padding:0 0 0 10px;font:700 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#94a3b8}
     .dp .bp-time{height:0;border-top:2px solid ${INK};position:relative}
     .dp .bp-time::after{content:'';position:absolute;right:-2px;top:-8px;border:7px solid transparent;border-left:12px solid ${INK};border-right:0}
     .dp .bp-tick{font:700 16px Inter,sans-serif;color:${INK};padding-left:16px;position:relative;white-space:nowrap;transform:translateY(-8px)}
     .dp .bp-tick::before{content:'';position:absolute;left:0;top:23px;width:10px;height:10px;border-radius:50%;background:${INK}}
-    .dp .bp-fail{box-sizing:border-box;min-height:108px;border-radius:14px;padding:12px 14px 12px 50px;position:relative;background:#fbefef;border:1.5px solid #e8b4b4;font:600 16.5px/1.36 Inter,sans-serif;color:#7f1d1d}
+    .dp .bp-fail{box-sizing:border-box;min-height:84px;border-radius:12px;padding:12px 14px 12px 50px;display:flex;align-items:center;position:relative;background:#fbefef;border:1.5px solid #e8b4b4;font:700 19px/1.3 'Plus Jakarta Sans',sans-serif;color:#7f1d1d}
     .dp .bp-fail i{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:${RED};color:#fff;font:800 16px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;font-style:normal}
     .dp .bp-down{width:18px;height:26px;position:relative}
     .dp .bp-down::before{content:'';position:absolute;left:8px;top:0;width:2px;height:16px;background:#64748b}
@@ -82,8 +82,8 @@
   const LINES = ['Line of interaction', 'Line of visibility', 'Line of internal interaction'];
   function blueprint(sec, t, B) {
     return (tt, x, y) => {
-      const X0 = 330, CW = 300, G = 14, RH = 172, W5 = 5 * CW + 4 * G;
-      const TY = 262, BY = 360, Y0 = 500;          // time axis, where it breaks today, then the four lanes
+      const X0 = 330, CW = 300, G = 14, RH = 150, W5 = 5 * CW + 4 * G;
+      const TY = 262, BY = 362, Y0 = 486;          // time axis, where it breaks today, then the four lanes
       const sc = sec(`${t.key}-blueprint`, x, y, 1900, Y0 + 4 * RH + 70, `Service blueprint for problem ${t.n}`);
       sc.classList.add('dp');
       head(sc, `Problem ${t.n} · service blueprint`, B.h, B.sub, 1780);
@@ -96,18 +96,19 @@
       html(sc, 60, BY + 22, 240, `<div class="bp-row" style="border-color:${RED};color:${RED}">Where it breaks today<small>from the research</small></div>`, 't pop', .2);
       B.fail.forEach((f, i) => f && html(sc, X0 + i * (CW + G), BY, CW, `<div class="bp-fail"><i>!</i>${f}</div>`, 't pop', .25 + i * .06));
       ROWS.forEach(([lab, small, col], r) => {
-        html(sc, 60, Y0 + r * RH + 30, 240, `<div class="bp-row" style="border-color:${col}">${lab}<small>${small}</small></div>`, 't pop', .3 + r * .25);
+        // what exists today: the screens are in the prototype; everything out of sight is designed, not built
+        const st = r === 1 ? 'P' : r >= 2 ? 'D' : '';
+        html(sc, 60, Y0 + r * RH + 18, 240, `<div class="bp-row" style="border-color:${col}">${lab}<small>${small}</small>${st ? `<span class="chip ${st}" style="margin-top:10px">${CHIP[st]}</span>` : ''}</div>`, 't pop', .3 + r * .25);
         B.rows[r].forEach((txt, i) => html(sc, X0 + i * (CW + G), Y0 + r * RH, CW,
-          `<div class="bp-cell" style="${r === 0 ? 'background:#fdf2f8;border-color:#f9d7ea' : r === 1 ? 'border-color:#cfe0ff' : r === 3 ? 'background:#f8fafc' : ''}">${txt}</div>`, 't pop', .35 + r * .25 + i * .05));
+          `<div class="bp-cell" style="background:${['#fde4f1', '#e3eeff', '#eef1f4', '#fff'][r]};${r === 3 ? 'border:1.5px dashed #c3cbd4;box-shadow:none;font-weight:600;color:' + MUTED : ''}">${txt}</div>`, 't pop', .35 + r * .25 + i * .05));
         if (r < 3) {
-          html(sc, X0, Y0 + r * RH + 161, W5, `<div class="bp-line"><span>${LINES[r]}</span></div>`, 't pop', .5 + r * .25);
+          html(sc, X0, Y0 + r * RH + 131, W5, `<div class="bp-line"><span>${LINES[r]}</span></div>`, 't pop', .5 + r * .25);
           // each step hands down to the lane below it
-          B.rows[r].forEach((_, i) => html(sc, X0 + i * (CW + G) + 18, Y0 + r * RH + 148, 18, `<div class="bp-down"></div>`, 't pop', .55 + r * .25 + i * .05));
+          B.rows[r].forEach((_, i) => html(sc, X0 + i * (CW + G) + 18, Y0 + r * RH + 116, 18, `<div class="bp-down"></div>`, 't pop', .55 + r * .25 + i * .05));
         }
       });
       // what the person does flows left to right
-      B.rows[0].forEach((_, i) => i < 4 && html(sc, X0 + i * (CW + G) + CW - 4, Y0 + 66, G + 8, `<div class="bp-right"></div>`, 't pop', .4 + i * .05));
-      html(sc, 60, Y0 + 4 * RH + 10, 1780, `<div class="note">${B.foot} Red: where the trip, report or call breaks today, from my interviews and observations.</div>`, 't pop', 1.5);
+      B.rows[0].forEach((_, i) => i < 4 && html(sc, X0 + i * (CW + G) + CW - 4, Y0 + 47, G + 8, `<div class="bp-right"></div>`, 't pop', .4 + i * .05));
       return sc;
     };
   }
@@ -154,19 +155,34 @@
         `<div class="lc ${end ? 'end' : ''}" style="border-color:${end ? '#94a3b8' : col}"><b>${b}</b><span>${s}</span></div>`, 't pop', .4 + i * .09));
       labs.forEach(([lx, ly, lab, dash, centred]) => html(sc, lx, ly - 12, 0,
         `<div class="lc-lab" style="${centred ? 'transform:translateX(-50%);' : ''}${dash ? 'color:' + RED : ''}">${lab}</div>`, 't pop', 1.2));
-      html(sc, 60, H - 60, 1700, `<div class="note">${L.foot}</div>`, 't pop', 1.4);
       return sc;
     };
   }
 
   /* ---------------- off the happy path ---------------- */
   function states(sec, t, S) {
+    // The happy path as a rail; each thing that can go wrong hangs under the moment it happens, with Sajag's answer.
     return (tt, x, y) => {
       const sc = sec(`${t.key}-states`, x, y, 1800, 1060, `Off the happy path, problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · off the happy path`, S.h, S.sub);
-      html(sc, 60, 250, 1680, `<table class="st"><tr><th>When…</th><th>What Sajag does</th><th style="width:210px">Status</th></tr>${
-        S.rows.map(([w, a, s]) => `<tr><td>${w}</td><td>${a}</td><td><span class="chip ${s}">${CHIP[s]}</span></td></tr>`).join('')}</table>`, 't pop', .3);
+      head(sc, `Problem ${t.n} · off the happy path`, S.h, null);
+      const n = S.stages.length, CW = 395, GAP = 40, X0 = 60, RY = 250, CY = 330, CH = 168;
+      const cx = i => X0 + i * (CW + GAP) + CW / 2;
+      const DOT = { P: GREEN, D: BLUE, O: RED };
+      html(sc, 1060, 120, 680, `<div style="display:flex;gap:22px;justify-content:flex-end;font:600 16px Inter,sans-serif;color:${MUTED}">${Object.entries(CHIP).map(([k, v]) => `<span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:${DOT[k]}"></i>${v}</span>`).join('')}</div>`, 't pop', .2);
+      const cnt = S.stages.map((_, i) => S.rows.filter(r => r[0] === i).length);
+      html(sc, 0, 0, 1800, `<svg width="1800" height="1060" style="position:absolute;left:0;top:0"><defs><marker id="st-r${t.key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${INK}"/></marker></defs>
+        <path d="M${X0},${RY} H${X0 + n * (CW + GAP) - GAP}" stroke="${INK}" stroke-width="4" fill="none" marker-end="url(#st-r${t.key})"/>
+        ${S.stages.map((_, i) => `<path d="M${cx(i)},${RY + 20} V${CY + (cnt[i] - 1) * (CH + 18) + 30}" stroke="${RED}" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>`).join('')}</svg>`, 't pop', .25);
+      S.stages.forEach((st, i) => html(sc, cx(i) - CW / 2, RY - 52, CW, `<div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <span style="font:800 22px 'Plus Jakarta Sans',sans-serif;color:${INK};background:#fff;padding:0 10px">${st}</span>
+          <i style="width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid ${INK};box-sizing:border-box"></i></div>`, 't pop', .3 + i * .1));
+      S.stages.forEach((_, i) => S.rows.filter(r => r[0] === i).forEach(([, w, a2, stt], k) => {
+        const d = .6 + i * .25 + k * .12;
+        html(sc, cx(i) - CW / 2, CY + k * (CH + 18), CW, `<div style="height:${CH}px;box-sizing:border-box;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.1);display:flex;flex-direction:column">
+            <div style="flex:1;background:#fbefef;padding:14px 18px;display:flex;align-items:center;gap:10px;font:700 20px/1.25 'Plus Jakarta Sans',sans-serif;color:#7f1d1d"><i style="flex:none;width:24px;height:24px;border-radius:50%;background:${RED};color:#fff;font:800 15px/24px Inter,sans-serif;text-align:center;font-style:normal">!</i>${w}</div>
+            <div style="flex:1;padding:14px 18px;display:flex;align-items:center;gap:10px;font:600 19px/1.3 Inter,sans-serif;color:${INK}"><span style="flex:none;color:${GREEN};font-weight:800">↳</span><span style="flex:1">${a2}</span><i title="${CHIP[stt]}" style="flex:none;width:14px;height:14px;border-radius:50%;background:${DOT[stt]}"></i></div></div>`, 't pop', d);
+      }));
       return sc;
     };
   }
@@ -176,12 +192,16 @@
     return (tt, x, y) => {
       const sc = sec(`${t.key}-tradeoffs`, x, y, 1900, 1080, `Trade-offs and measures, problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · trade-offs and measures`, T.h, null, 1780);
-      html(sc, 60, 160, 940, `<div class="kick" style="margin-bottom:16px">What each choice cost</div>${T.trade.map(([c, cost, ease]) =>
-        `<div class="to"><b>${c}</b><p><i style="color:${RED}">Cost</i><span>${cost}</span></p><p><i style="color:${GREEN}">Eased by</i><span>${ease}</span></p></div>`).join('')}`, 't pop', .3);
-      html(sc, 1070, 160, 770, `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div class="kick" style="margin:0">How I would know it works</div><span class="flag">Proposed · not yet measured</span></div>
-        <div class="ms">${[['Success', GREEN, T.success], ['Early signals', BLUE, T.early], ['Guardrails: must not get worse', RED, T.guard]].map(([h, c, li]) =>
-          `<h4><s style="background:${c}"></s>${h}</h4><ul>${li.map(l => `<li>${l}</li>`).join('')}</ul>`).join('')}</div>`, 't pop', .6);
+      head(sc, `Problem ${t.n} · trade-offs and measures`, T.h, 'What each choice cost, what eased it, and the one number for each kind of check.', 1780);
+      html(sc, 60, 280, 1100, `<div style="display:grid;grid-template-columns:300px 1fr 40px 1fr;gap:20px 12px;align-items:center">
+        <span></span><i style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED};font-style:normal">Cost</i><span></span><i style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN};font-style:normal">Eased by</i>
+        ${T.trade.map(([c, cost, ease]) => `<b style="font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${c}</b>
+          <div style="background:#fdf1f1;border-radius:14px;padding:18px 18px;font:600 19px/1.3 Inter,sans-serif;color:${INK}">${cost}</div>
+          <div style="font:800 26px sans-serif;color:${MUTED};text-align:center">→</div>
+          <div style="background:#eaf6ef;border-radius:14px;padding:18px 18px;font:600 19px/1.3 Inter,sans-serif;color:${INK}">${ease}</div>`).join('')}</div>`, 't pop', .3);
+      html(sc, 1230, 280, 560, `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div class="kick" style="margin:0">How I would know</div><span class="flag">Proposed</span></div>
+        ${[['Success', GREEN, T.success[0]], ['Early signal', BLUE, T.early[0]], ['Must not get worse', RED, T.guard[0]]].map(([h, c, l]) =>
+          `<div style="border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(15,23,42,.09);border-top:6px solid ${c};padding:18px 22px;margin-bottom:18px"><div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${c}">${h}</div><div style="font:800 23px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:8px">${l}</div></div>`).join('')}`, 't pop', .6);
       return sc;
     };
   }
@@ -190,65 +210,62 @@
   const SIM = 'The service as designed. In the prototype, everything below the line of visibility is simulated: Sajag has no server yet.';
   const CONTENT = {
     t1: {
-      bp: { h: 'A night trip, <em>from the platform to the doorstep</em>',
-        sub: 'The last mile is where the trip stops being one service. The blueprint shows each part a commuter touches, and what has to happen out of sight for it to feel like one journey.',
-        cols: ['Plan the trip', 'Compare and choose', 'Pay once', 'Board and ride', 'The last stretch'],
-        timeNote: 'one example night', time: ['9:30 pm, still at work', '9:45 pm, leaving', '10:05 pm, the station', '10:40 pm, on the bus', '11:05 pm, the stop'],
-        fail: ['Routes, fares and timings sit in different sources.', 'Walking distances and transfers stay unclear.', 'The last leg is a second purchase, made at the stop, at night.', 'Crowded bus, staring; she gets off before her stop.', '12 of 18 who felt unsafe said it was after 9 PM. Nobody to walk with.'],
+      bp: { h: 'A night trip home, <em>from the bus to the doorstep</em>',
+        sub: 'Each part she touches, and what has to happen out of sight for her to get home without walking alone.',
+        cols: ['Before she leaves', 'On the bus', 'Off the bus', 'The last stretch', 'Home'],
+        timeNote: 'one example night', time: ['9:45 pm, leaving work', '10:20 pm, Bus #502', '10:40 pm, the stop', '10:45 pm, walking', '10:55 pm, the door'],
+        fail: ['Leaves early to feel safe', 'Nobody knows where she is', 'Home is a dim walk away', 'Unsafe after 9 PM: 12 of 18', 'Nobody knows she made it'],
         rows: [
-          ['Sets where they are going. From fills in by itself.', 'Weighs time, fare, walking and transfers.', 'Pays once for metro, feeder bus and auto.', 'Shows one QR at each gate and on the bus.', 'Gets off at a quiet stop, late at night.'],
-          ['Frequent places one tap away; the whole route on a map.', 'Routes side by side, sorted by what the traveller cares about.', 'Smart wallet, passengers, one ticket.', 'QR ticket with validity and the boarding steps.', 'Walk with me · Share an auto · Your regulars · Auto stand.'],
-          ['Combines metro, bus and feeder timetables into one plan.', 'Works out fare and time per leg, then for the whole trip.', 'Takes one payment and splits it between operators.', 'Each operator\'s reader checks the same QR.', 'Finds people who got off the same bus, heading the same way.'],
-          ['Live timetables from BMRCL and BMTC.', 'Fare tables from every operator.', 'An agreement to share one ticket and settle fares.', 'QR readers at gates and on buses.', 'Verified profiles; women-only by default; verified autos.'],
+          ['Checks tonight\'s options', 'Sees her regulars on board', 'Taps "walk with someone"', 'Walks together, or shares an auto', 'Confirms she is home'],
+          ['Home: getting home tonight', 'Regulars: who is on the bus', 'Walk with me · Share an auto', 'Live walk · drop order', 'Both confirm · contact told'],
+          ['Knows her usual bus and stop', 'Matches riders on the same bus', 'Asks only opted-in co-passengers', 'Watches the route; a detour alerts', 'Closes the trip; awards points'],
+          ['Saved stop and time', 'Opted-in, verified profiles', 'Women-only by default', 'Verified auto stand · emergency contact', 'Green points'],
         ], foot: SIM },
-      lc: { h: 'The trip, <em>state by state</em>', H: 1000,
-        sub: 'What the app knows at each moment, and what moves it on. Getting off the bus is not the end of the trip: it is where Sajag starts asking who can go the rest of the way with you.',
+      lc: { h: 'The trip home, <em>state by state</em>', H: 1000,
+        sub: 'What the app knows at each moment, and what moves it on. Getting off the bus is where Sajag starts asking who can go the rest of the way with her.',
         lanes: [['Walking home', 230], ['Too far to walk', 500], ['Nobody to share with', 760]],
         nodes: [
-          ['paid', 60, 270, 'Ticket paid', 'one QR: metro, bus, auto'], ['bus', 350, 270, 'On the bus', 'Bus #502, 10:40 pm'],
-          ['off', 640, 270, 'Got off', 'the bus leg ends'], ['ask', 930, 270, 'Asking to walk', 'only people from your bus'],
-          ['walk', 1220, 270, 'Walking together', 'once someone accepts'], ['arr', 1510, 270, 'Arrived', '+15 points to the companion', 1],
-          ['match', 930, 540, 'Matching', 'same stop, same direction'], ['matched', 1220, 540, 'Matched', 'drop order, fare by distance'],
+          ['bus', 60, 270, 'On the bus', 'Bus #502, 10:40 pm'], ['off', 350, 270, 'Got off', 'home is 620 m away'],
+          ['ask', 640, 270, 'Asking to walk', 'only people from your bus'], ['acc', 930, 270, 'Accepted', 'you see who said yes'],
+          ['walk', 1220, 270, 'Walking together', 'live; a contact can follow'], ['arr', 1510, 270, 'Arrived', '+15 points to the companion', 1],
+          ['match', 930, 540, 'Matching', 'same stop, same direction'], ['matched', 1220, 540, 'Matched', 'drop order, each pays her share'],
           ['riding', 1510, 540, 'Riding', 'dropped one by one'], ['home', 1510, 790, 'Everyone home', '+10 points each', 1],
           ['stand', 1220, 790, 'Verified auto', 'from the stop\'s auto stand', 1],
         ],
-        edges: [['paid', 'bus'], ['bus', 'off'], ['off', 'ask'], ['ask', 'walk'], ['walk', 'arr'],
+        edges: [['bus', 'off'], ['off', 'ask'], ['ask', 'acc'], ['acc', 'walk'], ['walk', 'arr'],
           ['off', 'match', 'too far'], ['match', 'matched'], ['matched', 'riding'], ['riding', 'home'],
           ['match', 'stand', 'nobody heading your way', 'dash']],
         foot: 'States as built in the prototype (the Walk with me and Share an auto screens). Riders, buses and autos are simulated until Sajag has a server.' },
-      st: { h: 'When the night <em>does not go to plan</em>',
-        sub: 'A trip at night has more ways to fail than a trip by day. These are the ones I designed for, and the two I have not answered yet.',
+      st: { h: "When the night <em>does not go to plan</em>", stages: ["Before she leaves", "On the bus", "Off the bus", "The last stretch"],
         rows: [
-          ['Nobody from your bus can walk with you', 'Share an auto instead; if nobody is heading your way, a verified driver from the stop\'s auto stand.', 'P'],
-          ['A man asks to join a women-only ride', 'Walks and shared autos are women-only by default. Only she can switch that off, for herself.', 'P'],
-          ['Someone gets off the shared auto early', 'The fare is split by distance: each pays for the stretch they rode, shared with whoever was still in the auto.', 'P'],
-          ['A member of your regular group stops coming', 'Anyone can leave a group at any time; the others are not told why.', 'P'],
-          ['No network at the stop', 'The ticket is kept on the phone, so it still opens offline.', 'D'],
-          ['A leg of the combined trip fails', 'Re-route live, and refund the leg that was not used.', 'O'],
-          ['The phone dies mid-journey', 'An SMS ticket, or a ticket ID the conductor can check.', 'O'],
+          [0, "Her regulars are not on tonight", "Walk with me still asks the bus", "P"],
+          [1, "The phone is about to die", "Her contact is told the trip started", "O"],
+          [2, "Nobody can walk with her", "Share an auto, or the auto stand", "P"],
+          [2, "A man asks to join", "Women-only, unless she changes it", "P"],
+          [3, "The auto takes a detour", "Everyone in the auto is alerted", "P"],
+          [3, "Someone gets off early", "Each pays the driver her own share", "P"],
+          [3, "A regular stops coming", "Leaves quietly, no reason asked", "P"],
         ] },
       to: { h: 'What it costs, <em>and how I would know it works</em>',
         trade: [
-          ['One ticket for every mode', 'Needs metro, buses and autos to agree on one ticket and on how to share the fare. Far harder to launch than one operator\'s app.', 'Starting with metro plus feeder bus, where BMRCL and BMTC already connect.'],
-          ['Women-only by default', 'Fewer people to match late at night, so a longer wait.', 'She can widen it herself; the auto stand is the fallback.'],
-          ['Only people from your own bus', 'A smaller pool than everyone nearby.', 'Everyone matched was on the same bus: a reason to trust them, not a stranger from an app.'],
-          ['Fare split by distance', 'Harder to explain than an even split.', 'The drop order and each share are shown before the ride starts.'],
+          ["Women-only by default", "A longer wait at night", "She can widen it; auto stand as fallback"],
+          ["Only people from your bus", "A smaller pool", "The same bus is the reason to trust"],
+          ["Each pays the driver her share", "Harder to explain", "Each share shown before the ride"],
+          ["Regulars suggested by Sajag", "Feels watched", "Everyone has to say yes; leave any time"],
         ],
-        success: ['More night trips taken on one ticket, end to end.', 'More women reach home with someone, by walk or shared auto.', 'Shorter time from getting off to reaching home.'],
-        early: ['How many Walk with me requests are accepted within two minutes.', 'How many shared rides fill before the rider gives up waiting.'],
-        guard: ['The wait for a shared auto must not exceed the walk it replaces.', 'No rise in complaints about behaviour inside shared rides.', 'A decline is never shown to the person who asked.'] },
+        success: ["Fewer night walks home alone"], early: ["Walk requests accepted within 2 minutes"], guard: ["The shared-auto wait never longer than the walk"] }
     },
     t2: {
       bp: { h: 'A report, <em>from the pothole to the proof</em>',
-        sub: 'The research said people stop reporting when nobody replies. So the blueprint follows a report past the moment it is sent: who receives it, what they do, and how the person who sent it hears back.',
+        sub: 'People stop reporting when nobody replies, so this follows a report past the moment it is sent.',
         cols: ['Spot it', 'Add evidence', 'Send it', 'Follow it', 'Confirm the fix'],
         timeNote: 'one report', time: ['Day 0, on the way', 'Day 0, one minute', 'Day 0', 'Days 1 to 7', 'When the crew is done'],
-        fail: ['0 of 23 had reported the spot. People walk around it.', 'A free-text box: the problem has to be explained again.', 'Fear of being identified, and of not being taken seriously.', 'No status after sending. Nothing comes back.', null],
+        fail: ['0 of 23 had reported', 'Explain it all again', 'Fear of being identified', 'Nothing comes back', null],
         rows: [
-          ['Sees a broken light or a pothole on the way.', 'Picks a category, adds a photo, pins the spot.', 'Checks who will receive it, then sends.', 'Watches the status instead of wondering.', 'Passes the spot, confirms it is fixed, or not.'],
-          ['City Makers: one clear entry point to report.', 'The common issues one tap away; a pin they can drag.', 'A ticket ID and who it goes to.', 'Reported → Acknowledged → In progress.', '"Still here?" when they are within 30 m.'],
-          ['Checks for open reports at the same spot; a repeat adds weight.', 'Reads category and location to find the right department.', 'Routes it to the ward and the department.', 'The ward acknowledges it and assigns a crew.', 'The crew adds a photo; a citizen check closes it.'],
-          ['Neighbours who reported nearby.', 'A map of category to department, ward by ward.', 'BBMP ward offices: roads, lighting, waste.', 'Crews with a phone to post updates.', 'People who pass by, and points for checking.'],
+          ['Sees a pothole', 'Category, photo, pin', 'Sends it', 'Watches the status', 'Confirms the fix'],
+          ['One place to report', 'Category read from the photo', 'Ticket ID, who gets it', 'Reported → In progress', '"Still here?" within 30 m'],
+          ['Joins duplicates', 'Blurs faces and plates', 'Checks the photo, routes it', 'Ward assigns a crew', 'Crew photo, citizen check'],
+          ['Neighbours nearby', 'Category → department map', 'BBMP ward offices', 'Crews posting updates', 'Passers-by, points'],
         ], foot: SIM },
       lc: { h: 'A report, <em>state by state</em>', H: 960,
         sub: 'A report is only closed when someone who lives there says it is fixed, not when the crew says the work is done. A "not fixed" sends it back to the crew.',
@@ -263,40 +280,37 @@
           ['check', 'closed', 'fixed'], ['check', 'wip', 'not fixed: reopen', 'arc dash'], ['draft', 'dup', 'already reported', 'dash'],
           ['sup', 'ack', 'more weight']],
         foot: 'Reported, Acknowledged and In progress are the statuses in the prototype. The citizen check is in the case study\'s flow; the screen for that final state is not built yet.' },
-      st: { h: 'When reporting <em>could go wrong</em>',
-        sub: 'Every reason people gave me for not reporting is a row here: fear, effort, and the report that disappears.',
+      st: { h: "When reporting <em>could go wrong</em>", stages: ["Spot it", "Report it", "Wait", "Fixed?"],
         rows: [
-          ['Fifty people report one pothole', 'A duplicate check joins them into one report; every repeat adds weight to it.', 'D'],
-          ['A false or malicious report', 'Officers are alerted only when several people report the same thing.', 'D'],
-          ['Afraid of being identified', 'Choose how anonymous to be, and see who receives it, before sending.', 'D'],
-          ['The report goes quiet', 'The status stays visible: reported, acknowledged, in progress.', 'P'],
-          ['Marked "done", but it is not', 'A citizen check before closing; "not fixed" reopens it.', 'D'],
-          ['Nobody comes back to check', '"Still here?" asks people already within 30 m: one tap confirms it or closes it.', 'P'],
-          ['Riding, so they cannot stop', 'A sharp jolt drafts a pothole report with the location; the rider only confirms.', 'P'],
-          ['No network at the spot', 'The report is saved and sent once back online.', 'D'],
+          [0, "Riding, cannot stop", "A jolt drafts it; riders confirm", "P"],
+          [0, "Afraid of being named", "Stay anonymous; see who gets it", "D"],
+          [1, "Fifty report one pothole", "One report; repeats add weight", "D"],
+          [1, "A fake or reused photo", "Checked; doubtful ones held", "P"],
+          [1, "No network at the spot", "Saved, sent once online", "D"],
+          [2, "The report goes quiet", "The status is always visible", "P"],
+          [2, "Nobody comes back", "\"Still here?\" within 30 m", "P"],
+          [3, "\"Done\", but it is not", "A citizen check reopens it", "D"],
         ] },
       to: { h: 'What it costs, <em>and how I would know it works</em>',
         trade: [
-          ['Categories instead of a free-text box', 'Some problems fit no category, and need a person to sort them.', 'The common issues cover most reports; the rest still reach the ward.'],
-          ['Showing who receives each report', 'Slow departments become visible, and may push back.', 'That visibility is what brings people back to report again.'],
-          ['A citizen check before closing', 'Closing takes longer, and depends on someone passing by.', '"Still here?" asks the people already standing there.'],
-          ['Points for checking a fix', 'People could confirm things just to earn points.', 'You are only asked when you are within 30 m of the report.'],
+          ["Categories, not free text", "Some problems fit none", "The rest still reach the ward"],
+          ["Showing who receives it", "Slow departments become visible", "Visibility brings people back"],
+          ["A citizen check before closing", "Closing takes longer", "\"Still here?\" asks people already there"],
+          ["Points for checking a fix", "Confirming just for points", "Only asked within 30 m"],
         ],
-        success: ['More people report a second time: the behaviour the research said was missing.', 'Shorter time from report to a verified fix.', 'More reports acknowledged by the ward.'],
-        early: ['How many reports get a first status change within a day.', 'How many "Still here?" prompts get an answer.'],
-        guard: ['Reopened reports: "done" that was not fixed.', 'Duplicates that slip through as new reports.', 'Reports found to be false.'] },
+        success: ["People report a second time"], early: ["A first status change within a day"], guard: ["Reports marked \"done\" that reopen"] }
     },
     t3: {
       bp: { h: 'A call for help, <em>and the place it happened</em>',
-        sub: 'Two intentions, kept apart: getting help now, and warning others later. The first help is often someone already nearby, so Sajag reaches them alongside 112.',
+        sub: 'Two intentions, kept apart: getting help now, and warning others later.',
         cols: ['Something is wrong', 'Ask for help', 'Help on the way', 'Mark the place', 'Others are warned'],
         timeNote: 'seconds, then days', time: ['0 s', 'Within 5 s', 'The first minutes', 'Later, once safe', 'Days after'],
-        fail: ['She looks to staff and passengers, unsure anyone will help.', 'No time to type, or to look up the right number.', null, '11 of 18 said the light worked, but dim: a fault nobody reports.', 'The next person walks into the same place, unwarned.'],
+        fail: ['Unsure anyone will help', 'No time to type', null, 'Dim lights nobody reports', 'The next person, unwarned'],
         rows: [
-          ['Feels unsafe, or sees a crash.', 'Taps Emergency.', 'Waits somewhere safe, sees who is coming.', 'Later, once safe, marks the spot.', 'Walks or rides past, warned in advance.'],
-          ['Emergency stays top-right, apart from reporting.', '112, a contact, or Nearby Help.', 'The responder\'s name, role and arrival time.', 'Hold for severity, drag for the area; type, date, time.', 'A spoken warning, or a vibration rhythm.'],
-          ['Sends the location by SMS to the chosen contact.', 'Alerts verified people in rings: 100 m, 300 m, 1 km.', 'The first to accept is shown; the rest stand down.', 'Puts the marker on the shared map.', 'Checks hazards along each person\'s route.'],
-          ['112, and an emergency contact.', 'Verified guards, doctors, volunteers, off-duty police.', 'Responders\' phones and locations.', 'People confirming it is still there.', 'Phones, watches and earphones.'],
+          ['Feels unsafe, or falls', 'Taps Emergency', 'Waits, sees who comes', 'Marks the spot', 'Warned in advance'],
+          ['A hard fall: "Are you okay?"', '112, a contact, Nearby Help', 'Name, role, arrival time', 'Hold for severity, drag for area', 'Spoken or vibration warning'],
+          ['Sends location by SMS', 'Alerts rings: 100 m to 1 km', 'First to accept is shown', 'Pins it on the shared map', 'Checks hazards on each route'],
+          ['112, a contact', 'Verified responders', 'Responder locations', 'People confirming it', 'Phones, watches, earphones'],
         ], foot: SIM },
       lc: { h: 'Help and hazards, <em>state by state</em>', H: 1130,
         sub: 'Two lifecycles. A call for help widens until someone answers, with 112 in the loop throughout. A marked hazard lives until people nearby say it is gone.',
@@ -314,27 +328,25 @@
           ['r1', 'acc', 'someone accepts, in any ring', 'arc'], ['sos', 'e112', 'always'],
           ['mark', 'map'], ['map', 'warn'], ['warn', 'still'], ['still', 'conf'], ['still', 'gone', 'fixed', 'arc under']],
         foot: 'As built in the prototype (Nearby Help, the marking gesture, Heads-up, "Still here?"). Responders and hazards are simulated until Sajag has a server.' },
-      st: { h: 'When help <em>is hardest to ask for</em>',
-        sub: 'An emergency is the worst moment to learn an app. These are the situations where a normal flow would fail the person.',
+      st: { h: "When help <em>is hardest to ask for</em>", stages: ["Before", "In danger", "Waiting for help", "After"],
         rows: [
-          ['No time to type', 'One tap to Emergency: 112, a contact, or people nearby.', 'P'],
-          ['Nobody nearby accepts', 'The rings widen to 1 km; 112 is in the loop the whole time.', 'P'],
-          ['Not sure who is coming', 'The responder\'s name, role and verified badge, with an arrival time.', 'P'],
-          ['A worry, not an emergency', '"Report a safety concern" is separate from Emergency, so neither is diluted.', 'P'],
-          ['Riding a two-wheeler', 'One vibration rhythm per hazard, so eyes stay on the road.', 'P'],
-          ['A marker outlives the hazard', '"Still here?" within 30 m: one tap closes it.', 'P'],
-          ['Cannot speak, or be seen using the phone', 'A silent shortcut: press the power button twice, pause, twice. It saves the location now; details later, once safe.', 'O'],
+          [0, "Riding a two-wheeler", "A vibration rhythm per hazard", "P"],
+          [0, "A worry, not an emergency", "\"Report a concern\" is separate", "P"],
+          [1, "No time to type", "One tap: 112, a contact, nearby", "P"],
+          [1, "A crash; phone out of reach", "\"Are you okay?\" starts help", "P"],
+          [1, "Cannot speak, or be seen", "A silent shortcut", "O"],
+          [2, "Nobody nearby accepts", "Rings widen; 112 always in", "P"],
+          [2, "Not sure who is coming", "Name, badge, arrival time", "P"],
+          [3, "The marker outlives the hazard", "\"Still here?\" closes it", "P"],
         ] },
       to: { h: 'What it costs, <em>and how I would know it works</em>',
         trade: [
-          ['Emergency kept apart from reporting', 'Two buttons, so a choice in a stressful moment.', 'Emergency always top-right; reporting is a visible control on the map.'],
-          ['People nearby, not only 112', 'A stranger may arrive before the police.', 'Only verified responders, with name and role shown; 112 is always called too.'],
-          ['Severity by how long you hold', 'A gesture nobody can see is easy to miss.', 'Visible controls alongside the gesture, and a label for each level.'],
-          ['Vibration rhythms for riders', 'A rhythm has to be learned.', 'Only three rhythms, and you can feel each one before you ride.'],
+          ["Emergency apart from reporting", "Two buttons to choose from", "Emergency always top-right"],
+          ["People nearby, not only 112", "A stranger may arrive first", "Verified only; 112 always called"],
+          ["Severity by how long you hold", "A gesture nobody can see", "Visible controls and labels too"],
+          ["Vibration rhythms for riders", "Rhythms must be learned", "Only three; feel each before riding"],
         ],
-        success: ['Shorter time from Emergency to the first person accepting.', 'More calls where help arrives before the emergency services.', 'More hazards confirmed by a second person.'],
-        early: ['How many alerts are accepted in the first ring.', 'How many marked hazards get a "Still here?" answer within a week.'],
-        guard: ['False alarms, and alerts nobody answers.', 'Responders who accept and do not arrive.', 'Markers left on the map after the hazard is gone.'] },
+        success: ["Less time to the first person accepting"], early: ["Alerts accepted in the first ring"], guard: ["Responders who accept and never arrive"] }
     },
   };
 
@@ -370,13 +382,13 @@
   /* ---- the system, end to end ---- */
   let sc = gsec('dp-system', 0, 2000, 1200, 'The system, end to end');
   head(sc, 'The system, end to end', 'One app on top. <em>One shared map underneath.</em>',
-    'Sajag is not four apps in one. Every part writes to, and reads from, the same layer: one place, one person, one map of what is wrong and who is near. That shared layer is what lets a report in one part protect someone in another.', 1880);
+    'Every part reads from and writes to one shared layer, so a report in one part protects someone in another.', 1880);
   {
     const COLS = [
       ['People', PINK, ['Commuters, late shifts', 'Women travelling at night', 'Two-wheeler riders', 'Residents and vendors', 'Students and parents']],
-      ['What Sajag gives them', BLUE, ['Transit: plan, pay once, one QR', 'City Makers: report, follow, verify', 'Safety: SOS, Nearby Help, marking', 'Last mile: walk, share, regulars', 'Green points, spent on fares']],
-      ['The shared layer', INK, ['Where you are, and your route', 'One verified identity', 'One map of reports and hazards', 'Who is nearby, and willing', 'One wallet, one ticket']],
-      ['The city behind it', MUTED, ['BMRCL metro, BMTC buses', 'Autos at verified stands', 'BBMP wards and departments', '112 and Karnataka police', 'Guards, doctors, volunteers']],
+      ['What Sajag gives them', BLUE, ['Getting home: walk, share, regulars', 'City Makers: report, follow, verify', 'Safety: SOS, Nearby Help, marking', 'Heads-up and fall check, on the way', 'Green points, for looking out']],
+      ['The shared layer', INK, ['Where you are, and your route', 'One verified identity', 'One map of reports and hazards', 'Who is nearby, and willing', 'Trusted contacts, told when it matters']],
+      ['The city behind it', MUTED, ['BMTC bus stops and timings', 'Autos at verified stands', 'BBMP wards and departments', '112 and Karnataka police', 'Guards, doctors, volunteers']],
     ];
     const CX = [60, 540, 1020, 1500], CWd = 420, TOP = 330;
     // the rows are not one-to-one: each box says which items in the next column it uses, so the links can be traced
@@ -397,24 +409,22 @@
     COLS.forEach(([h, col, items], i) => {
       html(sc, CX[i], TOP, CWd, `<div class="kick" style="color:${col === INK ? INK : col === PINK ? '#b0367d' : col};margin:0">${h}</div>`, 't pop', .2 + i * .2);
       items.forEach((it, r) => {
-        const own = i === 1 ? tag(FEAT[r], false) + ' ' : i === 2 ? tag(LAY[r], true).replace('background:' + INK + ';color:#fff', 'background:#fff;color:' + INK) + ' ' : '';
-        const uses = USES[i] ? `<span style="display:flex;gap:4px;margin-left:auto">${USES[i][r].map(k => tag(i === 0 ? FEAT[k] : LAY[k], i !== 0)).join('')}</span>` : '';
+        const own = '', uses = '';   // the cross-reference codes were noise; the arrows carry the flow
         html(sc, CX[i], TOP + 76 + r * 106, CWd,
-          `<div style="box-sizing:border-box;height:62px;border-radius:14px;padding:0 12px 0 16px;display:flex;align-items:center;gap:8px;font:600 18px Inter,sans-serif;color:${i === 2 ? '#fff' : INK};background:${i === 2 ? INK : i === 0 ? '#fdf2f8' : '#fff'};border:1.5px solid ${i === 2 ? INK : i === 1 ? '#cfe0ff' : LINE}">${own}<span>${it}</span>${uses}</div>`, 't pop', .3 + i * .2 + r * .05);
+          `<div style="box-sizing:border-box;height:62px;border-radius:14px;padding:0 12px 0 16px;display:flex;align-items:center;gap:8px;font:600 20px Inter,sans-serif;color:${i === 2 ? '#fff' : INK};background:${i === 2 ? INK : i === 0 ? '#fdf2f8' : '#fff'};border:1.5px solid ${i === 2 ? INK : i === 1 ? '#cfe0ff' : LINE}">${own}<span>${it}</span>${uses}</div>`, 't pop', .3 + i * .2 + r * .05);
       });
     });
-    html(sc, 60, TOP + 76 + 5 * 106 - 8, 1880, `<div class="note">Read the tags: each person uses the features lettered beside them; each feature and each partner relies on the numbered parts of the shared layer. Number 1, where you are, is used by almost everything; that is why it is shared, not built four times.</div>`, 't pop', 1.2);
     html(sc, 60, 1000, 1880, `<div style="display:flex;gap:22px">${[
       ['A pothole reported in City Makers', 'becomes a vibration for a rider on that road, through Heads-up.'],
       ['A dark stretch marked in Safety', 'changes which way Walk with me suggests going home.'],
-      ['A fix confirmed by a neighbour', 'earns points that pay for that neighbour\'s next metro ride.'],
+      ['A fix confirmed by a neighbour', 'earns that neighbour green points, spent on a shared auto home.'],
     ].map(([a, b], i) => `<div class="card" style="flex:1;padding:20px 24px"><span class="num">${i + 1}</span><p style="margin-top:10px;color:${INK}"><b>${a}</b> ${b}</p></div>`).join('')}</div>`, 't pop', 1.4);
   }
 
   /* ---- the loop it tries to start ---- */
   sc = gsec('dp-loop', 2300, 1900, 1100, 'The loop Sajag tries to start');
   head(sc, 'Systems thinking · the counter-loop', 'The vicious loops, <em>turned around</em>',
-    'The research found loops that make things worse: no reply, so no next report; empty streets, so emptier streets. Sajag is designed to start the opposite loop. Each step makes the next one more likely.', 1000);
+    'Sajag is designed to start the opposite loop: each step makes the next one more likely.', 1000);
   {
     const STEPS = [
       ['Someone reports it', 'in seconds, without fear'],
@@ -422,7 +432,7 @@
       ['They hear back', 'status they can follow'],
       ['It gets fixed', 'with photo proof'],
       ['A neighbour confirms it', '"Still here?" within 30 m'],
-      ['Care is rewarded', 'points that pay for fares'],
+      ['Care is rewarded', 'green points for looking out'],
       ['More people report', 'because the last one worked'],
     ];
     const cx = 1420, cy = 600, R = 360, n = STEPS.length;
@@ -435,116 +445,167 @@
     svg += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" style="font:800 34px 'Plus Jakarta Sans',sans-serif;fill:${INK}">Confidence</text><text x="${cx}" y="${cy + 30}" text-anchor="middle" style="font:500 20px Inter,sans-serif;fill:${MUTED}">grows each time round</text></svg>`;
     html(sc, 0, 0, 1900, svg, 't pop', .3);
     pts.forEach(([x, y], i) => html(sc, x - 130, y - 44, 260,
-      `<div style="box-sizing:border-box;background:#fff;border:2px solid ${GREEN};border-radius:16px;padding:10px 14px;text-align:center"><div style="font:800 19px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${STEPS[i][0]}</div><div style="font:500 14px/1.3 Inter,sans-serif;color:${SOFT};margin-top:3px">${STEPS[i][1]}</div></div>`, 't pop', .5 + i * .15));
-    html(sc, 60, 400, 820, `<div style="display:flex;flex-direction:column;gap:18px">${[
-      ['Where it breaks today', 'Between "they hear back" and "more people report". 0 of the 23 people I asked had reported the unsafe spot, and "authorities take too long" was one of the reasons I heard.', RED],
-      ['Where Sajag pushes hardest', 'Visible status, a citizen check before closing, and points that are worth something. Each one keeps the loop turning at the step where it used to stop.', GREEN],
-    ].map(([h, p, c]) => `<div class="card" style="border-left:6px solid ${c}"><h3 style="margin-top:0">${h}</h3><p>${p}</p></div>`).join('')}</div>`, 't pop', 1.5);
+      `<div style="box-sizing:border-box;background:${i === 2 ? '#fdf1f1' : '#fff'};border:2px ${i === 2 ? 'dashed ' + RED : 'solid ' + GREEN};border-radius:16px;padding:10px 14px;text-align:center;position:relative">${i === 2 ? `<span style="position:absolute;top:-30px;right:0;font:800 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:${RED}">Breaks here today</span>` : ''}<div style="font:800 19px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${STEPS[i][0]}</div><div style="font:500 14px/1.3 Inter,sans-serif;color:${SOFT};margin-top:3px">${STEPS[i][1]}</div></div>`, 't pop', .5 + i * .15));
+    html(sc, 60, 380, 760, `<div class="card" style="border-left:6px solid ${RED};padding:26px 30px"><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">Where it breaks today</div>
+      <div style="display:flex;align-items:baseline;gap:16px;margin-top:10px"><b style="flex:none;white-space:nowrap;font:800 76px/1 'Plus Jakarta Sans',sans-serif;color:${RED}">0 / 23</b><span style="font:600 21px/1.35 Inter,sans-serif;color:${INK}">people I asked had ever reported the spot. No reply, so no next report.</span></div></div>`, 't pop', 1.5);
+    html(sc, 60, 640, 760, `<div class="card" style="border-left:6px solid ${GREEN};padding:26px 30px"><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">Where Sajag pushes hardest</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">${['Visible status', 'A citizen check before closing', 'Points worth something'].map(t => `<span style="background:#eaf6ef;border-radius:999px;padding:10px 18px;font:700 19px Inter,sans-serif;color:${INK}">${t}</span>`).join('')}</div></div>`, 't pop', 1.7);
   }
 
   /* ---- design principles ---- */
   sc = gsec('dp-principles', 4500, 1800, 1100, 'Design principles');
   head(sc, 'From the research to the rules I designed by', 'Six principles, <em>each one earned</em>',
-    'Every decision on the following pages goes back to one of these. Each comes from something I saw or heard, not from a guideline.');
-  [
-    ['Every report gets an answer.', 'People stopped reporting because nobody replied. So status is never hidden.', 'Seen in: Reported → Acknowledged → In progress'],
-    ['Explain it once.', 'A free-text complaint has to be explained again. Category, photo and pin carry it.', 'Seen in: the City Makers report form'],
-    ['An emergency is not a worry.', 'Getting help now and warning others later need different next steps.', 'Seen in: Emergency apart from "Report a safety concern"'],
-    ['Nobody does the last mile alone.', 'A lonely road was the main reason 8 of 17 felt unsafe; 12 of 18 said it was after 9 pm.', 'Seen in: Getting home together: walk, share an auto, regulars'],
-    ['Show trust, do not ask for it.', 'Fear of being identified stopped the student reporting. People need to see who is on the other side.', 'Seen in: who receives a report; verified responders and drivers'],
-    ['Eyes stay on the street.', 'Riders and walkers cannot look at a screen when it matters.', 'Seen in: Heads-up, spoken warnings and vibration rhythms'],
-  ].forEach(([h, p, s], i) => html(sc, 60 + (i % 3) * 570, 290 + Math.floor(i / 3) * 380, 540,
-    `<div class="card" style="height:330px"><span class="num">${i + 1}</span><h3>${h}</h3><p>${p}</p><div class="seen">${s}</div></div>`, 't pop', .3 + i * .15));
+    'Each rule comes from something I saw or heard, not from a guideline.');
+  const PR = [
+    ['Nobody replied', 'Every report gets an answer.', 'Reported → Acknowledged → In progress'],
+    ['Complaints had to be re-explained', 'Explain it once.', 'Category, photo and pin carry it'],
+    ['Help now and a warning later are different', 'An emergency is not a worry.', 'Emergency apart from "Report a concern"'],
+    ['8 of 17 felt unsafe on a lonely road; 12 of 18 after 9 pm', 'Nobody does the last mile alone.', 'Getting home together'],
+    ['Fear of being identified', 'Show trust, do not ask for it.', 'Verified responders and drivers'],
+    ['Eyes cannot leave the street', 'Eyes stay on the street.', 'Heads-up: voice and vibration'],
+  ];
+  const PX = [60, 700, 1380], PW = [520, 560, 460];
+  ['What I saw', 'The rule I designed by', 'Where it shows'].forEach((t, i) =>
+    html(sc, PX[i], 262, PW[i], `<div style="font:700 17px 'Plus Jakarta Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">${t}</div>`, 't', .2));
+  html(sc, 0, 0, 1900, `<svg width="1900" height="1100" style="position:absolute;left:0;top:0"><defs><marker id="dpp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${BLUE}"/></marker></defs>${PR.map((_, i) => { const y = 360 + i * 116; return `<path d="M585,${y} H695" stroke="${BLUE}" stroke-width="3" fill="none" marker-end="url(#dpp-a)"/><path d="M1265,${y} H1375" stroke="${BLUE}" stroke-width="3" fill="none" marker-end="url(#dpp-a)"/>`; }).join('')}</svg>`, 't pop', .3);
+  PR.forEach(([ev, rule, seen], i) => {
+    const y = 360 + i * 116 - 46, d = .3 + i * .12;
+    html(sc, PX[0], y, PW[0], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;background:#fdf1f1;border-radius:16px;font:600 20px/1.3 Inter,sans-serif;color:${INK}">${ev}</div>`, 't pop', d);
+    html(sc, PX[1], y, PW[1], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 22px;background:#fff;border-radius:16px;box-shadow:0 6px 22px rgba(15,23,42,.1)"><span class="num" style="flex:none">${i + 1}</span><b style="font:800 25px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${rule}</b></div>`, 't pop', d + .05);
+    html(sc, PX[2], y, PW[2], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;background:#eef4ff;border-radius:16px;font:600 20px/1.3 Inter,sans-serif;color:${BLUE}">${seen}</div>`, 't pop', d + .1);
+  });
 
   /* ---- still open, and next ---- */
   sc = gsec('dp-open', 6600, 1800, 1080, 'What is still open, and what I would do next');
   head(sc, 'Being honest about the prototype', 'What is still open, <em>and what I would do next</em>',
-    'The prototype shows how Sajag should feel. It does not prove that it works. These are the gaps, written down so they can be closed.');
-  html(sc, 60, 290, 820, `<div class="kick" style="color:${RED}">Open questions</div><div style="display:flex;flex-direction:column;gap:14px">${[
-    ['A leg of a combined trip fails.', 'Re-routing is designed; how the unused leg is refunded is not.'],
-    ['The phone dies mid-journey.', 'An SMS ticket or a ticket ID, still to be decided.'],
-    ['The silent shortcut.', 'Whether a phone lets an app read the power button reliably needs testing on real devices.'],
-    ['"Work completed" vs "citizen verified".', 'The flow has it; the final screen is not built yet.'],
-  ].map(([h, p]) => `<div class="to" style="margin:0"><b>${h}</b><p style="color:${MUTED}">${p}</p></div>`).join('')}</div>`, 't pop', .3);
-  html(sc, 960, 290, 780, `<div class="kick" style="color:${BLUE}">What is simulated today</div><div class="to" style="margin:0 0 30px"><p style="margin:0">Other riders, co-passengers, responders, autos and wards are simulated: Sajag has no server yet. Every screen built for this case study says so at the bottom.</p></div>
-    <div class="kick" style="color:${GREEN}">What I would do next</div><div style="display:flex;flex-direction:column;gap:14px">${[
-    ['Test the night trip where it happens.', 'With women getting off late buses, at the stops where they said they feel least safe.'],
-    ['Pilot reporting with one ward.', 'To see whether visible status brings people back to report a second time.'],
-    ['Build the shared layer first.', 'One map, one identity, one ticket: every feature depends on it.'],
-  ].map(([h, p], i) => `<div style="display:flex;gap:14px"><span class="num">${i + 1}</span><div><b style="font:800 21px/1.25 'Plus Jakarta Sans',sans-serif">${h}</b><div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${p}</div></div></div>`).join('')}</div>`, 't pop', .6);
+    'It shows how Sajag should feel. It does not yet prove that it works.');
+  {
+    const card = (c, h, p, mark) => `<div style="display:flex;gap:16px;align-items:center;height:104px;box-sizing:border-box;background:#fff;border-radius:16px;box-shadow:0 5px 18px rgba(15,23,42,.08);border-left:7px solid ${c};padding:0 22px;margin-bottom:16px">${mark}<div><b style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</b><div style="font:500 18px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${p}</div></div></div>`;
+    const q = `<span style="flex:none;width:40px;height:40px;border-radius:50%;background:#fdf1f1;color:${RED};font:800 22px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">?</span>`;
+    html(sc, 60, 270, 820, `<div class="kick" style="color:${RED};margin-bottom:16px">Open questions</div>${[
+      ['Nobody from the bus is free', 'how soon to offer the auto stand?'],
+      ['The phone dies on the way home', 'can her contact be told on its own?'],
+      ['The silent shortcut', 'can an app read the power button?'],
+      ['"Citizen verified"', 'the final screen is not built'],
+    ].map(([h, p]) => card(RED, h, p, q)).join('')}`, 't pop', .3);
+    html(sc, 960, 270, 780, `<div class="kick" style="color:${GREEN};margin-bottom:16px">What I would do next</div>${[
+      ['Test the night trip where it happens', 'at the stops women named as least safe'],
+      ['Pilot reporting with one ward', 'does visible status bring people back?'],
+      ['Build the shared layer first', 'one map, one identity, trusted contacts'],
+    ].map(([h, p], i) => card(GREEN, h, p, `<span class="num" style="flex:none">${i + 1}</span>`)).join('')}
+      <div style="margin-top:22px;background:#f1f6ff;border-radius:14px;padding:16px 22px;font:500 18px/1.4 Inter,sans-serif;color:${INK}"><b>Simulated today:</b> other riders, responders, autos and wards. Sajag has no server yet.</div>`, 't pop', .6);
+  }
 
   /* ---- what already exists in Bengaluru, and the gap ---- */
-  sc = gsec('dp-compete', 8900, 1900, 960, 'What already exists, and the gap');
-  head(sc, 'Before choosing a path · what already exists', 'Each app covers one slice. <em>None connects them.</em>',
-    'People in Bengaluru already have apps for complaints, SOS, autos and metro tickets. Sajag should not replace them. Its job is the part none of them do: connecting one to the next.', 1780);
-  html(sc, 60, 300, 1780, `<table class="st"><tr><th>App</th><th>What it covers</th><th>What it leaves open</th></tr>${[
-    ['BBMP Sahaaya', 'Civic complaints to the city corporation, with a status.', 'Proof of the fix: Deccan Herald found complaints marked "resolved" with nothing done on the ground.'],
-    ['Suraksha (Bengaluru police)', 'SOS to the police control room; the nearest patrol is sent.', 'Help from people already nearby, and warnings before anything happens.'],
-    ['112 India', 'One number for every emergency.', 'The minutes before help arrives, and the place afterwards.'],
-    ['Namma Yatri', 'Autos booked without commission for the driver.', 'Sharing the last stretch with people from your own bus, women-only.'],
-    ['Namma Metro', 'Metro tickets on the phone.', 'The bus and auto legs of the same trip, on the same ticket.'],
-    ['Safecity, SafeYelli, ichangemycity', 'Marking unsafe places, or reporting civic problems (from my competitive audit).', 'A report that turns into a warning for the next person on that street.'],
-  ].map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td style="color:${MUTED}">${c}</td></tr>`).join('')}</table>`, 't pop', .3);
-  html(sc, 60, 900, 1780, `<div class="note">Sources: Deccan Herald on BBMP Sahaaya; Bengaluru City Police on Suraksha (launched 2017); Namma Yatri; my competitive audit. Apps change: check before presenting.</div>`, 't pop', .8);
+  sc = gsec('dp-compete', 8900, 1900, 1080, 'What already exists, and the gap');
+  head(sc, 'Before choosing a path · what already exists', 'Each app covers one slice. <em>Nobody covers the gaps.</em>',
+    'People in Bengaluru already have apps for complaints, SOS and autos. Sajag should not replace them. Its job is the part none of them do: connecting one to the next.', 1780);
+  html(sc, 60, 290, 1780, (() => {
+    const CAPS = [['Report a civic problem', 'civic'], ['See its status', 'civic'], ['Proof it was fixed', 'civic'], ['SOS to police or 112', 'help'],
+      ['Help from people nearby', 'help'], ['Warn the next person', 'help'], ['Share the last stretch', 'move'], ['A verified auto at night', 'move']];
+    const GROUP = { civic: ['Swacch · reporting', BLUE], help: ['Surakshit · help', RED], move: ['Sanchar · moving', GREEN] };
+    const GAP = [2, 4, 5, 6];   // columns no existing app fully covers
+    const APPS = [
+      ['BBMP Sahaaya', 'city complaints', 'FF0', 'A complaint can be marked "resolved" with nothing fixed (Deccan Herald).'],
+      ['Suraksha', 'Bengaluru police', '000F', ''],
+      ['112 India', 'national emergency', '000F', ''],
+      ['Namma Yatri', 'autos', '0000000H', 'Books an auto; not shared with people from your bus, not rated for night rides.'],
+      ['Safecity, SafeYelli, ichangemycity', 'from my audit', 'F0000H', 'Unsafe places are marked on a map, not sent to the next person on that street.'],
+    ];
+    const dot = (k, c) => k === 'F' ? `<span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:${c}"></span>`
+      : k === 'H' ? `<span style="display:inline-block;width:24px;height:24px;border-radius:50%;border:2.5px solid ${c};background:linear-gradient(90deg,${c} 50%,#fff 50%)"></span>`
+      : `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1"></span>`;
+    const W0 = 330, CW = 140;
+    const cell = (i, inner, extra = '') => `<div style="width:${CW}px;flex:none;text-align:center;${GAP.includes(i) ? 'background:#fbeeee;' : ''}${extra}">${inner}</div>`;
+    let groups = '', prev = '', span = 0, out = [];
+    CAPS.forEach(([, g], i) => { if (g !== prev && prev) { out.push([prev, span]); span = 0; } prev = g; span++; }); out.push([prev, span]);
+    groups = out.map(([g, n]) => `<div style="width:${n * CW}px;flex:none;border-bottom:3px solid ${GROUP[g][1]};font:800 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${GROUP[g][1]};padding:0 0 8px 6px">${GROUP[g][0]}</div>`).join('');
+    const hdr = CAPS.map(([c], i) => cell(i, `<div style="font:700 16px/1.25 Inter,sans-serif;color:${INK};padding:12px 8px 14px">${c}</div>`)).join('');
+    const rows = APPS.map(([a, s, m, note]) => `<div style="display:flex;align-items:center;border-top:1px solid ${LINE}">
+        <div style="width:${W0}px;flex:none;padding:12px 16px 12px 0"><b style="font:800 20px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 15px Inter,sans-serif;color:${MUTED}">${s}</div></div>
+        ${CAPS.map((c, i) => cell(i, dot(m[i] || '0', INK), 'padding:16px 0')).join('')}
+        <div style="flex:1;font:500 15px/1.35 Inter,sans-serif;color:${MUTED};padding-left:22px">${note}</div></div>`).join('');
+    const sajag = `<div style="display:flex;align-items:center;border:2.5px solid ${BLUE};border-radius:12px;margin-top:8px">
+        <div style="width:${W0 - 5}px;flex:none;padding:12px 16px"><b style="font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;color:${BLUE}">Sajag</b><div style="font:500 15px Inter,sans-serif;color:${MUTED}">connects them, on top</div></div>
+        ${CAPS.map((c, i) => cell(i, dot('F', BLUE), 'padding:16px 0')).join('')}
+        <div style="flex:1;font:500 15px/1.35 Inter,sans-serif;color:${MUTED};padding-left:22px">All in the prototype. Police, ward crews, responders and other riders are simulated.</div></div>`;
+    const legend = `<div style="display:flex;gap:30px;align-items:center;margin-top:22px;font:500 16px Inter,sans-serif;color:${MUTED}">
+        <span>${dot('F', INK)} &nbsp;does this</span><span>${dot('H', INK)} &nbsp;does part of it</span><span>${dot('0')} &nbsp;does not</span>
+        <span><span style="display:inline-block;width:40px;height:20px;background:#fbeeee;vertical-align:middle"></span> &nbsp;<b style="color:${RED}">the gap:</b> no app here does it fully</span></div>`;
+    return `<div style="width:1780px"><div style="display:flex;margin-left:${W0}px">${groups}</div><div style="display:flex;margin-left:${W0}px">${hdr}</div>${rows}${sajag}${legend}</div>`;
+  })(), 't pop', .3);
+  html(sc, 60, 1000, 1780, `<div class="note">Sources: Deccan Herald on BBMP Sahaaya; Bengaluru City Police on Suraksha (launched 2017); Namma Yatri.</div>`, 't pop', .8);
 
   /* ---- trust, safety and privacy ---- */
-  sc = gsec('dp-trust', 11200, 1800, 1100, 'Trust, safety and privacy');
+  sc = gsec('dp-trust', 11200, 1800, 1080, 'Trust, safety and privacy');
   head(sc, 'Across all three problems · trust, safety and privacy', 'Features that bring strangers together <em>can be misused</em>',
-    'Walking with someone, sharing an auto and calling people nearby all depend on trust. Each one has a way it could be abused. This is how the design answers each, and what is still open.');
-  html(sc, 60, 270, 1680, `<table class="st"><tr><th>The risk</th><th>How the design answers it</th><th style="width:210px">Status</th></tr>${[
-    ['A fake responder answers a call for help', 'Only verified people: role and name shown before they arrive, and 112 is alerted every time.', 'P'],
-    ['Who does the verifying', 'Police verification, a hospital, or an NGO: not decided. It decides how fast Nearby Help can grow.', 'O'],
-    ['A man joins a women-only walk or auto', 'Women-only is the default. How to verify gender without excluding trans women is not solved.', 'O'],
-    ['"Regulars" feels like being watched', 'A group is only suggested from your own trips; nobody is told anything until everyone says yes.', 'P'],
-    ['Someone unwanted in a regular group', 'Every member must say yes; anyone can leave silently; a member can be reported.', 'D'],
-    ['Live location on a shared walk', 'Shared only for that walk, and it stops on arrival.', 'P'],
-    ['Personal data', 'Only first names and areas are shown to others. Stored in India, under the DPDP Act 2023.', 'D'],
-  ].map(([w, a, s]) => `<tr><td>${w}</td><td>${a}</td><td><span class="chip ${s}">${CHIP[s]}</span></td></tr>`).join('')}</table>`, 't pop', .3);
+    'Each risk, and how the design answers it.');
+  {
+    const R = [
+      ['A fake responder', 'Verified only; name and role shown; 112 always alerted', 'P'],
+      ['Who verifies responders', 'Police, a hospital or an NGO: not decided', 'O'],
+      ['A man joins a women-only ride', 'Women-only by default; verifying gender fairly is unsolved', 'O'],
+      ['Regulars feel like being watched', 'Suggested from your own trips; nobody told until all say yes', 'P'],
+      ['Someone unwanted in a group', 'All must say yes; leave silently; report a member', 'D'],
+      ['Live location on a walk', 'Only for that walk; stops on arrival', 'P'],
+      ['A fake or reused photo report', 'Checked before it goes public; doubtful ones held for review, never deleted', 'P'],
+      ['Personal data', 'First names and areas only; faces and plates blurred; stored in India (DPDP Act 2023)', 'D'],
+    ];
+    R.forEach(([risk, ans, st], i) => html(sc, 60 + (i % 2) * 870, 270 + Math.floor(i / 2) * 196, 840,
+      `<div style="height:176px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 6px 22px rgba(15,23,42,.09);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;background:#fdf1f1;padding:14px 22px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:${RED};color:#fff;font:800 18px/30px 'Plus Jakarta Sans',sans-serif;text-align:center">!</span><b style="flex:1;font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${risk}</b><span class="chip ${st}" style="flex:none">${CHIP[st]}</span></div>
+        <div style="flex:1;display:flex;align-items:center;gap:14px;padding:0 22px"><span style="flex:none;font:800 24px sans-serif;color:${st === 'O' ? RED : GREEN}">${st === 'O' ? '?' : '✓'}</span><span style="font:500 20px/1.38 Inter,sans-serif;color:${INK}">${ans}</span></div></div>`, 't pop', .3 + i * .08));
+  }
 
   /* ---- what ships first ---- */
   sc = gsec('dp-mvp', 13500, 1900, 980, 'What ships first');
   head(sc, 'Scope · what ships first, and what waits', 'Not everything at once. <em>First, what answers the research.</em>',
-    'The prototype shows the whole idea. A first release should answer the core finding with the fewest partners, then add what needs more people to agree.', 1780);
+    'First, what needs almost no partners. Then what needs people to sign up. Later, what needs everyone to agree.', 1780);
   {
     const COLS = [
-      ['First release', GREEN, 'Answers the core finding; needs almost no partners.', [
-        ['Report, follow, verify', 'Forwards into the city\'s own complaint system; status and a citizen check on top.'],
-        ['Emergency', '112, a contact, and the location by SMS.'],
-        ['Walk with someone', 'Needs only riders who opt in, nothing from the city.']]],
-      ['Next', BLUE, 'Needs people or partners to sign up first.', [
-        ['Nearby Help', 'Needs verified responders.'],
-        ['Heads-up', 'Needs enough marked hazards to be useful.'],
-        ['Share an auto, auto stand', 'Needs verified drivers at the stops.'],
-        ['Green points', 'Needs someone to fund the rewards.']]],
-      ['Later, or parked', MUTED, 'Valuable, but slow, or off the three questions.', [
-        ['One ticket for every mode', 'Needs metro, buses and autos to agree on fares.'],
-        ['Parking, Kannada lessons', 'Useful, but they answer none of the three questions. Parked.']]],
+      ['First release', GREEN, 'Needs almost no partners', [
+        ['Report, follow, verify', "uses the city's own system"],
+        ['Emergency', '112, a contact, location by SMS'],
+        ['Walk with someone', 'riders who opt in']]],
+      ['Next', BLUE, 'Needs people or partners first', [
+        ['Nearby Help', 'verified responders'],
+        ['Heads-up', 'enough marked hazards'],
+        ['Share an auto, auto stand', 'verified drivers'],
+        ['Green points', 'someone to fund rewards']]],
+      ['Later, or parked', MUTED, 'Slow, or off the three questions', [
+        ['Tickets, routes, parking', 'parked: transit apps cover it'],
+        ['Kannada lessons', 'parked']]],
     ];
-    COLS.forEach(([h, c, why, items], i) => html(sc, 60 + i * 610, 300, 580,
-      `<div class="card" style="border-top:6px solid ${c};height:500px"><div class="kick" style="color:${c};margin:0">${h}</div><p style="margin-top:8px">${why}</p>${items.map(([a, b]) =>
-        `<div style="margin-top:20px"><b style="font:800 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div>`, 't pop', .3 + i * .2));
-    html(sc, 60, 840, 1780, `<div class="card" style="display:flex;gap:30px;align-items:center;padding:20px 28px"><div class="kick" style="margin:0;color:${INK};flex:none">One number to judge it by</div><p style="color:${INK}"><b>Repeat reporting:</b> of the people who report once, how many report again within 30 days. It measures the exact thing the research found missing. Today's baseline from my interviews: 0 of 23 had reported at all. The target is set after a pilot.</p></div>`, 't pop', 1);
+    html(sc, 0, 0, 1900, `<svg width="1900" height="980" style="position:absolute;left:0;top:0"><defs><marker id="mv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c3cbd4"/></marker></defs><path d="M120,330 H1830" stroke="#c3cbd4" stroke-width="5" fill="none" marker-end="url(#mv-a)"/>${COLS.map(([, c], i) => `<circle cx="${130 + i * 610}" cy="330" r="22" fill="${c}"/><text x="${130 + i * 610}" y="338" text-anchor="middle" style="font:800 22px 'Plus Jakarta Sans',sans-serif;fill:#fff">${i + 1}</text>`).join('')}</svg>`, 't pop', .2);
+    COLS.forEach(([h, c, why, items], i) => {
+      html(sc, 60 + i * 610, 370, 560, `<div style="font:800 30px/1.1 'Plus Jakarta Sans',sans-serif;color:${c}">${h}</div><div style="font:500 19px/1.3 Inter,sans-serif;color:${MUTED};margin:6px 0 18px">${why}</div>${items.map(([a, b]) =>
+        `<div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,.09);border-left:6px solid ${c};padding:12px 18px;margin-bottom:12px"><b style="font:800 21px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><span style="font:500 17px/1.3 Inter,sans-serif;color:${MUTED};margin-left:auto;text-align:right">${b}</span></div>`).join('')}`, 't pop', .3 + i * .2);
+    });
+    html(sc, 60, 850, 1780, `<div style="display:flex;gap:34px;align-items:center;background:#f1f6ff;border-radius:18px;padding:18px 30px"><div class="kick" style="margin:0;color:${INK};flex:none">One number to judge it by</div><b style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">Repeat reporting</b><span style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED}">report once, then again within 30 days. Baseline from my interviews: 0 of 23 had reported at all.</span></div>`, 't pop', 1);
   }
 
   /* ---- how it launches, and who pays ---- */
   sc = gsec('dp-launch', 15800, 1900, 1120, 'How it launches, and who pays');
   head(sc, 'Adoption · the biggest risk in option C', 'Why the city would join, <em>and who pays</em>',
-    'Option C only works if the city takes part. So Sajag cannot start by asking for it. It starts by working on top of what exists, proves value in one ward, and only then asks for more.', 1780);
-  html(sc, 60, 300, 940, `<div class="kick">Three phases</div>${[
-    ['Work on top of what exists', 'Reports go into the city\'s own complaint system; emergencies go to 112. No agency has to change anything.'],
-    ['Prove it in one ward', 'Show that visible status brings people back to report, and that the ward gets cleaner reports: merged duplicates, a photo, an exact pin.'],
-    ['Then ask for integration', 'Status updates straight from the ward; one ticket with BMRCL and BMTC.'],
-  ].map(([h, p], i) => `<div style="display:flex;gap:16px;margin-bottom:22px"><span class="num">${i + 1}</span><div><b style="font:800 22px/1.25 'Plus Jakarta Sans',sans-serif">${h}</b><div style="font:500 19px/1.45 Inter,sans-serif;color:${MUTED};margin-top:4px">${p}</div></div></div>`).join('')}
-    <div class="kick" style="margin-top:34px">What is in it for each of them</div>${[
-    ['Ward offices', 'fewer duplicate complaints, exact locations, fixes confirmed by residents.'],
-    ['Metro and buses', 'more people ride at night when getting home feels safe.'],
-    ['Auto drivers', 'steady night fares from a verified stand.'],
-  ].map(([a, b]) => `<p style="margin:0 0 10px;font:500 19px/1.45 Inter,sans-serif;color:${INK}"><b>${a}:</b> ${b}</p>`).join('')}`, 't pop', .3);
-  html(sc, 1080, 300, 760, `<div style="display:flex;justify-content:space-between;align-items:center"><div class="kick" style="margin:0">Who pays</div><span class="flag">Options to test · nothing agreed</span></div>${[
-    ['A city contract', 'Sajag as the city\'s front door for reports and safety, paid by the municipal or smart-city budget.'],
-    ['Operators fund the points', 'Points are spent on metro and bus fares, so the operators that gain riders fund them.'],
-    ['CSR for safety', 'Nearby Help and Getting home together suit company safety and CSR budgets.'],
-  ].map(([h, p]) => `<div class="to" style="margin-top:16px"><b>${h}</b><p style="color:${MUTED}">${p}</p></div>`).join('')}`, 't pop', .6);
+    'Sajag cannot start by asking the city. It starts on top of what exists, proves itself in one ward, then asks.', 1780);
+  {
+    const PH = [['Work on top of what exists', 'Reports go into the city\'s own system. No agency changes anything.'],
+      ['Prove it in one ward', 'Visible status brings people back; cleaner reports.'],
+      ['Then ask for integration', 'Status straight from the ward; verified stands with the auto unions.']];
+    html(sc, 60, 260, 940, `<div class="kick">Three phases</div>`, 't', .2);
+    PH.forEach(([h, p], i) => html(sc, 60 + i * 300, 640 - i * 120, 280,
+      `<div style="height:${190 + i * 120}px;box-sizing:border-box;background:${['#eaf6ef', '#dfeeff', '#fde8f3'][i]};border-radius:18px 18px 0 0;padding:18px 18px"><span class="num">${i + 1}</span><b style="display:block;font:800 21px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:10px">${h}</b><div style="font:500 16px/1.4 Inter,sans-serif;color:${MUTED};margin-top:8px">${p}</div></div>`, 't pop', .3 + i * .2));
+    html(sc, 60, 830, 900, `<div style="height:4px;background:#c3cbd4;border-radius:2px"></div><div class="kick" style="margin-top:24px">What is in it for each of them</div><div style="display:flex;gap:14px">${[
+      ['Ward offices', 'fewer duplicates, exact locations'],
+      ['BMTC buses', 'more women riding at night'],
+      ['Auto drivers', 'steady, rated night rides'],
+    ].map(([a, b]) => `<div style="flex:1;background:#f6f8fb;border-radius:14px;padding:12px 14px"><b style="font:800 18px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 16px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div>`, 't pop', .9);
+    html(sc, 1100, 260, 740, `<div style="display:flex;justify-content:space-between;align-items:center"><div class="kick" style="margin:0">Who pays</div><span class="flag">Options to test · nothing agreed</span></div>`, 't', .3);
+    [['A city contract', 'Municipal or smart-city budget; Sajag as the front door for reports and safety.', BLUE],
+     ['Partners fund the points', 'Points are spent on shared autos home, so the stands that gain riders chip in.', GREEN],
+     ['CSR for safety', 'Nearby Help and Getting home together suit company safety budgets.', RED]].forEach(([h, p, c], i) =>
+      html(sc, 1100, 330 + i * 190, 740, `<div style="height:166px;box-sizing:border-box;display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;box-shadow:0 6px 22px rgba(15,23,42,.1);padding:0 24px;border-left:8px solid ${c}"><span style="flex:none;width:54px;height:54px;border-radius:50%;background:${c};color:#fff;font:800 28px/54px 'Plus Jakarta Sans',sans-serif;text-align:center">₹</span><div><b style="font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</b><div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">${p}</div></div></div>`, 't pop', .6 + i * .2));
+  }
 
   /* ---- one person, today and with Sajag: the emotion curve ---- */
   sc = gsec('dp-feel', 18100, 1900, 1200, 'Her trip home, today and with Sajag');
@@ -556,7 +617,7 @@
     const today = [-.15, -.6, -.8, -.9, -.45, -.7];
     const sajag = [.35, -.35, -.05, .3, .6, .75];
     const TODAY = ['Little room to choose where to stand.', 'Another passenger makes her feel targeted.', 'Crowding leaves no way to make distance.', 'Fears a scene; unsure anyone will step in.', 'Gets off early, into an unfamiliar last mile.', 'Does not report: fear of exposure, no discreet way.'];
-    const SAJAG = [['One QR already covers the last leg home.', 'P'], ['Marks it quietly in Safety, without a word.', 'P'], ['Emergency, one tap: 112 or her contact.', 'P'], ['Nearby Help: she sees who is coming.', 'P'], ['Gets off at her stop. Walk with me, or a shared auto.', 'P'], ['Reports anonymously and follows the status.', 'P']];
+    const SAJAG = [['Her regulars are on the bus tonight.', 'P'], ['Marks it quietly in Safety, without a word.', 'P'], ['Emergency, one tap: 112 or her contact.', 'P'], ['Nearby Help: she sees who is coming.', 'P'], ['Gets off at her stop. Walk with me, or a shared auto.', 'P'], ['Reports anonymously and follows the status.', 'P']];
     const px = i => X0 + i * CW + CW / 2, py = v => MID - v * AMP;
     const pts = vals => vals.map((v, i) => [px(i), py(v)]);
     const smooth = (vals, P = pts(vals)) => { let d = `M${P[0][0]},${P[0][1]}`;
@@ -591,13 +652,12 @@
     html(sc, 60, RY + 200, 220, `<div class="bp-row" style="border-color:${GREEN};color:${GREEN}">With Sajag<small>what is there for her</small></div>`, 't pop', .7);
     TODAY.forEach((t, i) => html(sc, X0 + i * CW + 6, RY, CW - 12, `<div class="bp-fail" style="min-height:150px;padding-left:14px;font-weight:500;font-size:18px">${t}</div>`, 't pop', .55 + i * .05));
     SAJAG.forEach(([t, c], i) => html(sc, X0 + i * CW + 6, RY + 176, CW - 12, `<div class="bp-cell" style="height:150px;background:#eef7f2;border-color:#b9dcc8;display:flex;flex-direction:column;justify-content:space-between">${t}<span><span class="chip ${c}" style="font-size:12px;padding:3px 9px">${CHIP[c]}</span></span></div>`, 't pop', .75 + i * .05));
-    html(sc, 60, RY + 350, 1780, `<div class="note">The today points come from her account in my interviews; the with-Sajag curve is the design intent and has not yet been tested with people. Everything in the green row is in the prototype, where riders, responders and the city are simulated.</div>`, 't pop', 1.2);
   }
 
   window.depthGlobalSteps = {
     after: {
       'Why I chose this one: the last mile': [
-        { t: 'The system, end to end', els: ['dp-system'], n: 'Four columns: people, what Sajag gives them, the shared layer, and the city behind it. The point is the dark column: one map, one identity, one ticket. The three cards at the bottom show why that matters.' },
+        { t: 'The system, end to end', els: ['dp-system'], n: 'Four columns: people, what Sajag gives them, the shared layer, and the city behind it. The point is the dark column: one map, one identity, one set of trusted contacts. The three cards at the bottom show why that matters.' },
         { t: 'The vicious loops, turned around', els: ['dp-loop'], n: 'The counter-loop. Go round once. Then point at where it breaks today: between hearing back and reporting again.' },
       ],
       'Design brief': [
@@ -606,7 +666,7 @@
     },
     before: {
       'The paths I could have taken': [
-        { t: 'What already exists, and the gap', els: ['dp-compete'], n: 'Before the options: what people already use. Each app is good at one slice. The gap is the connection between them, which is why option C, and why Sajag builds on these instead of replacing them.' },
+        { t: 'What already exists, and the gap', els: ['dp-compete'], n: 'Before the options: what people already use, as a matrix. Read the shaded columns: proof of a fix, help from people nearby, warning the next person, sharing the last stretch. No app here does them fully. That gap, and the connection between the apps, is why option C, and why Sajag builds on these instead of replacing them.' },
       ],
       'Back to the news': [
         { t: 'Her trip home, today and with Sajag', els: ['dp-feel'], n: 'One person, start to end. Red dashed: how safe she felt today, from her own account. Green: the same six moments with Sajag. Point at moment 2: it still dips. Sajag does not stop the staring; it means she is not alone with it.' },
