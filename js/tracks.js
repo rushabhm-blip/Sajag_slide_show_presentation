@@ -185,12 +185,13 @@
                [6, "app/lend-stranger", "He lends his phone", "Stranger mode: a call, 112 or a police card. Apps locked, notifications silent."],
                [10.5, "app/lend-card", "She raises a police card", "Place, time and her number; the IMEI comes from her account."],
                [14.8, "app/lend-sent", "Sent to the nearest station", "Her contacts are warned. He gets his phone back, nothing saved."] ] },
-    t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
+    t2_pothole: { video: ["videos/pothole-1.mp4", "videos/pothole-2.mp4", "videos/pothole-3.mp4"], cuts: [6.5, 6.5, 6], poster: "videos/pothole-1.jpg", title: "A pothole: many vehicles, one tap",
       kicker: "Moment 03 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
-      speaker: "One short clip with the real prototype beside it. An auto and a car bounce over the same pothole, then she rides over it too. Her phone felt the jolt and asks: was there a pothole here? It shows the other vehicles that felt it today. She taps yes, and her report joins theirs. Design intent, not tested use; the other vehicles are simulated.",
+      speaker: "Three short clips with the real prototype beside them. An auto and a car bounce over the same pothole. Then she rides over it too, eyes on the road: her phone feels the jolt and says nothing while she rides. Only when she is home does it ask: was there a pothole here? It shows the other vehicles that felt it today. She taps yes, and her report joins theirs. Design intent, not tested use; the other vehicles are simulated.",
       beats: [ [0, "app/next-pothole-many2", "Vehicle after vehicle jolts", "Each phone that feels a jolt at the same spot adds to one signal. One jolt alone sends nothing."],
-               [4.6, "app/next-pothole-many2", "She is asked to confirm", "Was there a pothole here? Yes, speed bump, or not sure."],
-               [6.6, "app/next-pothole-joined", "One tap, and it joins the rest", "Her yes joins the reports from the other vehicles. +10 green points."] ] } };
+               [6.5, "app/next-pothole-many2", "She rides over it too", "Her phone feels the jolt and stays quiet. She is riding."],
+               [13.5, "app/next-pothole-many2", "At home, she is asked", "Was there a pothole here? Yes, speed bump, or not sure."],
+               [16, "app/next-pothole-joined", "One tap, and it joins the rest", "Her yes joins the reports from the other vehicles. +10 green points."] ] } };
   const scnOf = t => Object.keys(SCN).filter(k => k === t.key || k.startsWith(t.key + "_"));
   function scenario(t, x, y, id) {
     id = id || t.key; const S = SCN[id], sc = section(id + "-scn", x, y, 1800, 960, "How she uses it");
@@ -445,6 +446,7 @@
       'Auto-deleting doubtful reports. One wrong delete ends that person’s reporting.'],
   ];
   TRACKS[1].nextGroups = [4, 2];
+  TRACKS[1].nextScn = { 0: 't2_pothole' };   // the vehicles-and-pothole clip plays before the reporting screens
   TRACKS[1].nextHeads = [null, 'Fake reports, <em style="font-weight:400">filtered without silencing anyone</em>'];
   TRACKS[1].nextNotes = [null, 'The worry about a reporting app is fake reports. Before a report goes public, Sajag checks it: is the photo reused, was it taken here today, does it show the category, is it already reported. Anything unclear is held for a person to review and the reporter is told why. Nothing is deleted on its own: a real report wrongly deleted is a voice lost.'];
   TRACKS[1].nextHead = 'Reporting, <em style="font-weight:400">without filing a report</em>';
@@ -466,7 +468,7 @@
     ['app/lend-sent', 585, 1266, 'Sent, and her contacts warned', [[0.03, 0.29, 0.97, 0.51, 'Contacts warned against scam calls.']], null],
   ];
   TRACKS[2].nextGroups = [3, 3, 2, 2];
-  TRACKS[2].nextScn = { 3: 't3_snatch' };   // the snatch clip plays after the police card screens
+  TRACKS[2].nextScn = { 3: 't3_snatch' };   // the snatch clip plays before the police card screens
   TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">and asked after</em>', 'Her phone is snatched · <em style="font-weight:400">a stranger lends one</em>', 'Her phone is snatched · <em style="font-weight:400">a police card</em>'];
   TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road. After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 60 seconds, Nearby Help starts on its own, with 112 alongside.', 'When her phone is snatched. A stranger lends a phone in stranger mode: only a call, 112 or a police card work; apps stay locked and notifications go silent, so the owner says yes. Three things work, nothing else opens. In the prototype; not yet tested with people.', 'On the lent phone she raises a police card: the place and time come from that phone, the IMEI from her own account, saved at sign-up. It goes to the nearest station with a request to block the phone through CEIR, and her contacts are warned not to send money to her number. Anyone who saw it can raise the card too.'];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
@@ -542,6 +544,9 @@
     put(flow);
     steps.push({ t: `Moment ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
     if (window.DEPTH) DEPTH.before(t, section).forEach(([fn, st]) => { put(fn); steps.push(st); });
+    // the clip comes first, so anyone arriving sees the story before the screens
+    scnOf(t).filter(id => id === t.key).forEach(id => {   // one video per moment; the others (t2_garbage, t2_pothole, t3_mark, t3_accident, t3_fall) are kept in SCN
+ const sc = scenario(t, x, y, id); x += sc.offsetWidth + 300; steps.push({ t: SCN[id].title, els: [id + '-scn'], n: SCN[id].speaker }); });
     const total = t.screens.length;
     const per = total <= 4 ? total : 3;   // up to four screens on a page
     for (let g = 0, k = 0; k < total; g++, k += per) {
@@ -551,18 +556,16 @@
     if (t.storyboard) {
       steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], n: 'Six panels. A broken streetlight makes the walk unsafe. She opens Safety, checks the map and shares a poor-lighting warning. She submits and tracks the report, takes a better route while others see the alert, and later hears the light is working.' });
     }
-    scnOf(t).filter(id => id === t.key).forEach(id => {   // one video per moment; the others (t2_garbage, t2_pothole, t3_mark, t3_accident, t3_fall) are kept in SCN
- const sc = scenario(t, x, y, id); x += sc.offsetWidth + 300; steps.push({ t: SCN[id].title, els: [id + '-scn'], n: SCN[id].speaker }); });
     if (t.next) {   // the rest of the problem's screens
       const nt = t.next.length;
       for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = t.nextGroups ? Math.min(nt, k + t.nextGroups[g]) : (nt - k === 3 ? nt : Math.min(nt, k + 2));
         const S = t.screens.length;
+        const sid = t.nextScn && t.nextScn[g];   // a clip for this group plays before its screens
+        if (sid) { const ss = scenario(t, x, y, sid); x += ss.offsetWidth + 300; steps.push({ t: SCN[sid].title, els: [sid + '-scn'], n: SCN[sid].speaker }); }
         const sc = screens(t, x, y, S + k, S + m, 'next-' + g, [...t.screens, ...t.next],
           [`Moment ${t.n} · the screens`, (t.nextHeads && t.nextHeads[g]) || t.nextHead]);
         x += sc.offsetWidth + 300;
         steps.push({ t: `Moment ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: (t.nextNotes && t.nextNotes[g]) || t.nextNote });
-        const sid = t.nextScn && t.nextScn[g];
-        if (sid) { const ss = scenario(t, x, y, sid); x += ss.offsetWidth + 300; steps.push({ t: SCN[sid].title, els: [sid + '-scn'], n: SCN[sid].speaker }); }
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }

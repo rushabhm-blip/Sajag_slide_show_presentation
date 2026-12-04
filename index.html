@@ -148,6 +148,23 @@
 
   #core{left:4600px;top:1550px;width:1800px;height:900px;display:flex;flex-direction:column;justify-content:center}
   #core h2{font-family:var(--display);font-size:84px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 40px;max-width:1500px}
+  /* core persona: her walk home, six drawn panels (illustrative) */
+  #persona{left:4600px;top:2850px;width:1800px;height:1000px;display:flex;flex-direction:column}
+  #persona h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 64px}
+  #persona h2 em{font-style:italic;font-weight:400}
+  .pn-body{display:flex;gap:56px;align-items:flex-start;border-top:2px solid var(--ink);padding-top:34px}
+  .pn-who{flex:none;width:320px}
+  .pn-who .pn-lab{font:700 17px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#C54343}
+  .pn-who b{display:block;margin-top:14px;font:800 44px/1.08 var(--display);letter-spacing:-1.2px;color:var(--ink)}
+  .pn-who ul{list-style:none;margin:26px 0 0;padding:0}
+  .pn-who li{font:600 23px/1.35 Inter,sans-serif;color:var(--ink);padding:14px 0;border-top:1.5px solid #e2e8f0}
+  .pn-who small{display:block;margin-top:26px;font:600 18px/1.4 Inter,sans-serif;color:var(--ink2)}
+  .pn-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 30px}
+  .pn-p{margin:0}
+  .pn-p img{display:block;width:100%;aspect-ratio:1280/714;object-fit:cover;border:1.5px solid #e2e8f0;border-radius:14px;background:#fff}
+  .pn-p figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 24px var(--display);color:var(--ink)}
+  .pn-p figcaption i{font-style:normal;display:flex;flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);align-items:center;justify-content:center;font:800 15px var(--display)}
+  .pn-p.dark figcaption i{background:#C54343;color:#fff}
   .htree{display:block;width:100%;margin:0;height:50px}
   .umb{display:flex;align-items:stretch;border-radius:26px;background:#fff;box-shadow:var(--shadow);border-top:8px solid #C54343;overflow:hidden;--c:#C54343}
   .umb-l{flex:1;padding:28px 36px}
@@ -578,6 +595,25 @@
         <div class="bn-m"><div class="bn-lab"><i>01</i>On the way home</div><ul class="bn-sol"><li>Walk with someone from your bus</li><li>Share an auto</li><li>A contact follows the trip</li></ul></div>
         <div class="bn-m"><div class="bn-lab"><i>02</i>In the moment</div><ul class="bn-sol"><li>SOS, 112 in one tap</li><li>Help from people nearby</li><li>A lent phone, if hers is snatched</li></ul></div>
         <div class="bn-m"><div class="bn-lab"><i>03</i>After it happens</div><ul class="bn-sol"><li>Report with a photo and a pin</li><li>See it move to fixed</li><li>Heads-up warns the next person</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core persona: a storyboard of her walk home (drawn for this deck, illustrative) -->
+  <section class="scene" id="persona">
+    <p class="kicker">Core persona · illustrative storyboard</p>
+    <h2>Her walk home, <em>after a late shift</em></h2>
+    <div class="pn-body">
+      <div class="pn-who"><div class="pn-lab">Woman commuter</div><b>Works late. Walks the last stretch alone.</b>
+        <ul><li>Shift ends after dark</li><li>One stretch has no light</li><li>A group stands where she must pass</li></ul>
+        <small>From my research: 12 of 18 who felt unsafe said it was after 9 PM.</small></div>
+      <div class="pn-grid">
+        <figure class="pn-p"><img data-lz="images/persona-1.jpg" alt="She waits for the bus late at night, checking her phone"><figcaption><i>1</i>Shift over, late</figcaption></figure>
+        <figure class="pn-p"><img data-lz="images/persona-2.jpg" alt="She gets off and looks along the empty street, uneasy"><figcaption><i>2</i>The street feels empty</figcaption></figure>
+        <figure class="pn-p dark"><img data-lz="images/persona-3.jpg" alt="The lit road ends and she walks into a dark stretch"><figcaption><i>3</i>Then the light ends</figcaption></figure>
+        <figure class="pn-p dark"><img data-lz="images/persona-4.jpg" alt="A group of men stands ahead by a closed shop; she slows and grips her bag strap"><figcaption><i>4</i>A group stands ahead</figcaption></figure>
+        <figure class="pn-p"><img data-lz="images/persona-5.jpg" alt="She hurries away toward a lit road"><figcaption><i>5</i>She hurries on</figcaption></figure>
+        <figure class="pn-p"><img data-lz="images/persona-6.jpg" alt="She reaches her home gate, relieved"><figcaption><i>6</i>Home, relieved</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1111,6 +1147,7 @@ const STEPS=[
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Who keeps a street safe today. People reach the police through 112, the city through helplines and portals, and community groups through maps and workshops. Nine links, and people touch four. Along the rest a report stalls, and a warning never reaches the next person. The people nearby, shopkeepers, guards, auto drivers, are linked to nobody: help only if they happen to be there.'},
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'One door. People report, ask to walk with someone, or ask for help, and get warnings, status and a confirmed fix back. Sajag passes pinned reports to the departments, a located alert to 112, and asks the people nearby to help or confirm. Community groups share one map. Response times are in the open for oversight. The police and the city still do the work.'},
+  {t:'Her walk home: the core persona', els:['persona'], n:'The core persona, as a storyboard. A woman who works late and walks the last stretch home alone. The bus stop, an empty street, the stretch with no light, a group standing where she has to pass, and she hurries on. Home, relieved. Drawn for this deck to show the moment, not a recorded case. What I did find: 12 of 18 who felt unsafe said it was after 9 PM. She is the person the next slide is about.'},
   {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments, and Sajag answers each. On the way home: walk with someone from your bus, share an auto, a contact follows the trip. In the moment: SOS and 112 in one tap, help from people nearby, and a lent phone in stranger mode if hers is snatched. After it happens: report with a photo and a pin, see it move to fixed, Heads-up warns the next person.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
@@ -1174,7 +1211,7 @@ const STEPS=[
   if(/[?&]short(&|$)/.test(location.search)){
     const T=new Set(['Sajag','Read the news. Look closer.','Safety in the city is not in our hands','The gap in the record',
       'Safety does not stand alone','Defining the challenge','What exists today, and where it sits','Where each one falls short','How I researched it','Recognised risk. Unreported places.',
-      'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Nobody faces the city alone',
+      'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Her walk home: the core persona','Nobody faces the city alone',
       'Six design principles','The choice','Why I chose this one',
       'One problem, one app','Moment 01: Getting home safely','Moment 03: Reporting without fear',
       'Moment 02: Help, fast','Nearby Help: the radial call',
