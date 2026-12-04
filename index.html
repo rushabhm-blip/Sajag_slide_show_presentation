@@ -141,13 +141,20 @@
   #plists ol{margin:0;padding-left:30px;font-size:32px;line-height:1.5}
 
   #core{left:4600px;top:1550px;width:1800px;height:900px;display:flex;flex-direction:column;justify-content:center}
-  #core h2{font-family:var(--display);font-size:92px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 60px;max-width:1500px}
-  .htree{display:block;width:100%;margin:26px 0 0;height:70px}
+  #core h2{font-family:var(--display);font-size:84px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 40px;max-width:1500px}
+  .htree{display:block;width:100%;margin:0;height:50px}
+  .umb{display:flex;align-items:stretch;border-radius:26px;background:#fff;box-shadow:var(--shadow);border-top:8px solid #C54343;overflow:hidden;--c:#C54343}
+  .umb-l{flex:1;padding:28px 36px}
+  .umb-key{margin-top:14px;font:800 52px/1.08 var(--display);letter-spacing:-1.5px;color:var(--ink)}
+  .umb-key em{font-style:italic;font-weight:400}
+  .umb-ev{flex:none;width:420px;background:#C54343;color:#fff;padding:28px 36px;display:flex;flex-direction:column;justify-content:center}
+  .umb-ev strong{font:800 64px/1 var(--display)}
+  .umb-ev span{font:600 21px/1.35 Inter,sans-serif;margin-top:10px;opacity:.95}
   .hbr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
   .hb{border-radius:24px;background:#fff;box-shadow:var(--shadow);border-top:8px solid var(--c);overflow:hidden}
   .hb-top{display:flex;align-items:center;gap:14px;padding:24px 30px 0;font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--c)}
   .hb-top i{font-style:normal;display:flex;width:42px;height:42px;border-radius:50%;background:var(--pink);color:var(--ink);align-items:center;justify-content:center;font:800 17px var(--display);letter-spacing:0}
-  .hb-key{padding:16px 30px 0;font:800 44px/1.1 var(--display);letter-spacing:-1px;color:var(--ink)}
+  .hb-key{padding:14px 30px 22px;font:800 38px/1.1 var(--display);letter-spacing:-1px;color:var(--ink)}
   .hb-q{padding:10px 30px 26px;font:500 23px/1.35 Inter,sans-serif;color:var(--ink2)}
   .hb-ev{background:var(--bg);padding:20px 30px;display:flex;align-items:center;gap:18px}
   .hb-ev strong{font:800 40px/1 var(--display);color:var(--c);white-space:nowrap}
@@ -509,24 +516,26 @@
   <section class="scene" id="core">
     <p class="kicker">What are we solving?</p>
     <h2>How might we make sure <em>nobody faces the city alone?</em></h2>
-    <svg class="htree" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M150,0 V30 M50,70 V30 H250 V70 M150,30 V70" fill="none" stroke="#cbd5e1" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <div class="umb">
+      <div class="umb-l"><div class="hb-top" style="padding:0"><i>!</i><b>One problem · Surakshit · safe</b></div>
+        <div class="umb-key">Feeling unsafe in the city, <em>and facing it alone</em></div></div>
+      <div class="umb-ev"><strong>18 / 24</strong><span>had felt unsafe, or wanted to leave a place</span></div>
+    </div>
+    <svg class="htree" viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M150,0 V22 M50,50 V22 H250 V50 M150,22 V50" fill="none" stroke="#e8b4b4" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
     <div class="hbr">
-      <div class="hb" style="--c:#287C55;--bg:#eaf6ef">
-        <div class="hb-top"><i>01</i><b>Sanchar · moving</b></div>
-        <div class="hb-key">The last mile</div>
-        <div class="hb-q">Get home without walking it alone</div>
+      <div class="hb" style="--c:#C54343;--bg:#fbefef">
+        <div class="hb-top"><i>01</i><b>On the way home</b></div>
+        <div class="hb-key">The last stretch, alone</div>
         <div class="hb-ev"><strong>12 / 18</strong><span>who felt unsafe said it was after 9 PM</span></div>
       </div>
-      <div class="hb" style="--c:#0066ff;--bg:#eef4ff">
-        <div class="hb-top"><i>02</i><b>Swacch · clean</b></div>
-        <div class="hb-key">Reporting</div>
-        <div class="hb-q">Report a problem without fear</div>
+      <div class="hb" style="--c:#C54343;--bg:#fbefef">
+        <div class="hb-top"><i>02</i><b>After it happens</b></div>
+        <div class="hb-key">Nobody reports it</div>
         <div class="hb-ev"><strong>0 / 23</strong><span>had ever reported the unsafe spot</span></div>
       </div>
       <div class="hb" style="--c:#C54343;--bg:#fbefef">
-        <div class="hb-top"><i>03</i><b>Surakshit · safe</b></div>
-        <div class="hb-key">Help, fast</div>
-        <div class="hb-q">Get help fast, whatever happened</div>
+        <div class="hb-top"><i>03</i><b>In the moment</b></div>
+        <div class="hb-key">Help is far away</div>
         <div class="hb-ev"><strong>First aid</strong><span>came from a guard nearby, before formal help</span></div>
       </div>
     </div>
@@ -1058,9 +1067,9 @@ const STEPS=[
   {t:'Beneath the events', els:['sys-iceberg'], n:'Read it top to bottom. What we see: garbage, delayed buses, unresolved complaints. The patterns that repeat. The structures that sustain them: fragmented departments, no status updates, unclear responsibility. And the beliefs underneath: "nothing will change". Sajag has to change those, not just the events.'},
   {t:'Five inferences, five leverage points', els:['sys-infer'], n:'Before the seesaw, what I took from the research. The risk is the last stretch at night: 12 of 18 who felt unsafe said after 9 PM. Company makes a street feel safe. Locals know the risky spots first. Silence ends reporting. And care exists, but the channel does not: 0 of 23 had ever reported. Each one is a point on the seesaw, from small shifts to the intent.'},
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
-  {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
-  {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
-  {t:'Nobody faces the city alone', els:['core'], n:'One promise, three questions. Every feature later answers one of them: getting home, reporting what is wrong, getting help fast.'},
+  {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Who keeps a street safe today. People reach the police through 112, the city through helplines and portals, and community groups through maps and workshops. Nine links, and people touch four. Along the rest a report stalls, and a warning never reaches the next person. The people nearby, shopkeepers, guards, auto drivers, are linked to nobody: help only if they happen to be there.'},
+  {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'One door. People report, ask to walk with someone, or ask for help, and get warnings, status and a confirmed fix back. Sajag passes pinned reports to the departments, a located alert to 112, and asks the people nearby to help or confirm. Community groups share one map. Response times are in the open for oversight. The police and the city still do the work.'},
+  {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments: the last stretch home, where 12 of 18 who felt unsafe said it was after 9 PM; after it happens, when 0 of 23 had reported it; and in the moment, when the first help came from a guard nearby. One problem, so one set of solutions.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
   {t:'The journey now: a woman commuter', els:['journey','jr-commuter'], n:'The core persona. Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
@@ -1103,7 +1112,7 @@ const STEPS=[
         // the people, right after what they told me, before the analysis
         'One city, different experiences','The journey now: a woman commuter','The journey now: a student','The journey now: a delivery worker','Every journey ends the same way'].map(pick)];
   // repeats of something shown elsewhere: the same crowd illustration, and sketches the next page shows again
-  const HIDE=['Beneath the events','An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process','What feels unsafe, ranked'];
+  const HIDE=['Design brief','Beneath the events','An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process','What feels unsafe, ranked'];
   HIDE.forEach(t=>pick(t).els.forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; }));
   const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
@@ -1120,9 +1129,9 @@ const STEPS=[
       'Safety does not stand alone','Defining the challenge','What exists today, and where it sits','Where each one falls short','How I researched it','Recognised risk. Unreported places.',
       'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Nobody faces the city alone',
       'Six design principles','What already exists, and the gap','The choice','Why I chose this one: the last mile',
-      'Problem 01: Getting home safely','Problem 01: the service blueprint','Problem 02: Reporting without fear','Problem 02: the lifecycle',
-      'Her walk, with Sajag','Her walk, continued','Problem 03: Help, fast','Marking an area: hold, then drag','Nearby Help: the radial call',
-      'Problem 03: off the happy path','Trust, safety and privacy','What ships first','How it launches, and who pays',
+      'One problem, one app','Moment 01: Getting home safely','Moment 01: the service blueprint','Moment 02: Reporting without fear','Moment 02: the lifecycle',
+      'Her walk, with Sajag','Her walk, continued','Moment 03: Help, fast','Marking an area: hold, then drag','Nearby Help: the radial call',
+      'Moment 03: off the happy path','Trust, safety and privacy','What ships first','How it launches, and who pays',
       'The destination','Testing it','What is still open, and what I would do next','Closing: nobody faces the city alone']);
     const IDS=new Set(['clip-pothole','clip-swargate','t1-screens-0','t1-screens-1','t1-screens-next-0','t2-screens-0','t2-screens-next-0','t2-screens-next-2','t3-screens-next-1','t3-screens-next-2']);
     const keep=STEPS.filter(x=>T.has(x.t)||IDS.has(x.els[0]));
@@ -1254,8 +1263,7 @@ function toggleOverview(){
 const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','Crimes against women, 2020–2024'],
   ['The problem','Defining the challenge'],['Process','How I got here: the design process'],['Research','How I researched it'],['People','One city, different experiences'],
   ['Systems thinking','The vicious loops: data blind spots'],['The brief','Nobody faces the city alone'],
-  ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['Problem 01 · Getting home','Problem 01: Getting home safely'],
-  ['Problem 02 · Reporting','Problem 02: Reporting without fear'],['Problem 03 · Help, fast','Problem 03: Help, fast'],
+  ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['How Sajag solves it','One problem, one app'],
   ['Scope and launch','Trust, safety and privacy'],['Testing','Testing it'],['AI in the process','How I used AI, and where I did not'],['Wrap-up','Then, and now']];
 CHAPTERS.unshift(['Everyday','An ordinary day, familiar compromises']);
 function buildTimeline(){

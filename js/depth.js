@@ -86,7 +86,7 @@
       const TY = 262, BY = 362, Y0 = 486;          // time axis, where it breaks today, then the four lanes
       const sc = sec(`${t.key}-blueprint`, x, y, 1900, Y0 + 4 * RH + 70, `Service blueprint for problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · service blueprint`, B.h, B.sub, 1780);
+      head(sc, `Moment ${t.n} · service blueprint`, B.h, B.sub, 1780);
       // time: one arrow across, a tick and a label per column
       html(sc, 60, TY - 4, 240, `<div class="bp-row" style="border-color:${INK}">Time<small>${B.timeNote}</small></div>`, 't pop', .1);
       html(sc, X0, TY + 14, W5, `<div class="bp-time"></div>`, 't pop', .1);
@@ -120,7 +120,7 @@
       const W = 1800, H = L.H || 1000;
       const sc = sec(`${t.key}-lifecycle`, x, y, W, H, `Lifecycle for problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · lifecycle`, L.h, L.sub);
+      head(sc, `Moment ${t.n} · lifecycle`, L.h, L.sub);
       const N = {};
       L.nodes.forEach(([id, nx, ny, b, s, end]) => { N[id] = { x: nx, y: ny, cx: nx + NW / 2, cy: ny + NH / 2 }; });
       const col = t.col, mk = `ah-${t.key}`;
@@ -165,7 +165,7 @@
     return (tt, x, y) => {
       const sc = sec(`${t.key}-states`, x, y, 1800, 1060, `Off the happy path, problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · off the happy path`, S.h, null);
+      head(sc, `Moment ${t.n} · off the happy path`, S.h, null);
       const n = S.stages.length, CW = 395, GAP = 40, X0 = 60, RY = 250, CY = 330, CH = 168;
       const cx = i => X0 + i * (CW + GAP) + CW / 2;
       const DOT = { P: GREEN, D: BLUE, O: RED };
@@ -192,7 +192,7 @@
     return (tt, x, y) => {
       const sc = sec(`${t.key}-tradeoffs`, x, y, 1900, 1080, `Trade-offs and measures, problem ${t.n}`);
       sc.classList.add('dp');
-      head(sc, `Problem ${t.n} · trade-offs and measures`, T.h, 'What each choice cost, what eased it, and the one number for each kind of check.', 1780);
+      head(sc, `Moment ${t.n} · trade-offs and measures`, T.h, 'What each choice cost, what eased it, and the one number for each kind of check.', 1780);
       html(sc, 60, 280, 1100, `<div style="display:grid;grid-template-columns:300px 1fr 40px 1fr;gap:20px 12px;align-items:center">
         <span></span><i style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED};font-style:normal">Cost</i><span></span><i style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN};font-style:normal">Eased by</i>
         ${T.trade.map(([c, cost, ease]) => `<b style="font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${c}</b>
@@ -355,15 +355,15 @@
     before(t, sec) {
       const c = CONTENT[t.key]; if (!c) return [];
       return [
-        [blueprint(sec, t, c.bp), { t: `Problem ${t.n}: the service blueprint`, els: [`${t.key}-blueprint`], n: 'Read it column by column. Top row: what the person does. Below the line of visibility: what has to happen out of sight. The bottom row is what it depends on, and where the hard work of launching it is.' }],
-        [lifecycle(sec, t, c.lc), { t: `Problem ${t.n}: the lifecycle`, els: [`${t.key}-lifecycle`], n: 'Every state the app can be in, and what moves it on. Red dashed lines are the paths away from the happy path.' }],
+        [blueprint(sec, t, c.bp), { t: `Moment ${t.n}: the service blueprint`, els: [`${t.key}-blueprint`], n: 'Read it column by column. Top row: what the person does. Below the line of visibility: what has to happen out of sight. The bottom row is what it depends on, and where the hard work of launching it is.' }],
+        [lifecycle(sec, t, c.lc), { t: `Moment ${t.n}: the lifecycle`, els: [`${t.key}-lifecycle`], n: 'Every state the app can be in, and what moves it on. Red dashed lines are the paths away from the happy path.' }],
       ];
     },
     after(t, sec) {
       const c = CONTENT[t.key]; if (!c) return [];
       return [
-        [states(sec, t, c.st), { t: `Problem ${t.n}: off the happy path`, els: [`${t.key}-states`], n: 'What happens when it goes wrong. Green: in the prototype. Blue: designed, not built. Red: still an open question.' }],
-        [tradeoffs(sec, t, c.to), { t: `Problem ${t.n}: trade-offs and measures`, els: [`${t.key}-tradeoffs`], n: 'What each decision cost, and how I eased it. On the right, how I would know it works: proposed measures, not results.' }],
+        [states(sec, t, c.st), { t: `Moment ${t.n}: off the happy path`, els: [`${t.key}-states`], n: 'What happens when it goes wrong. Green: in the prototype. Blue: designed, not built. Red: still an open question.' }],
+        [tradeoffs(sec, t, c.to), { t: `Moment ${t.n}: trade-offs and measures`, els: [`${t.key}-tradeoffs`], n: 'What each decision cost, and how I eased it. On the right, how I would know it works: proposed measures, not results.' }],
       ];
     },
   };
@@ -660,7 +660,7 @@
         { t: 'The system, end to end', els: ['dp-system'], n: 'Four columns: people, what Sajag gives them, the shared layer, and the city behind it. The point is the dark column: one map, one identity, one set of trusted contacts. The three cards at the bottom show why that matters.' },
         { t: 'The vicious loops, turned around', els: ['dp-loop'], n: 'The counter-loop. Go round once. Then point at where it breaks today: between hearing back and reporting again.' },
       ],
-      'Design brief': [
+      'Nobody faces the city alone': [
         { t: 'Six design principles', els: ['dp-principles'], n: 'Each principle comes from something in the research. Read the headline, then where it shows up in the app.' },
       ],
     },

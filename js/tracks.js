@@ -40,7 +40,7 @@
 
   /* ---------------- data ---------------- */
   const TRACKS = [
-    { key: 't1', n: '01', col: C.teal, short: 'Getting home safely', char: 'char-commuter', charH: 430,
+    { key: 't1', moment: 'On the way home', n: '01', col: C.teal, short: 'Getting home safely', char: 'char-commuter', charH: 430,
       hmw: 'How might we make sure <em>nobody walks the last stretch home alone?</em>',
       ev: [
         ['After 9 PM', '12 of 18 who felt unsafe: it was after 9 PM.', ''],
@@ -71,7 +71,7 @@
         'Any stranger nearby. The shared bus is what makes it trustworthy.'],
       ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.0462, 0.2397, 0.9573, 0.4372, 'You see who said yes.', 50]], null],
       ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.0513, 0.2073, 0.9487, 0.3598, 'A live walk, with the distance left.', 36], [0.0513, 0.3756, 0.9487, 0.4538, 'Your emergency contact can follow it too.', 40]], null]] },
-    { key: 't2', n: '02', col: C.blue, short: 'Reporting without fear', char: 'char-student', charH: 520,
+    { key: 't2', moment: 'After it happens', n: '02', col: C.blue, short: 'Reporting without fear', char: 'char-student', charH: 520,
       hmw: 'How might we report real-world problems, <em>without hesitation or fear?</em>',
       ev: [
         ['0 / 23', 'had reported the unsafe spot.', ''],
@@ -102,7 +102,7 @@
           ['support','wip','priority + evidence','hv@-35 L'],['verify','wip','no · re-inspect','hv@35 R dash']],
         lanes: [['AUTHORITY', 913, 254]] },
       screens: [["app/report-home", 585, 1266, "City Makers: report an issue", [[0.0496, 0.2397, 0.9496, 0.3997, "One clear entry point to report.", 0], [0.05, 0.43, 0.95, 0.585, "The most common issues, one tap away."]], "A free-text box: every report explained from scratch."], ["app/report-form", 585, 1266, "Category, photo and pinned location", [[0.041, 0.0999, 0.9598, 0.1797, "The category routes it to the right department.", 19], [0.03, 0.81, 0.97, 0.895, "It names who receives it."]], null], ["app/report-tracking", 585, 1266, "A ticket ID and a visible timeline", [[0.04, 0.1, 0.96, 0.2, "A ticket ID and a status badge to follow."], [0.0393, 0.5999, 0.9598, 0.8199, "Reported → acknowledged → crew sent.", 19]], "\"Complaint registered\", then silence. People stop reporting."], ["app/report-feed", 585, 1266, "Neighbours see and support reports", [[0.04, 0.145, 0.96, 0.18, "Filter by issue type."], [0.04, 0.22, 0.96, 0.445, "Upvote instead of reporting again."]], null]] },
-    { key: 't3', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
+    { key: 't3', moment: 'In the moment', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
       hmw: 'How might we get help to someone fast, <em>whatever the emergency?</em>',
       ev: [
         ['First aid', 'from the guard, before formal help arrives.', ''],
@@ -137,52 +137,52 @@
   /* scenario clip: how she uses the feature, with the real prototype screens beside it (clip: prompts/scenario-videos.md) */
   const SCN = {
     t1: { video: "videos/walk-with-me.mp4", poster: "videos/walk-with-me.jpg", title: "Getting home together: how she uses it",
-      kicker: "Problem 01 · getting home together", head: "She is not <em style=\"font-weight:400\">walking alone</em>",
+      kicker: "Moment 01 · getting home together", head: "She is not <em style=\"font-weight:400\">walking alone</em>",
       note: "The real prototype screens. The clip shows the design intent, not tested use; the other riders are simulated.",
       speaker: "One short clip, one continuous shot, with the real prototype beside it. She is uneasy after getting off the bus, asks who is going her way, someone from her bus says yes, and she relaxes. Design intent, not tested use.",
       beats: [ [0, "app/next-walk-ask", "Got off the bus, uneasy", "She asks who from her bus is going her way. Only people on her bus, only women if she prefers."],
                [3.4, "app/next-walk-accepted", "Someone says yes", "Asha, from the same bus, accepts. She can see who said yes before she walks."],
                [5.8, "app/next-walk-live", "Walking together, live", "The walk is live with the distance left, and her emergency contact can follow it."] ] },
     t2: { video: "videos/report-and-follow.mp4", poster: "videos/report-and-follow.jpg", title: "Reporting and following: how she uses it",
-      kicker: "Problem 02 · report, then follow it", head: "She reports it, <em style=\"font-weight:400\">and hears back</em>",
+      kicker: "Moment 02 · report, then follow it", head: "She reports it, <em style=\"font-weight:400\">and hears back</em>",
       note: "The real prototype screens. The clip shows the design intent, not tested use; the city side of the ticket is simulated.",
       speaker: "One short clip with the real prototype beside it. She notices the dead streetlight, reports it with a photo and a pinned location, gets a ticket with a visible timeline, and sees neighbours supporting it. The relief at the end is the design intent, not tested use.",
       beats: [ [0, "app/report-form", "She reports it", "A category, a photo and a pinned location. No form to fill in free text."],
                [3.6, "app/report-tracking", "A ticket she can follow", "A ticket ID and a timeline: reported, acknowledged, crew dispatched."],
                [5.8, "app/report-feed", "Neighbours see it too", "Others in the area see the report and can support it, so one problem is one ticket."] ] },
     t3: { video: "videos/nearby-help.mp4", poster: "videos/nearby-help.jpg", title: "Nearby Help: how she uses it",
-      kicker: "Problem 03 · help, fast", head: "Help is <em style=\"font-weight:400\">close by</em>",
+      kicker: "Moment 03 · help, fast", head: "Help is <em style=\"font-weight:400\">close by</em>",
       note: "The real prototype screens. The clip shows the design intent, not tested use; the responders are simulated until Sajag has a server.",
       speaker: "One short clip with the real prototype beside it. She is alone and afraid, taps Alert people nearby next to Call 112, the alert widens in rings, and a verified responder accepts. The relief at the end is the design intent, not tested use; responders are simulated in the prototype.",
       beats: [ [0, "app/next-help-entry", "She alerts people nearby", "Next to Call 112, never instead of it. Verified responders within 1 km."],
                [3.4, "app/next-help-rings", "The alert widens in rings", "100 m, then 300 m, then 1 km, and 112 stays one tap away."],
                [5.8, "app/next-help-accepted", "A responder accepts", "Someone verified is on the way and the rest stand down. Her exact location goes only to the person who accepts."] ] },
     t2_garbage: { video: "videos/report-garbage.mp4", poster: "videos/report-garbage.jpg", title: "Seeing garbage: report it in a photo",
-      kicker: "Problem 02 · report, then follow it", head: "A photo, a pin, <em style=\"font-weight:400\">and it is reported</em>",
+      kicker: "Moment 02 · report, then follow it", head: "A photo, a pin, <em style=\"font-weight:400\">and it is reported</em>",
       speaker: "One short clip with the prototype beside it. She sees a garbage pile, takes a photo, the report is drafted with her location, and she follows it afterwards. Design intent, not tested use.",
       beats: [ [0, "app/report-form", "She takes a photo", "A category, a photo and a pinned location are the report. Nothing to type."],
                [3.6, "app/report-tracking", "It is sent, with a ticket", "The report goes to the city with its location and a ticket ID."],
                [5.8, "app/report-feed", "Neighbours see it too", "Others in the area can see and support it, so one problem is one ticket."] ] },
     t3_mark: { video: "videos/mark-spot.mp4", poster: "videos/mark-spot.jpg", title: "Mark the spot: how she uses it",
-      kicker: "Problem 03 · help, fast", head: "Mark the spot, <em style=\"font-weight:400\">so others know</em>",
+      kicker: "Moment 03 · help, fast", head: "Mark the spot, <em style=\"font-weight:400\">so others know</em>",
       speaker: "One short clip with the real prototype beside it. On a street that feels unsafe she opens the safety map, marks the area with a gesture and saves it with a time, so others see it. Design intent, not tested use.",
       beats: [ [0, "app/safety-map", "She checks the safety map", "Nearby alerts on the map. Emergency, always top-right."],
                [3.2, "app/safety-mark-start", "She marks the area", "Touch and drag a circle to cover the area."],
                [5.6, "app/safety-mark-form", "A specific, dated report", "Type, date and time, so it is a specific report and not an undated marker."] ] },
     t3_accident: { video: "videos/accident-help.mp4", poster: "videos/accident-help.jpg", title: "An accident: help in seconds",
-      kicker: "Problem 03 · help, fast", head: "Someone is hurt, <em style=\"font-weight:400\">help is nearby</em>",
+      kicker: "Moment 03 · help, fast", head: "Someone is hurt, <em style=\"font-weight:400\">help is nearby</em>",
       speaker: "One short clip with the real prototype beside it. A bystander sees an accident and taps Alert people nearby; the alert widens in rings and a verified responder accepts. Design intent, not tested use; responders are simulated in the prototype.",
       beats: [ [0, "app/next-help-entry", "He taps Alert people nearby", "Next to Call 112, never instead of it. Verified responders within 1 km."],
                [3.4, "app/next-help-rings", "The alert widens", "100 m, then 300 m, then 1 km, and 112 stays one tap away."],
                [5.8, "app/next-help-accepted", "A responder accepts", "Someone verified is on the way and the rest stand down."] ] },
     t3_fall: { video: "videos/fall-check.mp4", poster: "videos/fall-check.jpg", title: "A fall: the phone asks first",
-      kicker: "Problem 03 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
+      kicker: "Moment 03 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
       speaker: "One short clip with the real prototype beside it. She slips on a broken kerb and her phone lands out of reach. A hard impact and then stillness: the phone asks if she is okay. One tap cancels; if she cannot answer in 15 seconds, Nearby Help starts on its own. Design intent, not tested use.",
       beats: [ [0, "app/next-fall-check", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 15 seconds to answer."],
                [4.6, "app/next-help-rings", "She taps Get help now", "Nearby Help widens in rings, with 112 alongside. Had she not answered, it would start on its own."],
                [6.6, "app/next-help-accepted", "Someone is on the way", "A verified responder accepts. A dropped phone alone never sends anything."] ] },
     t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
-      kicker: "Problem 02 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
+      kicker: "Moment 02 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
       speaker: "One short clip with the real prototype beside it. An auto and a car bounce over the same pothole, then she rides over it too. Her phone felt the jolt and asks: was there a pothole here? It shows the other vehicles that felt it today. She taps yes, and her report joins theirs. Design intent, not tested use; the other vehicles are simulated.",
       beats: [ [0, "app/next-pothole-many2", "Vehicle after vehicle jolts", "Each phone that feels a jolt at the same spot adds to one signal. One jolt alone sends nothing."],
                [4.6, "app/next-pothole-many2", "She is asked to confirm", "Was there a pothole here? Yes, speed bump, or not sure."],
@@ -206,8 +206,8 @@
 
   /* ---------------- scene builders ---------------- */
   function problem(t, x, y) {
-    const sc = section(`${t.key}-problem`, x, y, 1800, 960, `Problem ${t.n}`);
-    html(sc, 60, 40, 600, `<span class="pnum" style="box-shadow:inset 0 0 0 2px ${t.col}">Problem ${t.n} of 03 · ${t.short}</span>`, 't');
+    const sc = section(`${t.key}-problem`, x, y, 1800, 960, `Moment ${t.n}`);
+    html(sc, 60, 40, 600, `<span class="pnum" style="box-shadow:inset 0 0 0 2px ${t.col}">Moment ${t.n} of 03 · ${t.moment}</span>`, 't');
     html(sc, 60, 120, 1180, `<div class="phmw">${t.hmw}</div>`, 't pop', .1);
     html(sc, 1340, 520 - t.charH, 0, `<img src="images/site/${t.char}.png" alt="" style="height:${t.charH + 60}px;display:block">`, 't pop', .2);
     const EW = Math.floor(1710 / t.ev.length);   // three cards, or four
@@ -281,7 +281,7 @@
   };
   function decisions(t, x, y) {
     const sc = section(`${t.key}-decisions`, x, y, 1800, 1000, `Decisions for problem ${t.n}`);
-    title(sc, `Problem ${t.n} · ${t.short}`, 'Design decisions');
+    title(sc, `Moment ${t.n} · ${t.short}`, 'Design decisions');
     const P = PAIRS[t.key], R0 = 300, RH = 150, L = 60, MID = 860, RX = 1000;
     const lab = (txt, col) => `<div style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${col}">${txt}</div>`;
     html(sc, L, R0 - 60, 600, lab('✓ I chose', GREEN), 't pop', .2);
@@ -308,7 +308,7 @@
 
   function flow(t, x, y) {
     const F = t.flowDef, sc = section(`${t.key}-flow`, x, y, 1800, 1000, `${F.name} user flow`);
-    title(sc, `Problem ${t.n} · user flow`, F.title);
+    title(sc, `Moment ${t.n} · user flow`, F.title);
     html(sc, 60, 150, 1600, `<div style="font:24px Inter,sans-serif;color:${MUTED}">${F.sub}</div>`, 't');
     const s = base(sc), HW = 122, HH = 44, N = {};
     F.nodes.forEach(([id, cx, cy, ti, sub, kind], i) => { N[id] = { cx, cy, kind, d: .2 + i * .18 }; });
@@ -360,8 +360,8 @@
     });
     const span = it => it.w + (it.zooms.length ? ZG + ZW : 0);
     const W = items.reduce((a, it) => a + span(it), 0) + gap * (items.length - 1) + 120;
-    const sc = section(`${t.key}-screens-${gid}`, x, y, W, 1240, `Screens for problem ${t.n}`);
-    title(sc, head ? head[0] : `Problem ${t.n} · the screens`, head ? head[1] : 'How it works, <em style="font-weight:400">step by step</em>', 60, 30, W - 120);
+    const sc = section(`${t.key}-screens-${gid}`, x, y, W, 1240, `Screens for moment ${t.n}`);
+    title(sc, head ? head[0] : `Moment ${t.n} · the screens`, head ? head[1] : 'How it works, <em style="font-weight:400">step by step</em>', 60, 30, W - 120);
     const s = base(sc); s.style.zIndex = 5; s.style.pointerEvents = 'none';
     let cx = 60; sc._items = [];
     items.forEach(({ img, w, h, cap, zooms, alt }, k) => {
@@ -454,12 +454,37 @@
 
   /* ---------------- lay out the three rows ---------------- */
   const ROW0 = 12200, ROWGAP = 1400, steps = [];
+  /* ---------------- one problem, one app: the three moments and their answers, side by side ---------------- */
+  function overview() {
+    const sc = section('solve-all', -2400, ROW0, 1800, 960, 'One problem, one app');
+    title(sc, 'How Sajag solves it', 'One problem, <em style="font-weight:400">one app</em>');
+    html(sc, 60, 150, 1700, `<div style="font:500 24px/1.4 Inter,sans-serif;color:${MUTED}">Feeling unsafe in the city, and facing it alone. Three moments, answered in one place, with the same map and the same people nearby.</div>`, 't pop', .1);
+    const COLS = [
+      ['01', 'On the way home', 'The last stretch, alone', 'app/home-safe', [['Walk with me', 'someone from your bus walks with you'], ['Share an auto', 'women from the same bus, one auto'], ['Regulars', 'the same faces, every night']]],
+      ['02', 'After it happens', 'Nobody reports it', 'app/report-home', [['A photo and a pin', 'reported in seconds'], ['Still here?', 'one tap as you pass'], ['Fix confirmed', 'a neighbour checks it']]],
+      ['03', 'In the moment', 'Help is far away', 'next-help-rings', [['Nearby Help', 'verified people close by, with 112'], ['Warned before', 'hazards on your route, ahead of you'], ['The phone asks', 'after a fall or a crash']]],
+    ];
+    COLS.forEach(([n, when, prob, img, feats], i) => {
+      const x = 60 + i * 580, d = .3 + i * .25;
+      html(sc, x, 230, 540, `<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#F5BFDF;font:800 16px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span>
+        <span style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</span></div>
+        <div style="margin-top:12px;font:800 34px/1.15 'Plus Jakarta Sans',sans-serif;color:${INK}">${prob}</div>
+        <div style="margin-top:8px;font:600 22px Inter,sans-serif;color:#0066ff">↓ Sajag</div>`, 't pop', d);
+      html(sc, x, 410, 540, `<div style="display:flex;gap:24px;align-items:flex-start">
+        <img class="shot appshot" src="images/app/${img.replace('app/', '')}.jpg" alt="" style="width:200px;height:433px;object-fit:contain;flex:none">
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:10px">${feats.map(([f, w]) =>
+          `<div style="border-left:4px solid #0066ff;padding:2px 0 2px 14px"><b style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${f}</b><div style="font:500 18px/1.35 Inter,sans-serif;color:${MUTED};margin-top:3px">${w}</div></div>`).join('')}</div></div>`, 't pop', d + .2);
+    });
+    return sc;
+  }
+  overview();
+  steps.push({ t: 'One problem, one app', els: ['solve-all'], n: 'The solutions together, before the detail. One problem, feeling unsafe and facing it alone, in three moments. On the way home: walk with someone from your bus, share an auto, or go with your regulars. After it happens: a photo and a pin, a one-tap Still here?, and a fix a neighbour confirms. In the moment: Nearby Help with 112, warnings before you reach a hazard, and the phone asks after a fall. Then each moment in detail.' });
   TRACKS.forEach((t, r) => {
     const y = ROW0 + r * ROWGAP;
     let x = 0;
     const put = (fn, w) => { const sc = fn(t, x, y); x += sc.offsetWidth + 300; return sc; };
     put(problem);
-    steps.push({ t: `Problem ${t.n}: ${t.short}`, els: [`${t.key}-problem`], n: `The problem, in the case study's words, and the evidence behind it.` });
+    steps.push({ t: `Moment ${t.n}: ${t.short}`, els: [`${t.key}-problem`], n: `The problem, in the case study's words, and the evidence behind it.` });
     if (t.saw) { put(saw); steps.push({ t: 'People fix it themselves, but don\'t report it', els: [`${t.key}-saw`], n: 'From the empathy map: the fruit seller places stones near a hole, the guard gives first aid, the tea-stall vendor notices hazards but stays out of reporting. Care exists; the channel does not.' }); }
     if (t.butterfly) {
       put(butterfly);
@@ -467,14 +492,14 @@
       steps.push({ t: 'When it is reported, and heard back', els: [`${t.key}-butterfly`], reveal: 2, n: 'The same light, reported: routed to the right service, repaired, and the person who reported it hears back. Visible care supports confidence.' });
     }
     put(decisions);
-    steps.push({ t: `Problem ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What I decided, what I deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
+    steps.push({ t: `Moment ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What I decided, what I deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
     put(flow);
-    steps.push({ t: `Problem ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
+    steps.push({ t: `Moment ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
     if (window.DEPTH) DEPTH.before(t, section).forEach(([fn, st]) => { put(fn); steps.push(st); });
     const total = t.screens.length;
     for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
       const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
-      steps.push({ t: `Problem ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
+      steps.push({ t: `Moment ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
       if (t.screens.slice(k, k + 2).some(it => it[0] === 'app/safety-mark-start'))   // the gesture itself, from the case study
         steps.push({ t: 'Marking an area: hold, then drag', els: ['mark-drag'], n: 'The marking gesture, as in the case study. 1: enter marking mode deliberately. 2: hold, and the longer you hold the more serious it is, yellow to orange to red. 3: drag out to cover how far the concern extends.' });
     }
@@ -488,9 +513,9 @@
       for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = t.nextGroups ? Math.min(nt, k + t.nextGroups[g]) : (nt - k === 3 ? nt : Math.min(nt, k + 2));
         const S = t.screens.length;
         const sc = screens(t, x, y, S + k, S + m, 'next-' + g, [...t.screens, ...t.next],
-          [`Problem ${t.n} · the screens`, (t.nextHeads && t.nextHeads[g]) || t.nextHead]);
+          [`Moment ${t.n} · the screens`, (t.nextHeads && t.nextHeads[g]) || t.nextHead]);
         x += sc.offsetWidth + 300;
-        steps.push({ t: `Problem ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: (t.nextNotes && t.nextNotes[g]) || t.nextNote });
+        steps.push({ t: `Moment ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: (t.nextNotes && t.nextNotes[g]) || t.nextNote });
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }

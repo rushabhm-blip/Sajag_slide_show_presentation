@@ -470,32 +470,56 @@
     'jr-student': journey, 'jr-commuter': journey, 'jr-delivery': journey, 'jr-older': journey, 'jr-parent': journey, 'jr-sanitation': journey, 'sys-loops-live': loops };
   /* ---------------- Stakeholders: current ecosystem → where Sajag intervenes (positions from the originals) ---------------- */
   function ecosystem(scene) {
-    const K = scene.offsetWidth / 921, Y1 = 2590, Y2 = 3351;
-    const BLUE = '#0656F4', s = base(scene); s.style.zIndex = 3; s.style.pointerEvents = 'none';
-    // id: [cx, cy, r] in the case-study SVG, before (ecosystem) and after (intervene)
+    // Redrawn around safety: who a person deals with today, and how Sajag joins them up.
+    const BLUE = '#0656F4', W = scene.offsetWidth;
+    // id: [x, y, r] in scene px, today and with Sajag
     const N = {
-      '01': [[136, 3066, 96], [162, 3834, 96], 'People & communities', 'residents, commuters<br>visitors, vendors<br>community groups'],
-      '02': [[381, 3104, 62], [447, 3842, 83], 'Existing channels', 'counters, portals<br>Helplines, separate apps'],
-      '03': [[616, 2888, 76], [689, 3790, 61], 'Civic departments', 'Ward offices, sanitation<br>Roads, grievance team'],
-      '04': [[346, 2871, 78], [613, 3683, 63], 'Mobility & amenities', 'Buses, metro, parking<br>Public facilities'],
-      '05': [[284, 3288, 58], [689, 3912, 52], 'Safety & emergency', 'Police, fire, ambulance'],
-      '06': [[580, 3271, 57], [605, 3987, 52], 'Payment & access', 'Tickets, passes<br>Banks, merchants'],
-      '07': [[807, 3088, 64], [815, 3657, 57], 'Governance & oversight', 'Leaders, regulators<br>Funders, auditors'],
+      '01': [[300, 1000, 188], [260, 960, 188], 'People &amp; communities', 'women commuters, students<br>delivery workers, older adults'],
+      '02': [[880, 1020, 115], [900, 960, 140], 'Existing channels', 'helplines, portals<br>separate apps, counters'],
+      '03': [[1370, 560, 135], [1430, 800, 115], 'Civic departments', 'ward office, street lights<br>roads, sanitation'],
+      '04': [[820, 520, 135], [1250, 520, 115], 'Police &amp; emergency', '112, Hoysala patrols<br>Suraksha, ambulance'],
+      '05': [[850, 1400, 100], [1400, 1150, 110], 'People nearby', 'shopkeepers, guards<br>auto drivers, regulars'],
+      '06': [[330, 450, 105], [1000, 1420, 100], 'Community groups', 'RWAs, NGOs<br>Safecity, Janaagraha'],
+      '07': [[1650, 980, 115], [1740, 400, 105], 'Governance &amp; oversight', 'councillors, commissioner<br>auditors, funders'],
     };
-    const at = (id, st) => { const [cx, cy, r] = N[id][st]; return [cx * K, (cy - (st ? Y2 : Y1)) * K, r * K]; };
-    html(scene, 1380, 1290, 410, `<div style="position:relative;height:130px">
-      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid #C54343;padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:#C54343">13 links, 3 doors</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">People deal with three of the thirteen links directly. The other ten, where a complaint stalls, they never see.</div></div>
-      <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid ${BLUE};padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">One door</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">The seven groups still do the work. The person no longer has to find out which one, and sees where it stands.</div></div></div>`, 't pop', .8);
-    const titles = html(scene, 0, 215, scene.offsetWidth, `<div style="text-align:center;position:relative;height:150px">
-      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Current stakeholder</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">ecosystem</div></div>
+    // [from, to, label, bend, two-way]
+    const TODAY = [
+      ['01', '02', 'Complaints, then a wait', 0, 1], ['01', '04', '112 and SOS', 0, 1], ['01', '05', 'Help, if someone is there', 0, 1],
+      ['01', '06', 'Safety maps &amp; workshops', 0, 0], ['02', '03', 'Routed by hand', 0, 1], ['02', '04', 'Incident details', 0, 0],
+      ['04', '03', 'Unsafe spots, rarely shared', 0, 0], ['07', '03', 'Funding &amp; review', 0, 0], ['07', '02', 'Response standards', 0, 0]];
+    const WITH = [
+      ['01', '02', 'Report · walk with me · help', -70, 0], ['02', '01', 'Warnings · status · fixes', -70, 0],
+      ['02', '04', '112 alert, with location', 0, 1], ['02', '03', 'Pinned reports · status back', 0, 1],
+      ['02', '05', 'Nearby help · still here?', 0, 1], ['02', '06', 'One shared map', 0, 1],
+      ['03', '07', 'Response times, public', 0, 0]];
+    const NS = 'http://www.w3.org/2000/svg';
+    const draw = (cls, st, edges, col) => {
+      const w = document.createElement('div'); w.className = 'eco-img ' + cls;
+      w.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${scene.offsetHeight}px;z-index:1;pointer-events:none`;
+      const mid = cls + 'm';
+      let svg = `<svg xmlns="${NS}" width="${W}" height="${scene.offsetHeight}" style="position:absolute;left:0;top:0;overflow:visible"><defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${col}"/></marker></defs>`;
+      let labels = '';
+      edges.forEach(([p, q, lab, bend, two]) => {
+        const [x0, y0, r0] = N[p][st], [x1, y1, r1] = N[q][st];
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+        const cx = (x0 + x1) / 2 + nx * bend, cy = (y0 + y1) / 2 + ny * bend;
+        const u0 = Math.hypot(cx - x0, cy - y0), u1 = Math.hypot(cx - x1, cy - y1);
+        const ax = x0 + (cx - x0) / u0 * (r0 + 8), ay = y0 + (cy - y0) / u0 * (r0 + 8);
+        const bx = x1 + (cx - x1) / u1 * (r1 + 8), by = y1 + (cy - y1) / u1 * (r1 + 8);
+        svg += `<path d="M${ax},${ay} Q${cx},${cy} ${bx},${by}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#${mid})"${two ? ` marker-start="url(#${mid})"` : ''}/>`;
+        const mx = .25 * ax + .5 * cx + .25 * bx, my = .25 * ay + .5 * cy + .25 * by;
+        let ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+        labels += `<div style="position:absolute;left:${mx}px;top:${my}px;transform:translate(-50%,-50%) rotate(${ang}deg);white-space:nowrap;background:#fff;padding:2px 8px;font:600 17px Inter,sans-serif;color:${col === BLUE ? BLUE : '#334155'}">${lab}</div>`;
+      });
+      w.innerHTML = svg + '</svg>' + labels; scene.appendChild(w);
+    };
+    draw('eco-a', 0, TODAY, '#475569'); draw('eco-b', 1, WITH, BLUE);
+    html(scene, 1380, 1290, 410, `<div style="position:relative;height:150px">
+      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid #C54343;padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:#C54343">9 links, 4 doors</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">People touch four. Along the other five a report stalls, and nothing links the people nearby to the next person on the route.</div></div>
+      <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s;border-left:5px solid ${BLUE};padding-left:16px"><div style="font:800 34px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">One door</div><div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:6px">The departments and the police still do the work. People use one app, and the people nearby become part of the answer.</div></div></div>`, 't pop', .8);
+    html(scene, 0, 215, W, `<div style="text-align:center;position:relative;height:150px">
+      <div class="eco-t1" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Who keeps a street safe,</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">today</div></div>
       <div class="eco-t2" style="position:absolute;inset:0;transition:opacity .6s"><div style="font:800 56px/1.05 'Plus Jakarta Sans',sans-serif">Where does SAJAG</div><div style="font:italic 400 52px 'Plus Jakarta Sans',sans-serif">intervene?</div></div></div>`, 't');
-
-    // The arrows and labels are the exact original drawings, one crop per state, under the live bubbles.
-    const mk = (cls, f, y0, base, cover) => { const w = document.createElement('div'); w.className = 'eco-img ' + cls;
-      w.style.cssText = `position:absolute;left:0;top:${(y0 - base) * K}px;width:${scene.offsetWidth}px;z-index:1`;
-      w.innerHTML = `<img src="images/site/${f}.svg" alt="" style="display:block;width:100%">` + (cover ? `<div style="position:absolute;left:${cover[0] * K}px;top:0;width:${cover[1] * K}px;height:${cover[2] * K}px;background:#fff"></div>` : '');
-      scene.appendChild(w); };
-    mk('eco-a', 'eco-a', 2760, Y1); mk('eco-b', 'eco-b', 3585, Y2, [300, 290, 36]);
     // the bubbles: html circles that move between the two layouts
     const nodes = {};
     Object.entries(N).forEach(([id, [, , name, sub]]) => {
@@ -504,12 +528,13 @@
       d.innerHTML = `<div class="eco-in"><b class="eco-num">${id}</b><div class="eco-name">${name}</div><div class="eco-sub">${sub}</div></div>`;
       scene.appendChild(d); nodes[id] = d;
     });
+    nodes['05'].classList.add('eco-near');
     const hub = nodes['02']; hub.classList.add('eco-hub-host');
-    hub.insertAdjacentHTML('beforeend', `<div class="eco-in eco-hub"><b class="eco-num">02</b><div class="eco-name">SAJAG</div><div class="eco-sub">Connect, Coordinate, Inform</div></div>`);
+    hub.insertAdjacentHTML('beforeend', `<div class="eco-in eco-hub"><b class="eco-num">02</b><div class="eco-name">SAJAG</div><div class="eco-sub">Report · Warn · Help</div></div>`);
     scene._setLevel = lvl => {
       const st = lvl >= 2 ? 1 : 0;
       Object.keys(N).forEach(id => {
-        const [x, y, r] = at(id, st), d = nodes[id];
+        const [x, y, r] = N[id][st], d = nodes[id];
         Object.assign(d.style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px', fontSize: (r * 0.11) + 'px' });
       });
       scene.classList.toggle('eco-on', !!st);
@@ -527,6 +552,7 @@
     .eco-on .eco-hub{opacity:1}
     .eco-on .eco-hub-host > .eco-in:first-child{opacity:0}
     .eco-on .eco-hub-host{border-color:#0656F4}
+    .eco-on .eco-near{border-color:#287C55;background:#f0f8f3}
     .eco-t2{opacity:0}
     .eco-on .eco-t1{opacity:0}.eco-on .eco-t2{opacity:1}
     .eco-img{transition:opacity .5s}

@@ -201,7 +201,7 @@
 
   /* ---- marking an area: hold, then drag (the case study's interaction, animated) ---- */
   sc = nsec('mark-drag', 2300, 1800, 1000, 'Marking an unsafe area: hold, then drag');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · marking an area</div>
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 03 · marking an area</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Hold to set how bad, <em style="font-weight:400">drag to set how far</em></div>`, 't');
   { const K = 1700 / 1460, TOPY = 190, CUT = 57;   // CUT: a stray dotted line at the top of the source   // the illustration is 1460 x 660; shown 1700 wide
     // three panels of the same image, each popping in on its own
@@ -220,7 +220,7 @@
 
   /* ---- Nearby Help: the radial call, drawn live ---- */
   sc = nsec('next-help', 0, 1800, 1040, 'Nearby Help: the radial call for help');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Problem 03 · how help is found</div>
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 03 · how help is found</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Help from the people <em style="font-weight:400">already there</em></div>`, 't');
   { const D = window.DG, sv = D.base(sc), cx = 470, cy = 590;
     [[360, '1 km'], [250, '300 m'], [130, '100 m']].forEach(([r, l], i) => {
