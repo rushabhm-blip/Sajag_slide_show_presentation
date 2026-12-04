@@ -177,8 +177,8 @@
                [5.8, "app/next-help-accepted", "A responder accepts", "Someone verified is on the way and the rest stand down."] ] },
     t3_fall: { video: "videos/fall-check.mp4", poster: "videos/fall-check.jpg", title: "A fall: the phone asks first",
       kicker: "Moment 03 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
-      speaker: "One short clip with the real prototype beside it. She slips on a broken kerb and her phone lands out of reach. A hard impact and then stillness: the phone asks if she is okay. One tap cancels; if she cannot answer in 15 seconds, Nearby Help starts on its own. Design intent, not tested use.",
-      beats: [ [0, "app/next-fall-check", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 15 seconds to answer."],
+      speaker: "One short clip with the real prototype beside it. She slips on a broken kerb and her phone lands out of reach. A hard impact and then stillness: the phone asks if she is okay. One tap cancels; if she cannot answer in 60 seconds, Nearby Help starts on its own. Design intent, not tested use.",
+      beats: [ [0, "app/next-fall-check", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 60 seconds to answer."],
                [4.6, "app/next-help-rings", "She taps Get help now", "Nearby Help widens in rings, with 112 alongside. Had she not answered, it would start on its own."],
                [6.6, "app/next-help-accepted", "Someone is on the way", "A verified responder accepts. A dropped phone alone never sends anything."] ] },
     t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
@@ -280,9 +280,11 @@
          [['Help is one tap away', '112 or a contact, from Safety'], null]],
   };
   function decisions(t, x, y) {
-    const sc = section(`${t.key}-decisions`, x, y, 1800, 1000, `Decisions for problem ${t.n}`);
-    title(sc, `Moment ${t.n} · ${t.short}`, 'Design decisions');
-    const P = PAIRS[t.key], R0 = 300, RH = 150, L = 60, MID = 860, RX = 1000;
+    const sc = section(`${t.key}-decisions`, x, y, 1800, t.ev.length > 3 ? 1120 : 1060, `Decisions for problem ${t.n}`);
+    html(sc, 60, 30, 1700, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${RED};margin-bottom:12px">Moment ${t.n} of 03 · ${t.moment} · ${t.short}</div>
+      <div style="font:700 50px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.4px;max-width:1500px">${t.hmw}</div>`, 't');
+    html(sc, 60, 205, 1700, `<div style="display:flex;gap:14px;flex-wrap:wrap">${t.ev.map(([big, txt]) => `<div style="display:flex;align-items:baseline;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 20px"><b style="font:800 21px 'Plus Jakarta Sans',sans-serif;color:${t.col};white-space:nowrap">${big}</b><span style="font:500 17px Inter,sans-serif;color:${MUTED}">${txt}</span></div>`).join('')}</div>`, 't pop', .15);
+    const P = PAIRS[t.key], R0 = t.ev.length > 3 ? 450 : 385, RH = 150, L = 60, MID = 860, RX = 1000;
     const lab = (txt, col) => `<div style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${col}">${txt}</div>`;
     html(sc, L, R0 - 60, 600, lab('✓ I chose', GREEN), 't pop', .2);
     html(sc, RX, R0 - 60, 600, lab('✕ Instead of', RED), 't pop', .2);
@@ -430,9 +432,9 @@
     ['app/next-report-held', 585, 1266, 'Unsure? Held for a person', [[0.05, 0.41, 0.95, 0.47, 'Held for a person, never deleted.'], [0.05, 0.65, 0.95, 0.72, 'It says which check failed.']],
       'Auto-deleting doubtful reports. One wrong delete ends that person’s reporting.'],
   ];
-  TRACKS[1].nextGroups = [2, 2, 3];
-  TRACKS[1].nextHeads = [null, null, 'Fake reports, <em style="font-weight:400">filtered without silencing anyone</em>'];
-  TRACKS[1].nextNotes = [null, null, 'The worry about a reporting app is fake reports. Before a report goes public, Sajag checks it: is the photo reused, was it taken here today, does it show the category, is it already reported. Anything unclear is held for a person to review and the reporter is told why. Nothing is deleted on its own: a real report wrongly deleted is a voice lost.'];
+  TRACKS[1].nextGroups = [4, 3];
+  TRACKS[1].nextHeads = [null, 'Fake reports, <em style="font-weight:400">filtered without silencing anyone</em>'];
+  TRACKS[1].nextNotes = [null, 'The worry about a reporting app is fake reports. Before a report goes public, Sajag checks it: is the photo reused, was it taken here today, does it show the category, is it already reported. Anything unclear is held for a person to review and the reporter is told why. Nothing is deleted on its own: a real report wrongly deleted is a voice lost.'];
   TRACKS[1].nextHead = 'Reporting, <em style="font-weight:400">without filing a report</em>';
   TRACKS[1].nextNote = 'Reporting without reporting. A one-tap "Still here?" as you pass, a pothole drafted by the phone\'s motion sensor, and green points you can spend on the way home.';
   TRACKS[2].next = [
@@ -443,12 +445,12 @@
     ['app/next-headsup-walk', 585, 1266, 'Walking: the hazard, spoken', [[0.05, 0.152, 0.95, 0.344, 'A short spoken warning, before you reach it.'], [0.05, 0.447, 0.95, 0.687, "What is ahead, from people's reports."]], null],
     ['app/next-headsup-ride', 585, 1266, 'On a two-wheeler: the hazard, felt', [[0.05, 0.152, 0.95, 0.326, 'Felt, not seen: the phone or watch buzzes.'], [0.0496, 0.4739, 0.9496, 0.752, 'One rhythm per hazard.', 29]],
       'A pop-up or a sound. Riders cannot look; helmets muffle sound.'],
-    ['app/next-fall-check', 585, 1266, 'A hard fall: "Are you okay?"', [[0.1, 0.24, 0.9, 0.38, 'No answer in 15 s: Nearby Help starts.'], [0.1, 0.57, 0.9, 0.70, 'One tap and nothing is sent.']],
+    ['app/next-fall-check', 585, 1266, 'A hard fall: "Are you okay?"', [[0.1, 0.24, 0.9, 0.38, 'No answer in 60 s: Nearby Help starts.'], [0.1, 0.57, 0.9, 0.70, 'One tap and nothing is sent.']],
       'Alerting on any drop. Phones fall all the time.'],
   ];
-  TRACKS[2].nextGroups = [3, 2, 1];
-  TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">not after</em>', 'When she cannot ask, <em style="font-weight:400">the phone asks</em>'];
-  TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road.', 'After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 15 seconds, Nearby Help starts on its own, with 112 alongside.'];
+  TRACKS[2].nextGroups = [3, 3];
+  TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">and asked after</em>'];
+  TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road. After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 60 seconds, Nearby Help starts on its own, with 112 alongside.'];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
   TRACKS[2].nextNote = 'Help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';
 
@@ -483,31 +485,28 @@
     const y = ROW0 + r * ROWGAP;
     let x = 0;
     const put = (fn, w) => { const sc = fn(t, x, y); x += sc.offsetWidth + 300; return sc; };
-    put(problem);
-    steps.push({ t: `Moment ${t.n}: ${t.short}`, els: [`${t.key}-problem`], n: `The problem, in the case study's words, and the evidence behind it.` });
-    if (t.saw) { put(saw); steps.push({ t: 'People fix it themselves, but don\'t report it', els: [`${t.key}-saw`], n: 'From the empathy map: the fruit seller places stones near a hole, the guard gives first aid, the tea-stall vendor notices hazards but stays out of reporting. Care exists; the channel does not.' }); }
+    // the moment's question and evidence sit on its decisions page (the old opener is not built)
+    put(decisions);
+    steps.push({ t: `Moment ${t.n}: ${t.short}`, els: [`${t.key}-decisions`], n: `${t.moment}. The question, the evidence behind it, and what I decided: what I chose, and what I chose it instead of. Then the one thing still to test.` });
     if (t.butterfly) {
       put(butterfly);
       steps.push({ t: 'If nobody reports it', els: [`${t.key}-butterfly`], reveal: 1, n: 'One broken light. Neglect persists, fear may increase, fewer people use the space, and a crime opportunity opens: possible, not inevitable.' });
       steps.push({ t: 'When it is reported, and heard back', els: [`${t.key}-butterfly`], reveal: 2, n: 'The same light, reported: routed to the right service, repaired, and the person who reported it hears back. Visible care supports confidence.' });
     }
-    put(decisions);
-    steps.push({ t: `Moment ${t.n}: design decisions`, els: [`${t.key}-decisions`], n: `What I decided, what I deliberately avoided, and what is still to validate. DRAFT: the "avoided" items for this problem are my framing from the case study; confirm or replace them.` });
     put(flow);
     steps.push({ t: `Moment ${t.n}: the user flow`, els: [`${t.key}-flow`], n: 'The flow from the case study. Trace one path out loud.' });
     if (window.DEPTH) DEPTH.before(t, section).forEach(([fn, st]) => { put(fn); steps.push(st); });
     const total = t.screens.length;
-    for (let g = 0, k = 0; k < total; g++, k += 2) {   // two screens per step, each pair on its own, so nothing else shows
-      const sc = screens(t, x, y, k, Math.min(total, k + 2), g); x += sc.offsetWidth + 300;
-      steps.push({ t: `Moment ${t.n}: the screens (${k + 1}–${Math.min(total, k + 2)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
-      if (t.screens.slice(k, k + 2).some(it => it[0] === 'app/safety-mark-start'))   // the gesture itself, from the case study
-        steps.push({ t: 'Marking an area: hold, then drag', els: ['mark-drag'], n: 'The marking gesture, as in the case study. 1: enter marking mode deliberately. 2: hold, and the longer you hold the more serious it is, yellow to orange to red. 3: drag out to cover how far the concern extends.' });
+    const per = total <= 4 ? total : 3;   // up to four screens on a page
+    for (let g = 0, k = 0; k < total; g++, k += per) {
+      const sc = screens(t, x, y, k, Math.min(total, k + per), g); x += sc.offsetWidth + 300;
+      steps.push({ t: `Moment ${t.n}: the screens (${k + 1}–${Math.min(total, k + per)} of ${total + (t.next ? t.next.length : 0)})`, els: [sc.id], n: 'Walk through these screens in order; each one appears as you talk.' });
     }
     if (t.storyboard) {
-      steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], sub: [0, 0, 1, .56], n: 'Panels 1 to 3. A broken streetlight makes the walk unsafe. She opens Safety, checks the map, confirms the location and shares a poor-lighting warning.' });
-      steps.push({ t: 'Her walk, continued', els: ['storyboard'], sub: [0, .48, 1, 1], n: 'Panels 4 to 6. She submits and tracks the report, takes a better route while others see the alert, and later hears the light is working.' });
+      steps.push({ t: 'Her walk, with Sajag', els: ['storyboard'], n: 'Six panels. A broken streetlight makes the walk unsafe. She opens Safety, checks the map and shares a poor-lighting warning. She submits and tracks the report, takes a better route while others see the alert, and later hears the light is working.' });
     }
-    scnOf(t).forEach(id => { const sc = scenario(t, x, y, id); x += sc.offsetWidth + 300; steps.push({ t: SCN[id].title, els: [id + '-scn'], n: SCN[id].speaker }); });
+    scnOf(t).filter(id => id === t.key).forEach(id => {   // one video per moment; the others (t2_garbage, t2_pothole, t3_mark, t3_accident, t3_fall) are kept in SCN
+ const sc = scenario(t, x, y, id); x += sc.offsetWidth + 300; steps.push({ t: SCN[id].title, els: [id + '-scn'], n: SCN[id].speaker }); });
     if (t.next) {   // the rest of the problem's screens
       const nt = t.next.length;
       for (let g = 0, k = 0, m = 0; k < nt; g++, k = m) { m = t.nextGroups ? Math.min(nt, k + t.nextGroups[g]) : (nt - k === 3 ? nt : Math.min(nt, k + 2));

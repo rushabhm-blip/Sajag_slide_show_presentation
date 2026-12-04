@@ -350,20 +350,66 @@
     },
   };
 
+  /* ---------------- the three moments together: what goes wrong, and what it costs ---------------- */
+  const MOM = [['t1', '01', 'On the way home'], ['t2', '02', 'After it happens'], ['t3', '03', 'In the moment']];
+  const PICK = { t1: [1, 2, 3, 4], t2: [0, 1, 3, 7], t3: [2, 3, 4, 5] }, TPICK = { t1: [0, 1], t2: [2, 1], t3: [1, 0] };
+  const DOT = { P: GREEN, D: BLUE, O: RED };
+  function wrongAll(sec) {
+    return (tt, x, y) => {
+      const sc = sec('all-states', x, y, 1800, 1060, 'When things go wrong, across the three moments');
+      sc.classList.add('dp');
+      head(sc, 'Across the three moments · off the happy path', 'When things <em>go wrong</em>', null);
+      html(sc, 1000, 60, 740, `<div style="display:flex;gap:22px;justify-content:flex-end;font:600 16px Inter,sans-serif;color:${MUTED}">${Object.entries(CHIP).map(([k, v]) => `<span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:${DOT[k]}"></i>${v}</span>`).join('')}</div>`, 't pop', .2);
+      MOM.forEach(([k, n, when], c) => {
+        const X = 60 + c * 575, rows = PICK[k].map(i => CONTENT[k].st.rows[i]);
+        html(sc, X, 190, 540, `<div style="display:flex;align-items:center;gap:12px"><span class="num">${n}</span><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</b></div>`, 't pop', .3 + c * .2);
+        rows.forEach(([, w, a2, st], i) => html(sc, X, 250 + i * 190, 540, `<div style="height:172px;box-sizing:border-box;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.1);display:flex;flex-direction:column">
+          <div style="flex:1;background:#fbefef;padding:12px 18px;display:flex;align-items:center;gap:10px;font:700 21px/1.25 'Plus Jakarta Sans',sans-serif;color:#7f1d1d"><span style="flex:none;color:${RED}">!</span>${w}</div>
+          <div style="flex:1;padding:12px 18px;display:flex;align-items:center;gap:10px;font:600 19px/1.3 Inter,sans-serif;color:${INK}"><span style="flex:none;color:${GREEN};font-weight:800">↳</span><span style="flex:1">${a2}</span><i title="${CHIP[st]}" style="flex:none;width:14px;height:14px;border-radius:50%;background:${DOT[st]}"></i></div></div>`, 't pop', .45 + c * .2 + i * .08));
+      });
+      return sc;
+    };
+  }
+  function costAll(sec) {
+    return (tt, x, y) => {
+      const sc = sec('all-tradeoffs', x, y, 1800, 1060, 'Trade-offs and measures, across the three moments');
+      sc.classList.add('dp');
+      head(sc, 'Across the three moments · trade-offs and measures', 'What it costs, <em>and how I would know it works</em>', null);
+      html(sc, 1300, 60, 440, `<div style="text-align:right"><span class="flag">Measures are proposed</span></div>`, 't pop', .2);
+      MOM.forEach(([k, n, when], c) => {
+        const X = 60 + c * 575, T = CONTENT[k].to;
+        html(sc, X, 190, 540, `<div style="display:flex;align-items:center;gap:12px"><span class="num">${n}</span><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</b></div>`, 't pop', .3 + c * .2);
+        TPICK[k].forEach((i, r) => { const [ch, cost, ease] = T.trade[i];
+          html(sc, X, 250 + r * 230, 540, `<div style="height:212px;box-sizing:border-box;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.1);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+            <b style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${ch}</b>
+            <div style="background:#fdf1f1;border-radius:10px;padding:9px 14px;font:600 18px/1.3 Inter,sans-serif;color:${INK}"><span style="color:${RED};font-weight:800">Cost</span> · ${cost}</div>
+            <div style="background:#eaf6ef;border-radius:10px;padding:9px 14px;font:600 18px/1.3 Inter,sans-serif;color:${INK}"><span style="color:${GREEN};font-weight:800">Eased by</span> · ${ease}</div></div>`, 't pop', .45 + c * .2 + r * .1); });
+        html(sc, X, 730, 540, `<div style="border-radius:16px;border-top:6px solid ${GREEN};background:#f8fafc;padding:16px 20px">
+          <div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">Success</div><div style="font:700 21px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:4px">${T.success[0]}</div>
+          <div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED};margin-top:14px">Must not get worse</div><div style="font:600 19px/1.3 Inter,sans-serif;color:${INK};margin-top:4px">${T.guard[0]}</div></div>`, 't pop', .8 + c * .2);
+      });
+      return sc;
+    };
+  }
+
   window.DEPTH = {
-    // the blueprint and lifecycle go after the user flow; the states and trade-offs after the screens
-    before(t, sec) {
+    // per moment, the blueprint, lifecycle, states and trade-offs are kept in the code but not shown; to bring them back, return _perMoment(t, sec) from before/after
+    before(t, sec) { return []; },
+    _perMoment(t, sec) {
       const c = CONTENT[t.key]; if (!c) return [];
       return [
-        [blueprint(sec, t, c.bp), { t: `Moment ${t.n}: the service blueprint`, els: [`${t.key}-blueprint`], n: 'Read it column by column. Top row: what the person does. Below the line of visibility: what has to happen out of sight. The bottom row is what it depends on, and where the hard work of launching it is.' }],
-        [lifecycle(sec, t, c.lc), { t: `Moment ${t.n}: the lifecycle`, els: [`${t.key}-lifecycle`], n: 'Every state the app can be in, and what moves it on. Red dashed lines are the paths away from the happy path.' }],
+        [blueprint(sec, t, c.bp), { t: `Moment ${t.n}: the service blueprint`, els: [`${t.key}-blueprint`], n: '' }],
+        [lifecycle(sec, t, c.lc), { t: `Moment ${t.n}: the lifecycle`, els: [`${t.key}-lifecycle`], n: '' }],
+        [states(sec, t, c.st), { t: `Moment ${t.n}: off the happy path`, els: [`${t.key}-states`], n: '' }],
+        [tradeoffs(sec, t, c.to), { t: `Moment ${t.n}: trade-offs and measures`, els: [`${t.key}-tradeoffs`], n: '' }],
       ];
     },
+    // after the last moment: what goes wrong and what it costs, all three moments on one page each
     after(t, sec) {
-      const c = CONTENT[t.key]; if (!c) return [];
+      if (t.key !== 't3') return [];
       return [
-        [states(sec, t, c.st), { t: `Moment ${t.n}: off the happy path`, els: [`${t.key}-states`], n: 'What happens when it goes wrong. Green: in the prototype. Blue: designed, not built. Red: still an open question.' }],
-        [tradeoffs(sec, t, c.to), { t: `Moment ${t.n}: trade-offs and measures`, els: [`${t.key}-tradeoffs`], n: 'What each decision cost, and how I eased it. On the right, how I would know it works: proposed measures, not results.' }],
+        [wrongAll(sec), { t: 'When things go wrong', els: ['all-states'], n: 'Off the happy path, all three moments together. Top half of each card: what goes wrong. Bottom: what Sajag does. The dot says how real it is: green is in the prototype, blue is designed but not built, red is still open, like a phone about to die or someone who cannot speak.' }],
+        [costAll(sec), { t: 'What it costs, and how I would know', els: ['all-tradeoffs'], n: 'Two trade-offs per moment, what each cost and what eased it. Under each, the one number that says it works, and the one that must not get worse. These measures are proposed, not results.' }],
       ];
     },
   };
@@ -654,28 +700,62 @@
     SAJAG.forEach(([t, c], i) => html(sc, X0 + i * CW + 6, RY + 176, CW - 12, `<div class="bp-cell" style="height:150px;background:#eef7f2;border-color:#b9dcc8;display:flex;flex-direction:column;justify-content:space-between">${t}<span><span class="chip ${c}" style="font-size:12px;padding:3px 9px">${CHIP[c]}</span></span></div>`, 't pop', .75 + i * .05));
   }
 
+  /* ---------------- what ships first, and how it launches: one page ---------------- */
+  sc = gsec('dp-ship', 20400, 1900, 1100, 'What ships first, and how it launches');
+  head(sc, 'Scope and adoption', 'Not everything at once. <em>First, what answers the research.</em>', null, 1800);
+  [['1', GREEN, 'First release', 'Work on top of what exists', 'Reports go into the city\'s own system; no agency changes anything.',
+     [['Report, follow, verify', 'uses the city\'s own system'], ['Emergency', '112, a contact, location by SMS'], ['Walk with someone', 'riders who opt in']]],
+   ['2', BLUE, 'Next', 'Prove it in one ward', 'Visible status brings people back; cleaner reports.',
+     [['Nearby Help', 'verified responders'], ['Heads-up', 'enough marked hazards'], ['Share an auto, auto stand', 'verified drivers'], ['Green points', 'someone to fund rewards']]],
+   ['3', MUTED, 'Later, or parked', 'Then ask for integration', 'Status straight from the ward; verified stands with the auto unions.',
+     [['Tickets, routes, parking', 'parked: transit apps cover it'], ['Kannada lessons', 'parked']]],
+  ].forEach(([n, c, name, how, why, items], i) => {
+    const X = 60 + i * 600;
+    html(sc, X, 200, 560, `<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:${c};color:#fff;font:800 18px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span><b style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:${c}">${name}</b></div>
+      <div style="margin-top:14px;background:#f8fafc;border-radius:14px;padding:14px 18px"><div style="font:800 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${INK}">${how}</div><div style="font:500 17px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${why}</div></div>
+      <div style="font:700 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${SOFT};margin:18px 0 10px">What ships</div>
+      ${items.map(([a, b]) => `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-left:4px solid ${c};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:10px;padding:10px 14px;margin-bottom:10px"><b style="font:700 19px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><span style="font:500 15px Inter,sans-serif;color:${MUTED};text-align:right">${b}</span></div>`).join('')}`, 't pop', .3 + i * .25);
+  });
+  html(sc, 60, 760, 1780, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+    <div><div style="display:flex;justify-content:space-between;align-items:center"><div class="kick" style="margin:0">Who pays</div><span class="flag">Options to test · nothing agreed</span></div>
+      <div style="display:flex;gap:12px;margin-top:12px">${[['A city contract', 'Sajag as the front door for reports and safety', BLUE], ['Partners fund the points', 'spent on shared autos home', GREEN], ['CSR for safety', 'Nearby Help and getting home', RED]].map(([a, b, c]) => `<div style="flex:1;border-top:5px solid ${c};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:12px;padding:12px 14px"><b style="font:800 18px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 15px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div></div>
+    <div><div class="kick" style="margin:0">What is in it for them</div>
+      <div style="display:flex;gap:12px;margin-top:22px">${[['Ward offices', 'fewer duplicates, exact locations'], ['BMTC buses', 'more women riding at night'], ['Auto drivers', 'steady, rated night rides']].map(([a, b]) => `<div style="flex:1;background:#f8fafc;border-radius:12px;padding:12px 14px"><b style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 15px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div></div></div>
+    <div style="margin-top:24px;display:flex;align-items:center;gap:26px;background:#eef4ff;border-radius:14px;padding:16px 24px"><span style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${INK};flex:none">One number to judge it by</span><b style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:${BLUE};flex:none">Repeat reporting</b><span style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED}">report once, then again within 30 days. Baseline from my interviews: 0 of 23 had reported at all.</span></div>`, 't pop', 1.1);
+
+  /* ---------------- what testing changed, and what is still open: one page ---------------- */
+  sc = gsec('dp-next', 22700, 1900, 1100, 'What testing changed, and what is still open');
+  head(sc, 'Being honest about the prototype', 'What testing changed, <em>and what is still open</em>', null, 1800);
+  html(sc, 60, 200, 860, `<div class="kick" style="color:${GREEN}">What I tested, and what it changed</div>
+    ${[['Make reporting clearer', 'What should I report?', 'Category → pin → duplicate check'], ['Build trust through transparency', 'Who sees my report?', 'See the recipient before you send'],
+       ['Make progress visible', 'What happens next?', 'Received → assigned → updates'], ['Support everyday situations', 'Can I do this my way?', 'Local language, save and resume, voice']].map(([h, q, a], i) =>
+      `<div style="display:flex;gap:16px;align-items:flex-start;border-top:1.5px solid ${LINE};padding:14px 0"><span class="num">0${i + 1}</span><div><b style="font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${h}</b><div style="font:500 18px/1.35 Inter,sans-serif;margin-top:4px"><span style="color:${RED}">"${q}"</span> <span style="color:${MUTED}">→ ${a}</span></div></div></div>`).join('')}
+    <div class="note" style="margin-top:12px"><b style="color:${INK}">Not yet tested with people:</b> getting home together, Nearby Help, Heads-up, "Still here?", points, the fall check and the photo checks. I built these after this round.</div>`, 't pop', .3);
+  html(sc, 1000, 200, 840, `<div class="kick" style="color:${RED}">Open questions</div>
+    ${[['Nobody from the bus is free', 'how soon to offer the auto stand?'], ['The phone dies on the way home', 'can her contact be told on its own?'], ['The silent shortcut', 'can an app read the power button?'], ['"Citizen verified"', 'the final screen is not built']].map(([a, b]) =>
+      `<div style="border-left:4px solid ${RED};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:10px;padding:10px 16px;margin-bottom:10px"><b style="font:800 19px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b> <span style="font:500 16px Inter,sans-serif;color:${MUTED}">· ${b}</span></div>`).join('')}
+    <div class="kick" style="color:${GREEN};margin-top:26px">What I would do next</div>
+    ${[['Test the night trip where it happens', 'at the stops women named as least safe'], ['Pilot reporting with one ward', 'does visible status bring people back?'], ['Build the shared layer first', 'one map, one identity, trusted contacts']].map(([a, b], i) =>
+      `<div style="display:flex;gap:12px;align-items:center;border-left:4px solid ${GREEN};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:10px;padding:10px 16px;margin-bottom:10px"><span class="num">${i + 1}</span><div><b style="font:800 19px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b> <span style="font:500 16px Inter,sans-serif;color:${MUTED}">· ${b}</span></div></div>`).join('')}
+    <div class="note" style="margin-top:8px">Simulated today: other riders, responders, autos and wards. Sajag has no server yet.</div>`, 't pop', .6);
+
   window.depthGlobalSteps = {
     after: {
-      'Why I chose this one: the last mile': [
+      'Why I chose this one': [
         { t: 'The system, end to end', els: ['dp-system'], n: 'Four columns: people, what Sajag gives them, the shared layer, and the city behind it. The point is the dark column: one map, one identity, one set of trusted contacts. The three cards at the bottom show why that matters.' },
-        { t: 'The vicious loops, turned around', els: ['dp-loop'], n: 'The counter-loop. Go round once. Then point at where it breaks today: between hearing back and reporting again.' },
       ],
       'Nobody faces the city alone': [
         { t: 'Six design principles', els: ['dp-principles'], n: 'Each principle comes from something in the research. Read the headline, then where it shows up in the app.' },
       ],
     },
     before: {
-      'The paths I could have taken': [
-        { t: 'What already exists, and the gap', els: ['dp-compete'], n: 'Before the options: what people already use, as a matrix. Read the shaded columns: proof of a fix, help from people nearby, warning the next person, sharing the last stretch. No app here does them fully. That gap, and the connection between the apps, is why option C, and why Sajag builds on these instead of replacing them.' },
-      ],
       'Back to the news': [
         { t: 'Her trip home, today and with Sajag', els: ['dp-feel'], n: 'One person, start to end. Red dashed: how safe she felt today, from her own account. Green: the same six moments with Sajag. Point at moment 2: it still dips. Sajag does not stop the staring; it means she is not alone with it.' },
         { t: 'Trust, safety and privacy', els: ['dp-trust'], n: 'Features that bring strangers together can be misused. Walk through each risk and the answer, and be honest about the two open ones: who verifies, and how to verify gender.' },
-        { t: 'What ships first', els: ['dp-mvp'], n: 'Not everything at once. The first release answers the core finding with almost no partners. Then the one number I would judge it by: repeat reporting.' },
-        { t: 'How it launches, and who pays', els: ['dp-launch'], n: 'The biggest risk in option C is that the city has to take part. So start on top of what exists, prove it in one ward, then ask. Who pays: three options to test, none agreed.' },
+        { t: 'What ships first, and how it launches', els: ['dp-ship'], n: 'Three phases. First release needs almost no partners: report, follow and verify on top of the city\'s own system, emergency, and walking with someone. Next, prove it in one ward: Nearby Help, Heads-up, shared autos, points. Later, ask the city to integrate; transport stays parked. Who pays is open: a city contract, partners funding points, or CSR. The one number: repeat reporting, against a baseline of 0 of 23.' },
       ],
       'Closing: nobody faces the city alone': [
-        { t: 'What is still open, and what I would do next', els: ['dp-open'], n: 'Be honest about the prototype: what is open, what is simulated, and the three next steps.' },
+        { t: 'What testing changed, and what is still open', els: ['dp-next'], n: 'Left: the four things testing turned into decisions, from the questions people asked. Below it, honestly, what has not been tested with people yet. Right: what is still open, and the three things I would do next. Everything other people do in the app is simulated today.' },
       ],
     },
   };

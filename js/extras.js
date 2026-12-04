@@ -115,10 +115,19 @@
   /* ---- Ideas & Solutions: the website's own sketches, workflow and screens, one frame each ---- */
   const FY = 21000;
   const frame4 = (id, x, w, h, label) => { const e = section(id, x, w, h, label); e.style.top = FY + 'px'; return e; };
-  sc = frame4('sk-a', 0, 1500, 760, 'Ideas and solutions: sketches');
-  html(sc, 0, 0, 1500, `<div style="text-align:center"><div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">04 / Ideation · by hand</div>
-    <div style="font:800 66px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-2px">Ideas &amp; <em style="font-weight:400">Solutions</em></div></div>`, 't');
-  img(sc, 100, 170, 1300, 'images/site/ideas-a.svg', 'Hand sketches: a city map and the phone ideas');
+  // all the hand sketches on one page: the first idea, the safety sketches from the workflow sheet, and what each became
+  sc = frame4('sk-a', 0, 1800, 1130, 'Ideas and solutions: the sketches');
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">04 / Ideation · by hand</div>
+    <div style="font:800 66px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-2px">Ideas &amp; <em style="font-weight:400">Solutions</em></div>`, 't');
+  // ideas-a has wide margins of its own: scale it up and crop to the drawing
+  html(sc, 0, 180, 1000, `<div style="width:1000px;height:650px;overflow:hidden;position:relative"><img src="images/site/ideas-a.svg" alt="Hand sketches: a city map and the phone ideas" style="position:absolute;left:-240px;top:-10px;width:1500px;display:block"></div>`, 't pop', .15);
+  { const k = 920 / 1084, X0 = 120, X1 = 920;   // ideas-d, cropped to the safety sketches; transport (right of x 920) is parked
+    html(sc, 1090, 180, Math.round((X1 - X0) * k), `<div style="width:${Math.round((X1 - X0) * k)}px;height:920px;overflow:hidden;position:relative">
+      <img src="images/site/ideas-d.svg" alt="Sketches: marking an unsafe area and reporting an incident" style="position:absolute;left:${-X0 * k}px;top:${-90 * k}px;width:${1500 * k}px;display:block"><div style="position:absolute;right:0;top:0;width:90px;height:130px;background:#fff"></div></div>`, 't pop', .4); }
+  const FROM = [['Press and hold for intensity', 'Hold, then drag to mark an area'], ['Police track the notes', 'Others on the route are warned'],
+    ['101, 100, 108', 'One button for 112'], ['Transportation', 'Parked: Sajag stays on safety']];
+  html(sc, 0, 870, 1000, `<div style="border-top:2px solid #e2e8f0;padding-top:18px"><div style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#0066ff;margin-bottom:12px">From sketch to app</div>
+    <div style="display:grid;grid-template-columns:1fr;gap:10px">${FROM.map(([a, b]) => `<div style="font:500 20px/1.35 Inter,sans-serif;color:#53616C">${a} <span style="color:#0066ff">→</span> <b style="color:${INK}">${b}</b></div>`).join('')}</div></div>`, 't pop', .7);
   sc = frame4('sk-b', 2000, 1500, 501, 'The workflow of the app');
   img(sc, 0, 0, 1500, 'images/site/ideas-b.svg', 'Workflow for the application (safety part)');
   html(sc, 0, 530, 1500, `<div style="font:500 22px/1.45 Inter,sans-serif;color:#53616C;border-top:2px solid #e2e8f0;padding-top:16px"><b style="color:${INK}">From sketch to app:</b> the sketch lists 101, 100 and 108. In the app these became one button for 112, the single emergency number, so nobody has to remember which to call.</div>`, 't pop', .5);
