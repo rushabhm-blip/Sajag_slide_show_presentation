@@ -145,6 +145,38 @@
         <div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${ACT[i][1]}</div></div>`, 't pop', .4 + i * .2));
   }
 
+  /* ---------------- 2b. What I inferred: the five inferences the leverage points rest on ---------------- */
+  function inferences(scene) {
+    html(scene, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">Systems thinking · what I inferred</div>
+      <div style="font:800 64px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;color:${INK};margin-top:14px">Five inferences, <em style="font-weight:400">five leverage points</em></div>
+      <div style="font:500 24px/1.4 Inter,sans-serif;color:${MUTED};margin-top:12px">What I took from the research, and the point on the seesaw each one led to.</div>`, 't');
+    const INF = [
+      ['The risk is the last stretch, at night', '12 of 18 who felt unsafe: after 9 PM. 8 of 17 on a lonely road.', 'A safe way home', 'Share an auto', '#2b2bff'],
+      ['Company makes a street feel safe', 'The first help is someone nearby; empty streets feel even less safe.', 'Safer public spaces', 'Walk with me', '#2b2bff'],
+      ['Locals know the risky spots first', 'People on the route know where it happens, long before any office does.', 'Proactive assessment', 'Still here?', '#b5a000'],
+      ['Silence ends reporting', 'Complaints close as "resolved" with nothing fixed, so the next one is never made.', 'Verified solution', 'Fix confirmed', '#b5a000'],
+      ['Care exists; the channel does not', '0 of 23 had ever reported: not sure who to tell, or afraid to.', 'Civic participation & shared ownership', 'City Makers', '#c0158f'],
+    ];
+    const CW = 324, GAP = 45, TOP = 270;
+    INF.forEach(([h, ev, lp, pill, col], i) => {
+      const x = i * (CW + GAP), d = .3 + i * .18;
+      html(scene, x, TOP, CW, `<div style="height:520px;box-sizing:border-box;background:#fff;border:1.5px solid #e2e8f0;border-top:6px solid ${col};border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(15,23,42,.06)">
+        <span style="width:40px;height:40px;border-radius:50%;background:#F5BFDF;font:800 17px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${i + 1}</span>
+        <div style="font:800 30px/1.18 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:18px">${h}</div>
+        <div style="font:500 19px/1.45 Inter,sans-serif;color:${MUTED};margin-top:14px">${ev}</div>
+        <div style="margin-top:auto;border-top:1.5px dashed #cbd5e1;padding-top:16px">
+          <div style="font:700 13px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#94a3b8">Leverage point</div>
+          <div style="font:700 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${col};margin-top:6px;min-height:52px">${lp}</div>
+          <span style="display:inline-block;margin-top:12px;background:${col};color:#fff;border-radius:999px;padding:8px 18px;font:800 18px 'Plus Jakarta Sans',sans-serif">${pill}</span></div></div>`, 't pop', d);
+    });
+    // the same three brackets as the seesaw
+    [[0, 1, 'Parameters', 'small shifts'], [2, 3, 'Design', 'how the system works'], [4, 4, 'Intent', 'moves it most']].forEach(([a, b, name, sub], k) => {
+      const x0 = a * (CW + GAP), x1 = b * (CW + GAP) + CW;
+      html(scene, x0, TOP + 545, x1 - x0, `<div style="border:2px solid #9ca3af;border-top:0;height:14px"></div>
+        <div style="text-align:center;margin-top:10px;font:700 22px Inter,sans-serif;color:${INK}">${name} <span style="font-weight:500;color:${MUTED}">· ${sub}</span></div>`, 't pop', 1.3 + k * .15);
+    });
+  }
+
   /* ---------------- 3. Leverage points ---------------- */
   function leverage(scene) {
     // Style of the case-study original. The recurring problem sits on the left and holds that side down.
@@ -432,7 +464,7 @@
   // the exact diagrams from rushworks.in (vector, cropped from the case-study section SVGs), faded in
   const original = (src, alt) => scene => html(scene, 0, 0, scene.offsetWidth,
     `<img src="images/site/${src}.svg" alt="${alt}" style="width:${scene.offsetWidth}px;display:block">`, 't pop', .15);
-  const builders = { problem: challenge, 'sys-iceberg': iceberg,
+  const builders = { problem: challenge, 'sys-iceberg': iceberg, 'sys-infer': inferences,
     'sys-leverage': leverage, 'sys-eco': ecosystem, 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
     brief,
     'jr-student': journey, 'jr-commuter': journey, 'jr-delivery': journey, 'jr-older': journey, 'jr-parent': journey, 'jr-sanitation': journey, 'sys-loops-live': loops };

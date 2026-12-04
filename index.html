@@ -434,6 +434,7 @@
   <!-- System thinking (case study 10) -->
   <section class="scene diag" id="sys-loops-live" style="left:-2400px;top:9200px;width:2000px;height:1040px" aria-label="The vicious loops"></section>
   <section class="scene diag" id="sys-iceberg" style="left:1700px;top:9200px;width:1800px;height:1186px" aria-label="Iceberg model"></section>
+  <section class="scene diag" id="sys-infer" style="left:1700px;top:9200px;width:1800px;height:1000px" aria-label="What I inferred"></section>
   <section class="scene diag" id="sys-leverage" style="left:1700px;top:10500px;width:1800px;height:1000px" aria-label="Leverage points"></section>
   <section class="scene diag" id="sys-eco" style="left:8000px;top:9200px;width:1800px;height:1602px" aria-label="Current stakeholder ecosystem"></section>
   <section class="scene diag" id="sys-intervene" style="left:3800px;top:9200px;width:1800px;height:1308px" aria-label="Where does Sajag intervene"></section>
@@ -1055,6 +1056,7 @@ const STEPS=[
   {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:2, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
   {t:'The vicious loops: unsafe streets', els:['sys-loops-live'], reveal:3, n:'Feeling unsafe drives people away, isolating others. Empty streets feel even less safe.'},
   {t:'Beneath the events', els:['sys-iceberg'], n:'Read it top to bottom. What we see: garbage, delayed buses, unresolved complaints. The patterns that repeat. The structures that sustain them: fragmented departments, no status updates, unclear responsibility. And the beliefs underneath: "nothing will change". Sajag has to change those, not just the events.'},
+  {t:'Five inferences, five leverage points', els:['sys-infer'], n:'Before the seesaw, what I took from the research. The risk is the last stretch at night: 12 of 18 who felt unsafe said after 9 PM. Company makes a street feel safe. Locals know the risky spots first. Silence ends reporting. And care exists, but the channel does not: 0 of 23 had ever reported. Each one is a point on the seesaw, from small shifts to the intent.'},
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'Sajag sits between people and the city: connect, coordinate, inform. Mobility, civic departments, safety, payments and governance stay with their owners.'},
@@ -1101,7 +1103,7 @@ const STEPS=[
         // the people, right after what they told me, before the analysis
         'One city, different experiences','The journey now: a woman commuter','The journey now: a student','The journey now: a delivery worker','Every journey ends the same way'].map(pick)];
   // repeats of something shown elsewhere: the same crowd illustration, and sketches the next page shows again
-  const HIDE=['An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process','What feels unsafe, ranked'];
+  const HIDE=['Beneath the events','An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process','What feels unsafe, ranked'];
   HIDE.forEach(t=>pick(t).els.forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; }));
   const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
