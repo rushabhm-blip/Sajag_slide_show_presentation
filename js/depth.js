@@ -72,6 +72,34 @@
     html(sc, 60, 30, w, `<div class="kick">${kicker}</div><div class="hd">${h}</div>${sub ? `<div class="sub">${sub}</div>` : ''}`, 't');
   const CHIP = { P: 'In the prototype', D: 'Designed, not built', O: 'Open question' };
 
+  // line icons for the diagram pages (24 x 24, stroke)
+  const IC = {
+    msg: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 12l2 2 4-4"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/>',
+    two: '<circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="7" r="3"/><path d="M3 21v-3a5 5 0 0 1 10 0v3M12 21v-3a4.5 4.5 0 0 1 9 0v3"/>',
+    badge: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    flag: '<path d="M5 21V4h12l-2 4 2 4H5"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15.5v.5"/>',
+    wave: '<path d="M2 12h3l2-5 3 10 3-8 2 3h7"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',
+    snatch: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 9l4 4M14 9l-4 4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.5"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    down: '<path d="M12 4v16M5 13l7 7 7-7"/>',
+    leaf: '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>',
+    rupee: '<path d="M7 5h10M7 9h10M7 5c6 0 6 8 0 8l7 7"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  };
+  const icon = (k, c, s = 28, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="display:block">${IC[k]}</svg>`;
+  const ARROW = (c = '#94a3b8', w = 46) => `<svg width="${w}" height="24" viewBox="0 0 ${w} 24" style="display:block"><path d="M3 12h${w - 8}M${w - 15} 4l9 8-9 8" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
   /* ---------------- service blueprint ---------------- */
   const ROWS = [
     ['The person', 'what they do', PINK],
@@ -361,11 +389,11 @@
       head(sc, 'Across the three moments · off the happy path', 'When things <em>go wrong</em>', null);
       html(sc, 1000, 60, 740, `<div style="display:flex;gap:22px;justify-content:flex-end;font:600 16px Inter,sans-serif;color:${MUTED}">${Object.entries(CHIP).map(([k, v]) => `<span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:${DOT[k]}"></i>${v}</span>`).join('')}</div>`, 't pop', .2);
       MOM.forEach(([k, n, when], c) => {
-        const X = 60 + c * 575, rows = PICK[k].map(i => CONTENT[k].st.rows[i]);
-        html(sc, X, 190, 540, `<div style="display:flex;align-items:center;gap:12px"><span class="num">${n}</span><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</b></div>`, 't pop', .3 + c * .2);
-        rows.forEach(([, w, a2, st], i) => html(sc, X, 250 + i * 190, 540, `<div style="height:172px;box-sizing:border-box;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.1);display:flex;flex-direction:column">
-          <div style="flex:1;background:#fbefef;padding:12px 18px;display:flex;align-items:center;gap:10px;font:700 21px/1.25 'Plus Jakarta Sans',sans-serif;color:#7f1d1d"><span style="flex:none;color:${RED}">!</span>${w}</div>
-          <div style="flex:1;padding:12px 18px;display:flex;align-items:center;gap:10px;font:600 19px/1.3 Inter,sans-serif;color:${INK}"><span style="flex:none;color:${GREEN};font-weight:800">↳</span><span style="flex:1">${a2}</span><i title="${CHIP[st]}" style="flex:none;width:14px;height:14px;border-radius:50%;background:${DOT[st]}"></i></div></div>`, 't pop', .45 + c * .2 + i * .08));
+        const X = 60 + c * 590, rows = PICK[k].map(i => CONTENT[k].st.rows[i]);
+        html(sc, X, 190, 540, `<div style="display:flex;align-items:baseline;gap:14px;border-bottom:4px solid ${RED};padding-bottom:12px"><b style="font:800 40px 'Plus Jakarta Sans',sans-serif;color:${RED}">${n}</b><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${INK}">${when}</b></div>`, 't pop', .3 + c * .2);
+        rows.forEach(([, w, a2, st], i) => html(sc, X, 275 + i * 180, 540, `<div style="height:180px;box-sizing:border-box;border-bottom:1.5px solid ${LINE};padding-top:22px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;margin-top:3px">${icon('alert', RED, 26)}</span><b style="font:800 24px/1.22 'Plus Jakarta Sans',sans-serif;color:${INK}">${w}</b></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-top:14px"><span style="flex:none;width:26px;font:800 22px/1.2 Inter,sans-serif;color:${GREEN};text-align:center">↳</span><span style="flex:1;font:500 20px/1.38 Inter,sans-serif;color:${MUTED}">${a2}</span><i title="${CHIP[st]}" style="flex:none;margin-top:6px;width:14px;height:14px;border-radius:50%;background:${DOT[st]}"></i></div></div>`, 't pop', .45 + c * .2 + i * .08));
       });
       return sc;
     };
@@ -377,17 +405,81 @@
       head(sc, 'Across the three moments · trade-offs and measures', 'What it costs, <em>and how I would know it works</em>', null);
       html(sc, 1300, 60, 440, `<div style="text-align:right"><span class="flag">Measures are proposed</span></div>`, 't pop', .2);
       MOM.forEach(([k, n, when], c) => {
-        const X = 60 + c * 575, T = CONTENT[k].to;
-        html(sc, X, 190, 540, `<div style="display:flex;align-items:center;gap:12px"><span class="num">${n}</span><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</b></div>`, 't pop', .3 + c * .2);
-        TPICK[k].forEach((i, r) => { const [ch, cost, ease] = T.trade[i];
-          html(sc, X, 250 + r * 230, 540, `<div style="height:212px;box-sizing:border-box;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.1);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
-            <b style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${ch}</b>
-            <div style="background:#fdf1f1;border-radius:10px;padding:9px 14px;font:600 18px/1.3 Inter,sans-serif;color:${INK}"><span style="color:${RED};font-weight:800">Cost</span> · ${cost}</div>
-            <div style="background:#eaf6ef;border-radius:10px;padding:9px 14px;font:600 18px/1.3 Inter,sans-serif;color:${INK}"><span style="color:${GREEN};font-weight:800">Eased by</span> · ${ease}</div></div>`, 't pop', .45 + c * .2 + r * .1); });
-        html(sc, X, 730, 540, `<div style="border-radius:16px;border-top:6px solid ${GREEN};background:#f8fafc;padding:16px 20px">
-          <div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">Success</div><div style="font:700 21px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:4px">${T.success[0]}</div>
-          <div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED};margin-top:14px">Must not get worse</div><div style="font:600 19px/1.3 Inter,sans-serif;color:${INK};margin-top:4px">${T.guard[0]}</div></div>`, 't pop', .8 + c * .2);
+        const X = 60 + c * 590, T = CONTENT[k].to, [ch, cost, ease] = T.trade[TPICK[k][0]];
+        html(sc, X, 190, 540, `<div style="display:flex;align-items:baseline;gap:14px;border-bottom:4px solid ${INK};padding-bottom:12px"><b style="font:800 40px 'Plus Jakarta Sans',sans-serif;color:${INK}">${n}</b><b style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${INK}">${when}</b></div>`, 't pop', .3 + c * .2);
+        // the balance: what I chose weighs more than what it costs
+        html(sc, X, 280, 540, `<svg width="540" height="190" viewBox="0 0 540 190" style="display:block">
+          <path d="M270 46 V168 M220 172 H320" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M80 72 L460 26" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="270" cy="49" r="9" fill="${INK}"/>
+          <path d="M80 72 L30 140 M80 72 L130 140 M460 26 L410 94 M460 26 L510 94" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M20 140 H140 A60 26 0 0 1 20 140 Z" fill="${GREEN}"/><path d="M400 94 H520 A60 26 0 0 1 400 94 Z" fill="${RED}"/></svg>`, 't pop', .4 + c * .2);
+        html(sc, X, 480, 540, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div><div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">I chose</div><div style="font:800 23px/1.22 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:6px">${ch}</div></div>
+          <div><div style="font:800 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">It costs</div><div style="font:600 20px/1.3 Inter,sans-serif;color:${INK};margin-top:6px">${cost}</div></div></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;margin-top:22px;font:500 18px/1.38 Inter,sans-serif;color:${MUTED}"><span style="flex:none">${icon('leaf', GREEN, 22)}</span><span><b style="color:${GREEN}">Eased by</b> · ${ease}</span></div>`, 't pop', .55 + c * .2);
+        html(sc, X, 690, 540, `<div style="border-top:1.5px solid ${LINE};padding-top:20px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none">${icon('target', GREEN, 30)}</span><div><div style="font:800 13px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">Works if</div><div style="font:700 21px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:3px">${T.success[0]}</div></div></div>
+          <div style="padding-top:18px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none">${icon('down', RED, 30)}</span><div><div style="font:800 13px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">Must not get worse</div><div style="font:600 19px/1.3 Inter,sans-serif;color:${INK};margin-top:3px">${T.guard[0]}</div></div></div>`, 't pop', .8 + c * .2);
       });
+      return sc;
+    };
+  }
+
+  /* ---------------- a stress test across the moments: the phone itself is gone (ideas to test, not from the interviews) ---------------- */
+  function phoneGone(sec) {
+    return (tt, x, y) => {
+      const sc = sec('all-phone', x, y, 1800, 1060, 'When the phone itself is gone');
+      sc.classList.add('dp');
+      head(sc, 'Across the three moments · a stress test', 'When the phone <em>itself is gone</em>', null);
+      html(sc, 1300, 60, 440, `<div style="text-align:right"><span class="flag">Ideas to test · not from my interviews</span></div>`, 't pop', .2);
+      html(sc, 60, 190, 1680, `<div style="font:500 26px/1.4 Inter,sans-serif;color:${INK}"><b style="color:${RED}">The weak spot.</b> A snatch takes Sajag with it, and a login code would go to the stolen SIM.</div>`, 't pop', .3);
+      const N = [
+        ['card', '01 · Before', MUTED, 'Emergency card', 'IMEI, operator, two numbers by heart'],
+        ['snatch', '', RED, 'Snatched', ''],
+        ['two', '02 · Right after', BLUE, '“Lend my phone”', 'a sealed screen on a stranger’s phone'],
+        ['globe', '03 · Right after', BLUE, 'Sajag in any browser', 'a trusted contact confirms it is her'],
+        ['doc', '04 · Reporting', BLUE, 'One report, three blocks', 'police complaint · CEIR · SIM'],
+        ['chat', '05 · Protecting her', GREEN, 'Warn her contacts', '“Don’t send money to this number”'],
+        ['alert', '06 · Warning others', RED, 'Snatching on Heads-up', 'the next person is warned'],
+      ];
+      const LY = 520, cx = k => 180 + k * 240;
+      html(sc, 0, 0, 1800, `<svg width="1800" height="1060" style="position:absolute;left:0;top:0"><path d="M90 ${LY} H${cx(1)}" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 8"/><path d="M${cx(1)} ${LY} H1720" stroke="${INK}" stroke-width="4"/><path d="M1706 ${LY - 10} l14 10 -14 10" stroke="${INK}" stroke-width="4" fill="none"/></svg>`, 't pop', .35);
+      N.forEach(([ic, stage, c, h, p], k) => {
+        const ev = k === 1, R = ev ? 64 : 50;
+        html(sc, cx(k) - 110, LY - R - 52, 220, `<div style="text-align:center;font:700 14px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:${c};height:20px">${stage}</div>`, 't pop', .4 + k * .1);
+        html(sc, cx(k) - R, LY - R, R * 2, `<div style="width:${R * 2}px;height:${R * 2}px;box-sizing:border-box;border-radius:50%;background:${ev ? RED : '#fff'};border:3px solid ${c};display:flex;align-items:center;justify-content:center">${icon(ic, ev ? '#fff' : c, ev ? 52 : 40)}</div>`, 't pop', .4 + k * .1);
+        html(sc, cx(k) - 115, LY + R + 22, 230, `<div style="text-align:center"><div style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${ev ? RED : INK}">${h}</div><div style="font:500 17px/1.38 Inter,sans-serif;color:${MUTED};margin-top:8px">${p}</div></div>`, 't pop', .45 + k * .1);
+      });
+      html(sc, 60, 820, 1680, `<div style="display:grid;grid-template-columns:1.75fr 1fr;gap:30px;border-top:1.5px solid ${LINE};padding-top:24px">
+        <div><div class="kick" style="font-size:15px;margin-bottom:10px">What exists · Sajag links to it, not rebuilds it</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">${['112 from any phone', 'CEIR · Sanchar Saathi', 'Android Theft Detection Lock', 'iPhone Stolen Device Protection'].map(a => `<span style="background:#f1f5f9;border-radius:999px;padding:8px 16px;font:600 17px Inter,sans-serif;color:${INK}">${a}</span>`).join('')}</div></div>
+        <div><div class="kick" style="font-size:15px;margin-bottom:10px">The same answers cover</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">${['Bag snatched', 'Battery dead', 'No signal', 'No smartphone'].map(a => `<span style="border:1.5px solid ${LINE};border-radius:999px;padding:7px 16px;font:600 17px Inter,sans-serif;color:${INK}">${a}</span>`).join('')}</div></div></div>`, 't pop', 1.2);
+      return sc;
+    };
+  }
+
+  /* ---------------- more of the city, the same buttons: new situations folded into existing options ---------------- */
+  function moreCity(sec) {
+    return (tt, x, y) => {
+      const sc = sec('all-more', x, y, 1800, 1060, 'More of the city, the same buttons');
+      sc.classList.add('dp');
+      head(sc, 'Across the three moments · more situations', 'More of the city, <em>the same buttons</em>', null);
+      html(sc, 1240, 60, 500, `<div style="text-align:right"><span class="flag">In the prototype · not yet tested with people</span></div>`, 't pop', .2);
+      const COLS = [
+        ['more-mark', 'Mark an unsafe area', 'Six answers to “What happened?”', ['Snatching', 'Stray dogs', 'Flood', 'Tree or live wire'], 'Stray dogs: 13,831 attacks in Bengaluru, Jan–Jun 2025.'],
+        ['more-cats', 'Report an issue', 'Stray Dogs and Tree / Wire join the quick report', ['Animal control', 'Tree cell', 'Electricity'], 'Each category goes to the department that fixes it.'],
+        ['more-safe', 'The safety map', 'A filter for places that are safe to wait', ['Lit', 'Staffed', 'Open late'], 'Waiting for the last bus is where the night starts going wrong.'],
+        ['more-ride', 'The auto stand', '“Something wrong on this ride?”', ['Overcharging', 'Threats', 'Wrong route'], 'The plate, time and route are already attached.'],
+      ];
+      COLS.forEach(([img, where, what, chips, why], i) => {
+        const X = 60 + i * 430;
+        html(sc, X, 175, 400, `<div style="display:flex;align-items:center;gap:10px"><span class="num">0${i + 1}</span><b style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">${where}</b></div>
+          <img src="images/app/hi/${img}.jpg" alt="${where}" style="display:block;margin:16px 0 0 0;width:270px;height:584px;object-fit:cover;object-position:top;border-radius:30px;border:6px solid ${INK};box-sizing:content-box">`, 't pop', .3 + i * .15);
+        html(sc, X, 838, 390, `<div style="font:800 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${INK}">${what}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${chips.map(c => `<span style="background:#eef4ff;color:${BLUE};border-radius:999px;padding:5px 12px;font:700 14px Inter,sans-serif">${c}</span>`).join('')}</div>
+          <div style="font:500 16px/1.4 Inter,sans-serif;color:${MUTED};margin-top:10px">${why}</div>`, 't pop', .5 + i * .15);
+      });
+      html(sc, 60, 1000, 1680, `<div style="display:flex;align-items:center;gap:18px;background:#f8fafc;border-radius:14px;padding:12px 22px"><b style="flex:none;font:800 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${GREEN}">Heads-up needs nothing new</b><span style="font:600 18px/1.35 Inter,sans-serif;color:${INK}">Flooding buzzes as a pothole, dogs and snatching as an unsafe stretch, a fallen tree or wire as road closed.</span></div>`, 't pop', 1.2);
       return sc;
     };
   }
@@ -409,6 +501,8 @@
       if (t.key !== 't3') return [];
       return [
         [wrongAll(sec), { t: 'When things go wrong', els: ['all-states'], n: 'Off the happy path, all three moments together. Top half of each card: what goes wrong. Bottom: what Sajag does. The dot says how real it is: green is in the prototype, blue is designed but not built, red is still open, like a phone about to die or someone who cannot speak.' }],
+        [moreCity(sec), { t: 'More of the city, the same buttons', els: ['all-more'], n: 'Beyond my research, Bengaluru has more ways to feel unsafe outside: stray dogs, flooded roads, fallen trees and live wires, nowhere safe to wait, a ride that goes wrong. None of them gets a new feature. Mark an unsafe area now has six answers. The quick report adds Stray Dogs and Tree or Wire, each routed to the department that fixes it. The map gets a Safe to wait filter. The auto stand gets one button for a ride that went wrong, with the plate and route already attached. Heads-up needs nothing new: each new hazard uses one of the three rhythms.' }],
+        [phoneGone(sec), { t: 'When the phone itself is gone', els: ['all-phone'], n: 'A stress test: what if her phone is snatched? Sajag goes with it, and a login code would go to the stolen SIM. Six ideas, to test, not from my interviews. Before: an emergency card with her IMEI and two numbers she knows. Right after: borrow a phone through Lend my phone, or open Sajag in any browser with a trusted contact confirming it is her. Then one report starts the police complaint, the CEIR block and the SIM block, her contacts are warned about money requests, and the snatching shows on Heads-up for the next person. Sajag links to 112, CEIR and the phone makers\' own theft locks rather than rebuilding them.' }],
         [costAll(sec), { t: 'What it costs, and how I would know', els: ['all-tradeoffs'], n: 'Two trade-offs per moment, what each cost and what eased it. Under each, the one number that says it works, and the one that must not get worse. These measures are proposed, not results.' }],
       ];
     },
@@ -427,44 +521,28 @@
 
   /* ---- the system, end to end ---- */
   let sc = gsec('dp-system', 0, 2000, 1200, 'The system, end to end');
-  head(sc, 'The system, end to end', 'One app on top. <em>One shared map underneath.</em>',
-    'Every part reads from and writes to one shared layer, so a report in one part protects someone in another.', 1880);
+  head(sc, 'The system, end to end', 'One app on top. <em>One shared map underneath.</em>', null, 1880);
   {
-    const COLS = [
-      ['People', PINK, ['Commuters, late shifts', 'Women travelling at night', 'Two-wheeler riders', 'Residents and vendors', 'Students and parents']],
-      ['What Sajag gives them', BLUE, ['Getting home: walk, share, regulars', 'City Makers: report, follow, verify', 'Safety: SOS, Nearby Help, marking', 'Heads-up and fall check, on the way', 'Green points, for looking out']],
-      ['The shared layer', INK, ['Where you are, and your route', 'One verified identity', 'One map of reports and hazards', 'Who is nearby, and willing', 'Trusted contacts, told when it matters']],
-      ['The city behind it', MUTED, ['BMTC bus stops and timings', 'Autos at verified stands', 'BBMP wards and departments', '112 and Karnataka police', 'Guards, doctors, volunteers']],
-    ];
-    const CX = [60, 540, 1020, 1500], CWd = 420, TOP = 330;
-    // the rows are not one-to-one: each box says which items in the next column it uses, so the links can be traced
-    const FEAT = 'ABCDE', LAY = '12345';
-    const USES = [
-      [[0, 3], [3, 2], [2, 0], [1, 4], [0, 2]],                        // people -> features (A..E)
-      [[0, 1, 4], [0, 1, 2], [0, 2, 3], [0, 1, 3, 4], [1, 4]],          // features -> shared layer (1..5)
-      null,
-      [[0, 4], [1, 3, 4], [2], [0, 2, 3], [1, 3]],                      // city -> shared layer (1..5)
-    ];
-    const tag = (txt, dark) => `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:7px;font:800 13px 'Plus Jakarta Sans',sans-serif;${dark ? `background:${INK};color:#fff` : `background:#eef4ff;color:${BLUE};border:1px solid #cfe0ff`}">${txt}</span>`;
-    let svg = `<svg width="2000" height="1160" style="position:absolute;left:0;top:0"><defs><marker id="dps-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#94a3b8"/></marker></defs>`;
-    // one arrow per pair of columns, not per row
-    for (let i = 0; i < 3; i++) { const y = TOP + 76 + 2 * 106 + 30;
-      svg += `<path d="M${CX[i] + CWd + 8},${y} L${CX[i + 1] - 10},${y}" stroke="#94a3b8" stroke-width="3" ${i === 2 ? 'marker-start="url(#dps-a)"' : ''} marker-end="url(#dps-a)"/>`; }
-    svg += '</svg>';
-    html(sc, 0, 0, 2000, svg, 't pop', .9);
-    COLS.forEach(([h, col, items], i) => {
-      html(sc, CX[i], TOP, CWd, `<div class="kick" style="color:${col === INK ? INK : col === PINK ? '#b0367d' : col};margin:0">${h}</div>`, 't pop', .2 + i * .2);
-      items.forEach((it, r) => {
-        const own = '', uses = '';   // the cross-reference codes were noise; the arrows carry the flow
-        html(sc, CX[i], TOP + 76 + r * 106, CWd,
-          `<div style="box-sizing:border-box;height:62px;border-radius:14px;padding:0 12px 0 16px;display:flex;align-items:center;gap:8px;font:600 20px Inter,sans-serif;color:${i === 2 ? '#fff' : INK};background:${i === 2 ? INK : i === 0 ? '#fdf2f8' : '#fff'};border:1.5px solid ${i === 2 ? INK : i === 1 ? '#cfe0ff' : LINE}">${own}<span>${it}</span>${uses}</div>`, 't pop', .3 + i * .2 + r * .05);
-      });
-    });
-    html(sc, 60, 1000, 1880, `<div style="display:flex;gap:22px">${[
-      ['A pothole reported in City Makers', 'becomes a vibration for a rider on that road, through Heads-up.'],
-      ['A dark stretch marked in Safety', 'changes which way Walk with me suggests going home.'],
-      ['A fix confirmed by a neighbour', 'earns that neighbour green points, spent on a shared auto home.'],
-    ].map(([a, b], i) => `<div class="card" style="flex:1;padding:20px 24px"><span class="num">${i + 1}</span><p style="margin-top:10px;color:${INK}"><b>${a}</b> ${b}</p></div>`).join('')}</div>`, 't pop', 1.4);
+    const CX = 1000, CY = 640, HUB = 175, ORB = 330;
+    const PEOPLE = ['Night commuters', 'Women travelling alone', 'Two-wheeler riders', 'Residents and vendors', 'Students and parents'];
+    const CITY = ['BMTC buses and stops', 'Verified auto stands', 'BBMP wards', '112 and the police', 'Guards and volunteers'];
+    const FEAT = [['home', 'Getting home', -90], ['flag', 'Report and follow', -30], ['shield', 'Help, fast', 30], ['wave', 'Heads-up', 150], ['star', 'Green points', 210]];
+    const ly = i => 395 + i * 122;
+    let svg = `<svg width="2000" height="1200" style="position:absolute;left:0;top:0">`;
+    PEOPLE.forEach((_, i) => svg += `<path d="M440,${ly(i)} C560,${ly(i)} 560,${CY} ${CX - ORB},${CY}" fill="none" stroke="#f3c6dd" stroke-width="3"/>`);
+    CITY.forEach((_, i) => svg += `<path d="M1560,${ly(i)} C1440,${ly(i)} 1440,${CY} ${CX + ORB},${CY}" fill="none" stroke="#cbd5e1" stroke-width="3"/>`);
+    svg += `<circle cx="${CX}" cy="${CY}" r="${ORB}" fill="#f6f9ff" stroke="#cfe0ff" stroke-width="2.5" stroke-dasharray="6 8"/>`;
+    svg += `<circle cx="${CX - ORB}" cy="${CY}" r="8" fill="#e78fbf"/><circle cx="${CX + ORB}" cy="${CY}" r="8" fill="#94a3b8"/>`;
+    svg += `<circle cx="${CX}" cy="${CY}" r="${HUB}" fill="${INK}"/></svg>`;
+    html(sc, 0, 0, 2000, svg, 't pop', .3);
+    html(sc, CX - HUB, CY - 80, HUB * 2, `<div style="text-align:center;color:#fff"><div style="font:800 54px/1 'Plus Jakarta Sans',sans-serif">Sajag</div><div style="font:600 17px/1.45 Inter,sans-serif;opacity:.8;margin-top:12px">one map<br>one identity<br>trusted contacts</div></div>`, 't pop', .5);
+    FEAT.forEach(([ic, label, deg], i) => { const r = deg * Math.PI / 180, x0 = CX + ORB * Math.cos(r), y0 = CY + ORB * Math.sin(r);
+      html(sc, x0 - 100, y0 - 48, 200, `<div style="display:flex;flex-direction:column;align-items:center"><span style="width:96px;height:96px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid ${BLUE};display:flex;align-items:center;justify-content:center">${icon(ic, BLUE, 40)}</span><b style="margin-top:10px;font:800 20px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};background:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap">${label}</b></div>`, 't pop', .6 + i * .1); });
+    html(sc, 60, 320, 380, `<div class="kick" style="color:#b0367d;margin:0">People</div>`, 't pop', .2);
+    html(sc, 1560, 320, 380, `<div class="kick" style="margin:0;text-align:right">The city behind it</div>`, 't pop', .2);
+    PEOPLE.forEach((p, i) => html(sc, 60, ly(i) - 30, 380, `<div style="height:60px;box-sizing:border-box;border-radius:999px;background:#fdf2f8;display:flex;align-items:center;padding:0 24px;font:700 20px Inter,sans-serif;color:${INK}">${p}</div>`, 't pop', .3 + i * .05));
+    CITY.forEach((p, i) => html(sc, 1560, ly(i) - 30, 380, `<div style="height:60px;box-sizing:border-box;border-radius:999px;background:#fff;border:1.5px solid ${LINE};display:flex;align-items:center;justify-content:flex-end;padding:0 24px;font:700 20px Inter,sans-serif;color:${INK}">${p}</div>`, 't pop', .3 + i * .05));
+    html(sc, 60, 1060, 1880, `<div style="display:flex;align-items:center;justify-content:center;gap:18px;font:600 21px Inter,sans-serif;color:${INK}"><span style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED};margin-right:8px">One report, everywhere</span>${['A pothole reported', 'a rider on that road feels the buzz', 'a neighbour confirms the fix', 'and earns points for a ride home'].map((t, i) => `${i ? ARROW() : ''}<span style="background:#f1f5f9;border-radius:999px;padding:10px 18px">${t}</span>`).join('')}</div>`, 't pop', 1.3);
   }
 
   /* ---- the loop it tries to start ---- */
@@ -500,25 +578,20 @@
 
   /* ---- design principles ---- */
   sc = gsec('dp-principles', 4500, 1800, 1100, 'Design principles');
-  head(sc, 'From the research to the rules I designed by', 'Six principles, <em>each one earned</em>',
-    'Each rule comes from something I saw or heard, not from a guideline.');
-  const PR = [
-    ['Nobody replied', 'Every report gets an answer.', 'Reported → Acknowledged → In progress'],
-    ['Complaints had to be re-explained', 'Explain it once.', 'Category, photo and pin carry it'],
-    ['Help now and a warning later are different', 'An emergency is not a worry.', 'Emergency apart from "Report a concern"'],
-    ['8 of 17 felt unsafe on a lonely road; 12 of 18 after 9 pm', 'Nobody does the last mile alone.', 'Getting home together'],
-    ['Fear of being identified', 'Show trust, do not ask for it.', 'Verified responders and drivers'],
-    ['Eyes cannot leave the street', 'Eyes stay on the street.', 'Heads-up: voice and vibration'],
-  ];
-  const PX = [60, 700, 1380], PW = [520, 560, 460];
-  ['What I saw', 'The rule I designed by', 'Where it shows'].forEach((t, i) =>
-    html(sc, PX[i], 262, PW[i], `<div style="font:700 17px 'Plus Jakarta Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">${t}</div>`, 't', .2));
-  html(sc, 0, 0, 1900, `<svg width="1900" height="1100" style="position:absolute;left:0;top:0"><defs><marker id="dpp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${BLUE}"/></marker></defs>${PR.map((_, i) => { const y = 360 + i * 116; return `<path d="M585,${y} H695" stroke="${BLUE}" stroke-width="3" fill="none" marker-end="url(#dpp-a)"/><path d="M1265,${y} H1375" stroke="${BLUE}" stroke-width="3" fill="none" marker-end="url(#dpp-a)"/>`; }).join('')}</svg>`, 't pop', .3);
-  PR.forEach(([ev, rule, seen], i) => {
-    const y = 360 + i * 116 - 46, d = .3 + i * .12;
-    html(sc, PX[0], y, PW[0], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;background:#fdf1f1;border-radius:16px;font:600 20px/1.3 Inter,sans-serif;color:${INK}">${ev}</div>`, 't pop', d);
-    html(sc, PX[1], y, PW[1], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 22px;background:#fff;border-radius:16px;box-shadow:0 6px 22px rgba(15,23,42,.1)"><span class="num" style="flex:none">${i + 1}</span><b style="font:800 25px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${rule}</b></div>`, 't pop', d + .05);
-    html(sc, PX[2], y, PW[2], `<div style="height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;background:#eef4ff;border-radius:16px;font:600 20px/1.3 Inter,sans-serif;color:${BLUE}">${seen}</div>`, 't pop', d + .1);
+  head(sc, 'From the research to the rules I designed by', 'Six principles, <em>each one earned</em>', null);
+  [['msg', 'Every report gets an answer.', 'Nobody replied', 'Status at every step'],
+   ['pin', 'Explain it once.', 'Complaints had to be re-explained', 'Category, photo and pin'],
+   ['siren', 'An emergency is not a worry.', 'Help now and a warning later differ', 'Emergency apart from reporting'],
+   ['two', 'Nobody walks the last mile alone.', '12 of 18 felt it after 9 PM', 'Getting home together'],
+   ['badge', 'Show trust, do not ask for it.', 'Fear of being identified', 'Verified responders and drivers'],
+   ['eye', 'Eyes stay on the street.', 'Riders cannot look at a screen', 'Heads-up: voice and vibration'],
+  ].forEach(([ic, rule, saw, shows], i) => {
+    const X = 60 + (i % 3) * 590, Y = 215 + Math.floor(i / 3) * 420;
+    html(sc, X, Y, 550, `<div style="border-top:2px solid ${INK};padding-top:28px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><span style="width:80px;height:80px;border-radius:24px;background:#fde8f3;display:flex;align-items:center;justify-content:center">${icon(ic, INK, 40)}</span><span style="font:800 48px 'Plus Jakarta Sans',sans-serif;color:#e2e8f0">0${i + 1}</span></div>
+      <div style="font:800 33px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px;color:${INK};margin-top:26px;min-height:76px">${rule}</div>
+      <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:18px"><b style="color:${RED}">Saw</b> · ${saw}</div>
+      <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px"><b style="color:${BLUE}">Shows as</b> · ${shows}</div></div>`, 't pop', .3 + i * .1);
   });
 
   /* ---- still open, and next ---- */
@@ -584,23 +657,25 @@
 
   /* ---- trust, safety and privacy ---- */
   sc = gsec('dp-trust', 11200, 1800, 1080, 'Trust, safety and privacy');
-  head(sc, 'Across all three problems · trust, safety and privacy', 'Features that bring strangers together <em>can be misused</em>',
-    'Each risk, and how the design answers it.');
+  head(sc, 'Across the three moments · trust, safety and privacy', 'Bringing strangers together <em>can be misused</em>', null);
   {
     const R = [
       ['A fake responder', 'Verified only; name and role shown; 112 always alerted', 'P'],
       ['Who verifies responders', 'Police, a hospital or an NGO: not decided', 'O'],
       ['A man joins a women-only ride', 'Women-only by default; verifying gender fairly is unsolved', 'O'],
-      ['Regulars feel like being watched', 'Suggested from your own trips; nobody told until all say yes', 'P'],
+      ['Regulars feel watched', 'Suggested from your own trips; nobody told until all say yes', 'P'],
       ['Someone unwanted in a group', 'All must say yes; leave silently; report a member', 'D'],
-      ['Live location on a walk', 'Only for that walk; stops on arrival', 'P'],
-      ['A fake or reused photo report', 'Checked before it goes public; doubtful ones held for review, never deleted', 'P'],
-      ['Personal data', 'First names and areas only; faces and plates blurred; stored in India (DPDP Act 2023)', 'D'],
+      ['Live location on a walk', 'Only for that walk; it stops on arrival', 'P'],
+      ['A fake or reused photo', 'Checked before it goes public; doubtful ones held, never deleted', 'P'],
+      ['Personal data', 'First names only; faces and plates blurred; kept in India (DPDP Act 2023)', 'D'],
     ];
-    R.forEach(([risk, ans, st], i) => html(sc, 60 + (i % 2) * 870, 270 + Math.floor(i / 2) * 196, 840,
-      `<div style="height:176px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 6px 22px rgba(15,23,42,.09);overflow:hidden">
-        <div style="display:flex;align-items:center;gap:12px;background:#fdf1f1;padding:14px 22px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:${RED};color:#fff;font:800 18px/30px 'Plus Jakarta Sans',sans-serif;text-align:center">!</span><b style="flex:1;font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${risk}</b><span class="chip ${st}" style="flex:none">${CHIP[st]}</span></div>
-        <div style="flex:1;display:flex;align-items:center;gap:14px;padding:0 22px"><span style="flex:none;font:800 24px sans-serif;color:${st === 'O' ? RED : GREEN}">${st === 'O' ? '?' : '✓'}</span><span style="font:500 20px/1.38 Inter,sans-serif;color:${INK}">${ans}</span></div></div>`, 't pop', .3 + i * .08));
+    const COLS = '520px 90px 1fr 210px';
+    html(sc, 60, 200, 1680, `<div style="display:grid;grid-template-columns:${COLS};font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding-bottom:12px"><span style="color:${RED}">The risk</span><span></span><span style="color:${GREEN}">How the design answers it</span><span style="text-align:right;color:${MUTED}">Status</span></div>`, 't pop', .2);
+    R.forEach(([risk, ans, st], i) => html(sc, 60, 240 + i * 92, 1680, `<div style="display:grid;grid-template-columns:${COLS};align-items:center;height:92px;border-top:1.5px solid ${LINE}">
+      <div style="display:flex;align-items:center;gap:14px">${icon('alert', RED, 26)}<b style="font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${risk}</b></div>
+      <div>${ARROW(st === 'O' ? RED : '#94a3b8', 54)}</div>
+      <div style="font:500 21px/1.35 Inter,sans-serif;color:${st === 'O' ? RED : INK}">${ans}</div>
+      <div style="text-align:right"><span class="chip ${st}">${CHIP[st]}</span></div></div>`, 't pop', .3 + i * .07));
   }
 
   /* ---- what ships first ---- */
@@ -703,25 +778,18 @@
   /* ---------------- what ships first, and how it launches: one page ---------------- */
   sc = gsec('dp-ship', 20400, 1900, 1100, 'What ships first, and how it launches');
   head(sc, 'Scope and adoption', 'Not everything at once. <em>First, what answers the research.</em>', null, 1800);
-  [['1', GREEN, 'First release', 'Work on top of what exists', 'Reports go into the city\'s own system; no agency changes anything.',
-     [['Report, follow, verify', 'uses the city\'s own system'], ['Emergency', '112, a contact, location by SMS'], ['Walk with someone', 'riders who opt in']]],
-   ['2', BLUE, 'Next', 'Prove it in one ward', 'Visible status brings people back; cleaner reports.',
-     [['Nearby Help', 'verified responders'], ['Heads-up', 'enough marked hazards'], ['Share an auto, auto stand', 'verified drivers'], ['Green points', 'someone to fund rewards']]],
-   ['3', MUTED, 'Later, or parked', 'Then ask for integration', 'Status straight from the ward; verified stands with the auto unions.',
-     [['Tickets, routes, parking', 'parked: transit apps cover it'], ['Kannada lessons', 'parked']]],
-  ].forEach(([n, c, name, how, why, items], i) => {
-    const X = 60 + i * 600;
-    html(sc, X, 200, 560, `<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:${c};color:#fff;font:800 18px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span><b style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:${c}">${name}</b></div>
-      <div style="margin-top:14px;background:#f8fafc;border-radius:14px;padding:14px 18px"><div style="font:800 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${INK}">${how}</div><div style="font:500 17px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${why}</div></div>
-      <div style="font:700 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${SOFT};margin:18px 0 10px">What ships</div>
-      ${items.map(([a, b]) => `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-left:4px solid ${c};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:10px;padding:10px 14px;margin-bottom:10px"><b style="font:700 19px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><span style="font:500 15px Inter,sans-serif;color:${MUTED};text-align:right">${b}</span></div>`).join('')}`, 't pop', .3 + i * .25);
+  [['Now', GREEN, 'First release', 'Work on top of what exists', [['Report, follow, verify', ''], ['Emergency: 112, a contact, SMS', ''], ['Walk with someone', '']]],
+   ['Next', BLUE, 'One ward', 'Prove it in one ward', [['Nearby Help', 'needs verified responders'], ['Heads-up', 'needs enough reports'], ['Share an auto, auto stand', 'needs verified drivers'], ['Green points', 'needs a funder']]],
+   ['Later', MUTED, 'Or parked', 'Ask the city to integrate', [['Tickets, routes, parking', 'parked'], ['Kannada lessons', 'parked']]],
+  ].forEach(([name, c, sub, how, items], i) => {
+    const X = 60 + i * 600, notch = i ? 'polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%)' : 'polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)';
+    html(sc, X, 200, 590, `<div style="height:84px;background:${c};clip-path:${notch};display:flex;align-items:center;gap:16px;padding:0 0 0 ${i ? 52 : 28}px;color:#fff"><b style="font:800 40px 'Plus Jakarta Sans',sans-serif">${name}</b><span style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.9">${sub}</span></div>
+      <div style="padding-right:40px"><div style="font:800 26px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};margin:26px 0 14px">${how}</div>
+      ${items.map(([a, b]) => `<div style="display:flex;align-items:center;gap:12px;border-top:1.5px solid ${LINE};padding:13px 0"><span style="flex:none">${icon(b === 'parked' ? 'down' : 'check', c, 24, 2.6)}</span><b style="font:700 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${b === 'parked' ? MUTED : INK}">${a}</b><span style="margin-left:auto;font:500 16px Inter,sans-serif;color:${SOFT};text-align:right">${b}</span></div>`).join('')}</div>`, 't pop', .3 + i * .25);
   });
-  html(sc, 60, 760, 1780, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
-    <div><div style="display:flex;justify-content:space-between;align-items:center"><div class="kick" style="margin:0">Who pays</div><span class="flag">Options to test · nothing agreed</span></div>
-      <div style="display:flex;gap:12px;margin-top:12px">${[['A city contract', 'Sajag as the front door for reports and safety', BLUE], ['Partners fund the points', 'spent on shared autos home', GREEN], ['CSR for safety', 'Nearby Help and getting home', RED]].map(([a, b, c]) => `<div style="flex:1;border-top:5px solid ${c};background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08);border-radius:12px;padding:12px 14px"><b style="font:800 18px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 15px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div></div>
-    <div><div class="kick" style="margin:0">What is in it for them</div>
-      <div style="display:flex;gap:12px;margin-top:22px">${[['Ward offices', 'fewer duplicates, exact locations'], ['BMTC buses', 'more women riding at night'], ['Auto drivers', 'steady, rated night rides']].map(([a, b]) => `<div style="flex:1;background:#f8fafc;border-radius:12px;padding:12px 14px"><b style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b><div style="font:500 15px/1.35 Inter,sans-serif;color:${MUTED};margin-top:4px">${b}</div></div>`).join('')}</div></div></div>
-    <div style="margin-top:24px;display:flex;align-items:center;gap:26px;background:#eef4ff;border-radius:14px;padding:16px 24px"><span style="font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${INK};flex:none">One number to judge it by</span><b style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:${BLUE};flex:none">Repeat reporting</b><span style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED}">report once, then again within 30 days. Baseline from my interviews: 0 of 23 had reported at all.</span></div>`, 't pop', 1.1);
+  html(sc, 60, 700, 1780, `<div style="display:flex;align-items:center;gap:18px"><span class="kick" style="margin:0">Who pays</span><span class="flag">Options to test · nothing agreed</span>
+      ${[['A city contract', BLUE], ['Partners fund the points', GREEN], ['CSR for safety', RED]].map(([a, c]) => `<span style="display:flex;align-items:center;gap:10px;margin-left:14px"><span style="width:44px;height:44px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center">${icon('rupee', '#fff', 22, 2.6)}</span><b style="font:700 21px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b></span>`).join('')}</div>
+    <div style="margin-top:40px;display:flex;align-items:center;gap:26px;border-top:2px solid ${INK};padding-top:26px"><span style="flex:none">${icon('target', BLUE, 44)}</span><div><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">One number to judge it by</div><b style="font:800 36px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">Repeat reporting</b></div><span style="font:500 20px/1.4 Inter,sans-serif;color:${MUTED};max-width:820px;margin-left:30px">Report once, then again within 30 days. From my interviews, 0 of 23 had reported at all.</span></div>`, 't pop', 1.1);
 
   /* ---------------- what testing changed, and what is still open: one page ---------------- */
   sc = gsec('dp-next', 22700, 1900, 1100, 'What testing changed, and what is still open');
@@ -741,7 +809,7 @@
 
   window.depthGlobalSteps = {
     after: {
-      'Why I chose this one': [
+      'Ideas & Solutions: the first sketches': [
         { t: 'The system, end to end', els: ['dp-system'], n: 'Four columns: people, what Sajag gives them, the shared layer, and the city behind it. The point is the dark column: one map, one identity, one set of trusted contacts. The three cards at the bottom show why that matters.' },
       ],
       'Nobody faces the city alone': [

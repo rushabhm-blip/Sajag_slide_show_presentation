@@ -150,6 +150,19 @@
   .umb-ev{flex:none;width:420px;background:#C54343;color:#fff;padding:28px 36px;display:flex;flex-direction:column;justify-content:center}
   .umb-ev strong{font:800 64px/1 var(--display)}
   .umb-ev span{font:600 21px/1.35 Inter,sans-serif;margin-top:10px;opacity:.95}
+  .bn{display:flex;gap:0;align-items:stretch;border-top:2px solid var(--ink);padding-top:34px}
+  .bn-l{flex:none;width:560px;padding-right:50px;border-right:1.5px solid #e2e8f0}
+  .bn-lab{display:flex;align-items:center;gap:12px;font:700 17px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#C54343}
+  .bn-lab i{font-style:normal;display:flex;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--ink);align-items:center;justify-content:center;font:800 15px var(--display);letter-spacing:0}
+  .bn-key{margin-top:14px;font:800 40px/1.1 var(--display);letter-spacing:-1px;color:var(--ink)}
+  .bn-key em{font-style:italic;font-weight:400}
+  .bn-big{margin-top:26px;font:800 170px/.9 var(--display);letter-spacing:-6px;color:#C54343}
+  .bn-big small,.bn-num small{font-size:.42em;letter-spacing:-1px;color:#e0a3a3;margin-left:6px}
+  .bn-cap{margin-top:12px;font:600 22px/1.35 Inter,sans-serif;color:var(--ink2)}
+  .bn-r{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-left:50px}
+  .bn-m{border-top:5px solid #C54343;padding-top:22px}
+  .bn-num{margin-top:40px;font:800 112px/.95 var(--display);letter-spacing:-4px;color:var(--ink)}
+  .bn-word{font-size:76px;letter-spacing:-2.5px;line-height:1.2}
   .hbr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
   .hb{border-radius:24px;background:#fff;box-shadow:var(--shadow);border-top:8px solid var(--c);overflow:hidden}
   .hb-top{display:flex;align-items:center;gap:14px;padding:24px 30px 0;font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--c)}
@@ -391,13 +404,13 @@
 
   /* ---------- controls ---------- */
   /* the control bar stays hidden; it fades in only while the mouse is at the bottom edge */
-  #bar{position:fixed;left:0;right:0;bottom:20px;height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;
-    background:rgba(255,255,255,.94);border-top:1px solid var(--faint);font-size:14px;z-index:100;
+  #bar{position:fixed;left:12px;bottom:26px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;
+    background:rgba(255,255,255,.96);border:1px solid var(--faint);border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,.08);font-size:12px;z-index:100;
     opacity:0;transition:opacity .3s}
   #bar:hover,#bar:focus-within{opacity:1}
-  #bar button{font:inherit;background:none;border:1px solid #bdb6a6;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  #bar button{font:inherit;background:none;border:1px solid #bdb6a6;border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--ink)}
   #bar button:hover{background:#ece7dc}
-  #bar .t{flex:1;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar .t{flex:none;max-width:220px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #bar .n{font-variant-numeric:tabular-nums;color:var(--ink2)}
   /* timeline: hover to see a slide, click or drag to go there; dots mark the chapters */
   #timeline{position:fixed;left:0;right:0;bottom:0;height:20px;z-index:101;cursor:pointer;touch-action:none}
@@ -516,27 +529,14 @@
   <section class="scene" id="core">
     <p class="kicker">What are we solving?</p>
     <h2>How might we make sure <em>nobody faces the city alone?</em></h2>
-    <div class="umb">
-      <div class="umb-l"><div class="hb-top" style="padding:0"><i>!</i><b>One problem · Surakshit · safe</b></div>
-        <div class="umb-key">Feeling unsafe in the city, <em>and facing it alone</em></div></div>
-      <div class="umb-ev"><strong>18 / 24</strong><span>had felt unsafe, or wanted to leave a place</span></div>
-    </div>
-    <svg class="htree" viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M150,0 V22 M50,50 V22 H250 V50 M150,22 V50" fill="none" stroke="#e8b4b4" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-    <div class="hbr">
-      <div class="hb" style="--c:#C54343;--bg:#fbefef">
-        <div class="hb-top"><i>01</i><b>On the way home</b></div>
-        <div class="hb-key">The last stretch, alone</div>
-        <div class="hb-ev"><strong>12 / 18</strong><span>who felt unsafe said it was after 9 PM</span></div>
-      </div>
-      <div class="hb" style="--c:#C54343;--bg:#fbefef">
-        <div class="hb-top"><i>02</i><b>After it happens</b></div>
-        <div class="hb-key">Nobody reports it</div>
-        <div class="hb-ev"><strong>0 / 23</strong><span>had ever reported the unsafe spot</span></div>
-      </div>
-      <div class="hb" style="--c:#C54343;--bg:#fbefef">
-        <div class="hb-top"><i>03</i><b>In the moment</b></div>
-        <div class="hb-key">Help is far away</div>
-        <div class="hb-ev"><strong>First aid</strong><span>came from a guard nearby, before formal help</span></div>
+    <div class="bn">
+      <div class="bn-l"><div class="bn-lab">One problem</div>
+        <div class="bn-key">Feeling unsafe, <em>and facing it alone</em></div>
+        <div class="bn-big">18<small>/24</small></div><div class="bn-cap">had felt unsafe, or wanted to leave</div></div>
+      <div class="bn-r">
+        <div class="bn-m"><div class="bn-lab"><i>01</i>On the way home</div><div class="bn-num">12<small>/18</small></div><div class="bn-cap">felt it after 9 PM</div></div>
+        <div class="bn-m"><div class="bn-lab"><i>02</i>After it happens</div><div class="bn-num">0<small>/23</small></div><div class="bn-cap">had ever reported it</div></div>
+        <div class="bn-m"><div class="bn-lab"><i>03</i>In the moment</div><div class="bn-num bn-word">A guard</div><div class="bn-cap">gave first aid, before formal help</div></div>
       </div>
     </div>
   </section>
@@ -1114,7 +1114,9 @@ const STEPS=[
   HIDE.forEach(t=>pick(t).els.forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; }));
   // pages built by the scripts but left out of the talk (see js/depth.js and js/extras.js to bring them back)
   ['dp-compete','dp-loop','mark-drag','dp-mvp','dp-launch','dp-open','testing'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; });
-  const DROP=['Testing it','Nine stakeholders','Ideas & Solutions: marker and incidents',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
+  // the options and the decision are hidden: the deck goes from the sketches straight to the system
+  ['options'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; });
+  const DROP=['Testing it','Nine stakeholders','Ideas & Solutions: marker and incidents','The paths I could have taken','The choice','Why I chose this one',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
   STEPS.splice(0,STEPS.length,pick('Sajag'),...moved,...rest);
   // the deep-dive pages that sit between existing ones (js/depth.js)
@@ -1122,6 +1124,9 @@ const STEPS=[
   Object.entries(G.after).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i+1,0,...list); });
   Object.entries(G.before).forEach(([t,list])=>{ const i=STEPS.indexOf(pick(t)); STEPS.splice(i,0,...list); });
   // the process frames the research, so it comes right before it; then-and-now sums up, right before the closing
+  // hidden: back to the news, and what testing changed (their pages stay on the board, out of the talk)
+  ['Back to the news','What testing changed, and what is still open'].forEach(t=>{ const i=STEPS.findIndex(s=>s.t===t); if(i>=0) STEPS.splice(i,1); });
+  ['decision','dp-next'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; });
   [['Then, and now','Closing: nobody faces the city alone']].forEach(([t,b])=>{ const x=pick(t); STEPS.splice(STEPS.indexOf(x),1); STEPS.splice(STEPS.indexOf(pick(b)),0,x); });
   // index.html?short : the 15-minute cut for presenting live; the full board stays for reading on your own
   if(/[?&]short(&|$)/.test(location.search)){
@@ -1264,7 +1269,7 @@ const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','Crimes a
   ['The problem','Defining the challenge'],['Process','How I got here: the design process'],['Research','How I researched it'],['People','One city, different experiences'],
   ['Systems thinking','The vicious loops: data blind spots'],['The brief','Nobody faces the city alone'],
   ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['How Sajag solves it','One problem, one app'],
-  ['Scope and launch','Trust, safety and privacy'],['AI in the process','How I used AI, and where I did not'],['Testing and next steps','What testing changed, and what is still open'],['Wrap-up','Then, and now']];
+  ['Scope and launch','Trust, safety and privacy'],['AI in the process','How I used AI, and where I did not'],['Wrap-up','Then, and now']];
 CHAPTERS.unshift(['Everyday','An ordinary day, familiar compromises']);
 function buildTimeline(){
   const tl=$('#timeline'), tip=$('#tip'), N=STEPS.length;

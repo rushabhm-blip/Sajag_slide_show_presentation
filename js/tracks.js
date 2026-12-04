@@ -178,7 +178,7 @@
     t3_fall: { video: "videos/fall-check.mp4", poster: "videos/fall-check.jpg", title: "A fall: the phone asks first",
       kicker: "Moment 03 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
       speaker: "One short clip with the real prototype beside it. She slips on a broken kerb and her phone lands out of reach. A hard impact and then stillness: the phone asks if she is okay. One tap cancels; if she cannot answer in 60 seconds, Nearby Help starts on its own. Design intent, not tested use.",
-      beats: [ [0, "app/next-fall-check", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 60 seconds to answer."],
+      beats: [ [0, "app/next-fall-check-60", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 60 seconds to answer."],
                [4.6, "app/next-help-rings", "She taps Get help now", "Nearby Help widens in rings, with 112 alongside. Had she not answered, it would start on its own."],
                [6.6, "app/next-help-accepted", "Someone is on the way", "A verified responder accepts. A dropped phone alone never sends anything."] ] },
     t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
@@ -279,32 +279,32 @@
          [['Mark an area by hand', 'Hold for how bad, drag for how far'], ['Gesture only', 'Nobody finds what they cannot see']],
          [['Help is one tap away', '112 or a contact, from Safety'], null]],
   };
+  // the evidence, cut to a big figure and a few words
+  const EVS = {
+    t1: [['After 9 PM', '12 of 18 who felt unsafe'], ['Gets off early', 'into an unfamiliar last mile'], ['The last stretch', 'a dim walk from the main road']],
+    t2: [['0 / 23', 'had reported the spot'], ['54 vs 2,385', 'negligence cases vs pothole deaths', 'NCRB · MoRTH 2024'], ['Afraid', 'of being identified, or ignored'], ['11 / 18', 'said the light worked, but dim']],
+    t3: [['First aid', 'came from a guard, first'], ['A shop', 'where a followed student waited'], ['18 / 24', 'had felt unsafe somewhere']],
+  };
   function decisions(t, x, y) {
-    const sc = section(`${t.key}-decisions`, x, y, 1800, t.ev.length > 3 ? 1120 : 1060, `Decisions for problem ${t.n}`);
-    html(sc, 60, 30, 1700, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${RED};margin-bottom:12px">Moment ${t.n} of 03 · ${t.moment} · ${t.short}</div>
-      <div style="font:700 50px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.4px;max-width:1500px">${t.hmw}</div>`, 't');
-    html(sc, 60, 205, 1700, `<div style="display:flex;gap:14px;flex-wrap:wrap">${t.ev.map(([big, txt]) => `<div style="display:flex;align-items:baseline;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 20px"><b style="font:800 21px 'Plus Jakarta Sans',sans-serif;color:${t.col};white-space:nowrap">${big}</b><span style="font:500 17px Inter,sans-serif;color:${MUTED}">${txt}</span></div>`).join('')}</div>`, 't pop', .15);
-    const P = PAIRS[t.key], R0 = t.ev.length > 3 ? 450 : 385, RH = 150, L = 60, MID = 860, RX = 1000;
-    const lab = (txt, col) => `<div style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${col}">${txt}</div>`;
-    html(sc, L, R0 - 60, 600, lab('✓ I chose', GREEN), 't pop', .2);
-    html(sc, RX, R0 - 60, 600, lab('✕ Instead of', RED), 't pop', .2);
-    const s = base(sc);
-    P.forEach(([c, v], i) => {
-      const cy = R0 + i * RH + 52, d = .3 + i * .35;
-      html(sc, L, cy - 52, 780, `<div style="height:104px;box-sizing:border-box;border-radius:18px;background:#eaf6ef;border:2px solid ${GREEN};padding:0 26px;display:flex;flex-direction:column;justify-content:center">
-        <b style="font:800 27px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${c[0]}</b><span style="font:500 20px/1.35 Inter,sans-serif;color:#334155;margin-top:4px">${c[1]}</span></div>`, 't pop', d);
-      if (!v) return;
-      const ln = svgEl('path', { d: `M${MID},${cy} H${RX - 14}`, stroke: '#cbd5e1', 'stroke-width': 3, 'stroke-dasharray': '6 7', fill: 'none', class: 'pop' }, s);
-      ln.style.setProperty('--dl', (d + .2) + 's');
-      html(sc, MID + 40, cy - 22, 100, `<div style="width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #cbd5e1;font:800 15px Inter,sans-serif;color:${MUTED};display:flex;align-items:center;justify-content:center">vs</div>`, 't pop', d + .2);
-      html(sc, RX, cy - 44, 740, `<div style="height:88px;box-sizing:border-box;border-radius:18px;background:#fbf3f3;border:2px dashed #e0a9a9;padding:0 24px;display:flex;flex-direction:column;justify-content:center;opacity:.9">
-        <b style="font:700 23px/1.2 'Plus Jakarta Sans',sans-serif;color:#7f1d1d;text-decoration:line-through;text-decoration-color:${RED};text-decoration-thickness:2px">${v[0]}</b><span style="font:500 18px/1.35 Inter,sans-serif;color:#7f1d1d;margin-top:4px">${v[1]}</span></div>`, 't pop', d + .3);
-    });
+    const sc = section(`${t.key}-decisions`, x, y, 1800, 1000, `Decisions for problem ${t.n}`);
+    html(sc, 60, 30, 1700, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${RED};margin-bottom:12px">Moment ${t.n} of 03 · ${t.moment}</div>
+      <div style="font:700 54px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;max-width:1500px">${t.hmw}</div>`, 't');
+    const TOP = 250, E = EVS[t.key], EH = Math.min(150, 600 / E.length);
+    // left: what I heard, as big figures
+    html(sc, 60, TOP, 480, `<div style="font:700 16px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${MUTED};border-bottom:2px solid ${INK};padding-bottom:12px">What I heard</div>`, 't pop', .1);
+    E.forEach(([big, cap, src], i) => html(sc, 60, TOP + 50 + i * EH, 480, `<div style="height:${EH}px;box-sizing:border-box;border-bottom:1.5px solid #e2e8f0;padding-top:${E.length > 3 ? 14 : 22}px">
+      <div style="font:800 ${E.length > 3 ? 40 : 46}px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.2px;color:${RED}">${big}</div>
+      <div style="font:500 19px/1.35 Inter,sans-serif;color:${MUTED};margin-top:8px">${cap}${src ? ` <span style="font-size:14px;color:#94a3b8">· ${src}</span>` : ''}</div></div>`, 't pop', .2 + i * .1));
+    // right: what I decided, and what it beat
+    const P = PAIRS[t.key], X = 640, W = 1100, RH = 190;
+    html(sc, X, TOP, W, `<div style="display:flex;justify-content:space-between;font:700 16px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;border-bottom:2px solid ${INK};padding-bottom:12px"><span style="color:${GREEN}">What I decided</span><span style="color:#94a3b8">Instead of</span></div>`, 't pop', .1);
+    P.forEach(([c, v], i) => html(sc, X, TOP + 50 + i * RH, W, `<div style="height:${RH}px;box-sizing:border-box;border-bottom:1.5px solid #e2e8f0;display:flex;align-items:center;gap:26px">
+      <span style="flex:none;width:58px;height:58px;border-radius:50%;background:${GREEN};color:#fff;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div style="flex:1"><div style="font:800 34px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.6px;color:${INK}">${c[0]}</div><div style="font:500 20px/1.35 Inter,sans-serif;color:${MUTED};margin-top:6px">${c[1]}</div></div>
+      ${v ? `<div style="flex:none;width:330px;text-align:right"><div style="font:600 21px/1.25 Inter,sans-serif;color:#94a3b8;text-decoration:line-through;text-decoration-color:${RED};text-decoration-thickness:2px">${v[0]}</div><div style="font:500 16px/1.35 Inter,sans-serif;color:#94a3b8;margin-top:4px">${v[1]}</div></div>` : '<div style="flex:none;width:330px"></div>'}</div>`, 't pop', .4 + i * .3));
     const [q1, q2] = t.validate[0];
-    html(sc, L, R0 + P.length * RH + 30, 1680, `<div style="display:flex;align-items:center;gap:18px;border-radius:16px;background:#fdf6e7;padding:18px 24px">
-      <i style="flex:none;width:40px;height:40px;border-radius:50%;background:${AMBER};color:#fff;font:800 22px/40px 'Plus Jakarta Sans',sans-serif;text-align:center;font-style:normal">?</i>
-      <span style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${AMBER};flex:none">Still to test</span>
-      <span style="font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK}">${q1} ${q2}</span></div>`, 't pop', 1.6);
+    html(sc, 60, 935, 1680, `<div style="display:flex;align-items:center;gap:16px"><span style="flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid ${AMBER};color:${AMBER};font:800 21px/36px 'Plus Jakarta Sans',sans-serif;text-align:center;box-sizing:border-box">?</span>
+      <span style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${AMBER};flex:none">Still to test</span><span style="font:600 23px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK}">${q1} ${q2}</span></div>`, 't pop', 1.4);
     return sc;
   }
 
@@ -445,7 +445,7 @@
     ['app/next-headsup-walk', 585, 1266, 'Walking: the hazard, spoken', [[0.05, 0.152, 0.95, 0.344, 'A short spoken warning, before you reach it.'], [0.05, 0.447, 0.95, 0.687, "What is ahead, from people's reports."]], null],
     ['app/next-headsup-ride', 585, 1266, 'On a two-wheeler: the hazard, felt', [[0.05, 0.152, 0.95, 0.326, 'Felt, not seen: the phone or watch buzzes.'], [0.0496, 0.4739, 0.9496, 0.752, 'One rhythm per hazard.', 29]],
       'A pop-up or a sound. Riders cannot look; helmets muffle sound.'],
-    ['app/next-fall-check', 585, 1266, 'A hard fall: "Are you okay?"', [[0.1, 0.24, 0.9, 0.38, 'No answer in 60 s: Nearby Help starts.'], [0.1, 0.57, 0.9, 0.70, 'One tap and nothing is sent.']],
+    ['app/next-fall-check-60', 585, 1266, 'A hard fall: "Are you okay?"', [[0.1, 0.24, 0.9, 0.38, 'No answer in 60 s: Nearby Help starts.'], [0.1, 0.57, 0.9, 0.70, 'One tap and nothing is sent.']],
       'Alerting on any drop. Phones fall all the time.'],
   ];
   TRACKS[2].nextGroups = [3, 3];
