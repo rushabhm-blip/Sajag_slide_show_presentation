@@ -201,7 +201,7 @@
     html(sc, 60, 800, 1040, `<div class="scn-steps" style="display:flex;gap:14px">${S.beats.map(([, , h, p], i) => `<div class="scn-step" data-i="${i}" style="flex:1;border-top:4px solid #e2e8f0;padding-top:10px;opacity:.45;transition:all .4s">
       <b title="${p}" style="font:800 24px/1.25 Plus Jakarta Sans,sans-serif;color:${INK}">${i + 1} · ${h}</b></div>`).join("")}</div>`, "t pop", .5);
     html(sc, 1230, 150, 420, `<div class="scn-phone" style="width:400px;height:866px;position:relative;border:8px solid #0f172a;border-radius:44px;overflow:hidden;box-sizing:border-box;background:#fff">${S.beats.map(([, img], i) =>
-      `<img data-i="${i}" src="images/${img}.jpg?v=3" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i ? 0 : 1};transition:opacity .5s">`).join("")}</div>`, "t pop", .35);
+      `<img data-i="${i}" src="images/${img}.jpg?v=4" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i ? 0 : 1};transition:opacity .5s">`).join("")}</div>`, "t pop", .35);
     const v = sc.querySelector("video"), set = i => sc.querySelectorAll("[data-i]").forEach(e => {
       const on = +e.dataset.i === i; if (e.tagName === "IMG") e.style.opacity = on ? 1 : 0; else { e.style.opacity = on ? 1 : .45; e.style.borderTopColor = on ? t.col : "#e2e8f0"; } });
     // S.video may be a list of clips played one after another; beat times count across the whole list
@@ -383,7 +383,7 @@
     items.forEach(({ img, w, h, cap, zooms, alt }, k) => {
       const d = .3 + (k % 2) * .6, top = TOP + (H - h) / 2;
       sc._items.push([cx, cx + span({ w, zooms })]);
-      const app = img.startsWith('app/'), src = app ? `images/${img}.jpg?v=3` : `images/site/${img}.jpg`;
+      const app = img.startsWith('app/'), src = app ? `images/${img}.jpg?v=4` : `images/site/${img}.jpg`;
       html(sc, cx, top, w, `<img class="shot${app ? ' appshot' : ''}" src="${src}" alt="${cap}" style="width:${w}px;height:${h}px;object-fit:contain">`, 't pop', d);
       html(sc, cx - 10, TOP + H + 22, w + 60, `<div class="cap"><span>${from + k + 1}</span><div>${cap}</div></div>`, 't pop', d + .1);
       // enlarged detail cards, stacked beside the phone
@@ -400,7 +400,7 @@
         html(sc, zx, zy, ZW, `<div style="font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK}">${c.note}</div>`, 't pop', nd);
         const cy0 = zy + 52;
         html(sc, zx, cy0, c.cw, `<div style="width:${c.cw}px;height:${c.ch}px;overflow:hidden;${c.rad ? `border-radius:${c.rad.toFixed(1)}px` : `border-radius:14px;background:#fff`};box-shadow:0 12px 24px -6px rgba(16,24,40,.18)">
-            <img src="images/${img.replace('app/', 'app/hi/')}.jpg?v=3" alt="" style="display:block;width:${big}px;margin-left:${-c.x0 * big}px;margin-top:${-c.y0 * big * HI.h / HI.w}px;max-width:none"></div>`, 't pop', nd + .1);
+            <img src="images/${img.replace('app/', 'app/hi/')}.jpg?v=4" alt="" style="display:block;width:${big}px;margin-left:${-c.x0 * big}px;margin-top:${-c.y0 * big * HI.h / HI.w}px;max-width:none"></div>`, 't pop', nd + .1);
         // outline the source region on the phone, and connect it to the card
         const rx = cx + c.x0 * w, ry = top + c.y0 * h, rw = (c.x1 - c.x0) * w, rh = (c.y1 - c.y0) * h;
         const r = svgEl('rect', { x: rx, y: ry, width: rw, height: rh, rx: 6, fill: 'none', stroke: t.col, 'stroke-width': 2.5, 'stroke-dasharray': '4 4', class: 'pop' }, s);
