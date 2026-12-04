@@ -1395,6 +1395,17 @@ addEventListener('keydown',e=>{
 document.querySelectorAll('.scene').forEach(sc=>sc.addEventListener('click',()=>{
   if(!overview) return; const i=STEPS.findIndex(s=>s.els.includes(sc.id)); if(i>=0) go(i);
 }));
+// click the right edge of the screen for the next slide, the left edge for the previous one
+const EDGE=0.2, clickable=t=>t.closest&&t.closest('button,a,input,select,textarea,video,iframe,label,summary,#timeline,.mk,.notes,#notes,[onclick]');
+document.addEventListener('click',e=>{
+  if(overview||e.defaultPrevented||clickable(e.target)||String(getSelection()).length) return;
+  const x=e.clientX/innerWidth;
+  if(x>1-EDGE) go(cur+1); else if(x<EDGE) go(cur-1);
+});
+document.addEventListener('mousemove',e=>{
+  const x=e.clientX/innerWidth, over=overview||clickable(e.target);
+  document.body.style.cursor=over?'':(x>1-EDGE?'e-resize':x<EDGE?'w-resize':'');
+});
 addEventListener('resize',()=>{ lastRect=null; overview?frame(boardRect(),0.94):go(cur); });
 /* ---- light loading: images wait until their slide is near, then the rest trickle in one by one ---- */
 function hostOf(el){ return el.closest('.scene,.clip,.detail,.repzone'); }
