@@ -177,6 +177,14 @@
       beats: [ [0, "app/next-fall-check-60", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 60 seconds to answer."],
                [4.6, "app/next-help-rings", "She taps Get help now", "Nearby Help widens in rings, with 112 alongside. Had she not answered, it would start on its own."],
                [6.6, "app/next-help-accepted", "Someone is on the way", "A verified responder accepts. A dropped phone alone never sends anything."] ] },
+    t3_snatch: { video: ["videos/snatch-1.mp4", "videos/snatch-2.mp4", "videos/snatch-3.mp4"], cuts: [6, 8, 4], poster: "videos/snatch.jpg", title: "Her phone is snatched: a stranger lends one",
+      kicker: "Moment 02 · help, fast", head: "Her phone is gone, <em style=\"font-weight:400\">a stranger's phone helps</em>",
+      note: "The real prototype screens. The clip shows the design intent, not tested use; the station, card ID and IMEI lookup are simulated.",
+      speaker: "One short clip with the prototype beside it. A man walking behind her grabs her phone and runs. She asks a man at the bus stop for help; he starts stranger mode, so only a call, 112 or a police card work, and hands her his phone. She raises a police card with the place, the time and her number; the IMEI comes from her own account. It goes to the nearest station, and he gets his phone back with nothing saved. Design intent, not tested use.",
+      beats: [ [0, "app/lend-start", "Her phone is snatched", "A stranger nearby opens Lend my phone. Nothing on his phone is shared."],
+               [6, "app/lend-stranger", "He lends his phone", "Stranger mode: a call, 112 or a police card. Apps locked, notifications silent."],
+               [10.5, "app/lend-card", "She raises a police card", "Place, time and her number; the IMEI comes from her account."],
+               [14.8, "app/lend-sent", "Sent to the nearest station", "Her contacts are warned. He gets his phone back, nothing saved."] ] },
     t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
       kicker: "Moment 03 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
       speaker: "One short clip with the real prototype beside it. An auto and a car bounce over the same pothole, then she rides over it too. Her phone felt the jolt and asks: was there a pothole here? It shows the other vehicles that felt it today. She taps yes, and her report joins theirs. Design intent, not tested use; the other vehicles are simulated.",
@@ -188,14 +196,22 @@
     id = id || t.key; const S = SCN[id], sc = section(id + "-scn", x, y, 1800, 960, "How she uses it");
     title(sc, S.kicker, S.head);
     html(sc, 60, 190, 1040, `<div style="width:1040px;height:585px;border-radius:22px;overflow:hidden;border:2px solid #e2e8f0;background:#fff;position:relative">
-      <video class="scn-video" muted playsinline preload="none" poster="${S.poster}" src="${S.video}" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>`, "t pop", .2);
+      <video class="scn-video" muted playsinline preload="none" poster="${S.poster}" src="${[].concat(S.video)[0]}" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>`, "t pop", .2);
     html(sc, 60, 800, 1040, `<div class="scn-steps" style="display:flex;gap:14px">${S.beats.map(([, , h, p], i) => `<div class="scn-step" data-i="${i}" style="flex:1;border-top:4px solid #e2e8f0;padding-top:10px;opacity:.45;transition:all .4s">
       <b title="${p}" style="font:800 24px/1.25 Plus Jakarta Sans,sans-serif;color:${INK}">${i + 1} · ${h}</b></div>`).join("")}</div>`, "t pop", .5);
     html(sc, 1230, 150, 420, `<div class="scn-phone" style="width:400px;height:866px;position:relative;border:8px solid #0f172a;border-radius:44px;overflow:hidden;box-sizing:border-box;background:#fff">${S.beats.map(([, img], i) =>
       `<img data-i="${i}" src="images/${img}.jpg?v=2" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i ? 0 : 1};transition:opacity .5s">`).join("")}</div>`, "t pop", .35);
     const v = sc.querySelector("video"), set = i => sc.querySelectorAll("[data-i]").forEach(e => {
       const on = +e.dataset.i === i; if (e.tagName === "IMG") e.style.opacity = on ? 1 : 0; else { e.style.opacity = on ? 1 : .45; e.style.borderTopColor = on ? t.col : "#e2e8f0"; } });
-    const sync = () => { let i = 0; S.beats.forEach(([at], k) => { if (v.currentTime >= at) i = k; }); set(i); };
+    // S.video may be a list of clips played one after another; beat times count across the whole list
+    // S.cuts trims each clip to its first n seconds
+    const list = [].concat(S.video), cuts = S.cuts || list.map(() => 8), from = cuts.map((_, k) => cuts.slice(0, k).reduce((a, b) => a + b, 0)); let part = 0;
+    const load = k => { part = k; v.src = list[k]; v.play().catch(() => {}); };
+    const next = () => { if (part < list.length - 1) load(part + 1); else v.pause(); };
+    if (list.length > 1) { v.addEventListener("ended", next);
+      v.addEventListener("timeupdate", () => { if (S.cuts && v.currentTime >= cuts[part]) next(); });
+      v.restart = () => { if (part) load(0); else { v.currentTime = 0; v.play().catch(() => {}); } }; }
+    const sync = () => { const now = from[part] + v.currentTime; let i = 0; S.beats.forEach(([at], k) => { if (now >= at) i = k; }); set(i); };
     v.addEventListener("timeupdate", sync); v.addEventListener("seeked", sync); v.addEventListener("error", () => v.style.display = "none"); set(0);
     return sc;
   }
@@ -450,6 +466,7 @@
     ['app/lend-sent', 585, 1266, 'Sent, and her contacts warned', [[0.03, 0.29, 0.97, 0.51, 'Contacts warned against scam calls.']], null],
   ];
   TRACKS[2].nextGroups = [3, 3, 2, 2];
+  TRACKS[2].nextScn = { 3: 't3_snatch' };   // the snatch clip plays after the police card screens
   TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">and asked after</em>', 'Her phone is snatched · <em style="font-weight:400">a stranger lends one</em>', 'Her phone is snatched · <em style="font-weight:400">a police card</em>'];
   TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road. After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 60 seconds, Nearby Help starts on its own, with 112 alongside.', 'When her phone is snatched. A stranger lends a phone in stranger mode: only a call, 112 or a police card work; apps stay locked and notifications go silent, so the owner says yes. Three things work, nothing else opens. In the prototype; not yet tested with people.', 'On the lent phone she raises a police card: the place and time come from that phone, the IMEI from her own account, saved at sign-up. It goes to the nearest station with a request to block the phone through CEIR, and her contacts are warned not to send money to her number. Anyone who saw it can raise the card too.'];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
@@ -544,6 +561,8 @@
           [`Moment ${t.n} · the screens`, (t.nextHeads && t.nextHeads[g]) || t.nextHead]);
         x += sc.offsetWidth + 300;
         steps.push({ t: `Moment ${t.n}: the screens (${S + k + 1}–${S + m} of ${S + nt})`, els: [sc.id], n: (t.nextNotes && t.nextNotes[g]) || t.nextNote });
+        const sid = t.nextScn && t.nextScn[g];
+        if (sid) { const ss = scenario(t, x, y, sid); x += ss.offsetWidth + 300; steps.push({ t: SCN[sid].title, els: [sid + '-scn'], n: SCN[sid].speaker }); }
       }
       if (t.key === 't3') steps.push({ t: 'Nearby Help: the radial call', els: ['next-help'], n: 'How it works: nearby verified people are alerted in widening rings, alongside 112. One accepts; the rest stand down.' });
     }

@@ -1287,7 +1287,7 @@ function go(i){
     // scenario clips: play only while their scene is on screen; ?static keeps the poster still
     document.querySelectorAll('video.scn-video').forEach(v=>{
       const on=show.has(v.closest('.scene')?.id) && !/[?&]static/.test(location.search);
-      if(on){ v.currentTime=0; v.play().catch(()=>{}); } else v.pause();
+      if(on){ if(v.restart) v.restart(); else { v.currentTime=0; v.play().catch(()=>{}); } } else v.pause();
     });
     document.querySelectorAll('.repzone').forEach(z=>z.classList.toggle('on', s.els.includes(z.id)));
     if(s.rw) flyWord(s.rw);
