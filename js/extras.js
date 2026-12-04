@@ -24,7 +24,7 @@
   let sc = section('interviews', 0, 1800, 1000, 'The interviews');
   head(sc, '03 / Research · interviews', 'I met people <em style="font-weight:400">where it happens</em>');
   [['interview-cut-1', 691, 60], ['interview-cut-3', 391, 840], ['interview-cut-5', 391, 1320]].forEach(([f, w, x], i) =>
-    img(sc, x, 230, w, `images/site/${f}.png`, 'Interview in the field', .2 + i * .3, 'height:520px;object-fit:contain'));
+    img(sc, x, 230, w, `images/site/${f}.webp`, 'Interview in the field', .2 + i * .3, 'height:520px;object-fit:contain'));
   [['24', 'people interviewed on the street'], ['07', 'stationary stakeholders along the path: guards, vendors, drivers'], ['18 / 24', 'had felt unsafe, or wanted to leave a place']]
     .forEach(([b, t], i) => html(sc, 60 + i * 580, 800, 540,
       `<div style="border-top:3px solid ${INK};padding-top:14px"><div style="font:700 52px/1 'Plus Jakarta Sans',sans-serif">${b}</div>
@@ -89,7 +89,7 @@
 
   /* ---- ranking matrix (original) ---- */
   sc = section('ranking', 4200, 1800, 1260, 'What feels unsafe, ranked');
-  img(sc, 0, 20, 1800, 'images/site/ranking.svg', 'Ranking of what feels unsafe');
+  img(sc, 0, 20, 1800, 'images/site/ranking.webp', 'Ranking of what feels unsafe');
   html(sc, 40, 730, 540, `<div style="font:700 18px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C">What I asked</div>
     <div style="font:800 46px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px;color:${INK};margin-top:12px">What makes a street feel <em style="font-weight:400">unsafe?</em></div>
     <div style="font:500 20px/1.45 Inter,sans-serif;color:#53616C;margin-top:16px">Each person put five things in order. A number is how many people gave it that rank; the darker the circle, the more votes.</div>`, 't pop', .2);
@@ -120,21 +120,21 @@
   html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">04 / Ideation · by hand</div>
     <div style="font:800 66px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-2px">Ideas &amp; <em style="font-weight:400">Solutions</em></div>`, 't');
   // ideas-a has wide margins of its own: scale it up and crop to the drawing
-  html(sc, 0, 180, 1000, `<div style="width:1000px;height:650px;overflow:hidden;position:relative"><img src="images/site/ideas-a.svg" alt="Hand sketches: a city map and the phone ideas" style="position:absolute;left:-240px;top:-10px;width:1500px;display:block"></div>`, 't pop', .15);
+  html(sc, 0, 180, 1000, `<div style="width:1000px;height:650px;overflow:hidden;position:relative"><img src="images/site/ideas-a.webp" alt="Hand sketches: a city map and the phone ideas" style="position:absolute;left:-240px;top:-10px;width:1500px;display:block"></div>`, 't pop', .15);
   { const k = 920 / 1084, X0 = 120, X1 = 920;   // ideas-d, cropped to the safety sketches; transport (right of x 920) is parked
     html(sc, 1090, 180, Math.round((X1 - X0) * k), `<div style="width:${Math.round((X1 - X0) * k)}px;height:920px;overflow:hidden;position:relative">
-      <img src="images/site/ideas-d.svg" alt="Sketches: marking an unsafe area and reporting an incident" style="position:absolute;left:${-X0 * k}px;top:${-90 * k}px;width:${1500 * k}px;display:block"><div style="position:absolute;right:0;top:0;width:90px;height:130px;background:#fff"></div></div>`, 't pop', .4); }
+      <img src="images/site/ideas-d.webp" alt="Sketches: marking an unsafe area and reporting an incident" style="position:absolute;left:${-X0 * k}px;top:${-90 * k}px;width:${1500 * k}px;display:block"><div style="position:absolute;right:0;top:0;width:90px;height:130px;background:#fff"></div></div>`, 't pop', .4); }
   const FROM = [['Press and hold for intensity', 'Hold, then drag to mark an area'], ['Police track the notes', 'Others on the route are warned'],
     ['101, 100, 108', 'One button for 112'], ['Transportation', 'Parked: Sajag stays on safety']];
   html(sc, 0, 870, 1000, `<div style="border-top:2px solid #e2e8f0;padding-top:18px"><div style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#0066ff;margin-bottom:12px">From sketch to app</div>
     <div style="display:grid;grid-template-columns:1fr;gap:10px">${FROM.map(([a, b]) => `<div style="font:500 20px/1.35 Inter,sans-serif;color:#53616C">${a} <span style="color:#0066ff">→</span> <b style="color:${INK}">${b}</b></div>`).join('')}</div></div>`, 't pop', .7);
   sc = frame4('sk-b', 2000, 1500, 501, 'The workflow of the app');
-  img(sc, 0, 0, 1500, 'images/site/ideas-b.svg', 'Workflow for the application (safety part)');
+  img(sc, 0, 0, 1500, 'images/site/ideas-b.webp', 'Workflow for the application (safety part)');
   html(sc, 0, 530, 1500, `<div style="font:500 22px/1.45 Inter,sans-serif;color:#53616C;border-top:2px solid #e2e8f0;padding-top:16px"><b style="color:${INK}">From sketch to app:</b> the sketch lists 101, 100 and 108. In the app these became one button for 112, the single emergency number, so nobody has to remember which to call.</div>`, 't pop', .5);
   sc = frame4('sk-c', 4000, 1500, 841, 'Unsecure area marker and report an incident');
-  img(sc, 0, 0, 1500, 'images/site/ideas-c.svg', 'Unsecure area marker, report an incident, and the transport screens');
+  img(sc, 0, 0, 1500, 'images/site/ideas-c.webp', 'Unsecure area marker, report an incident, and the transport screens');
   sc = frame4('sk-d', 6000, 1500, 1174, 'Transportation screens, with the rest of the workflow for reference');
-  img(sc, 0, 0, 1500, 'images/site/ideas-d.svg', 'The workflow and its screens, with the transportation block outlined');
+  img(sc, 0, 0, 1500, 'images/site/ideas-d.webp', 'The workflow and its screens, with the transportation block outlined');
   { const D = window.DG, os = D.base(sc);
     D.svgEl('path', { d: 'M857.7,47.6 L1500.0,47.6 L1500.0,1174.5 L932.8,1174.5 L932.8,586.0 L857.7,586.0 Z', fill: 'none', stroke: '#0066ff', 'stroke-width': 3, 'stroke-dasharray': '10 8', 'stroke-linejoin': 'round', class: 'pop' }, os).style.setProperty('--dl', '.6s');
     html(sc, 876, 20, 260, `<div style="display:inline-block;background:#fff;padding:0 12px;font:700 24px 'Plus Jakarta Sans',sans-serif;color:#0066ff">Transportation</div>`, 't pop', .7); }
@@ -210,7 +210,7 @@
 
   /* ---- marking an area: hold, then drag (the case study's interaction, animated) ---- */
   sc = nsec('mark-drag', 2300, 1800, 1000, 'Marking an unsafe area: hold, then drag');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 03 · marking an area</div>
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 02 · marking an area</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Hold to set how bad, <em style="font-weight:400">drag to set how far</em></div>`, 't');
   { const K = 1700 / 1460, TOPY = 190, CUT = 57;   // CUT: a stray dotted line at the top of the source   // the illustration is 1460 x 660; shown 1700 wide
     // three panels of the same image, each popping in on its own
@@ -229,7 +229,7 @@
 
   /* ---- Nearby Help: the radial call, drawn live ---- */
   sc = nsec('next-help', 0, 1800, 1040, 'Nearby Help: the radial call for help');
-  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 03 · how help is found</div>
+  html(sc, 0, 0, 1800, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#53616C;margin-bottom:10px">Moment 02 · how help is found</div>
     <div style="font:800 58px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px">Help from the people <em style="font-weight:400">already there</em></div>`, 't');
   { const D = window.DG, sv = D.base(sc), cx = 470, cy = 590;
     [[360, '1 km'], [250, '300 m'], [130, '100 m']].forEach(([r, l], i) => {
@@ -321,8 +321,8 @@
   const PD = [
     ['pd-explore', '1.1 Explore', 'What already exists', 'Apps and sites for reporting city problems, each covering one slice.', 'images/site/audit-apps.jpg'],
     ['pd-mapping', '1.2 Mapping', 'Vicious loops in the system', 'Blind spots, distrust and unsafe streets feed each other; reporting breaks the loop.', 'images/site/sys-loops.jpg'],
-    ['pd-sense', '1.3 Sense making', 'What feels unsafe, ranked', 'Interview findings grouped and ranked: recognised risks, unreported places.', 'images/site/ranking.svg'],
-    ['pd-frame', '2.1 Frame', 'Empathy mapping', 'What people think, say, feel and do on these streets.', 'images/site/empathy.svg'],
+    ['pd-sense', '1.3 Sense making', 'What feels unsafe, ranked', 'Interview findings grouped and ranked: recognised risks, unreported places.', 'images/site/ranking.webp'],
+    ['pd-frame', '2.1 Frame', 'Empathy mapping', 'What people think, say, feel and do on these streets.', 'images/site/empathy.webp'],
     ['pd-ideate', '3.1 Ideate', 'Ideas by hand', 'Press and hold to mark an unsafe area, pin a comment or voice note, and let police track them.', 'images/site/sketch-ideas.jpg'],
     ['pd-structure', '3.2 Structure', 'One home, connected paths', 'Getting home, safety, City Makers, voice, profile and the silent shortcut.', 'images/site/info-design.jpg'],
     ['pd-design', '3.3 Design', 'Task flows', 'Each path drawn as a flow before any screen, here for safety.', 'images/site/flow-safety.jpg'],

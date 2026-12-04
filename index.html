@@ -50,6 +50,12 @@
   .underline{background:linear-gradient(transparent 68%,rgba(0,102,255,.18) 0)}
 
   #title{left:0;top:0;width:1600px;height:900px;display:flex;flex-direction:column;justify-content:center}
+  .cover-phones{position:absolute;right:20px;top:50px;width:640px;height:800px}
+  .cover-disc{position:absolute;left:-30px;top:90px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fdeef6,#F5BFDF 75%)}
+  .cover-phone{position:absolute;border:11px solid #0E1A2B;border-radius:50px;overflow:hidden;background:#0E1A2B;box-shadow:0 40px 80px -30px rgba(14,26,43,.45)}
+  .cover-phone img{display:block;width:100%;border-radius:39px}
+  .cover-phone.back{left:40px;top:120px;width:290px;transform:rotate(-8deg);opacity:.96}
+  .cover-phone.front{left:270px;top:30px;width:340px}
   #problem blockquote{margin:0;font-family:var(--serif);font-size:52px;line-height:1.25;border-left:8px solid var(--blue);padding-left:40px;font-weight:500;letter-spacing:-.5px}
   #safe{left:3800px;top:0;width:1600px;height:900px}
   #safe .q{position:absolute;font-family:var(--hand);font-weight:700;line-height:1.05;white-space:nowrap}
@@ -161,6 +167,9 @@
   .bn-cap{margin-top:12px;font:600 22px/1.35 Inter,sans-serif;color:var(--ink2)}
   .bn-r{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-left:50px}
   .bn-m{border-top:5px solid #C54343;padding-top:22px}
+  .bn-sol{list-style:none;margin:34px 0 0;padding:0}
+  .bn-sol li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid #eef0f3;font:600 21px/1.35 Inter,sans-serif;color:var(--ink)}
+  .bn-sol li::before{content:"";position:absolute;left:4px;top:21px;width:10px;height:10px;border-radius:50%;background:#287C55}
   .bn-num{margin-top:40px;font:800 112px/.95 var(--display);letter-spacing:-4px;color:var(--ink)}
   .bn-word{font-size:76px;letter-spacing:-2.5px;line-height:1.2}
   .hbr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -285,6 +294,21 @@
 
   /* ---------- safe ---------- */
   #safe{left:4000px;top:0;width:1700px;height:900px}
+  #why{left:10200px;top:0;width:1700px;height:900px}
+  #why h2{font:800 78px/1.05 var(--display);letter-spacing:-.03em;margin:0}
+  #why h2 em{font-weight:400}
+  .why-svg{position:absolute;left:0;top:0;overflow:visible}
+  .why-start,.why-end{position:absolute;width:150px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .why-start span{width:130px;height:130px;border-radius:50%;background:#0f172a;display:flex;align-items:center;justify-content:center}
+  .why-start b,.why-end b{margin-top:16px;font:700 22px/1.25 Inter,sans-serif;color:var(--ink)}
+  .why-end{width:180px}
+  .why-end span{width:160px;height:160px;border-radius:50%;background:#fdecec;border:4px solid #C54343;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 64px var(--display);letter-spacing:-.03em;color:#C54343}
+  .why-end small{font-size:.45em;color:#e0a3a3;margin-left:2px}
+  .why-q{position:absolute;width:340px;text-align:center;font:italic 500 26px/1.3 var(--display);color:var(--ink2)}
+  .why-t{position:absolute;width:340px;text-align:center}
+  .why-t b{display:block;font:800 32px/1.15 var(--display);letter-spacing:-.02em;color:#C54343;white-space:nowrap}
+  .why-t span{display:block;margin-top:10px;font:500 22px/1.4 Inter,sans-serif;color:var(--ink2)}
+
   .safe-l{position:absolute;left:0;top:130px;width:740px}
   .safe-l h2{font-family:var(--display);font-size:92px;font-weight:800;letter-spacing:-3px;line-height:1;margin:0 0 40px}
   .safe-l p{font-family:var(--display);font-size:36px;line-height:1.25;color:var(--ink2);margin:0 0 22px;font-weight:500}
@@ -437,10 +461,14 @@
   <section class="scene" id="title">
     <h1 class="lockup"><img src="images/sajag-mark.png" alt=""><span>Sajag</span></h1>
     <p class="kicker" style="margin-top:34px">Swacch · Surakshit · Sanchar</p>
-    <p class="lede" style="margin-top:30px;max-width:860px">Everyday concerns. Collective action.<br>
-      How I found the problem, the paths I could have taken, and why I chose the one I did.</p>
-    <img src="images/sajag-welcome.png" alt="Sajag illustration of Bengaluru with metro, auto and commuters"
-      style="position:absolute;right:0;top:90px;height:720px;border-radius:28px">
+    <p class="lede" style="margin-top:30px;max-width:760px">Getting home safe in the city, together.<br>
+      One app to report, warn and get help.</p>
+    <!-- the real prototype: Home in front, the safety map behind -->
+    <div class="cover-phones" aria-label="The Sajag app: Home screen and safety map">
+      <div class="cover-disc"></div>
+      <div class="cover-phone back"><img src="images/cover-safety.webp" alt=""></div>
+      <div class="cover-phone front"><img src="images/cover-home.webp" alt="Sajag Home screen: getting home on Bus 502, walk together or share an auto"></div>
+    </div>
 
   </section>
 
@@ -448,8 +476,8 @@
   <section class="scene diag" id="problem" style="left:1900px;top:0;width:1800px;height:720px" aria-label="Defining the challenge: the problem statement, then what, why, how"></section>
 
   <!-- Opening: everyday compromises (case study 04) -->
-  <section class="scene imgscene" id="ev-comp" style="left:2250px;top:-3150px;width:1797px;height:1180px"><img src="images/site/everyday-compromises.jpg" alt="An ordinary day, familiar compromises"></section>
-  <section class="scene imgscene" id="ev-normal" style="left:4500px;top:-3050px;width:1797px;height:1040px"><img src="images/site/everyday-normal.jpg" alt="When did that become normal?"></section>
+  <section class="scene imgscene" id="ev-comp" style="left:2250px;top:-3150px;width:1797px;height:1180px"><img data-lz="images/site/everyday-compromises.jpg" alt="An ordinary day, familiar compromises"></section>
+  <section class="scene imgscene" id="ev-normal" style="left:4500px;top:-3050px;width:1797px;height:1040px"><img data-lz="images/site/everyday-normal.jpg" alt="When did that become normal?"></section>
 
   <!-- System thinking (case study 10) -->
   <section class="scene diag" id="sys-loops-live" style="left:-2400px;top:9200px;width:2000px;height:1040px" aria-label="The vicious loops"></section>
@@ -461,7 +489,7 @@
   <section class="scene diag" id="brief" style="left:0;top:19400px;width:1600px;height:1080px" aria-label="Design brief"></section>
 
   <!-- With Sajag: the case-study storyboard (16) -->
-  <section class="scene imgscene" id="storyboard" style="left:5400px;top:6700px;width:1797px;height:2060px"><img src="images/site/ux-storyboard.jpg" alt="User experience storyboard: reporting a broken streetlight"></section>
+  <section class="scene imgscene" id="storyboard" style="left:5400px;top:6700px;width:1797px;height:2060px"><img data-lz="images/site/ux-storyboard.jpg" alt="User experience storyboard: reporting a broken streetlight"></section>
 
   <!-- 3. Are we really safe? -->
   <section class="scene" id="safe">
@@ -475,6 +503,19 @@
       <div style="font:800 215px/1 var(--display);letter-spacing:-.045em;color:#C54343">reporting</div>
       <div style="font:600 28px Inter,sans-serif;color:var(--ink2);margin-top:56px">the one thing missing from every story</div>
     </div>
+  </section>
+
+  <!-- Why nobody reports: three questions, three exits before a report is made -->
+  <section class="scene" id="why">
+    <p class="kicker" style="position:absolute;left:0;top:40px;margin:0">Possible reasons</p>
+    <h2 style="position:absolute;left:0;top:78px">Why nobody <em>reports it</em></h2>
+    <svg class="why-svg" width="1700" height="900" viewBox="0 0 1700 900"><path d="M170 470 H456" stroke="#0f172a" stroke-opacity="1" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/><path d="M470 470 H836" stroke="#0f172a" stroke-opacity="0.55" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/><path d="M850 470 H1216" stroke="#0f172a" stroke-opacity="0.3" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/><path d="M1230 470 H1466" stroke="#C54343" stroke-opacity="1" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"/><path d="M1456 461 l12 9 -12 9" fill="none" stroke="#C54343" stroke-opacity="1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="461" y="375" width="18" height="190" rx="9" fill="#C54343"/><path d="M430 470 q-34 0 -34 46 v34" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="841" y="375" width="18" height="190" rx="9" fill="#C54343"/><path d="M810 470 q-34 0 -34 46 v34" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="1221" y="375" width="18" height="190" rx="9" fill="#C54343"/><path d="M1190 470 q-34 0 -34 46 v34" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+    <div class="why-start" style="left:40px;top:405px"><span><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>She sees a problem</b></div>
+    <div class="why-q" style="left:300px;top:310px">“Is it big enough?”</div>
+      <div class="why-t" style="left:300px;top:590px"><b>Too small to complain</b><span>Nothing, or 112 and the police.</span></div><div class="why-q" style="left:680px;top:310px">“Is it worth my time?”</div>
+      <div class="why-t" style="left:680px;top:590px"><b>It costs time</b><span>Call backs, statements, a visit.</span></div><div class="why-q" style="left:1060px;top:310px">“Will anything happen?”</div>
+      <div class="why-t" style="left:1060px;top:590px"><b>It won’t get fixed</b><span>Trust in the system is gone.</span></div>
+    <div class="why-end" style="left:1490px;top:390px"><span>0<small>/23</small></span><b>reported a place</b></div>
   </section>
 
   <!-- 4. Data: crimes against women trend -->
@@ -534,9 +575,9 @@
         <div class="bn-key">Feeling unsafe, <em>and facing it alone</em></div>
         <div class="bn-big">18<small>/24</small></div><div class="bn-cap">had felt unsafe, or wanted to leave</div></div>
       <div class="bn-r">
-        <div class="bn-m"><div class="bn-lab"><i>01</i>On the way home</div><div class="bn-num">12<small>/18</small></div><div class="bn-cap">felt it after 9 PM</div></div>
-        <div class="bn-m"><div class="bn-lab"><i>02</i>After it happens</div><div class="bn-num">0<small>/23</small></div><div class="bn-cap">had ever reported it</div></div>
-        <div class="bn-m"><div class="bn-lab"><i>03</i>In the moment</div><div class="bn-num bn-word">A guard</div><div class="bn-cap">gave first aid, before formal help</div></div>
+        <div class="bn-m"><div class="bn-lab"><i>01</i>On the way home</div><ul class="bn-sol"><li>Walk with someone from your bus</li><li>Share an auto</li><li>A contact follows the trip</li></ul></div>
+        <div class="bn-m"><div class="bn-lab"><i>02</i>In the moment</div><ul class="bn-sol"><li>SOS, 112 in one tap</li><li>Help from people nearby</li><li>A lent phone, if hers is snatched</li></ul></div>
+        <div class="bn-m"><div class="bn-lab"><i>03</i>After it happens</div><ul class="bn-sol"><li>Report with a photo and a pin</li><li>See it move to fixed</li><li>Heads-up warns the next person</li></ul></div>
       </div>
     </div>
   </section>
@@ -546,7 +587,7 @@
     <div class="band"><div class="lab">People</div><h2>One city, different experiences</h2>
       <p>The personas and journeys make differences in needs and circumstances visible before features are considered.</p></div>
     <div class="people-body">
-      <img src="images/site/people-crowd.jpg" alt="Line illustration of Bengaluru residents: vendor, student, older adult, commuter, delivery worker, shopkeeper, office worker, parent, sanitation worker" style="width:1260px;display:block">
+      <img data-lz="images/site/people-crowd.jpg" alt="Line illustration of Bengaluru residents: vendor, student, older adult, commuter, delivery worker, shopkeeper, office worker, parent, sanitation worker" style="width:1260px;display:block">
       <div>
         <h3>A city is shared, but lived <span class="indigo">differently</span></h3>
         <p class="tr"><b>The traveller:</b> late-night shifts, lives on the outskirts, no last mile.</p>
@@ -570,7 +611,7 @@
       <div class="ax" style="right:0;top:716px">In the moment: help now &rarr;</div>
       <div class="ax" style="left:-40px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0;white-space:nowrap">People nearby take part &rarr;</div>
       <div class="ax" style="left:-40px;top:700px;transform:rotate(-90deg);transform-origin:0 0;white-space:nowrap">&larr; You tell an office</div>
-      <div class="pt" style="left:170px;top:434px"><img class="logo" src="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b></div><div class="pt" style="left:350px;top:588px"><img class="logo" src="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b></div><div class="pt" style="left:140px;top:140px"><img class="logo" src="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b></div><div class="pt" style="left:340px;top:231px"><img class="logo" src="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b></div><div class="pt" style="left:660px;top:462px"><img class="logo" src="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b></div><div class="pt" style="left:840px;top:588px"><img class="logo" src="images/logos/112india.png" alt="112 India logo"><b>112 India</b></div>
+      <div class="pt" style="left:170px;top:434px"><img class="logo" data-lz="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b></div><div class="pt" style="left:350px;top:588px"><img class="logo" data-lz="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b></div><div class="pt" style="left:140px;top:140px"><img class="logo" data-lz="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b></div><div class="pt" style="left:340px;top:231px"><img class="logo" data-lz="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b></div><div class="pt" style="left:660px;top:462px"><img class="logo" data-lz="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b></div><div class="pt" style="left:840px;top:588px"><img class="logo" data-lz="images/logos/112india.png" alt="112 India logo"><b>112 India</b></div>
       <div class="us" style="left:760px;top:180px">Sajag<span>aims here</span></div>
     </div>
     <div class="reads">
@@ -585,7 +626,7 @@
   <section class="scene" id="secondary2">
     <p class="kicker">Secondary research · where each one falls short</p>
     <h2>Five things a person needs. <em>Nobody does all five.</em></h2>
-    <div class="cm"><div style="grid-row:1;grid-column:1"></div><div class="app" style="grid-row:1;grid-column:2"><img class="logo" src="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b><span>Wrong street; one pothole, many complaints</span></div><div class="app" style="grid-row:1;grid-column:3"><img class="logo" src="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b><span>Closed as "resolved", nothing fixed</span></div><div class="app" style="grid-row:1;grid-column:4"><img class="logo" src="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b><span>Unchecked; mostly from workshops</span></div><div class="app" style="grid-row:1;grid-column:5"><img class="logo" src="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b><span>Thin, and repeats other maps</span></div><div class="app" style="grid-row:1;grid-column:6"><img class="logo" src="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b><span>Only the police, minutes away</span></div><div class="app" style="grid-row:1;grid-column:7"><img class="logo" src="images/logos/112india.png" alt="112 India logo"><b>112 India</b><span>Logged out when it matters</span></div><div class="us"></div><div class="ushead"><b>Sajag</b><span>as designed: all five, in one place</span></div><div class="need" style="grid-row:2"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div>Exact place</div></div><div class="c" style="grid-row:2;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:3"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:6"><span class="chip y">&#10003; Does it</span></div><div class="c" style="grid-row:2;grid-column:7"><span class="chip y">&#10003; Does it</span></div><div class="usc" style="grid-row:2"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need" style="grid-row:3"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></i><div>One record</div></div><div class="c" style="grid-row:3;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:3;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:3"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:4"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></i><div>Proof of the fix<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:4;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:4"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:5"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></i><div>Warns the next person<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:5;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:5"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:6"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2-5 4.5-5S21 17 21 20"/></svg></i><div>Help nearby<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:6;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:6"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:6;grid-column:7"><span class="chip h">&#9680; Partly</span></div><div class="usc" style="grid-row:6"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div></div>
+    <div class="cm"><div style="grid-row:1;grid-column:1"></div><div class="app" style="grid-row:1;grid-column:2"><img class="logo" data-lz="images/logos/ichangemycity.png" alt="ichangemycity logo"><b>ichangemycity</b><span>Wrong street; one pothole, many complaints</span></div><div class="app" style="grid-row:1;grid-column:3"><img class="logo" data-lz="images/logos/sahaaya.png" alt="BBMP Sahaaya logo"><b>BBMP Sahaaya</b><span>Closed as "resolved", nothing fixed</span></div><div class="app" style="grid-row:1;grid-column:4"><img class="logo" data-lz="images/logos/safecity.png" alt="Safecity logo"><b>Safecity</b><span>Unchecked; mostly from workshops</span></div><div class="app" style="grid-row:1;grid-column:5"><img class="logo" data-lz="images/logos/safeyelli.png" alt="SafeYelli logo"><b>SafeYelli</b><span>Thin, and repeats other maps</span></div><div class="app" style="grid-row:1;grid-column:6"><img class="logo" data-lz="images/logos/suraksha.png" alt="Suraksha logo"><b>Suraksha</b><span>Only the police, minutes away</span></div><div class="app" style="grid-row:1;grid-column:7"><img class="logo" data-lz="images/logos/112india.png" alt="112 India logo"><b>112 India</b><span>Logged out when it matters</span></div><div class="us"></div><div class="ushead"><b>Sajag</b><span>as designed: all five, in one place</span></div><div class="need" style="grid-row:2"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div>Exact place</div></div><div class="c" style="grid-row:2;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:3"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:2;grid-column:6"><span class="chip y">&#10003; Does it</span></div><div class="c" style="grid-row:2;grid-column:7"><span class="chip y">&#10003; Does it</span></div><div class="usc" style="grid-row:2"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need" style="grid-row:3"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></i><div>One record</div></div><div class="c" style="grid-row:3;grid-column:2"><span class="chip h">&#9680; Partly</span></div><div class="c" style="grid-row:3;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c" style="grid-row:3;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:3"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:4"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></i><div>Proof of the fix<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:4;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:4;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:4"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:5"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></i><div>Warns the next person<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:5;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:4"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:5"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:5;grid-column:6"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:5;grid-column:7"><span class="chip n">&mdash;</span></div><div class="usc" style="grid-row:5"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div><div class="need gapr" style="grid-row:6"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C54343" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2-5 4.5-5S21 17 21 20"/></svg></i><div>Help nearby<em>Nobody does it</em></div></div><div class="c gapr" style="grid-row:6;grid-column:2"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:3"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:4"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:5"><span class="chip n">&mdash;</span></div><div class="c gapr" style="grid-row:6;grid-column:6"><span class="chip h">&#9680; Partly</span></div><div class="c gapr" style="grid-row:6;grid-column:7"><span class="chip h">&#9680; Partly</span></div><div class="usc" style="grid-row:6"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M6 12.5l4 4 8-9'/></svg></span></div></div>
     <div class="cm-foot"><div class="take">Three needs nobody meets: <b>proof of the fix</b>, <b>a warning for the next person</b>, and <b>help from people nearby</b>.</div>
       <small>My reading of each service, from its own pages and store reviews, Deccan Herald, Public TV, DataKind, Nesta and Citizen Matters.</small></div>
   </section>
@@ -603,9 +644,9 @@
       </div>
       <div>
         <div class="photos">
-          <img class="rimg" src="images/site/interview-metro.jpg" alt="Interviewing commuters on a metro platform">
-          <img class="rimg" src="images/site/interview-busstop.jpg" alt="Interview at a bus stop">
-          <img class="rimg" src="images/site/interview-guard.jpg" alt="Interview with a security guard">
+          <img class="rimg" data-lz="images/site/interview-metro.jpg" alt="Interviewing commuters on a metro platform">
+          <img class="rimg" data-lz="images/site/interview-busstop.jpg" alt="Interview at a bus stop">
+          <img class="rimg" data-lz="images/site/interview-guard.jpg" alt="Interview with a security guard">
         </div>
         <div class="stats">
           <div class="stat"><b>24</b><span>people interviewed</span></div>
@@ -682,12 +723,12 @@
       <li><b>Not alone when it went wrong.</b>Someone nearby to call alongside 112, and the next person warned before they reached it.</li>
     </ol>
     <div class="fixes">
-      <div class="fix rv" data-r="1"><img src="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Unsafe spots, seen earlier</b></div>
-      <div class="fix rv" data-r="1"><img src="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
-      <div class="fix rv" data-r="2"><img src="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
-      <div class="fix rv" data-r="2"><img src="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
-      <div class="fix rv" data-r="3"><img src="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>Walk with someone from your bus</b></div>
-      <div class="fix rv" data-r="3"><img src="images/clip-moshi.jpg" alt=""><span>Waste</span><b>City Makers: report and clean up</b></div>
+      <div class="fix rv" data-r="1"><img data-lz="images/clip-swargate.jpg" alt=""><span>Parked bus</span><b>Unsafe spots, seen earlier</b></div>
+      <div class="fix rv" data-r="1"><img data-lz="images/clip-pothole.jpg" alt=""><span>Pothole</span><b>Photo + pin, follow the fix</b></div>
+      <div class="fix rv" data-r="2"><img data-lz="images/clip-pit.jpg" alt=""><span>Open pit</span><b>Many reports, higher priority</b></div>
+      <div class="fix rv" data-r="2"><img data-lz="images/clip-dark-road.jpg" alt=""><span>Dark stretch</span><b>Report dim lights, stay anonymous</b></div>
+      <div class="fix rv" data-r="3"><img data-lz="images/clip-last-mile.jpg" alt=""><span>Last mile</span><b>Walk with someone from your bus</b></div>
+      <div class="fix rv" data-r="3"><img data-lz="images/clip-moshi.jpg" alt=""><span>Waste</span><b>City Makers: report and clean up</b></div>
     </div>
   </section>
 
@@ -920,7 +961,7 @@ function buildClips(){
     const img=c.querySelector('img'), srcs=[`news-${it.id}`,it.img].flatMap(n=>['jpg','png','webp'].map(e=>`images/${n}.${e}`)); let k=0;
     img.onload=()=>c.classList.add('has-img');
     img.onerror=()=>{ if(++k<srcs.length) img.src=srcs[k]; };
-    img.src=srcs[0];
+    img.dataset.lz=srcs[0];
 
     const d=document.createElement('div');
     d.className='detail'; d.id='detail-'+it.id;
@@ -1019,7 +1060,7 @@ function buildStories(){
       const im=f.querySelector('img'), exts=['jpg','png','webp']; let k=0;
       im.onload=()=>f.classList.add('has-img');
       im.onerror=()=>{ if(++k<exts.length) im.src=`images/${img}.${exts[k]}`; };
-      im.src=`images/${img}.${exts[0]}`;
+      im.dataset.lz=`images/${img}.${exts[0]}`;
     }
   }
 }
@@ -1051,6 +1092,7 @@ const STEPS=[
   {t:'Recognised risk. Unreported places.', els:['insight'], n:'The key finding: 0 of 23 had reported the spot. People notice, but nobody reports. That is the gap Sajag works on.'},
   {t:'What feels unsafe, ranked', els:['ranking'], n:'People ranked what makes a street feel unsafe. Narrow streets and stray dogs ranked first most often. People recognise unsafe conditions, but the concerns stay unreported.'},
   {t:'Safety in the city is not in our hands', els:['safe'], n:'At home we look after our own safety. Out in the city it is not in our hands: the road, the lights, the bus yard belong to everyone and no one. What goes wrong is that nobody reports what they see. So the question: can safety be shared, looked after by all of us together?'},
+  {t:'Why nobody reports it', els:['why'], n:'Possible reasons, not findings. One: it feels too small to complain. Today there is nothing, or there is 112 and the police; nothing in between. Two: it costs time. A call back, a statement, a visit to the station. Three: trust is gone. Report it, and nothing happens. Each question is an exit before a report is made; by the end, 0 of 23 people I interviewed had ever reported a place.'},
   {t:'Crimes against women, 2020–2024', els:['data1'], n:'Registered cases from NCRB. From 2022 to 2024: Chennai +49%, Bengaluru +21%, Mumbai +3%, Delhi −5%. I lead with 2022 because 2020 was a lockdown year with few cases; measured from 2020 the rises look far bigger (Bengaluru +74%). Registered cases, not all incidents.'},
   {t:'The gap in the record', els:['data2'], n:'Potholes killed 1,856 people in 2022, 2,161 in 2023 and 2,385 in 2024 (MoRTH). In the same years NCRB registered only 70, 60 and 54 cases of death due to negligence of civic bodies across all of India. In the four metros, Bengaluru records most (17 to 21 a year); Mumbai records none. The measures are not identical, but the gap shows how rarely these deaths are put on record against anyone.'},
   {t:'Read the news. Look closer.', els:['pile'], cls:'pile-in', n:'After the introduction, the news. Real incidents, reconstructed as clippings, each credited, arriving one by one. Then open two of them, the pothole and the parked bus at Swargate, and look at what was missing. The rest stay in the pile.'},
@@ -1069,7 +1111,7 @@ const STEPS=[
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Who keeps a street safe today. People reach the police through 112, the city through helplines and portals, and community groups through maps and workshops. Nine links, and people touch four. Along the rest a report stalls, and a warning never reaches the next person. The people nearby, shopkeepers, guards, auto drivers, are linked to nobody: help only if they happen to be there.'},
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'One door. People report, ask to walk with someone, or ask for help, and get warnings, status and a confirmed fix back. Sajag passes pinned reports to the departments, a located alert to 112, and asks the people nearby to help or confirm. Community groups share one map. Response times are in the open for oversight. The police and the city still do the work.'},
-  {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments: the last stretch home, where 12 of 18 who felt unsafe said it was after 9 PM; after it happens, when 0 of 23 had reported it; and in the moment, when the first help came from a guard nearby. One problem, so one set of solutions.'},
+  {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments, and Sajag answers each. On the way home: walk with someone from your bus, share an auto, a contact follows the trip. In the moment: SOS and 112 in one tap, help from people nearby, and a lent phone in stranger mode if hers is snatched. After it happens: report with a photo and a pin, see it move to fixed, Heads-up warns the next person.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
   {t:'The journey now: a woman commuter', els:['journey','jr-commuter'], n:'The core persona. Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
@@ -1102,7 +1144,7 @@ const STEPS=[
   // hidden for now (2026-12-04): 'An ordinary day, familiar compromises' and 'When did that become normal?'; put them back here and remove them from HIDE to restore
   const moved=[
     pick('Read the news. Look closer.'), ...STEPS.filter(s=>s.clip&&CLIPSHOW.includes(s.clip)).sort((a,b)=>CLIPORDER.indexOf(a.clip)-CLIPORDER.indexOf(b.clip)), pick('From small to serious'),
-    ...['Crimes against women, 2020–2024','The gap in the record','Safety in the city is not in our hands',
+    ...['Crimes against women, 2020–2024','The gap in the record','Safety in the city is not in our hands','Why nobody reports it',
         'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps','Opportunity map',
         'Defining the challenge',
         'What exists today, and where it sits','Where each one falls short','How I researched it','Empathy mapping, and what I inferred',
@@ -1134,14 +1176,17 @@ const STEPS=[
       'Safety does not stand alone','Defining the challenge','What exists today, and where it sits','Where each one falls short','How I researched it','Recognised risk. Unreported places.',
       'Every journey ends the same way','Her trip home, today and with Sajag','The vicious loops: reporting distrust','Where Sajag intervenes','Nobody faces the city alone',
       'Six design principles','The choice','Why I chose this one',
-      'One problem, one app','Moment 01: Getting home safely','Moment 02: Reporting without fear',
-      'Moment 03: Help, fast','Nearby Help: the radial call',
+      'One problem, one app','Moment 01: Getting home safely','Moment 03: Reporting without fear',
+      'Moment 02: Help, fast','Nearby Help: the radial call',
       'When things go wrong','Trust, safety and privacy','What ships first, and how it launches',
       'The destination','What testing changed, and what is still open','Closing: nobody faces the city alone']);
     const IDS=new Set(['clip-pothole','clip-swargate','t1-screens-0','t1-screens-next-0','t2-screens-0','t2-screens-next-1','t3-screens-0','t3-screens-next-1']);
     const keep=STEPS.filter(x=>T.has(x.t)||IDS.has(x.els[0]));
     STEPS.splice(0,STEPS.length,...keep);
   }
+  // hidden from the walk-through (the scenes stay on the board): six principles, the butterfly diagram
+  const HIDDEN=new Set(['dp-principles','t2-butterfly','all-more','all-tradeoffs']);
+  STEPS.splice(0,STEPS.length,...STEPS.filter(x=>!(x.els.length===1&&HIDDEN.has(x.els[0]))));
 })();
 
 let cur=0, overview=false, lastRect=null, arcTimer=null;
@@ -1314,6 +1359,25 @@ document.querySelectorAll('.scene').forEach(sc=>sc.addEventListener('click',()=>
   if(!overview) return; const i=STEPS.findIndex(s=>s.els.includes(sc.id)); if(i>=0) go(i);
 }));
 addEventListener('resize',()=>{ lastRect=null; overview?frame(boardRect(),0.94):go(cur); });
+/* ---- light loading: images wait until their slide is near, then the rest trickle in one by one ---- */
+function hostOf(el){ return el.closest('.scene,.clip,.detail,.repzone'); }
+let reframeT=null;
+function reframe(){ clearTimeout(reframeT); reframeT=setTimeout(()=>{ if(overview) return; const s=STEPS[cur]; if(s.sub||s.rw||s.els.includes('pile')) return;
+  const r=union(s.els.map(contentRect)); world.style.transition='none'; frame(r); lastRect=r; },120); }
+function wake(im){ if(!im.dataset.lz) return; im.addEventListener('load',()=>{ const h=hostOf(im); if(h&&!h.classList.contains('offstage')) reframe(); },{once:true}); im.src=im.dataset.lz; delete im.dataset.lz; }
+function wakeStep(i){ const s=STEPS[i]; if(!s) return; const ids=new Set([...s.els,...(s.keep||[])]), all=s.els.includes('pile')||!!s.clip;
+  document.querySelectorAll('#world img[data-lz]').forEach(im=>{ const h=hostOf(im); if(h&&(ids.has(h.id)||(all&&/clip|detail|repzone/.test(h.className)))) wake(im); }); }
+// after the first slides are in, the remaining images load quietly in story order
+let idleStarted=false;
+function trickle(){ if(idleStarted) return; idleStarted=true; let i=0;
+  const next=()=>{ while(i<STEPS.length){ wakeStep(i++); const pend=[...document.querySelectorAll('#world img')].filter(im=>im.src&&!im.complete);
+      if(pend.length){ Promise.all(pend.map(im=>new Promise(r=>{ im.addEventListener('load',r,{once:true}); im.addEventListener('error',r,{once:true}); }))).then(()=>setTimeout(next,60)); return; } } document.querySelectorAll("img[data-lz]").forEach(wake); };
+  next(); }
+const _go=go;
+go=function(i){ const t=Math.max(0,Math.min(STEPS.length-1,i)); for(let k=t;k<t+3;k++) wakeStep(k); _go(i); };
+const _ov=toggleOverview;
+toggleOverview=function(){ document.querySelectorAll('#world img[data-lz]').forEach(wake); _ov(); };
+addEventListener('load',()=>setTimeout(trickle,1500));
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>

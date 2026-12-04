@@ -66,11 +66,7 @@
           ['ride',1035,810,'Ride together','Nearest drop first'], ['home2',1325,810,'Home','Each rider confirms','e']],
         edges: [['off','dist'],['dist','ask'],['ask','accept'],['accept','walk'],['walk','home'],['ask','nobody','no one','R'],
           ['dist','share','too far','R'],['share','stand'],['stand','ride'],['ride','home2']] },
-      screens: [["app/home-safe", 585, 1266, "Getting home is on the home screen", [[0.04, 0.43, 0.96, 0.548, "Safety, walk with me and report: one tap each."], [0.04, 0.585, 0.96, 0.88, "Tonight's options, before she needs them."]], "A ticket and a route planner first. Getting there was never the hard part; getting home safely was."],
-    ['app/next-walk-ask', 585, 1266, 'Got off the bus? Ask who is going your way', [[0.0299, 0.201, 0.9692, 0.3472, 'Asked only to people from your bus.', 77], [0.03, 0.36, 0.97, 0.53, 'They see your direction, never your address.']],
-        'Any stranger nearby. The shared bus is what makes it trustworthy.'],
-      ['app/next-walk-accepted', 585, 1266, 'A co-passenger accepts', [[0.0462, 0.2397, 0.9573, 0.4372, 'You see who said yes.', 50]], null],
-      ['app/next-walk-live', 585, 1266, 'Walk together, live, until home', [[0.0513, 0.2073, 0.9487, 0.3598, 'A live walk, with the distance left.', 36], [0.0513, 0.3756, 0.9487, 0.4538, 'Your emergency contact can follow it too.', 40]], null]] },
+      screens: [["app/home-safe", 585, 1266, "Getting home is on the home screen", [[0.04, 0.105, 0.96, 0.47, "Tonight’s way home, before she needs it."]], "A ticket and a route planner first. Getting there was never the hard part; getting home safely was."], ["app/next-walk-ask", 585, 1266, "Got off the bus? Ask who is going your way", [[0.02, 0.3, 0.98, 0.48, "Same bus only. Women only, by default."]], "Any stranger nearby. The shared bus is what makes it trustworthy."], ["app/next-walk-accepted", 585, 1266, "A co-passenger accepts", [[0.03, 0.345, 0.97, 0.54, "Only people who got off at her stop."]], null], ["app/next-walk-live", 585, 1266, "Walk together, live, until home", [[0.04, 0.085, 0.96, 0.3, "Live, with the distance left."]], null]] },
     { key: 't2', moment: 'After it happens', n: '02', col: C.blue, short: 'Reporting without fear', char: 'char-student', charH: 520,
       hmw: 'How might we report real-world problems, <em>without hesitation or fear?</em>',
       ev: [
@@ -101,7 +97,7 @@
           ['verify','close','yes','R'],['submit','feed','community','R'],['feed','support'],
           ['support','wip','priority + evidence','hv@-35 L'],['verify','wip','no · re-inspect','hv@35 R dash']],
         lanes: [['AUTHORITY', 913, 254]] },
-      screens: [["app/report-home", 585, 1266, "City Makers: report an issue", [[0.0496, 0.2397, 0.9496, 0.3997, "One clear entry point to report.", 0], [0.05, 0.43, 0.95, 0.585, "The most common issues, one tap away."]], "A free-text box: every report explained from scratch."], ["app/report-form", 585, 1266, "Category, photo and pinned location", [[0.041, 0.0999, 0.9598, 0.1797, "The category routes it to the right department.", 19], [0.03, 0.81, 0.97, 0.895, "It names who receives it."]], null], ["app/report-tracking", 585, 1266, "A ticket ID and a visible timeline", [[0.04, 0.1, 0.96, 0.2, "A ticket ID and a status badge to follow."], [0.0393, 0.5999, 0.9598, 0.8199, "Reported → acknowledged → crew sent.", 19]], "\"Complaint registered\", then silence. People stop reporting."], ["app/report-feed", 585, 1266, "Neighbours see and support reports", [[0.04, 0.145, 0.96, 0.18, "Filter by issue type."], [0.04, 0.22, 0.96, 0.445, "Upvote instead of reporting again."]], null]] },
+      screens: [["app/report-home", 585, 1266, "Report: what is it?", [[0.03, 0.38, 0.97, 0.655, "The common issues, one tap away."]], "A free-text box: every report explained from scratch."], ["app/report-form", 585, 1266, "The photo does the explaining", [[0.03, 0.17, 0.97, 0.37, "Category read from the photo; faces blurred."]], null], ["app/report-tracking", 585, 1266, "A timeline she can follow", [[0.03, 0.085, 0.97, 0.37, "Reported → assigned → crew today."]], "\"Complaint registered\", then silence. People stop reporting."], ["app/report-feed", 585, 1266, "Neighbours back a report", [[0.03, 0.21, 0.97, 0.385, "A +1 instead of a new report."]], null]] },
     { key: 't3', moment: 'In the moment', n: '03', col: C.red, short: 'Help, fast', char: 'char-vendor', charH: 470,
       hmw: 'How might we get help to someone fast, <em>whatever the emergency?</em>',
       ev: [
@@ -131,7 +127,7 @@
           ['explore',1035,810,'Explore area','Keep browsing']],
         edges: [['open','emerg','get help'],['emerg','sos'],['sos','call'],['open','mark'],['mark','hold'],['hold','details'],
           ['details','confirm'],['confirm','onmap'],['open','browse','look around'],['browse','search'],['search','explore']] },
-      screens: [["app/safety-map", 585, 1266, "Nearby alerts on the safety map", [[0.66, 0.02, 0.97, 0.06, "Emergency, always top-right."], [0.54, 0.61, 0.97, 0.655, "One visible control to mark an area."]], null], ["app/safety-emergency", 585, 1266, "Emergency: call 112 or a contact", [[0.05, 0.515, 0.95, 0.7, "Call 112 first; contacts second."]], "One SOS for everything. Help now and a worry need different next steps."], ["app/safety-mark-start", 585, 1266, "Mark an unsafe area: touch and drag", [[0.25, 0.21, 0.75, 0.27, "Touch and drag a circle to cover the area."]], "Gesture only. Now a visible button sits beside it."], ["app/safety-mark-form", 585, 1266, "Type, date and time make it specific", [[0.04, 0.495, 0.96, 0.56, "Date and time, not an undated pin."], [0.04, 0.575, 0.96, 0.7, "Four categories; a note is optional."]], null], ["safety-shortcut", 630, 680, "Proposed: silent shortcut", [], null], ["screen-safety-saved", 440, 855, "Proposed: location saved, report later", [], null]] },
+      screens: [["app/safety-map", 585, 1266, "Alerts nearby, SOS always in reach", [[0.72, 0.012, 0.975, 0.075, "SOS, always top-right."]], null], ["app/safety-mark-start", 585, 1266, "Mark a spot: touch and drag", [[0.29, 0.2, 0.71, 0.255, "Drag a circle over the area."]], "Gesture only. Now a visible button sits beside it."], ["app/safety-mark-form", 585, 1266, "What happened, in one tap", [[0.04, 0.545, 0.96, 0.715, "Six answers, a note is optional."]], null], ["safety-shortcut", 630, 680, "Proposed: silent shortcut", [], null], ["screen-safety-saved", 440, 855, "Proposed: location saved, report later", [], null]] },
   ];
 
   /* scenario clip: how she uses the feature, with the real prototype screens beside it (clip: prompts/scenario-videos.md) */
@@ -144,45 +140,45 @@
                [3.4, "app/next-walk-accepted", "Someone says yes", "Asha, from the same bus, accepts. She can see who said yes before she walks."],
                [5.8, "app/next-walk-live", "Walking together, live", "The walk is live with the distance left, and her emergency contact can follow it."] ] },
     t2: { video: "videos/report-and-follow.mp4", poster: "videos/report-and-follow.jpg", title: "Reporting and following: how she uses it",
-      kicker: "Moment 02 · report, then follow it", head: "She reports it, <em style=\"font-weight:400\">and hears back</em>",
+      kicker: "Moment 03 · report, then follow it", head: "She reports it, <em style=\"font-weight:400\">and hears back</em>",
       note: "The real prototype screens. The clip shows the design intent, not tested use; the city side of the ticket is simulated.",
       speaker: "One short clip with the real prototype beside it. She notices the dead streetlight, reports it with a photo and a pinned location, gets a ticket with a visible timeline, and sees neighbours supporting it. The relief at the end is the design intent, not tested use.",
       beats: [ [0, "app/report-form", "She reports it", "A category, a photo and a pinned location. No form to fill in free text."],
                [3.6, "app/report-tracking", "A ticket she can follow", "A ticket ID and a timeline: reported, acknowledged, crew dispatched."],
                [5.8, "app/report-feed", "Neighbours see it too", "Others in the area see the report and can support it, so one problem is one ticket."] ] },
     t3: { video: "videos/nearby-help.mp4", poster: "videos/nearby-help.jpg", title: "Nearby Help: how she uses it",
-      kicker: "Moment 03 · help, fast", head: "Help is <em style=\"font-weight:400\">close by</em>",
+      kicker: "Moment 02 · help, fast", head: "Help is <em style=\"font-weight:400\">close by</em>",
       note: "The real prototype screens. The clip shows the design intent, not tested use; the responders are simulated until Sajag has a server.",
       speaker: "One short clip with the real prototype beside it. She is alone and afraid, taps Alert people nearby next to Call 112, the alert widens in rings, and a verified responder accepts. The relief at the end is the design intent, not tested use; responders are simulated in the prototype.",
       beats: [ [0, "app/next-help-entry", "She alerts people nearby", "Next to Call 112, never instead of it. Verified responders within 1 km."],
                [3.4, "app/next-help-rings", "The alert widens in rings", "100 m, then 300 m, then 1 km, and 112 stays one tap away."],
                [5.8, "app/next-help-accepted", "A responder accepts", "Someone verified is on the way and the rest stand down. Her exact location goes only to the person who accepts."] ] },
     t2_garbage: { video: "videos/report-garbage.mp4", poster: "videos/report-garbage.jpg", title: "Seeing garbage: report it in a photo",
-      kicker: "Moment 02 · report, then follow it", head: "A photo, a pin, <em style=\"font-weight:400\">and it is reported</em>",
+      kicker: "Moment 03 · report, then follow it", head: "A photo, a pin, <em style=\"font-weight:400\">and it is reported</em>",
       speaker: "One short clip with the prototype beside it. She sees a garbage pile, takes a photo, the report is drafted with her location, and she follows it afterwards. Design intent, not tested use.",
       beats: [ [0, "app/report-form", "She takes a photo", "A category, a photo and a pinned location are the report. Nothing to type."],
                [3.6, "app/report-tracking", "It is sent, with a ticket", "The report goes to the city with its location and a ticket ID."],
                [5.8, "app/report-feed", "Neighbours see it too", "Others in the area can see and support it, so one problem is one ticket."] ] },
     t3_mark: { video: "videos/mark-spot.mp4", poster: "videos/mark-spot.jpg", title: "Mark the spot: how she uses it",
-      kicker: "Moment 03 · help, fast", head: "Mark the spot, <em style=\"font-weight:400\">so others know</em>",
+      kicker: "Moment 02 · help, fast", head: "Mark the spot, <em style=\"font-weight:400\">so others know</em>",
       speaker: "One short clip with the real prototype beside it. On a street that feels unsafe she opens the safety map, marks the area with a gesture and saves it with a time, so others see it. Design intent, not tested use.",
       beats: [ [0, "app/safety-map", "She checks the safety map", "Nearby alerts on the map. Emergency, always top-right."],
                [3.2, "app/safety-mark-start", "She marks the area", "Touch and drag a circle to cover the area."],
                [5.6, "app/safety-mark-form", "A specific, dated report", "Type, date and time, so it is a specific report and not an undated marker."] ] },
     t3_accident: { video: "videos/accident-help.mp4", poster: "videos/accident-help.jpg", title: "An accident: help in seconds",
-      kicker: "Moment 03 · help, fast", head: "Someone is hurt, <em style=\"font-weight:400\">help is nearby</em>",
+      kicker: "Moment 02 · help, fast", head: "Someone is hurt, <em style=\"font-weight:400\">help is nearby</em>",
       speaker: "One short clip with the real prototype beside it. A bystander sees an accident and taps Alert people nearby; the alert widens in rings and a verified responder accepts. Design intent, not tested use; responders are simulated in the prototype.",
       beats: [ [0, "app/next-help-entry", "He taps Alert people nearby", "Next to Call 112, never instead of it. Verified responders within 1 km."],
                [3.4, "app/next-help-rings", "The alert widens", "100 m, then 300 m, then 1 km, and 112 stays one tap away."],
                [5.8, "app/next-help-accepted", "A responder accepts", "Someone verified is on the way and the rest stand down."] ] },
     t3_fall: { video: "videos/fall-check.mp4", poster: "videos/fall-check.jpg", title: "A fall: the phone asks first",
-      kicker: "Moment 03 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
+      kicker: "Moment 02 · help, fast", head: "She falls, <em style=\"font-weight:400\">the phone asks if she is okay</em>",
       speaker: "One short clip with the real prototype beside it. She slips on a broken kerb and her phone lands out of reach. A hard impact and then stillness: the phone asks if she is okay. One tap cancels; if she cannot answer in 60 seconds, Nearby Help starts on its own. Design intent, not tested use.",
       beats: [ [0, "app/next-fall-check-60", "The phone felt a hard fall", "A hard impact, then stillness: are you okay? 60 seconds to answer."],
                [4.6, "app/next-help-rings", "She taps Get help now", "Nearby Help widens in rings, with 112 alongside. Had she not answered, it would start on its own."],
                [6.6, "app/next-help-accepted", "Someone is on the way", "A verified responder accepts. A dropped phone alone never sends anything."] ] },
     t2_pothole: { video: "videos/pothole-many.mp4", poster: "videos/pothole-many.jpg", title: "A pothole: many vehicles, one tap",
-      kicker: "Moment 02 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
+      kicker: "Moment 03 · reporting without fear", head: "Many vehicles feel it, <em style=\"font-weight:400\">one tap confirms it</em>",
       speaker: "One short clip with the real prototype beside it. An auto and a car bounce over the same pothole, then she rides over it too. Her phone felt the jolt and asks: was there a pothole here? It shows the other vehicles that felt it today. She taps yes, and her report joins theirs. Design intent, not tested use; the other vehicles are simulated.",
       beats: [ [0, "app/next-pothole-many2", "Vehicle after vehicle jolts", "Each phone that feels a jolt at the same spot adds to one signal. One jolt alone sends nothing."],
                [4.6, "app/next-pothole-many2", "She is asked to confirm", "Was there a pothole here? Yes, speed bump, or not sure."],
@@ -192,11 +188,11 @@
     id = id || t.key; const S = SCN[id], sc = section(id + "-scn", x, y, 1800, 960, "How she uses it");
     title(sc, S.kicker, S.head);
     html(sc, 60, 190, 1040, `<div style="width:1040px;height:585px;border-radius:22px;overflow:hidden;border:2px solid #e2e8f0;background:#fff;position:relative">
-      <video class="scn-video" muted playsinline preload="auto" poster="${S.poster}" src="${S.video}" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>`, "t pop", .2);
+      <video class="scn-video" muted playsinline preload="none" poster="${S.poster}" src="${S.video}" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>`, "t pop", .2);
     html(sc, 60, 800, 1040, `<div class="scn-steps" style="display:flex;gap:14px">${S.beats.map(([, , h, p], i) => `<div class="scn-step" data-i="${i}" style="flex:1;border-top:4px solid #e2e8f0;padding-top:10px;opacity:.45;transition:all .4s">
       <b title="${p}" style="font:800 24px/1.25 Plus Jakarta Sans,sans-serif;color:${INK}">${i + 1} · ${h}</b></div>`).join("")}</div>`, "t pop", .5);
     html(sc, 1230, 150, 420, `<div class="scn-phone" style="width:400px;height:866px;position:relative;border:8px solid #0f172a;border-radius:44px;overflow:hidden;box-sizing:border-box;background:#fff">${S.beats.map(([, img], i) =>
-      `<img data-i="${i}" src="images/${img}.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i ? 0 : 1};transition:opacity .5s">`).join("")}</div>`, "t pop", .35);
+      `<img data-i="${i}" src="images/${img}.jpg?v=2" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i ? 0 : 1};transition:opacity .5s">`).join("")}</div>`, "t pop", .35);
     const v = sc.querySelector("video"), set = i => sc.querySelectorAll("[data-i]").forEach(e => {
       const on = +e.dataset.i === i; if (e.tagName === "IMG") e.style.opacity = on ? 1 : 0; else { e.style.opacity = on ? 1 : .45; e.style.borderTopColor = on ? t.col : "#e2e8f0"; } });
     const sync = () => { let i = 0; S.beats.forEach(([at], k) => { if (v.currentTime >= at) i = k; }); set(i); };
@@ -279,22 +275,23 @@
          [['Mark an area by hand', 'Hold for how bad, drag for how far'], ['Gesture only', 'Nobody finds what they cannot see']],
          [['Help is one tap away', '112 or a contact, from Safety'], null]],
   };
-  // the evidence, cut to a big figure and a few words
-  const EVS = {
-    t1: [['After 9 PM', '12 of 18 who felt unsafe'], ['Gets off early', 'into an unfamiliar last mile'], ['The last stretch', 'a dim walk from the main road']],
-    t2: [['0 / 23', 'had reported the spot'], ['54 vs 2,385', 'negligence cases vs pothole deaths', 'NCRB · MoRTH 2024'], ['Afraid', 'of being identified, or ignored'], ['11 / 18', 'said the light worked, but dim']],
-    t3: [['First aid', 'came from a guard, first'], ['A shop', 'where a followed student waited'], ['18 / 24', 'had felt unsafe somewhere']],
+  // what can go wrong, one per row, facing the decision that answers it
+  const RISKS = {
+    t1: [['Alone on the last stretch', 'A dim walk after the bus, late at night'], ['Nobody knows she got home', 'Family is far away when it matters'], ['The wrong person offers', 'Walking with a stranger can feel worse']],
+    t2: [['Reporting takes too long', 'The same story, typed out every time'], ['The report vanishes', 'No reply, so no next report'], ['Afraid to report', 'Of being identified, or ignored']],
+    t3: [['Panic, and the wrong button', 'A worry and an emergency need different help'], ['The danger stays unknown', 'The next person walks into the same spot'], ['Help is too far away', 'Formal help takes time; a guard was first']],
   };
   function decisions(t, x, y) {
     const sc = section(`${t.key}-decisions`, x, y, 1800, 1000, `Decisions for problem ${t.n}`);
     html(sc, 60, 30, 1700, `<div style="font:700 20px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${RED};margin-bottom:12px">Moment ${t.n} of 03 · ${t.moment}</div>
       <div style="font:700 54px/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;max-width:1500px">${t.hmw}</div>`, 't');
-    const TOP = 250, E = EVS[t.key], EH = Math.min(150, 600 / E.length);
-    // left: what I heard, as big figures
-    html(sc, 60, TOP, 480, `<div style="font:700 16px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${MUTED};border-bottom:2px solid ${INK};padding-bottom:12px">What I heard</div>`, 't pop', .1);
-    E.forEach(([big, cap, src], i) => html(sc, 60, TOP + 50 + i * EH, 480, `<div style="height:${EH}px;box-sizing:border-box;border-bottom:1.5px solid #e2e8f0;padding-top:${E.length > 3 ? 14 : 22}px">
-      <div style="font:800 ${E.length > 3 ? 40 : 46}px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.2px;color:${RED}">${big}</div>
-      <div style="font:500 19px/1.35 Inter,sans-serif;color:${MUTED};margin-top:8px">${cap}${src ? ` <span style="font-size:14px;color:#94a3b8">· ${src}</span>` : ''}</div></div>`, 't pop', .2 + i * .1));
+    const TOP = 250, E = RISKS[t.key], RH0 = 190;
+    // left: what can go wrong, row by row against the decisions on the right
+    html(sc, 60, TOP, 480, `<div style="font:700 16px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:${RED};border-bottom:2px solid ${INK};padding-bottom:12px">What can go wrong</div>`, 't pop', .1);
+    E.forEach(([p, cap], i) => html(sc, 60, TOP + 50 + i * RH0, 480, `<div style="height:${RH0}px;box-sizing:border-box;border-bottom:1.5px solid #e2e8f0;display:flex;align-items:center;gap:18px">
+      <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#fdecec;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${RED}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span>
+      <div><div style="font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px;color:${RED}">${p}</div>
+      <div style="font:500 18px/1.35 Inter,sans-serif;color:${MUTED};margin-top:6px">${cap}</div></div></div>`, 't pop', .2 + i * .1));
     // right: what I decided, and what it beat
     const P = PAIRS[t.key], X = 640, W = 1100, RH = 190;
     html(sc, X, TOP, W, `<div style="display:flex;justify-content:space-between;font:700 16px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;border-bottom:2px solid ${INK};padding-bottom:12px"><span style="color:${GREEN}">What I decided</span><span style="color:#94a3b8">Instead of</span></div>`, 't pop', .1);
@@ -369,7 +366,7 @@
     items.forEach(({ img, w, h, cap, zooms, alt }, k) => {
       const d = .3 + (k % 2) * .6, top = TOP + (H - h) / 2;
       sc._items.push([cx, cx + span({ w, zooms })]);
-      const app = img.startsWith('app/'), src = app ? `images/${img}.jpg` : `images/site/${img}.jpg`;
+      const app = img.startsWith('app/'), src = app ? `images/${img}.jpg?v=2` : `images/site/${img}.jpg`;
       html(sc, cx, top, w, `<img class="shot${app ? ' appshot' : ''}" src="${src}" alt="${cap}" style="width:${w}px;height:${h}px;object-fit:contain">`, 't pop', d);
       html(sc, cx - 10, TOP + H + 22, w + 60, `<div class="cap"><span>${from + k + 1}</span><div>${cap}</div></div>`, 't pop', d + .1);
       // enlarged detail cards, stacked beside the phone
@@ -386,7 +383,7 @@
         html(sc, zx, zy, ZW, `<div style="font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;color:${INK}">${c.note}</div>`, 't pop', nd);
         const cy0 = zy + 52;
         html(sc, zx, cy0, c.cw, `<div style="width:${c.cw}px;height:${c.ch}px;overflow:hidden;${c.rad ? `border-radius:${c.rad.toFixed(1)}px` : `border-radius:14px;background:#fff`};box-shadow:0 12px 24px -6px rgba(16,24,40,.18)">
-            <img src="images/${img.replace('app/', 'app/hi/')}.jpg" alt="" style="display:block;width:${big}px;margin-left:${-c.x0 * big}px;margin-top:${-c.y0 * big * HI.h / HI.w}px;max-width:none"></div>`, 't pop', nd + .1);
+            <img src="images/${img.replace('app/', 'app/hi/')}.jpg?v=2" alt="" style="display:block;width:${big}px;margin-left:${-c.x0 * big}px;margin-top:${-c.y0 * big * HI.h / HI.w}px;max-width:none"></div>`, 't pop', nd + .1);
         // outline the source region on the phone, and connect it to the card
         const rx = cx + c.x0 * w, ry = top + c.y0 * h, rw = (c.x1 - c.x0) * w, rh = (c.y1 - c.y0) * h;
         const r = svgEl('rect', { x: rx, y: ry, width: rw, height: rh, rx: 6, fill: 'none', stroke: t.col, 'stroke-width': 2.5, 'stroke-dasharray': '4 4', class: 'pop' }, s);
@@ -407,14 +404,14 @@
 
   /* ---------------- more screens per problem, captured from the running prototype ---------------- */
   TRACKS[0].next = [
-    ['app/next-ride-start', 585, 1266, 'Too far to walk? Share an auto', [[0.04, 0.285, 0.96, 0.35, 'Women only, by default.'], [0.04, 0.362, 0.96, 0.548, 'Your bus, your stop. Area shown, never address.']],
+    ['app/next-ride-start', 585, 1266, 'Too far to walk? Share an auto', [[0.03, 0.3, 0.98, 0.48, 'Women only. Area shown, never the address.']],
       'An auto alone, via a ride app. The shared bus is the trust.'],
-    ['app/next-ride-matched', 585, 1266, 'A group, in drop order, fare split', [[0.0513, 0.2429, 0.9487, 0.4846, 'Nearest drop first; fare split by distance.', 42], [0.0513, 0.4988, 0.9487, 0.6126, 'Auto and driver known before boarding.', 42]], null],
-    ['app/next-ride-riding', 585, 1266, 'Together until everyone is home', [[0.0513, 0.2429, 0.9487, 0.4846, 'Each rider confirms when she is home.', 42], [0.0504, 0.498, 0.9496, 0.5774, 'A detour alerts everyone in the auto.', 46]], null],
-    ['app/next-regulars-suggest', 585, 1266, 'Same bus, same stop: your regulars', [[0.05, 0.077, 0.95, 0.335, 'The same women, the same stop, most nights.'], [0.05, 0.355, 0.95, 0.486, 'All say yes; anyone can leave.']],
+    ['app/next-ride-matched', 585, 1266, 'A group, in drop order, fare split', [[0.03, 0.34, 0.97, 0.6, 'Nearest drop first; each pays her share.']], null],
+    ['app/next-ride-riding', 585, 1266, 'Together until everyone is home', [[0.03, 0.31, 0.97, 0.57, 'Each rider confirms she is home.']], null],
+    ['app/next-regulars-suggest', 585, 1266, 'Same bus, same stop: your regulars', [[0.04, 0.085, 0.96, 0.39, 'The same women, most nights.']],
       'New strangers every night. Trust grows with the same faces.'],
-    ['app/next-regulars-group', 585, 1266, 'Tonight: who is on the bus', [[0.05, 0.323, 0.95, 0.566, 'Who from the group is on the bus tonight.'], [0.05, 0.584, 0.95, 0.646, 'Walk or share an auto, with people you know.']], null],
-    ['app/next-auto-stand', 585, 1266, 'A verified auto stand at the stop', [[0.05, 0.243, 0.95, 0.441, 'Permit and licence checked.'], [0.05, 0.495, 0.95, 0.72, 'Rated by women riding at night.']], null],
+    ['app/next-regulars-group', 585, 1266, 'Tonight: who is on the bus', [[0.03, 0.385, 0.97, 0.6, 'Who from the group is on board.']], null],
+    ['app/next-auto-stand', 585, 1266, 'A verified auto stand at the stop', [[0.03, 0.455, 0.97, 0.715, 'Permits checked, rated by women at night.']], null],
   ];
   TRACKS[0].nextGroups = [3, 3];
   TRACKS[0].nextHeads = ['Getting home together · <em style="font-weight:400">share an auto</em>', 'Getting home together · <em style="font-weight:400">regulars and verified autos</em>'];
@@ -422,65 +419,97 @@
   TRACKS[0].nextHead = 'Getting home, <em style="font-weight:400">not alone</em>';
   TRACKS[0].nextNote = 'When the walk is too long, or nobody is free, she still is not alone: a shared auto with women from her bus, or her regulars.';
   TRACKS[1].next = [
-    ['app/next-still-here', 585, 1266, 'Still here? One tap as you pass', [[0.03, 0.26, 0.97, 0.435, 'Within 30 m: still here, or fixed?']],
+    ['app/next-still-here', 585, 1266, 'Still here? One tap as you pass', [[0.02, 0.185, 0.98, 0.43, 'Within 30 m: still here, or fixed?']],
       'Asking for new reports: 0 of 23 ever had. Confirming is one tap.'],
-    ['app/next-still-confirmed', 585, 1266, 'Confirmed: the report stays alive', [[0.22, 0.255, 0.8, 0.325, 'Keeps the report current, and earns points.']], null],
-    ['app/next-pothole-many2', 585, 1266, 'Many vehicles feel it, you confirm it', [[0.05, 0.438, 0.95, 0.713, 'Every vehicle that felt a jolt at this spot today.'], [0.05, 0.79, 0.95, 0.913, 'You only confirm it, or say it was a speed bump.', 56]], null],
-    ['app/next-points', 585, 1266, 'Green points you can spend', [[0.041, 0.1007, 0.959, 0.2599, 'Earned by confirming, reporting, walking someone home.', 35], [0.041, 0.5999, 0.959, 0.91, 'Spent on the way home: an auto, the metro, the bus.', 26]], null],
-    ['app/next-report-photo', 585, 1266, 'The photo does the explaining', [[0.08, 0.39, 0.64, 0.46, 'Category read from the photo; faces and plates blurred.']], null],
-    ['app/next-report-checks', 585, 1266, 'Checked before it goes public', [[0.05, 0.565, 0.95, 0.88, 'Four checks before anyone sees it.']], null],
-    ['app/next-report-held', 585, 1266, 'Unsure? Held for a person', [[0.05, 0.41, 0.95, 0.47, 'Held for a person, never deleted.'], [0.05, 0.65, 0.95, 0.72, 'It says which check failed.']],
+    ['app/next-still-confirmed', 585, 1266, 'Confirmed: the report stays alive', [[0.25, 0.258, 0.75, 0.335, 'It stays current, and earns points.']], null],
+    ['app/next-pothole-many2', 585, 1266, 'The phone felt the jolt', [[0.03, 0.43, 0.97, 0.815, 'She only confirms, or says speed bump.']], null],
+    ['app/next-points', 585, 1266, 'Green points you can spend', [[0.03, 0.09, 0.97, 0.575, 'Spent on the way home.']], null],
+    ['app/report-checks', 585, 1266, 'Checked before it goes public', [[0.03, 0.505, 0.97, 0.875, 'Four checks before anyone sees it.']], null],
+    ['app/report-held', 585, 1266, 'Unsure? A person checks it', [[0.03, 0.445, 0.97, 0.785, 'Held for a person, never deleted.']],
       'Auto-deleting doubtful reports. One wrong delete ends that person’s reporting.'],
   ];
-  TRACKS[1].nextGroups = [4, 3];
+  TRACKS[1].nextGroups = [4, 2];
   TRACKS[1].nextHeads = [null, 'Fake reports, <em style="font-weight:400">filtered without silencing anyone</em>'];
   TRACKS[1].nextNotes = [null, 'The worry about a reporting app is fake reports. Before a report goes public, Sajag checks it: is the photo reused, was it taken here today, does it show the category, is it already reported. Anything unclear is held for a person to review and the reporter is told why. Nothing is deleted on its own: a real report wrongly deleted is a voice lost.'];
   TRACKS[1].nextHead = 'Reporting, <em style="font-weight:400">without filing a report</em>';
   TRACKS[1].nextNote = 'Reporting without reporting. A one-tap "Still here?" as you pass, a pothole drafted by the phone\'s motion sensor, and green points you can spend on the way home.';
   TRACKS[2].next = [
-    ['app/next-help-entry', 585, 1266, 'Alert people nearby, next to 112', [[0.03, 0.54, 0.97, 0.645, 'Beside 112: verified people within 1 km.']], null],
-    ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.15, 0.09, 0.85, 0.39, 'Rings widen: 100 m, then 300 m, then 1 km.'], [0.0513, 0.4976, 0.9487, 0.737, 'Identities hidden until one accepts.', 41]],
+    ['app/next-help-entry', 585, 1266, 'Alert people nearby, next to 112', [[0.03, 0.53, 0.5, 0.68, 'Verified people within 1 km.']], null],
+    ['app/next-help-rings', 585, 1266, 'The alert widens in rings', [[0.1, 0.07, 0.9, 0.39, 'Rings widen: 100 m, 300 m, 1 km.']],
       'Broadcast to everyone nearby. Verified people only.'],
-    ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.0513, 0.4976, 0.9487, 0.5948, 'The first to accept gets her location.', 40], [0.03, 0.605, 0.97, 0.71, '112 is always called as well.']], null],
-    ['app/next-headsup-walk', 585, 1266, 'Walking: the hazard, spoken', [[0.05, 0.152, 0.95, 0.344, 'A short spoken warning, before you reach it.'], [0.05, 0.447, 0.95, 0.687, "What is ahead, from people's reports."]], null],
-    ['app/next-headsup-ride', 585, 1266, 'On a two-wheeler: the hazard, felt', [[0.05, 0.152, 0.95, 0.326, 'Felt, not seen: the phone or watch buzzes.'], [0.0496, 0.4739, 0.9496, 0.752, 'One rhythm per hazard.', 29]],
+    ['app/next-help-accepted', 585, 1266, 'One accepts; the rest stand down', [[0.03, 0.5, 0.97, 0.715, 'The first to accept comes; 112 too.']], null],
+    ['app/next-headsup-walk', 585, 1266, 'Walking: the hazard, spoken', [[0.04, 0.155, 0.96, 0.365, 'Spoken, before you reach it.']], null],
+    ['app/next-headsup-ride', 585, 1266, 'On a two-wheeler: the hazard, felt', [[0.03, 0.415, 0.97, 0.69, 'One rhythm per hazard.']],
       'A pop-up or a sound. Riders cannot look; helmets muffle sound.'],
-    ['app/next-fall-check-60', 585, 1266, 'A hard fall: "Are you okay?"', [[0.1, 0.24, 0.9, 0.38, 'No answer in 60 s: Nearby Help starts.'], [0.1, 0.57, 0.9, 0.70, 'One tap and nothing is sent.']],
+    ['app/next-fall-check-60', 585, 1266, 'A hard fall: "Are you okay?"', [[0.08, 0.285, 0.92, 0.705, 'No answer in 60 s: help starts.']],
       'Alerting on any drop. Phones fall all the time.'],
+    ['app/lend-start', 585, 1266, 'A stranger lends a phone', [[0.03, 0.475, 0.97, 0.715, 'Three things work. Nothing else opens.']],
+      'Handing over an unlocked phone. Few would.'],
+    ['app/lend-stranger', 585, 1266, 'Stranger mode, on a borrowed phone', [[0.02, 0.235, 0.98, 0.515, 'Call, 112, or a police card.']], null],
+    ['app/lend-card', 585, 1266, 'A police card, in a minute', [[0.03, 0.56, 0.97, 0.71, 'Her IMEI, from her account. CEIR blocks it.']], null],
+    ['app/lend-sent', 585, 1266, 'Sent, and her contacts warned', [[0.03, 0.29, 0.97, 0.51, 'Contacts warned against scam calls.']], null],
   ];
-  TRACKS[2].nextGroups = [3, 3];
-  TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">and asked after</em>'];
-  TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road. After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 60 seconds, Nearby Help starts on its own, with 112 alongside.'];
+  TRACKS[2].nextGroups = [3, 3, 2, 2];
+  TRACKS[2].nextHeads = [null, 'Warned before, <em style="font-weight:400">and asked after</em>', 'Her phone is snatched · <em style="font-weight:400">a stranger lends one</em>', 'Her phone is snatched · <em style="font-weight:400">a police card</em>'];
+  TRACKS[2].nextNotes = [null, 'Warned before, not after. Reported hazards on your route reach you before you reach them. Walking: a short spoken warning in your earphones. On a two-wheeler: the phone or watch buzzes in a rhythm, one per kind of hazard, so the rider keeps eyes on the road. After a crash, the person may not be able to reach the phone. A hard impact followed by stillness asks: are you okay? One tap cancels. If nobody answers in 60 seconds, Nearby Help starts on its own, with 112 alongside.', 'When her phone is snatched. A stranger lends a phone in stranger mode: only a call, 112 or a police card work; apps stay locked and notifications go silent, so the owner says yes. Three things work, nothing else opens. In the prototype; not yet tested with people.', 'On the lent phone she raises a police card: the place and time come from that phone, the IMEI from her own account, saved at sign-up. It goes to the nearest station with a request to block the phone through CEIR, and her contacts are warned not to send money to her number. Anyone who saw it can raise the card too.'];
   TRACKS[2].nextHead = 'Help from the people <em style="font-weight:400">already there</em>';
   TRACKS[2].nextNote = 'Help from the people already there. Verified responders nearby are alerted in widening rings, alongside 112, so help can arrive before the emergency services.';
+
+  // Help, fast comes second: the most urgent moment goes before reporting
+  TRACKS.splice(1, 2, TRACKS[2], TRACKS[1]);
+  TRACKS.forEach((t, i) => { t.n = '0' + (i + 1); });
 
   /* ---------------- lay out the three rows ---------------- */
   const ROW0 = 12200, ROWGAP = 1400, steps = [];
   /* ---------------- one problem, one app: the three moments and their answers, side by side ---------------- */
   function overview() {
-    const sc = section('solve-all', -2400, ROW0, 1800, 960, 'One problem, one app');
-    title(sc, 'How Sajag solves it', 'One problem, <em style="font-weight:400">one app</em>');
-    html(sc, 60, 150, 1700, `<div style="font:500 24px/1.4 Inter,sans-serif;color:${MUTED}">Feeling unsafe in the city, and facing it alone. Three moments, answered in one place, with the same map and the same people nearby.</div>`, 't pop', .1);
-    const COLS = [
-      ['01', 'On the way home', 'The last stretch, alone', 'app/home-safe', [['Walk with me', 'someone from your bus walks with you'], ['Share an auto', 'women from the same bus, one auto'], ['Regulars', 'the same faces, every night']]],
-      ['02', 'After it happens', 'Nobody reports it', 'app/report-home', [['A photo and a pin', 'reported in seconds'], ['Still here?', 'one tap as you pass'], ['Fix confirmed', 'a neighbour checks it']]],
-      ['03', 'In the moment', 'Help is far away', 'next-help-rings', [['Nearby Help', 'verified people close by, with 112'], ['Warned before', 'hazards on your route, ahead of you'], ['The phone asks', 'after a fall or a crash']]],
+    const sc = section('solve-all', -2400, ROW0, 1800, 1070, 'One problem, one app');
+    title(sc, 'How Sajag solves it', 'One app, <em style="font-weight:400">four levels of urgency</em>');
+    // four levels of urgency: the worse it is, the faster and closer the help
+    const LV = [
+      ['1', 'Note it', 'within days', '#64748b', 'Pothole · broken light · stray dogs',
+        [['Photo and pin'], ['Checked'], ['Sent to the ward'], ['A neighbour confirms the fix', 1]]],
+      ['2', 'Warn others', 'within hours', '#D9921E', 'Open drain · dark stretch',
+        [['Mark the spot'], ['"Still here?" keeps it fresh'], ['Heads-up warns people on the way', 1]]],
+      ['3', 'Do not go alone', 'right now', '#E0662F', 'The last stretch at night',
+        [['Walk with someone from the bus'], ['or share an auto'], ['A contact follows the trip', 1]]],
+      ['4', 'Emergency', 'within seconds', RED, null, null],
     ];
-    COLS.forEach(([n, when, prob, img, feats], i) => {
-      const x = 60 + i * 580, d = .3 + i * .25;
-      html(sc, x, 230, 540, `<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#F5BFDF;font:800 16px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span>
-        <span style="font:700 17px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">${when}</span></div>
-        <div style="margin-top:12px;font:800 34px/1.15 'Plus Jakarta Sans',sans-serif;color:${INK}">${prob}</div>
-        <div style="margin-top:8px;font:600 22px Inter,sans-serif;color:#0066ff">↓ Sajag</div>`, 't pop', d);
-      html(sc, x, 410, 540, `<div style="display:flex;gap:24px;align-items:flex-start">
-        <img class="shot appshot" src="images/app/${img.replace('app/', '')}.jpg" alt="" style="width:200px;height:433px;object-fit:contain;flex:none">
-        <div style="display:flex;flex-direction:column;gap:16px;padding-top:10px">${feats.map(([f, w]) =>
-          `<div style="border-left:4px solid #0066ff;padding:2px 0 2px 14px"><b style="font:800 23px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${f}</b><div style="font:500 18px/1.35 Inter,sans-serif;color:${MUTED};margin-top:3px">${w}</div></div>`).join('')}</div></div>`, 't pop', d + .2);
+    const EM = [
+      ['Medical', 'fall · crash · injury', [['The phone asks, 60 s'], ['112'], ['Doctors and first-aiders nearby', 1]]],
+      ['Police', 'harassment · snatching · threat', [['SOS'], ['112 · 1091'], ['Guards and police nearby', 1]]],
+      ['Someone saw it', 'a snatching nearby', [['Raise a police card'], ['Place · time · her number'], ['Nearest station follows up', 1]]],
+    ];
+    const ARW = c => `<svg width="34" height="14" viewBox="0 0 34 14" style="flex:none"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const chips = (list, c) => `<div style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap">${list.map(([t, last], k) =>
+      (k ? ARW('#cbd5e1') : '') + `<span style="flex:none;white-space:nowrap;border-radius:999px;padding:10px 18px;font:600 19px Inter,sans-serif;${last ? `background:${c};color:#fff` : `background:#fff;color:${INK};box-shadow:inset 0 0 0 1.5px #e2e8f0`}">${t}</span>`).join('')}</div>`;
+
+    // the severity rail on the left: grey to red, top to bottom
+    html(sc, 60, 238, 14, `<div style="width:12px;height:750px;border-radius:12px;background:linear-gradient(#94a3b8,#D9921E 40%,#E0662F 62%,${RED})"></div>`, 't pop', .15);
+    html(sc, 40, 1002, 200, `<div style="font:700 14px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${RED}">More urgent ↓</div>`, 't pop', .15);
+
+    const ROWY = [230, 375, 520, 665];
+    LV.forEach(([n, name, when, c, eg, flow], i) => {
+      const Y = ROWY[i], d = .3 + i * .2;
+      html(sc, 110, Y, 420, `<div style="display:flex;gap:18px;align-items:flex-start">
+        <span style="flex:none;width:56px;height:56px;border-radius:50%;background:${c};color:#fff;font:800 24px/56px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span>
+        <div><div style="font:800 32px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.4px;color:${INK}">${name}</div>
+        <div style="font:700 15px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:${c};margin-top:8px">${when}</div>
+        ${eg ? `<div style="font:500 17px/1.35 Inter,sans-serif;color:${MUTED};margin-top:6px">${eg}</div>` : ''}</div></div>`, 't pop', d);
+      if (flow) html(sc, 560, Y + 22, 1200, chips(flow, c), 't pop', d + .1);
+      if (i < 3) html(sc, 110, Y + 128, 1650, `<div style="height:1px;background:#eef0f3"></div>`, 't pop', d);
     });
+    EM.forEach(([kind, eg, flow], k) => {
+      const Y = ROWY[3] + 8 + k * 105, d = 1.1 + k * .15;
+      html(sc, 560, Y, 1200, `<div style="display:flex;align-items:center;gap:20px">
+        <div style="flex:none;width:250px;white-space:nowrap"><div style="font:800 22px 'Plus Jakarta Sans',sans-serif;color:${RED}">${kind}</div><div style="font:500 15px Inter,sans-serif;color:${MUTED};margin-top:2px">${eg}</div></div>
+        ${chips(flow, RED)}</div>`, 't pop', d);
+    });
+    html(sc, 560, ROWY[3] + 323, 1200, `<div style="font:500 17px Inter,sans-serif;color:${MUTED}">In her own emergencies, trusted contacts get the location by SMS.</div>`, 't pop', 1.5);
     return sc;
   }
   overview();
-  steps.push({ t: 'One problem, one app', els: ['solve-all'], n: 'The solutions together, before the detail. One problem, feeling unsafe and facing it alone, in three moments. On the way home: walk with someone from your bus, share an auto, or go with your regulars. After it happens: a photo and a pin, a one-tap Still here?, and a fix a neighbour confirms. In the moment: Nearby Help with 112, warnings before you reach a hazard, and the phone asks after a fall. Then each moment in detail.' });
+  steps.push({ t: 'One problem, one app', els: ['solve-all'], n: 'How Sajag handles a problem depends on how urgent it is. Level 1, note it: a photo and a pin, checked, sent to the ward, and a neighbour confirms the fix. Level 2, warn others: mark the spot, Still here? keeps it fresh, Heads-up warns people on the way. Level 3, do not go alone: walk with someone from the bus or share an auto, with a contact following. Level 4, emergency, in two kinds. Medical: the phone asks after a fall, then 112 and doctors and first-aiders nearby. Police: SOS, 112 and 1091, and guards and police nearby. And when someone else sees it happen, say a phone snatched nearby, they can raise a police card with the place, time and her number, so the nearest station can follow up faster. In her own emergencies, contacts get the location.' });
   TRACKS.forEach((t, r) => {
     const y = ROW0 + r * ROWGAP;
     let x = 0;

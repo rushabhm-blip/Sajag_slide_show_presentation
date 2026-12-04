@@ -61,7 +61,8 @@
     const d = document.createElement('div');
     d.className = cls;
     d.style.cssText = `left:${x}px;top:${y}px;${w ? 'width:' + w + 'px;' : ''}--dl:${dl}s;${extra}`;
-    d.innerHTML = inner;
+    // images wait for their slide (index.html wakes them); this keeps the first load light
+    d.innerHTML = String(inner).replace(/<img((?:\s[^>]*?)?)\ssrc=/g, '<img$1 data-lz=');
     scene.appendChild(d);
     return d;
   }
@@ -121,8 +122,8 @@
 
   /* ---------------- 2. Iceberg: the exact vector diagram from rushworks.in, uncovered layer by layer ---------------- */
   function iceberg(scene) {
-    const W = scene.offsetWidth, k = W / 921;   // images/site/iceberg.svg is the original, 921 x 607 units
-    html(scene, 0, 0, W, `<img src="images/site/iceberg.svg" alt="Iceberg model: events, patterns, system structures, mental models" style="width:${W}px;display:block">`, 't');
+    const W = scene.offsetWidth, k = W / 921;   // images/site/iceberg.webp is the original, 921 x 607 units
+    html(scene, 0, 0, W, `<img src="images/site/iceberg.webp" alt="Iceberg model: events, patterns, system structures, mental models" style="width:${W}px;display:block">`, 't');
     // layer bands in the original (svg units); a white cover hides each layer until its step
     const BANDS = [[8, 168], [168, 309], [309, 446], [446, 607]];
     BANDS.forEach(([y0, y1], i) => {
@@ -232,7 +233,6 @@
       upright.forEach(u => u.style.transform = `rotate(${-a}deg)`);
     };
     scene._setLevel(1);
-    html(scene, 1140, 330, 560, `<div style="font:600 22px/1.4 Inter,sans-serif;color:#c0158f">Coloured pills: what Sajag puts at each point. Most of it sits at the far end, where a small push moves the most.</div>`, 't pop', 1.2);
   }
 
   /* ---------------- 4. Stakeholders: today vs with Sajag ---------------- */
@@ -463,7 +463,7 @@
 
   // the exact diagrams from rushworks.in (vector, cropped from the case-study section SVGs), faded in
   const original = (src, alt) => scene => html(scene, 0, 0, scene.offsetWidth,
-    `<img src="images/site/${src}.svg" alt="${alt}" style="width:${scene.offsetWidth}px;display:block">`, 't pop', .15);
+    `<img src="images/site/${src}.webp" alt="${alt}" style="width:${scene.offsetWidth}px;display:block">`, 't pop', .15);
   const builders = { problem: challenge, 'sys-iceberg': iceberg, 'sys-infer': inferences,
     'sys-leverage': leverage, 'sys-eco': ecosystem, 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
     brief,

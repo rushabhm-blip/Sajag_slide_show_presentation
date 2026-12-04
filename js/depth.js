@@ -379,7 +379,7 @@
   };
 
   /* ---------------- the three moments together: what goes wrong, and what it costs ---------------- */
-  const MOM = [['t1', '01', 'On the way home'], ['t2', '02', 'After it happens'], ['t3', '03', 'In the moment']];
+  const MOM = [['t1', '01', 'On the way home'], ['t3', '02', 'In the moment'], ['t2', '03', 'After it happens']];
   const PICK = { t1: [1, 2, 3, 4], t2: [0, 1, 3, 7], t3: [2, 3, 4, 5] }, TPICK = { t1: [0, 1], t2: [2, 1], t3: [1, 0] };
   const DOT = { P: GREEN, D: BLUE, O: RED };
   function wrongAll(sec) {
@@ -458,6 +458,61 @@
     };
   }
 
+  /* ---------------- a snatching, step by step: IMEI at sign-up, stranger mode on a borrowed phone, a police card (idea to test) ---------------- */
+  function snatchSteps(sec) {
+    return (tt, x, y) => {
+      const sc = sec('all-snatch', x, y, 1800, 1060, 'A snatching, step by step');
+      sc.classList.add('dp');
+      head(sc, 'When the phone itself is gone · step by step', 'Her phone is snatched. <em>A stranger’s phone helps</em>', null);
+      html(sc, 1300, 60, 440, `<div style="text-align:right"><span class="flag">In the prototype · not yet tested with people</span></div>`, 't pop', .2);
+      const step = (X, n, c, t) => `<div style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:${c};color:#fff;font:800 18px/40px 'Plus Jakarta Sans',sans-serif;text-align:center">${n}</span><b style="font:800 25px 'Plus Jakarta Sans',sans-serif;color:${INK}">${t}</b></div>`;
+      const row = (k, v, strong) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid ${LINE};font:500 17px Inter,sans-serif;color:${MUTED}"><span>${k}</span><b style="color:${strong || INK};font-weight:700">${v}</b></div>`;
+      const ok = t => `<div style="display:flex;gap:10px;align-items:center;font:600 18px/1.3 Inter,sans-serif;color:${INK};margin-top:10px">${icon('check', GREEN, 22, 3)}${t}</div>`;
+      const no = t => `<div style="display:flex;gap:10px;align-items:center;font:600 18px/1.3 Inter,sans-serif;color:${MUTED};margin-top:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>${t}</div>`;
+
+      // 01 · at sign-up: the IMEI is kept with her account, so it survives the snatch
+      html(sc, 60, 200, 470, step(60, 1, MUTED, 'At sign-up'), 't pop', .3);
+      html(sc, 60, 262, 470, `<div style="background:#fff;border-radius:22px;box-shadow:0 0 0 1.5px ${LINE},0 18px 40px -26px rgba(15,23,42,.35);padding:22px 24px">
+        <div style="font:700 13px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:${MUTED}">Emergency card</div>
+        <div style="margin-top:12px;border:2px solid ${BLUE};border-radius:14px;padding:10px 14px"><div style="font:600 13px Inter,sans-serif;color:${BLUE}">Phone IMEI</div><div style="font:700 22px ui-monospace,Consolas,monospace;color:${INK};letter-spacing:1px;margin-top:2px">35 209 811 · · · · · ·</div></div>
+        <div style="font:500 15px Inter,sans-serif;color:${MUTED};margin:8px 0 6px">Dial *#06# to see it</div>
+        ${row('Operator', 'Jio')}${row('Numbers by heart', '2 contacts')}</div>`, 't pop', .4);
+      html(sc, 60, 562, 470, `<div style="font:500 19px/1.45 Inter,sans-serif;color:${INK}">Kept with her account, not only on the phone, so it is still there <b>after the snatch</b>.</div>`, 't pop', .5);
+
+      // 02 · stranger mode: why the owner says yes
+      html(sc, 610, 200, 620, step(610, 2, BLUE, 'Stranger mode'), 't pop', .6);
+      html(sc, 610, 262, 270, `<div style="width:258px;height:520px;box-sizing:border-box;border:9px solid ${INK};border-radius:40px;background:#F4F3F0;padding:22px 16px;position:relative;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;font:700 12px Inter,sans-serif;color:${MUTED}"><span>STRANGER MODE</span><span style="color:${BLUE}">9:41 left</span></div>
+        <div style="font:800 21px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};margin-top:14px">You are using<br>Ravi’s phone</div>
+        <div style="margin-top:18px;display:grid;gap:10px">
+          <div style="background:${INK};color:#fff;border-radius:16px;padding:13px 14px;font:700 16px Inter,sans-serif">📞 Call my contact</div>
+          <div style="background:${RED};color:#fff;border-radius:16px;padding:13px 14px;font:700 16px Inter,sans-serif">112 · Police</div>
+          <div style="background:#fff;color:${INK};border-radius:16px;padding:13px 14px;font:700 16px Inter,sans-serif;box-shadow:inset 0 0 0 1.5px ${LINE}">Raise a police card</div></div>
+        <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;font:600 13px Inter,sans-serif;color:${MUTED}">🔕 Notifications silenced</div></div>`, 't pop', .7);
+      html(sc, 910, 262, 330, `<div class="kick" style="font-size:15px;color:${GREEN}">She can</div>${ok('Call one of her numbers')}${ok('Call 112')}${ok('Raise a police card')}
+        <div class="kick" style="font-size:15px;color:${RED};margin-top:26px">Locked</div>${no('Photos, messages, other apps')}${no('Notifications, silenced')}${no('Codes and bank alerts')}`, 't pop', .8);
+      html(sc, 910, 640, 330, `<div style="background:#eef4ff;border-radius:16px;padding:14px 16px;font:500 17px/1.4 Inter,sans-serif;color:${INK}"><b style="color:${BLUE}">Why Ravi says yes.</b> Nothing of his is visible, it ends in 10 minutes or with one tap, and the phone stays in his hand.</div>`, 't pop', .9);
+
+      // 03 · the police card: place, time, number and IMEI arrive together
+      html(sc, 1300, 200, 440, step(1300, 3, RED, 'A police card'), 't pop', 1.0);
+      html(sc, 1300, 262, 440, `<div style="background:#fff;border-radius:22px;box-shadow:0 0 0 1.5px ${LINE},0 18px 40px -26px rgba(15,23,42,.35);padding:22px 24px;border-top:6px solid ${RED}">
+        <div style="font:700 13px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:${RED}">Police card · phone snatched</div>
+        <div style="font:800 22px 'Plus Jakarta Sans',sans-serif;color:${INK};margin:8px 0 10px">Near Peenya metro, exit B</div>
+        ${row('Time', '9:48 pm')}${row('Her number', '98••• ••210')}${row('IMEI', 'from her card', BLUE)}${row('Raised by', 'her, or a bystander')}</div>`, 't pop', 1.1);
+      html(sc, 1300, 582, 440, `<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:${RED};color:#fff;border-radius:999px;padding:8px 16px;font:700 16px Inter,sans-serif">Nearest station</span><span style="background:#f1f5f9;color:${INK};border-radius:999px;padding:8px 16px;font:700 16px Inter,sans-serif">CEIR block request</span></div>`, 't pop', 1.2);
+
+      // arrows between the three steps
+      html(sc, 0, 0, 1800, `<svg width="1800" height="1060" style="position:absolute;left:0;top:0">${[[548, 590], [1250, 1285]].map(([a, b]) => `<path d="M${a} 220 H${b - 8}" stroke="#cbd5e1" stroke-width="3"/><path d="M${b - 16} 213 l9 7 -9 7" stroke="#cbd5e1" stroke-width="3" fill="none"/>`).join('')}</svg>`, 't pop', .5);
+
+      // bottom: why this speeds things up, and what it is built on
+      html(sc, 60, 850, 1680, `<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:30px;border-top:1.5px solid ${LINE};padding-top:24px">
+        <div style="font:500 22px/1.45 Inter,sans-serif;color:${INK}"><b style="color:${RED}">Faster to resolve.</b> Place, time, her number and the IMEI reach the police together, while it is still fresh. Anyone who saw it can raise the card too.</div>
+        <div><div class="kick" style="font-size:15px;margin-bottom:10px">Built on what exists</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">${['Android app pinning', 'iOS Guided Access', 'CEIR · Sanchar Saathi'].map(a => `<span style="background:#f1f5f9;border-radius:999px;padding:8px 16px;font:600 17px Inter,sans-serif;color:${INK}">${a}</span>`).join('')}</div></div></div>`, 't pop', 1.3);
+      return sc;
+    };
+  }
+
   /* ---------------- more of the city, the same buttons: new situations folded into existing options ---------------- */
   function moreCity(sec) {
     return (tt, x, y) => {
@@ -498,11 +553,12 @@
     },
     // after the last moment: what goes wrong and what it costs, all three moments on one page each
     after(t, sec) {
-      if (t.key !== 't3') return [];
+      if (t.key !== 't2') return [];   // after the last moment (reporting, now third)
       return [
         [wrongAll(sec), { t: 'When things go wrong', els: ['all-states'], n: 'Off the happy path, all three moments together. Top half of each card: what goes wrong. Bottom: what Sajag does. The dot says how real it is: green is in the prototype, blue is designed but not built, red is still open, like a phone about to die or someone who cannot speak.' }],
         [moreCity(sec), { t: 'More of the city, the same buttons', els: ['all-more'], n: 'Beyond my research, Bengaluru has more ways to feel unsafe outside: stray dogs, flooded roads, fallen trees and live wires, nowhere safe to wait, a ride that goes wrong. None of them gets a new feature. Mark an unsafe area now has six answers. The quick report adds Stray Dogs and Tree or Wire, each routed to the department that fixes it. The map gets a Safe to wait filter. The auto stand gets one button for a ride that went wrong, with the plate and route already attached. Heads-up needs nothing new: each new hazard uses one of the three rhythms.' }],
         [phoneGone(sec), { t: 'When the phone itself is gone', els: ['all-phone'], n: 'A stress test: what if her phone is snatched? Sajag goes with it, and a login code would go to the stolen SIM. Six ideas, to test, not from my interviews. Before: an emergency card with her IMEI and two numbers she knows. Right after: borrow a phone through Lend my phone, or open Sajag in any browser with a trusted contact confirming it is her. Then one report starts the police complaint, the CEIR block and the SIM block, her contacts are warned about money requests, and the snatching shows on Heads-up for the next person. Sajag links to 112, CEIR and the phone makers\' own theft locks rather than rebuilding them.' }],
+        [snatchSteps(sec), { t: 'A snatching, step by step', els: ['all-snatch'], n: 'The same idea, step by step. At sign-up, Sajag asks for the phone IMEI (dial *#06#) and keeps it with her account, so it survives the snatch. Right after, she asks a stranger to lend a phone. Stranger mode is why they say yes: she can only call one of her numbers, call 112 or raise a police card; photos, messages and other apps are locked, and notifications go silent so no code or bank alert shows. It ends in 10 minutes or with one tap, and the phone stays in the owner’s hand. The police card carries the place, time, her number and the IMEI to the nearest station, with a CEIR block request. A bystander who saw it can raise the card too. In the prototype, not yet tested with people.' }],
         [costAll(sec), { t: 'What it costs, and how I would know', els: ['all-tradeoffs'], n: 'Two trade-offs per moment, what each cost and what eased it. Under each, the one number that says it works, and the one that must not get worse. These measures are proposed, not results.' }],
       ];
     },
@@ -579,20 +635,46 @@
   /* ---- design principles ---- */
   sc = gsec('dp-principles', 4500, 1800, 1100, 'Design principles');
   head(sc, 'From the research to the rules I designed by', 'Six principles, <em>each one earned</em>', null);
-  [['msg', 'Every report gets an answer.', 'Nobody replied', 'Status at every step'],
-   ['pin', 'Explain it once.', 'Complaints had to be re-explained', 'Category, photo and pin'],
-   ['siren', 'An emergency is not a worry.', 'Help now and a warning later differ', 'Emergency apart from reporting'],
-   ['two', 'Nobody walks the last mile alone.', '12 of 18 felt it after 9 PM', 'Getting home together'],
-   ['badge', 'Show trust, do not ask for it.', 'Fear of being identified', 'Verified responders and drivers'],
-   ['eye', 'Eyes stay on the street.', 'Riders cannot look at a screen', 'Heads-up: voice and vibration'],
-  ].forEach(([ic, rule, saw, shows], i) => {
-    const X = 60 + (i % 3) * 590, Y = 215 + Math.floor(i / 3) * 420;
-    html(sc, X, Y, 550, `<div style="border-top:2px solid ${INK};padding-top:28px">
-      <div style="display:flex;align-items:center;justify-content:space-between"><span style="width:80px;height:80px;border-radius:24px;background:#fde8f3;display:flex;align-items:center;justify-content:center">${icon(ic, INK, 40)}</span><span style="font:800 48px 'Plus Jakarta Sans',sans-serif;color:#e2e8f0">0${i + 1}</span></div>
-      <div style="font:800 33px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px;color:${INK};margin-top:26px;min-height:76px">${rule}</div>
-      <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:18px"><b style="color:${RED}">Saw</b> · ${saw}</div>
-      <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px"><b style="color:${BLUE}">Shows as</b> · ${shows}</div></div>`, 't pop', .3 + i * .1);
-  });
+  {
+    // a ring of six rules around the one finding they all serve; each rule is wired out to what I saw and where it shows
+    const P = [['msg', 'Every report gets an answer.', 'Nobody replied', 'Status at every step'],
+      ['pin', 'Explain it once.', 'Complaints had to be re-explained', 'Category, photo and pin'],
+      ['siren', 'An emergency is not a worry.', 'Help now and a warning later differ', 'Emergency apart from reporting'],
+      ['two', 'Nobody walks the last mile alone.', '12 of 18 felt it after 9 PM', 'Getting home together'],
+      ['badge', 'Show trust, do not ask for it.', 'Fear of being identified', 'Verified responders and drivers'],
+      ['eye', 'Eyes stay on the street.', 'Riders cannot look at a screen', 'Heads-up: voice and vibration']];
+    const CX = 900, CY = 600, RO = 255, RI = 150, GAP = 3;
+    const pt = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
+    const ANG = [-60, 0, 60, 120, 180, 240];               // clockwise from top right
+    const TINT = ['#fde8f3', '#fbd9ec'];
+    let svg = `<svg width="1800" height="1100" viewBox="0 0 1800 1100" style="position:absolute;left:0;top:0;overflow:visible">
+      <circle cx="${CX}" cy="${CY}" r="${RO + 46}" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3 9"/>`;
+    P.forEach((p, i) => {
+      const a1 = ANG[i] - 30 + GAP, a2 = ANG[i] + 30 - GAP;
+      const [o1x, o1y] = pt(RO, a1), [o2x, o2y] = pt(RO, a2), [i2x, i2y] = pt(RI, a2), [i1x, i1y] = pt(RI, a1);
+      svg += `<path d="M${o1x},${o1y} A${RO},${RO} 0 0 1 ${o2x},${o2y} L${i2x},${i2y} A${RI},${RI} 0 0 0 ${i1x},${i1y} Z" fill="${TINT[i % 2]}"/>`;
+      // leader: from the ring edge, straight out to the label
+      const [px, py] = pt(RO + 46, ANG[i]), right = Math.cos(ANG[i] * Math.PI / 180) > 0.1;
+      const ex = right ? 1250 : 550;
+      svg += `<line x1="${px}" y1="${py}" x2="${ex}" y2="${py}" stroke="${INK}" stroke-width="1.6"/><circle cx="${px}" cy="${py}" r="6" fill="${INK}"/><circle cx="${ex}" cy="${py}" r="4" fill="${INK}"/>`;
+    });
+    svg += `<circle cx="${CX}" cy="${CY}" r="${RI - 14}" fill="${INK}"/></svg>`;
+    html(sc, 0, 0, 1800, svg, 't pop', .3);
+
+    // the centre: the finding every rule answers
+    html(sc, CX - 120, CY - 62, 240, `<div style="text-align:center;color:#fff"><div style="font:800 64px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">18<span style="opacity:.45">/24</span></div><div style="font:600 17px/1.3 Inter,sans-serif;opacity:.7;margin-top:8px">felt unsafe<br>somewhere</div></div>`, 't pop', .5);
+
+    P.forEach(([ic, rule, saw, shows], i) => {
+      const [ix, iy] = pt((RO + RI) / 2, ANG[i]);
+      html(sc, ix - 26, iy - 26, 52, `<div style="width:52px;height:52px;display:flex;align-items:center;justify-content:center">${icon(ic, INK, 44)}</div>`, 't pop', .55 + i * .08);
+      const [, py] = pt(RO + 46, ANG[i]), right = Math.cos(ANG[i] * Math.PI / 180) > 0.1;
+      const X = right ? 1270 : 0, al = right ? 'left' : 'right';
+      html(sc, X, py - 25, 530, `<div style="text-align:${al}">
+        <div style="font:800 29px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.4px;color:${INK};white-space:nowrap"><span style="color:#c3cad5;margin-right:10px;font-size:22px;vertical-align:3px">0${i + 1}</span>${rule}</div>
+        <div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:12px"><b style="color:${RED}">Saw</b> · ${saw}</div>
+        <div style="font:500 18px/1.4 Inter,sans-serif;color:${MUTED};margin-top:2px"><b style="color:${BLUE}">Shows as</b> · ${shows}</div></div>`, 't pop', .7 + i * .1);
+    });
+  }
 
   /* ---- still open, and next ---- */
   sc = gsec('dp-open', 6600, 1800, 1080, 'What is still open, and what I would do next');
@@ -661,21 +743,18 @@
   {
     const R = [
       ['A fake responder', 'Verified only; name and role shown; 112 always alerted', 'P'],
-      ['Who verifies responders', 'Police, a hospital or an NGO: not decided', 'O'],
-      ['A man joins a women-only ride', 'Women-only by default; verifying gender fairly is unsolved', 'O'],
       ['Regulars feel watched', 'Suggested from your own trips; nobody told until all say yes', 'P'],
       ['Someone unwanted in a group', 'All must say yes; leave silently; report a member', 'D'],
       ['Live location on a walk', 'Only for that walk; it stops on arrival', 'P'],
       ['A fake or reused photo', 'Checked before it goes public; doubtful ones held, never deleted', 'P'],
       ['Personal data', 'First names only; faces and plates blurred; kept in India (DPDP Act 2023)', 'D'],
     ];
-    const COLS = '520px 90px 1fr 210px';
-    html(sc, 60, 200, 1680, `<div style="display:grid;grid-template-columns:${COLS};font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding-bottom:12px"><span style="color:${RED}">The risk</span><span></span><span style="color:${GREEN}">How the design answers it</span><span style="text-align:right;color:${MUTED}">Status</span></div>`, 't pop', .2);
+    const COLS = '560px 90px 1fr';
+    html(sc, 60, 200, 1680, `<div style="display:grid;grid-template-columns:${COLS};font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding-bottom:12px"><span style="color:${RED}">The risk</span><span></span><span style="color:${GREEN}">How the design answers it</span></div>`, 't pop', .2);
     R.forEach(([risk, ans, st], i) => html(sc, 60, 240 + i * 92, 1680, `<div style="display:grid;grid-template-columns:${COLS};align-items:center;height:92px;border-top:1.5px solid ${LINE}">
       <div style="display:flex;align-items:center;gap:14px">${icon('alert', RED, 26)}<b style="font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK}">${risk}</b></div>
       <div>${ARROW(st === 'O' ? RED : '#94a3b8', 54)}</div>
-      <div style="font:500 21px/1.35 Inter,sans-serif;color:${st === 'O' ? RED : INK}">${ans}</div>
-      <div style="text-align:right"><span class="chip ${st}">${CHIP[st]}</span></div></div>`, 't pop', .3 + i * .07));
+      <div style="font:500 21px/1.35 Inter,sans-serif;color:${st === 'O' ? RED : INK}">${ans}</div></div>`, 't pop', .3 + i * .07));
   }
 
   /* ---- what ships first ---- */
@@ -787,9 +866,6 @@
       <div style="padding-right:40px"><div style="font:800 26px/1.2 'Plus Jakarta Sans',sans-serif;color:${INK};margin:26px 0 14px">${how}</div>
       ${items.map(([a, b]) => `<div style="display:flex;align-items:center;gap:12px;border-top:1.5px solid ${LINE};padding:13px 0"><span style="flex:none">${icon(b === 'parked' ? 'down' : 'check', c, 24, 2.6)}</span><b style="font:700 21px/1.25 'Plus Jakarta Sans',sans-serif;color:${b === 'parked' ? MUTED : INK}">${a}</b><span style="margin-left:auto;font:500 16px Inter,sans-serif;color:${SOFT};text-align:right">${b}</span></div>`).join('')}</div>`, 't pop', .3 + i * .25);
   });
-  html(sc, 60, 700, 1780, `<div style="display:flex;align-items:center;gap:18px"><span class="kick" style="margin:0">Who pays</span><span class="flag">Options to test · nothing agreed</span>
-      ${[['A city contract', BLUE], ['Partners fund the points', GREEN], ['CSR for safety', RED]].map(([a, c]) => `<span style="display:flex;align-items:center;gap:10px;margin-left:14px"><span style="width:44px;height:44px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center">${icon('rupee', '#fff', 22, 2.6)}</span><b style="font:700 21px 'Plus Jakarta Sans',sans-serif;color:${INK}">${a}</b></span>`).join('')}</div>
-    <div style="margin-top:40px;display:flex;align-items:center;gap:26px;border-top:2px solid ${INK};padding-top:26px"><span style="flex:none">${icon('target', BLUE, 44)}</span><div><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">One number to judge it by</div><b style="font:800 36px 'Plus Jakarta Sans',sans-serif;color:${BLUE}">Repeat reporting</b></div><span style="font:500 20px/1.4 Inter,sans-serif;color:${MUTED};max-width:820px;margin-left:30px">Report once, then again within 30 days. From my interviews, 0 of 23 had reported at all.</span></div>`, 't pop', 1.1);
 
   /* ---------------- what testing changed, and what is still open: one page ---------------- */
   sc = gsec('dp-next', 22700, 1900, 1100, 'What testing changed, and what is still open');
@@ -819,7 +895,7 @@
     before: {
       'Back to the news': [
         { t: 'Her trip home, today and with Sajag', els: ['dp-feel'], n: 'One person, start to end. Red dashed: how safe she felt today, from her own account. Green: the same six moments with Sajag. Point at moment 2: it still dips. Sajag does not stop the staring; it means she is not alone with it.' },
-        { t: 'Trust, safety and privacy', els: ['dp-trust'], n: 'Features that bring strangers together can be misused. Walk through each risk and the answer, and be honest about the two open ones: who verifies, and how to verify gender.' },
+        { t: 'Trust, safety and privacy', els: ['dp-trust'], n: 'Features that bring strangers together can be misused. Walk through each risk and the answer.' },
         { t: 'What ships first, and how it launches', els: ['dp-ship'], n: 'Three phases. First release needs almost no partners: report, follow and verify on top of the city\'s own system, emergency, and walking with someone. Next, prove it in one ward: Nearby Help, Heads-up, shared autos, points. Later, ask the city to integrate; transport stays parked. Who pays is open: a city contract, partners funding points, or CSR. The one number: repeat reporting, against a baseline of 0 of 23.' },
       ],
       'Closing: nobody faces the city alone': [
