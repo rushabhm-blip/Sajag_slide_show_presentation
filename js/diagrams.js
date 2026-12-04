@@ -290,18 +290,40 @@
       ['Looks towards staff and passengers', 'She fears a confrontation and is unsure anyone will help.'],
       ['Gets off before her stop', 'Leaving feels safer, but creates an unfamiliar last-mile trip.'],
       ['Decides not to make a report', 'Fear of retaliation or exposure, and an unclear discreet channel, discourage her.']] },
-    'jr-vendor': { img: 'char-vendor', h: 470, name: 'Street vendor', end: 'Returns to the same spot tomorrow', feel: [-.1, -.35, -.55, -.95, -.7, -.6], steps: [
-      ['Arrives at the usual selling spot', 'Parked cars occupy the space where customers normally queue.'],
-      ['Moves the cart onto the footpath', 'Keeping the stall visible leaves less room for pedestrians.'],
-      ['A wheelchair user cannot pass', 'The vendor needs space to earn. Others need space to move.'],
-      ['Is told to move immediately', 'There is no clear nearby alternative where trading can continue.'],
-      ['Tries to find a permitted location', 'Different people give conflicting advice about where to go.'],
-      ['Returns to the same spot tomorrow', 'Moving threatens income, so the access conflict repeats.']] },
+    // the case study only followed three people; the rest are illustrative journeys built from its one-line summaries, labelled as such
+    'jr-delivery': { img: 'fig-delivery-worker', h: 430, name: 'Delivery worker', end: 'Rides the same stretch tomorrow', illus: 1, feel: [-.1, -.7, -.85, -.95, -.5, -.7], steps: [
+      ['Picks up an order on a timer', 'The countdown starts before he reaches the road.'],
+      ['Hits a pothole at speed', 'There is no warning before the stretch.'],
+      ['Stops on the road to check the map', 'There is no safe place to pull over.'],
+      ['A near miss with a bus', 'Stopping in the lane puts him in the traffic.'],
+      ['Delivers late, rated down', 'The time pressure is his; the road is the city\'s.'],
+      ['Rides the same stretch tomorrow', 'Nobody reports the pothole, so nothing changes.']] },
+    'jr-older': { img: 'fig-older-adult', h: 400, name: 'Older adult', end: 'Stops making the trip alone', illus: 1, feel: [-.1, -.6, -.95, -.7, -.5, -.75], steps: [
+      ['Walks to the pharmacy', 'The shop is across a wide, busy road.'],
+      ['Waits where there is no signal', 'Traffic does not slow down.'],
+      ['Starts across; traffic keeps coming', 'There is not enough time to cross.'],
+      ['Turns back halfway', 'A stranger helps him back to the kerb.'],
+      ['Asks family to fetch it later', 'A short errand now depends on others.'],
+      ['Stops making the trip alone', 'The crossing stays as it is.']] },
+    'jr-parent': { img: 'fig-parent', h: 340, name: 'Parent with a child', end: 'Starts driving instead', illus: 1, feel: [-.1, -.55, -.85, -.95, -.55, -.6], steps: [
+      ['Walks the child to school', 'Ten minutes, on a road without a clear footpath.'],
+      ['Vehicles crowd the school gate', 'Cars and vans stop wherever they can.'],
+      ['Steps into the road with the child', 'The footpath is blocked.'],
+      ['A two-wheeler brushes past', 'Nobody manages traffic at the gate.'],
+      ['Asks other parents who to tell', 'Nobody knows where to report it.'],
+      ['Starts driving instead', 'One more vehicle at the gate.']] },
+    'jr-sanitation': { img: 'fig-sanitation-worker', h: 300, name: 'Sanitation worker', end: 'The same bags, the next day', illus: 1, feel: [-.1, -.5, -.95, -.7, -.6, -.75], steps: [
+      ['Starts the morning collection', 'Bags are left in a heap by the road.'],
+      ['Lifts a bag with broken glass', 'Nothing marks it as sharp.'],
+      ['Cuts a hand', 'An injury that was avoidable.'],
+      ['Keeps working the route', 'Stopping means falling behind.'],
+      ['Gets it cleaned later', 'Care comes after the shift.'],
+      ['The same bags, the next day', 'Nobody tells people how to put out sharp waste.']] },
   };
   function journey(scene) {
     const J = JOURNEYS[scene.id], s = base(scene);
     const img = html(scene, 30, 0, 0, `<img src="images/site/${J.img}.png" alt="${J.name}" style="height:${J.h}px;display:block">`, 't pop', 0, `top:${660 - J.h}px`);
-    html(scene, 480, 0, 1200, `<div style="font:700 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">${J.name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${J.end.toLowerCase()}</span></div><div style="font:500 19px Inter,sans-serif;color:#94a3b8;margin-top:6px">The line is how safe they felt at each moment, from their own account</div>`, 't');
+    html(scene, 480, 0, 1200, `<div style="font:700 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px">${J.name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${J.end.toLowerCase()}</span></div><div style="font:500 19px Inter,sans-serif;color:#94a3b8;margin-top:6px">${J.illus ? 'Illustrative journey · pain points to validate' : 'The line is how safe they felt at each moment, from their own account'}</div>`, 't');
     // the line is how safe they felt at each moment, not a decoration: higher is at ease, lower is unsafe
     const F = J.feel, CALM = 345, yOf = v => CALM - v * 170, LB = 296; // LB: the labels sit in one row above the curve
     const X = k => 520 + k * 278, Y = k => yOf(F[k]);
@@ -327,34 +349,28 @@
     path(s, `M${cx - 168},${cy - v(8)} C${cx - 172},${cy - v(95)} ${cx + 160},${cy - v(108)} ${cx + 170},${cy - v(15)} C${cx + 182},${cy + v(75)} ${cx - 140},${cy + v(108)} ${cx - 170},${cy + v(25)} C${cx - 178},${cy - v(8)} ${cx - 135},${cy - v(50)} ${cx - 70},${cy - v(72)}`, { color: '#e5484d', w: 3, dash: '', dur: .9, delay: 3.2 });
   }
 
-  /* ---------------- 7. Vicious loops: the five loops, then each loop's actual cycle ---------------- */
+  /* ---------------- 7. Vicious loops: the three loops, then each loop's actual cycle ---------------- */
   // Cycles read off the case study's isometric loops map, in arrow order.
   const LOOPS = [
-    ['loop-waste', 'Waste accumulation', 'Uncollected waste normalizes neglect and encourages littering.', C.green,
-      ['Lower usage', 'Perceived neglect', 'Visible litter', 'Waste accumulation', 'Increased littering', 'Reduced responsibility']],
     ['loop-data', 'Data blind spots', 'Missing reports overlook neighborhoods, widening gaps in services.', C.red,
       ['Outdated information', 'Missing reports', 'Incomplete data', 'Misallocated resources', 'Unresolved needs', 'Lower trust']],
     ['loop-report', 'Reporting distrust', 'Unresolved complaints discourage reporting, letting problems grow.', C.blue,
       ['Unresolved issue', 'Lower trust', 'Less reporting', 'Reduced visibility', 'Weaker prioritization']],
     ['loop-unsafe', 'Unsafe streets', 'Feeling unsafe drives people away, isolating others.', C.olive,
       ['Reduced visibility', 'Perceived danger', 'Street avoidance', 'Lower footfall', 'Weaker formal oversight', 'Greater vulnerability']],
-    ['loop-traffic', 'Traffic congestion', 'Unreliable buses push commuters to private vehicles, worsening congestion.', C.pink,
-      ['Traffic congestion', 'Bus delays', 'Unreliable commute', 'Car dependence', 'More vehicles']],
   ];
   const BREAKS = {
-    'Waste accumulation': [2, 'Reported in City Makers, and cleared before it can grow.'],
     'Data blind spots': [1, 'A report in one tap; many reports on one spot are seen together.'],
     'Reporting distrust': [1, 'Every report shows its status, and a neighbour confirms the fix.'],
     'Unsafe streets': [1, 'Walk with me: go together, instead of going around.'],
-    'Traffic congestion': [-1, 'Parked for now. Transit apps already work on this loop; Sajag stays on safety.'],
   };
   function loops(scene) {
     const s = base(scene), W = scene.offsetWidth;
     html(scene, 0, 0, W, `<div style="text-align:center"><h2 style="font-size:66px;position:static">The Vicious <em>Loops</em></h2>
       <div style="font:24px Inter,sans-serif;color:${MUTED};margin-top:6px">Identifying the vicious reinforcing loops in the system.</div></div>`, 't');
     LOOPS.forEach(([img, t, desc, col, nodes], i) => {
-      // ---- the row of five: each lights up on its step and stays on
-      const cx = 280 + i * 360, cy = 250, r = 78;
+      // ---- the row of three: each lights up on its step and stays on
+      const cx = 1000 + (i - 1) * 440, cy = 250, r = 78;
       const lg = svgEl('g', { class: 'lp', 'data-r': i + 1 }, s);
       const box = document.createElement('div'); box.className = 'lp'; box.dataset.r = i + 1;
       box.style.cssText = 'position:absolute;left:0;top:0'; scene.appendChild(box);
@@ -408,7 +424,7 @@
         html(sbox, 110, 860, 520, `<div style="border-left:5px solid #287C55;padding:6px 0 6px 16px"><div style="font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#287C55">Where Sajag cuts it</div>
           <div style="font:700 21px/1.3 Inter,sans-serif;color:${INK};margin-top:6px">${nodes[k]} <span style="color:#287C55">✕</span> ${nodes[(k + 1) % n]}</div>
           <div style="font:500 19px/1.4 Inter,sans-serif;color:${MUTED};margin-top:4px">${how}</div></div>`, 't pop', 2.6); }
-      html(sbox, 110, 600, 420, `<div style="font:italic 400 30px/1.35 'Plus Jakarta Sans',sans-serif;color:${INK}">${desc}</div>
+      html(sbox, 110, 600, 370, `<div style="font:italic 400 30px/1.35 'Plus Jakarta Sans',sans-serif;color:${INK}">${desc}</div>
         <div style="font:20px/1.4 Inter,sans-serif;color:${MUTED};margin-top:18px">A reinforcing loop: each step makes the next more likely, until the first step comes round again.</div>`, 't pop', .2);
     });
   }
@@ -419,7 +435,7 @@
   const builders = { problem: challenge, 'sys-iceberg': iceberg,
     'sys-leverage': leverage, 'sys-eco': ecosystem, 'sys-intervene': original('intervene', 'Where does SAJAG intervene?'),
     brief,
-    'jr-student': journey, 'jr-commuter': journey, 'jr-vendor': journey, 'sys-loops-live': loops };
+    'jr-student': journey, 'jr-commuter': journey, 'jr-delivery': journey, 'jr-older': journey, 'jr-parent': journey, 'jr-sanitation': journey, 'sys-loops-live': loops };
   /* ---------------- Stakeholders: current ecosystem → where Sajag intervenes (positions from the originals) ---------------- */
   function ecosystem(scene) {
     const K = scene.offsetWidth / 921, Y1 = 2590, Y2 = 3351;

@@ -110,26 +110,7 @@
     ['parent', 'Parent with a child', 'school-gate traffic makes a short walk unsafe'],
     ['sanitation-worker', 'Sanitation worker', 'unmarked sharp waste causes an avoidable injury'],
   ];
-  // Six more pathways, faint, beside the three detailed journeys: shown together on "Every journey ends the same way".
-  (function ghosts() {
-    const sc = document.createElement('section');
-    sc.className = 'scene diag'; sc.id = 'journeys-ghost'; sc.setAttribute('aria-label', 'Six more journeys');
-    sc.style.cssText = 'left:2200px;top:3380px;width:2050px;height:1860px;opacity:.55';
-    world.appendChild(sc);
-    const s = base(sc);
-    MORE.forEach(([f, name, end], r) => {
-      const y0 = r * 310, d0 = .2 + r * .25;
-      html(sc, 30, y0 + 40, 0, `<img src="images/site/fig-${f}.png" alt="${name}" style="height:200px;display:block">`, 't pop', d0);
-      html(sc, 330, y0 + 20, 1600, `<div style="font:700 28px 'Plus Jakarta Sans',sans-serif;color:#334155">${name} <span style="font-weight:400;font-style:italic;color:${MUTED}">· ${end}</span></div>`, 't pop', d0);
-      const X = k => 380 + k * 255, Yk = k => y0 + 190; // not followed closely: no feelings drawn, just the same ending
-      const d = `M${X(0) - 80},${Yk(0)} L${X(5)},${Yk(5)}`;
-      path(s, d, { color: '#64748b', w: 3, dash: '8 9', dur: 1.8, delay: d0 + .2 });
-      for (let k = 0; k < 6; k++) dot(s, X(k), Yk(k), 10, '#64748b', d0 + .3 + k * .2);
-      const cx = X(5), cy = Yk(5);
-      path(s, `M${cx - 80},${cy - 4} C${cx - 82},${cy - 50} ${cx + 75},${cy - 56} ${cx + 82},${cy - 6} C${cx + 88},${cy + 42} ${cx - 70},${cy + 52} ${cx - 82},${cy + 12} C${cx - 86},${cy - 4} ${cx - 64},${cy - 28} ${cx - 34},${cy - 38}`,
-        { color: '#e5484d', w: 3, dash: '', dur: .7, delay: d0 + 1.6 });
-    });
-  })();
+  // (the six faint ghost journeys are replaced by three illustrative journeys in js/diagrams.js, jr-older / jr-parent / jr-sanitation)
 
   /* ---- Ideas & Solutions: the website's own sketches, workflow and screens, one frame each ---- */
   const FY = 21000;
@@ -330,7 +311,7 @@
   /* ---- the process in diagrams: one original diagram per step, briefly ---- */
   const PD = [
     ['pd-explore', '1.1 Explore', 'What already exists', 'Apps and sites for reporting city problems, each covering one slice.', 'images/site/audit-apps.jpg'],
-    ['pd-mapping', '1.2 Mapping', 'Vicious loops in the system', 'Waste, blind spots, distrust and unsafe streets feed each other; reporting breaks the loop.', 'images/site/sys-loops.jpg'],
+    ['pd-mapping', '1.2 Mapping', 'Vicious loops in the system', 'Blind spots, distrust and unsafe streets feed each other; reporting breaks the loop.', 'images/site/sys-loops.jpg'],
     ['pd-sense', '1.3 Sense making', 'What feels unsafe, ranked', 'Interview findings grouped and ranked: recognised risks, unreported places.', 'images/site/ranking.svg'],
     ['pd-frame', '2.1 Frame', 'Empathy mapping', 'What people think, say, feel and do on these streets.', 'images/site/empathy.svg'],
     ['pd-ideate', '3.1 Ideate', 'Ideas by hand', 'Press and hold to mark an unsafe area, pin a comment or voice note, and let police track them.', 'images/site/sketch-ideas.jpg'],

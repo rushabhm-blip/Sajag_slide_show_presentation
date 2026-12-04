@@ -626,9 +626,16 @@
     <p class="kicker">What is the journey now?</p>
     <h2 class="h-l">Every journey ends the same way: <em>unresolved</em></h2>
   </section>
-  <section class="scene diag" id="jr-student" style="left:0;top:3380px;width:2050px;height:680px" aria-label="Student journey"></section>
-  <section class="scene diag" id="jr-commuter" style="left:0;top:4100px;width:2050px;height:680px" aria-label="Woman commuter journey"></section>
-  <section class="scene diag" id="jr-vendor" style="left:0;top:4820px;width:2050px;height:680px" aria-label="Street vendor journey"></section>
+  <section class="scene diag" id="jr-commuter" style="left:0;top:3380px;width:2050px;height:680px" aria-label="Woman commuter journey"></section>
+  <section class="scene diag" id="jr-student" style="left:0;top:4100px;width:2050px;height:680px" aria-label="Student journey"></section>
+  <section class="scene diag" id="jr-delivery" style="left:0;top:4820px;width:2050px;height:680px" aria-label="Delivery worker journey"></section>
+  <section class="scene diag" id="jr-older" style="left:2200px;top:3380px;width:2050px;height:680px" aria-label="Older adult journey"></section>
+  <section class="scene diag" id="jr-parent" style="left:2200px;top:4100px;width:2050px;height:680px" aria-label="Parent with a child journey"></section>
+  <section class="scene diag" id="jr-sanitation" style="left:2200px;top:4820px;width:2050px;height:680px" aria-label="Sanitation worker journey"></section>
+  <section class="scene" id="journeys-more" style="left:2850px;top:5540px;width:1400px;height:110px;text-align:right">
+    <div style="font:700 34px var(--display);color:var(--ink)">&hellip;and many more <em style="font-weight:400">journeys like these</em></div>
+    <div style="font:500 22px Inter,sans-serif;color:var(--ink2);margin-top:8px">Street vendor &middot; shopkeeper &middot; office worker &middot; auto driver &middot; security guard</div>
+  </section>
 
   <!-- Options considered -->
   <section class="scene" id="options">
@@ -1044,11 +1051,9 @@ const STEPS=[
   {t:'Safety does not stand alone', els:['venn'], cls:'show-threads quiet-threads', n:'Safety goes hand in hand with transportation and street upkeep: roads, lights, drains, garbage. The incidents cluster at the overlaps.'},
   {t:'What I found at the overlaps', els:['venn','plists'], cls:'show-threads quiet-threads show-lists', n:'Read through one lens, safety. The blue circle is the zone Sajag works in: safety, and where it meets transport and street upkeep. Bus timings and fares on their own are parked. Where people feel unsafe: late nights, silent places, the last stretch home, spots that become an adda. What makes a street unsafe: dark stretches, open pits and potholes, accident-prone roads, garbage. And what happens after: nobody reports it, and nobody is sure help will come.'},
   {t:'Opportunity map', els:['oppmap'], n:'Everything I found, through one lens: people’s safety in the city. Four opportunity areas sit in that zone, each from a finding: know before you go, report what endangers people, never alone on the way, and help, fast. Each has what Sajag does about it. Transport, ticketing, routes, timings and parking, is parked for now: useful, but not about safety, and the transit apps already cover it.'},
-  {t:'The vicious loops: waste accumulation', els:['sys-loops-live'], reveal:1, n:'Uncollected waste normalizes neglect and encourages littering. The more it piles up, the more normal it looks.'},
-  {t:'The vicious loops: data blind spots', els:['sys-loops-live'], reveal:2, n:'Missing reports overlook neighbourhoods, widening gaps in services. No report, no record, no fix.'},
-  {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:3, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
-  {t:'The vicious loops: unsafe streets', els:['sys-loops-live'], reveal:4, n:'Feeling unsafe drives people away, isolating others. Empty streets feel even less safe.'},
-  {t:'The vicious loops: traffic congestion', els:['sys-loops-live'], reveal:5, n:'Unreliable buses push commuters to private vehicles, worsening congestion.'},
+  {t:'The vicious loops: data blind spots', els:['sys-loops-live'], reveal:1, n:'Missing reports overlook neighbourhoods, widening gaps in services. No report, no record, no fix.'},
+  {t:'The vicious loops: reporting distrust', els:['sys-loops-live'], reveal:2, n:'Unresolved complaints discourage reporting, letting problems grow. This is the loop Sajag targets most directly.'},
+  {t:'The vicious loops: unsafe streets', els:['sys-loops-live'], reveal:3, n:'Feeling unsafe drives people away, isolating others. Empty streets feel even less safe.'},
   {t:'Beneath the events', els:['sys-iceberg'], n:'Read it top to bottom. What we see: garbage, delayed buses, unresolved complaints. The patterns that repeat. The structures that sustain them: fragmented departments, no status updates, unclear responsibility. And the beliefs underneath: "nothing will change". Sajag has to change those, not just the events.'},
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Today, people reach seven groups through counters, portals, helplines and separate apps. Every line is a different channel to learn.'},
@@ -1056,10 +1061,10 @@ const STEPS=[
   {t:'Nobody faces the city alone', els:['core'], n:'One promise, three questions. Every feature later answers one of them: getting home, reporting what is wrong, getting help fast.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
   {t:'Nine stakeholders', els:['stakeholders'], n:'Nine people from the research, each with different needs, and each with a story that ended unreported. I follow three of them closely.'},
-  {t:'The journey now: a student', els:['journey','jr-student'], n:'Six moments from my research. Watch where the path ends: she stops using the lane, and the stretch stays unreported.'},
-  {t:'The journey now: a woman commuter', els:['jr-commuter'], keep:['jr-student'], n:'Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
-  {t:'The journey now: a street vendor', els:['jr-vendor'], keep:['jr-student','jr-commuter'], n:'Not every journey is about safety. The vendor needs space to earn, the wheelchair user needs space to move, and nobody can say where to go.'},
-  {t:'Every journey ends the same way', els:['journey','jr-student','jr-commuter','jr-vendor','journeys-ghost'], n:'Nine people from the research, and these are only the ones I followed. Three different people, three different problems, one ending: unreported.'},
+  {t:'The journey now: a woman commuter', els:['journey','jr-commuter'], n:'The core persona. Crowded bus, staring, nobody helps. She gets off early into an unfamiliar last mile, and decides not to report.'},
+  {t:'The journey now: a student', els:['jr-student'], keep:['jr-commuter'], n:'Six moments from my research. Someone follows her on a dark lane; she waits in a shop, takes a longer route, and in the end stops using the lane after dark. The stretch stays unreported.'},
+  {t:'The journey now: a delivery worker', els:['jr-delivery'], keep:['jr-commuter','jr-student'], n:'An illustrative journey, from the case study line "a rushed delivery produces unsafe stopping". A pothole at speed, stopping in the lane to check the map, a near miss. He rides the same stretch tomorrow because nobody reports it.'},
+  {t:'Every journey ends the same way', els:['journey','jr-commuter','jr-student','jr-delivery','jr-older','jr-parent','jr-sanitation','journeys-more'], n:'Six people side by side: the three I followed, and three more drawn from the case study, an older adult at a crossing, a parent at the school gate, a sanitation worker cut by unmarked glass. Different people, different problems, one ending: nothing is reported, nothing changes. And there are many more journeys like these.'},
   {t:'Ideas & Solutions: the first sketches', els:['sk-a'], n:'Smart solutions for a smart city: safety and transportation. Press and hold for intensity (the colour changes as you hold; slide to set the range). Police track the notes and voice comments users pin to places.'},
   {t:'Ideas & Solutions: the workflow', els:['sk-b'], n:'The workflow of the app (safety part): emergency services always at hand (101, 100, 108; in the app this became 112, the single emergency number), then Safety, City Makers and Transportation.'},
   {t:'Ideas & Solutions: marker and incidents', els:['sk-c'], n:'Unsecure area marker: 1 press and hold, 2 pin comments or voice about the space, 3 submit anonymously. Report an incident: 2 and 3 alert responders, 4 officers are notified only when several people report, prioritised by urgency.'},
@@ -1092,11 +1097,11 @@ const STEPS=[
         'Every incident pulls a thread','Safety does not stand alone','What I found at the overlaps','Opportunity map',
         'Defining the challenge',
         'What exists today, and where it sits','Where each one falls short','How I researched it','Empathy mapping, and what I inferred',
-        'Recognised risk. Unreported places.','What feels unsafe, ranked',
+        'Recognised risk. Unreported places.',
         // the people, right after what they told me, before the analysis
-        'One city, different experiences','The journey now: a student','The journey now: a woman commuter','The journey now: a street vendor','Every journey ends the same way'].map(pick)];
+        'One city, different experiences','The journey now: a woman commuter','The journey now: a student','The journey now: a delivery worker','Every journey ends the same way'].map(pick)];
   // repeats of something shown elsewhere: the same crowd illustration, and sketches the next page shows again
-  const HIDE=['An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process'];
+  const HIDE=['An ordinary day, familiar compromises','When did that become normal?','How I got here: the design process','What feels unsafe, ranked'];
   HIDE.forEach(t=>pick(t).els.forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; }));
   const DROP=['Nine stakeholders','Ideas & Solutions: marker and incidents',...HIDE,...STEPS.filter(s=>s.clip&&!CLIPSHOW.includes(s.clip)).map(s=>s.t)];
   const rest=STEPS.filter(s=>!moved.includes(s)&&s.t!=='Sajag'&&!DROP.includes(s.t));
@@ -1246,7 +1251,7 @@ function toggleOverview(){
 /* ================= timeline ================= */
 const CHAPTERS=[['The news','Read the news. Look closer.'],['The data','Crimes against women, 2020–2024'],
   ['The problem','Defining the challenge'],['Process','How I got here: the design process'],['Research','How I researched it'],['People','One city, different experiences'],
-  ['Systems thinking','The vicious loops: waste accumulation'],['The brief','Nobody faces the city alone'],
+  ['Systems thinking','The vicious loops: data blind spots'],['The brief','Nobody faces the city alone'],
   ['Ideas and options','Ideas & Solutions: the first sketches'],['How it fits together','The system, end to end'],['Problem 01 · Getting home','Problem 01: Getting home safely'],
   ['Problem 02 · Reporting','Problem 02: Reporting without fear'],['Problem 03 · Help, fast','Problem 03: Help, fast'],
   ['Scope and launch','Trust, safety and privacy'],['Testing','Testing it'],['AI in the process','How I used AI, and where I did not'],['Wrap-up','Then, and now']];
