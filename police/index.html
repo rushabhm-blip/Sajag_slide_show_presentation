@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sajag · Control room, overload prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Prototype of the police control room on an overloaded night. Illustrative data, not built into Sajag.
+     References (Pinterest): incident.io home (tinted stat tiles over card columns), a logistics bento dashboard (map tile + big capacity tile). */
+  :root{--ink:#0E1A2B;--ink2:#5B6675;--line:#E4E7EC;--bg:#F4F3F0;--red:#C54343;--blue:#0066ff;--green:#287C55;--slate:#53616C;--d:'Plus Jakarta Sans',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  button{font-family:inherit}
+  #app{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column}
+
+  .top{height:52px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;font:700 15px var(--d)}
+  .top .sp{flex:1}
+  .seg{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+  .seg button{border:0;background:none;color:#fff;font:600 12.5px Inter;padding:6px 14px;border-radius:99px;cursor:pointer;opacity:.75}
+  .seg button.on{background:#fff;color:var(--ink);opacity:1}
+  .ill{font:500 11px Inter;opacity:.55}
+
+  .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 16px;min-height:0}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:none}
+  .tile{border-radius:16px;padding:12px 16px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:background .3s}
+  .tile small{display:block;font:700 10.5px Inter;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink2)}
+  .tile b{display:block;font:800 30px/1.1 var(--d);letter-spacing:-.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .tile span{font:600 12px Inter;color:var(--ink2)}
+  .tile.bad{background:#FDEDED;box-shadow:0 0 0 1px #F3C9C9}.tile.bad b{color:var(--red)}
+  .tile.good{background:#E7F4EC;box-shadow:0 0 0 1px #C7E5D3}.tile.good b{color:var(--green)}
+
+  .strip{flex:none;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:12px;font:600 13px Inter;background:#E7F4EC;color:var(--green);transition:background .3s,color .3s}
+  .strip.surge{background:var(--red);color:#fff}
+  .strip.wait{background:#fff;color:var(--ink2);box-shadow:0 0 0 1px var(--line)}
+  .strip i{flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
+
+  .main{flex:1;display:grid;grid-template-columns:1fr 440px;gap:12px;min-height:0}
+  .kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:0}
+  .col{background:#EAE9E5;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:7px;min-height:0;overflow:hidden}
+  .ch{display:flex;align-items:center;gap:8px;padding:2px 4px 4px;font:700 13.5px var(--d)}
+  .ch .n{font:700 11px Inter;background:#fff;border-radius:99px;padding:1px 8px}
+  .ch em{margin-left:auto;font:600 11px Inter;font-style:normal;color:var(--ink2)}
+  .card{background:#fff;border-radius:12px;padding:8px 11px;box-shadow:0 1px 2px rgba(14,26,43,.06);cursor:pointer;border:1.5px solid transparent}
+  .new{animation:in .35s ease both}
+  .card.sel{border-color:var(--blue)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .card .r1{display:flex;align-items:center;gap:8px}
+  .card b{font:700 13.5px var(--d);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .due{flex:none;font:700 10.5px Inter;padding:2px 8px;border-radius:99px;background:#F1F2F4;color:var(--ink2)}
+  .due.now{background:var(--red);color:#fff}
+  .card .r2{display:flex;align-items:center;gap:6px;margin-top:4px;font:500 11.5px Inter;color:var(--ink2);white-space:nowrap}
+  .card .r2 .pl{overflow:hidden;text-overflow:ellipsis}
+  .card.mob .r2{flex-wrap:wrap;row-gap:4px}
+  .tag{flex:none;font:700 10px Inter;padding:2px 7px;border-radius:99px;background:#F1F2F4;color:var(--ink)}
+  .tag.b{background:#EAF1FF;color:var(--blue)}.tag.g{background:#E7F4EC;color:var(--green)}
+  .sum{background:#fff;border-radius:12px;padding:12px 13px;border:1.5px dashed #C3C8CF}
+  .sum b{display:block;font:800 15px var(--d)}
+  .sum p{margin:5px 0 0;font:500 12px/1.4 Inter;color:var(--ink2)}
+  .sh{flex:none;display:inline-block;width:11px;height:11px;background:var(--slate);border-radius:3px}
+  .sh.c{border-radius:50%;background:var(--red)}
+  .sh.d{transform:rotate(45deg) scale(.82);border-radius:1px;background:var(--red)}
+  .sh.b{background:var(--blue)}
+  .none{font:500 12px Inter;color:var(--ink2);padding:4px 6px}
+
+  .side{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .map{flex:none;height:200px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative}
+  .map svg{display:block;width:100%;height:100%}
+  .leg{position:absolute;left:10px;bottom:8px;display:flex;gap:12px;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 10.5px Inter;color:var(--ink2)}
+  .leg span{display:flex;align-items:center;gap:5px}.leg .sh{width:9px;height:9px}
+  .mx{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 12px;background:var(--ink);color:#fff;font:700 11px Inter;cursor:pointer;box-shadow:0 4px 10px -4px rgba(14,26,43,.4)}
+  .mx svg{width:12px;height:12px}
+  .main.big{grid-template-columns:1fr}
+  .main.big .kb{display:none}
+  .main.big .side{flex-direction:row}
+  .main.big .map{flex:1;height:auto}
+  .main.big .ai{flex:none;width:380px}
+  .map svg g[data-id]{cursor:pointer}
+  .pop{position:absolute;left:12px;top:12px;width:250px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px -10px rgba(14,26,43,.35),0 0 0 1px var(--line);animation:in .25s both}
+  .pop .r1{display:flex;align-items:center;gap:8px}.pop b{flex:1;font:800 15px var(--d)}
+  .pop p{margin:6px 0 0;font:500 12px/1.45 Inter;color:var(--ink2)}
+  .pop .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .ai{flex:1;background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:9px 14px;display:flex;flex-direction:column;min-height:0}
+  .ai h4{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:700 13.5px var(--d)}
+  .ai h4 span{font:700 9.5px Inter;letter-spacing:1.4px;color:var(--blue);background:#EAF1FF;border-radius:99px;padding:2px 8px}
+  .sg{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #EEF0F3}
+  .sg p{margin:0;flex:1;font:600 12.5px/1.25 Inter}
+  .sg p small{display:block;font:500 11px Inter;color:var(--ink2);margin-top:2px}
+  .sg button{flex:none;border:0;border-radius:99px;padding:7px 14px;font:700 11.5px Inter;background:var(--ink);color:#fff;cursor:pointer}
+  .sg.done button{background:#E7F4EC;color:var(--green);cursor:default}
+  .ai .idle{font:500 12px/1.45 Inter;color:var(--ink2);padding-top:4px}
+  .ai .rule{margin-top:auto;padding-top:6px;font:600 11px Inter;color:var(--green)}
+  .tag.r{background:#FDEDED;color:var(--red)}
+  .card.mob{border-color:var(--red);box-shadow:0 0 0 3px rgba(197,67,67,.15)}
+  .card.held{opacity:.55}
+  .tabs{display:flex;gap:4px;padding:3px;border-radius:99px;background:#F1F2F4;margin-bottom:6px}
+  .tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;padding:6px 8px;background:none;font:700 12px Inter;color:var(--ink2);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(14,26,43,.12)}
+  .aib{font:700 9.5px Inter;letter-spacing:1.4px;color:var(--blue);background:#EAF1FF;border-radius:99px;padding:2px 7px}
+  .fr{font:700 10px Inter;border-radius:99px;padding:2px 7px;background:#E7F4EC;color:var(--green)}
+  .fr.hot{background:var(--green);color:#fff;animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(40,124,85,.18)}}
+  .pane{flex:1;min-height:0;overflow:hidden}
+  .aih{font:700 13px var(--d);padding:4px 0 2px}
+  .srow{display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid #EEF0F3}
+  .srow:first-child{border-top:0}
+  .srow.you{background:#F7F8FA;margin:0 -8px;padding:4px 8px;border-radius:10px}
+  .sn{width:150px;flex:none}.sn b{display:block;font:700 12.5px var(--d)}.sn small{display:block;font:500 10.5px Inter;color:var(--ink2);margin-top:1px}
+  .dots{flex:1;display:flex;flex-wrap:wrap;gap:3px}
+  .u{display:inline-block;width:10px;height:10px;border-radius:3px}
+  .u.b{background:var(--ink)}.u.l{background:var(--blue)}.u.f{background:#fff;box-shadow:inset 0 0 0 2px var(--green)}
+  .srow button{flex:none;border:0;border-radius:99px;padding:6px 12px;font:700 11px Inter;background:var(--ink);color:#fff;cursor:pointer}
+  .sst{flex:none;font:700 10.5px Inter;padding:4px 10px;border-radius:99px;background:#F1F2F4;color:var(--ink2)}
+  .sst.red{background:var(--red);color:#fff}.sst.ok{background:#E7F4EC;color:var(--green)}.sst.wait{background:#EAF1FF;color:var(--blue)}
+  .skey{display:flex;align-items:center;gap:10px;padding-top:3px;font:600 10px Inter;color:var(--ink2)}
+  .skey span{display:flex;align-items:center;gap:4px}.skey em{margin-left:auto;font-style:normal}
+  .stc{position:absolute;padding:5px 11px;border-radius:99px;background:#fff;font:700 11px Inter;color:var(--green);box-shadow:0 4px 14px -6px rgba(14,26,43,.35),0 0 0 1px #C7E5D3;white-space:nowrap}
+  .stc.full{color:var(--ink2);box-shadow:0 4px 14px -6px rgba(14,26,43,.25),0 0 0 1px var(--line)}
+  .stc.top{top:12px;left:50%;transform:translateX(-50%)}.stc.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
+  .stc.left{left:12px;top:50%;transform:translateY(-50%)}.stc.right{right:12px;bottom:46px}
+  .ai h4{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">Sajag · Control room, Peenya
+    <div class="seg"><button id="mNormal" class="on">A usual night</button><button id="mSurge">Heavy rain, 9 PM</button><button id="mMob">Then, a crowd fight</button></div>
+    <span class="sp"></span><span class="ill">Prototype · illustrative data · not built</span>
+  </div>
+  <div class="body">
+    <div class="tiles">
+      <div class="tile" id="t1"><small>Reports in</small><b>0</b><span></span></div>
+      <div class="tile" id="t2"><small>After AI grouping</small><b>0</b><span></span></div>
+      <div class="tile" id="t3"><small>Patrols needed / on hand</small><b>0</b><span></span></div>
+      <div class="tile" id="t4"><small>On the officer's queue</small><b>0</b><span></span></div>
+    </div>
+    <div class="strip" id="strip"><i></i><span></span></div>
+    <div class="main">
+      <div class="kb">
+        <div class="col" id="cLive"></div>
+        <div class="col" id="cCrime"></div>
+        <div class="col" id="cUp"></div>
+      </div>
+      <div class="side">
+        <div class="map" id="mapBox"><svg id="map" viewBox="0 0 440 214" preserveAspectRatio="xMidYMid slice"></svg>
+          <div id="stx"></div>
+          <div id="pop"></div>
+          <button class="mx" id="mx"></button>
+          <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i class="sh b"></i>Raised</span><span><i class="sh"></i>Upkeep</span></div></div>
+        <div class="ai" id="ai"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// n: reports on the rain night, nn: reports on a usual night (0 = not there). All illustrative.
+const D=[
+  {id:'M1',lane:'live',t:'Crowd fight',p:'Market square',due:'Now',n:23,nn:0,x:396,y:118,need:4,mob:1},
+  {id:'L1',lane:'live',t:'SOS · no reply',p:'Peenya bus stop',due:'Now',n:1,nn:1,x:380,y:52},
+  {id:'L2',lane:'live',t:'Fall check · no reply',p:'8th Cross',due:'Now',n:1,nn:0,x:70,y:120},
+  {id:'C3',lane:'crime',t:'Group following',p:'Peenya Rd',due:'1 h left',n:3,nn:0,x:190,y:70,road:1},
+  {id:'C1',lane:'crime',t:'Phone snatched',p:'Peenya Rd',due:'2 h left',n:4,nn:1,x:225,y:98,road:1},
+  {id:'C2',lane:'crime',t:'Chain snatched',p:'Peenya Rd, dark stretch',due:'3 h left',n:2,nn:0,x:262,y:124,road:1},
+  {id:'C4',lane:'crime',t:'Bag snatched',p:'Metro exit',due:'3 h left',n:1,nn:0,x:345,y:150,hold:1},
+  {id:'R1',lane:'crime',t:'Lights out',p:'By the snatchings',due:'6 h left',n:38,nn:0,x:240,y:150,raised:1,hold:1},
+  {id:'U1',lane:'up',t:'Waterlogging',p:'Underpass',due:'1 d',n:41,nn:0,x:330,y:95},
+  {id:'U2',lane:'up',t:'Potholes',p:'Ring Rd',due:'2 d',n:27,nn:3,x:95,y:45},
+  {id:'U3',lane:'up',t:'Tree fallen',p:'5th Main',due:'1 d',n:12,nn:0,x:45,y:175},
+  {id:'U4',lane:'up',t:'Open drain',p:'Market',due:'1 d',n:9,nn:0,x:300,y:30},
+  {id:'U5',lane:'up',t:'Signal down',p:'Junction',due:'1 d',n:6,nn:0,x:140,y:170},
+  {id:'U6',lane:'up',t:'Garbage',p:'Bus depot',due:'2 d',n:4,nn:2,x:405,y:180},
+];
+const ORDER=['L1','U1','C1','U2','C3','R1','U3','C2','L2','U4','U5','C4','U6'];
+// nearby stations: patrol cars in all, and how many are busy on their own calls (illustrative)
+const ST=[
+  {id:'JLH',name:'Jalahalli',km:2.1,eta:6,total:6,busy:3,pos:'top'},
+  {id:'YPR',name:'Yeshwanthpur',km:3.4,eta:9,total:8,busy:2,pos:'right'},
+  {id:'NDL',name:'Nandini Layout',km:4.0,eta:11,total:5,busy:5,pos:'bottom'},
+  {id:'RJN',name:'Rajajinagar',km:5.2,eta:14,total:7,busy:4,pos:'left'},
+];
+const OWN=4;
+const SG={
+  surge:[
+    {id:'civic',t:'Send 6 upkeep jobs to the civic body',s:'99 reports · due in 1–2 days'},
+    {id:'route',t:'One route for Patrol 2',s:'3 crimes on Peenya Rd'},
+    {id:'backup',t:'Ask Yeshwanthpur for 3 patrols',s:'6 free · 9 min away'},
+    {id:'tell',t:'Tell every reporter it is seen',s:'Who has it, and by when'},
+  ],
+  mob:[
+    {id:'hold',t:'Hold 2 follow-ups for an hour',s:'Bag snatched, Lights out · reporters told'},
+    {id:'ask',t:'Ask Jalahalli for 2 patrols',s:'3 free · 6 min away'},
+    {id:'warn',t:'Warn Sajag users near the market',s:'Avoid the area · walks rerouted'},
+  ],
+};
+const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},tab:'ai',mobN:0};
+const $=id=>document.getElementById(id);
+const cnt=d=>d.mob?S.mobN:(S.mode==='normal'?d.nn:d.n);
+const vis=()=>D.filter(d=>S.shown.includes(d.id));
+const shape=d=>d.lane==='live'?'c':d.raised?'b':d.lane==='crime'?'d':'';
+const stFree=s=>s.total-s.busy-(S.lent[s.id]||0);
+const onHold=d=>d.hold&&S.acc.has('hold');
+
+function numbers(){
+  const v=vis(), raw=v.reduce((a,d)=>a+cnt(d),0), inc=v.length;
+  const up=v.filter(d=>d.lane==='up').length;
+  let need=v.reduce((a,d)=>a+(d.lane==='live'?(d.need||2):d.lane==='crime'&&!onHold(d)?1:0),0);
+  if(S.acc.has('route')) need-=2;
+  const lent=Object.values(S.lent).reduce((a,b)=>a+b,0), hand=OWN+lent;
+  const queue=v.filter(d=>d.lane!=='up').length+(S.acc.has('civic')?0:up);
+  return {raw,inc,need,hand,lent,queue,up};
+}
+function tile(id,val,sub,cls){ const t=$(id); t.className='tile '+(cls||''); t.querySelector('b').textContent=val; t.querySelector('span').textContent=sub; }
+
+// ask another station: their desk approves, then the patrols count as yours
+function ask(id,k){
+  if(S.asking[id]) return;
+  S.asking[id]=k; render();
+  setTimeout(()=>{ delete S.asking[id]; S.lent[id]=(S.lent[id]||0)+k; if(id==='JLH'&&S.mode==='mob') S.acc.add('ask'); if(id==='YPR'&&S.mode==='surge') S.acc.add('backup'); render(); },1300);
+}
+
+function render(){
+  const N=numbers(), usual=D.reduce((a,d)=>a+d.nn,0), short=N.need-N.hand;
+  const helpers=ST.filter(s=>stFree(s)>0).length;
+  tile('t1',N.raw, S.mode==='normal'?'A usual night':(N.raw>usual?Math.round(N.raw/usual)+'× a usual night':'Rising'), S.mode!=='normal'&&N.raw>usual*3?'bad':'');
+  tile('t2',N.inc+' incidents', N.raw?('−'+Math.round(100-N.inc/N.raw*100)+'% duplicates merged'):'', '');
+  tile('t3',N.need+' / '+N.hand, short>0?short+' short'+(helpers?' · '+helpers+' stations can help':''):(N.lent?'Covered · '+N.lent+' lent by others':'Covered'), short>0?'bad':'good');
+  tile('t4',N.queue, S.acc.has('civic')?'Upkeep is with the civic body':'Includes upkeep', '');
+
+  const st=$('strip'); let cls='', msg='';
+  if(S.mode==='normal'){ msg='A usual night · everything covered'; }
+  else if(S.streaming&&S.mode==='mob'){ cls='surge'; msg='Station already at max · a crowd fight is being reported at the market'; }
+  else if(S.streaming){ cls='wait'; msg='Reports coming in · AI is grouping duplicates'; }
+  else if(S.mode==='mob'&&short>0){ cls='surge'; msg=`Station at max · the crowd fight needs 4 patrols. ${helpers} nearby stations have free patrols.`; }
+  else if(S.mode==='mob'){ msg='Crowd fight covered · '+(S.lent.JLH?S.lent.JLH+' patrols from Jalahalli, ':'')+(S.acc.has('hold')?'follow-ups on hold, ':'')+(S.acc.has('warn')?'people nearby warned':'people nearby not yet warned'); }
+  else if(short>0||!S.acc.has('civic')){ cls='surge'; msg='Surge · Live alerts first and never wait. Crime next. Upkeep can go to the civic body.'; }
+  else { msg='Surge, covered · live first, and every reporter knows who has it'+(S.acc.has('tell')?'':' (once told)'); }
+  st.className='strip '+cls; st.querySelector('span').textContent=msg;
+
+  const hrs=d=>d.due==='Now'?0:parseFloat(d.due)*(/d$/.test(d.due)?24:1), v=vis();
+  const by=l=>v.filter(d=>d.lane===l).sort((a,b)=>(b.mob||0)-(a.mob||0)||hrs(a)-hrs(b)||(onHold(a)?1:0)-(onHold(b)?1:0));
+  const tags=d=>{ const c=cnt(d), t=[];
+    if(c>1) t.push(`<span class="tag">×${c} reports</span>`);
+    if(d.mob) t.push('<span class="tag r">Needs 4 patrols</span>');
+    if(d.raised) t.push('<span class="tag b">Raised</span>');
+    if(d.road&&S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
+    if(onHold(d)) t.push('<span class="tag">On hold 1 h</span>');
+    if(d.lane==='up'&&S.acc.has('civic')) t.push('<span class="tag g">With civic body</span>');
+    return t.join(''); };
+  const card=d=>{
+    const fresh=!S.seen.has(d.id); S.seen.add(d.id);
+    return `<div class="card${S.sel===d.id?' sel':''}${fresh?' new':''}${d.mob?' mob':''}${onHold(d)?' held':''}" data-id="${d.id}"><div class="r1"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span></div><div class="r2"><span class="pl">${d.p}</span>${tags(d)}</div></div>`;
+  };
+  const head=(t,s,n,em)=>`<div class="ch"><span class="sh ${s}"></span>${t}<span class="n">${n}</span><em>${em}</em></div>`;
+  const L=by('live'), C=by('crime'), U=by('up');
+  $('cLive').innerHTML=head('Live','c',L.length,'Never waits')+(L.map(card).join('')||'<div class="none">Nothing live</div>');
+  $('cCrime').innerHTML=head('Crime','d',C.length,'Hours')+(C.map(card).join('')||'<div class="none">No crime reports</div>');
+  if(S.acc.has('civic')&&U.length){
+    const r=U.reduce((a,d)=>a+cnt(d),0);
+    $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 days')+`<div class="sum${S.seen.has('sum')?'':' new'}"><b>With the civic body</b><p>${U.length} jobs · ${r} reports<br>Due in 1–2 days. Back here only if overdue.</p></div>`; S.seen.add('sum');
+  } else $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 days')+(U.map(card).join('')||'<div class="none">No upkeep reports</div>');
+  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
+
+  drawMap(v,tags);
+  drawSide(N,short);
+}
+
+function drawSide(N,short){
+  const ai=$('ai'), free=ST.reduce((a,s)=>a+Math.max(0,stFree(s)),0);
+  const tabs=`<div class="tabs"><button data-t="ai" class="${S.tab==='ai'?'on':''}"><span class="aib">AI</span>Suggestions</button><button data-t="st" class="${S.tab==='st'?'on':''}">Nearby stations<span class="fr${short>0?' hot':''}">${free} free</span></button></div>`;
+  let body='';
+  if(S.tab==='st'){
+    const dots=(busy,lent,fr)=>'<i class="u b"></i>'.repeat(busy)+'<i class="u l"></i>'.repeat(lent)+'<i class="u f"></i>'.repeat(Math.max(0,fr));
+    const lentOut=N.lent;
+    body=`<div class="srow you"><div class="sn"><b>Peenya · you</b><small>${OWN} own${lentOut?' + '+lentOut+' lent':''}</small></div><div class="dots">${dots(Math.min(N.need,N.hand),0,N.hand-N.need)}</div><span class="sst ${short>0?'red':'ok'}">${short>0?'At max':'OK'}</span></div>`+
+    ST.map(s=>{ const f=stFree(s), lent=S.lent[s.id]||0, k=Math.min(f,Math.max(1,short)), asking=S.asking[s.id];
+      const btn=asking?`<span class="sst wait">Asking…</span>`:f<=0?`<span class="sst">Full</span>`:`<button data-ask="${s.id}" data-k="${k}">Ask for ${k}</button>`;
+      return `<div class="srow"><div class="sn"><b>${s.name}</b><small>${s.km} km · ${s.eta} min away</small></div><div class="dots">${dots(s.busy,lent,f)}</div>${btn}</div>`; }).join('')+
+    '<div class="skey"><span><i class="u b"></i>Busy</span><span><i class="u l"></i>Lent to Peenya</span><span><i class="u f"></i>Free</span><em>Their desk approves each ask</em></div>';
+  } else if(S.mode==='normal') body='<div class="idle">Nothing to suggest. Everything has an owner.</div>';
+  else if(S.streaming) body=`<div class="idle">${S.mode==='mob'?'23 reports from one place in two minutes. Grouping them into one incident…':'Grouping reports of the same thing into one incident…'}</div>`;
+  else {
+    const list=SG[S.mode], key='sg-'+S.mode, fresh=!S.seen.has(key);
+    body=`<div class="aih">${S.mode==='mob'?'To cover the crowd fight':'To clear the surge'}</div>`+list.map((g,i)=>{ const done=S.acc.has(g.id), wait=(g.id==='ask'&&S.asking.JLH)||(g.id==='backup'&&S.asking.YPR);
+      return `<div class="sg${done?' done':''}${fresh?' new':''}" style="animation-delay:${i*.12}s"><p>${g.t}<small>${g.s}</small></p><button data-g="${g.id}">${done?'Done ✓':wait?'Asking…':'Accept'}</button></div>`; }).join('');
+    S.seen.add(key);
+  }
+  ai.innerHTML=tabs+'<div class="pane">'+body+'</div>'+(S.tab==='st'?'':'<div class="rule">AI suggests. The officer decides.</div>');
+  ai.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.t; render(); });
+  ai.querySelectorAll('button[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask,+b.dataset.k));
+  ai.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{ const g=b.dataset.g; if(S.acc.has(g)) return;
+    if(g==='backup') return ask('YPR',3);
+    if(g==='ask') return ask('JLH',2);
+    S.acc.add(g); render(); });
+}
+
+function drawMap(v,tags){
+  const roads='<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 62 L450 40"/><path d="M-10 160 L450 140"/><path d="M-10 238 L450 222"/><path d="M120 -60 L156 290"/><path d="M300 -60 L276 290"/></g><g stroke="#F4F5F7" stroke-width="5" fill="none"><path d="M-10 110 L450 92"/><path d="M-10 -12 L450 -26"/><path d="M215 -60 L203 290"/><path d="M380 -60 L370 290"/><path d="M50 -60 L62 290"/></g>';
+  let g='';
+  if(S.mode!=='normal'&&!(S.streaming&&S.mode==='surge')&&v.some(d=>d.road)) g+='<ellipse cx="228" cy="110" rx="70" ry="52" fill="#C54343" fill-opacity=".06" stroke="#C54343" stroke-width="1.2" stroke-dasharray="4 4"/>';
+  if(S.acc.has('warn')) g+='<circle cx="396" cy="118" r="46" fill="#0066ff" fill-opacity=".05" stroke="#0066ff" stroke-width="1.4" stroke-dasharray="3 4"/><text x="396" y="178" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Sajag users warned</text>';
+  if(S.acc.has('route')) g+='<path d="M190 70 L225 98 L262 124" stroke="#287C55" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="168" cy="58" r="6" fill="#287C55"/><text x="150" y="44" font-family="Inter" font-size="10" font-weight="700" fill="#287C55" stroke="#fff" stroke-width="3" paint-order="stroke">Patrol 2</text>';
+  if(S.lent.JLH&&S.mode==='mob') g+='<path d="M396 -30 L396 92" stroke="#0066ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><text x="404" y="20" font-family="Inter" font-size="9" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Jalahalli ×'+S.lent.JLH+'</text>';
+  v.forEach(d=>{
+    const c=cnt(d), r=6+Math.sqrt(Math.max(1,c))*1.8, sel=S.sel===d.id, faded=(d.lane==='up'&&S.acc.has('civic'))||onHold(d);
+    const op=faded?' opacity=".35"':'';
+    g+=`<g data-id="${d.id}">`;
+    if(sel) g+=`<circle cx="${d.x}" cy="${d.y}" r="${r+7}" fill="none" stroke="#0066ff" stroke-width="2.5"/>`;
+    if(d.lane==='live') g+=`<circle cx="${d.x}" cy="${d.y}" r="${r+7}" fill="#C54343" fill-opacity="${d.mob?.25:.18}"><animate attributeName="r" values="${r+3};${r+(d.mob?18:11)};${r+3}" dur="${d.mob?1.1:1.6}s" repeatCount="indefinite"/></circle><circle cx="${d.x}" cy="${d.y}" r="${r}" fill="#C54343"/>`;
+    else if(d.lane==='crime'&&!d.raised) g+=`<rect x="${d.x-r*.8}" y="${d.y-r*.8}" width="${r*1.6}" height="${r*1.6}" rx="2" transform="rotate(45 ${d.x} ${d.y})" fill="#C54343"${op}/>`;
+    else g+=`<rect x="${d.x-r}" y="${d.y-r}" width="${r*2}" height="${r*2}" rx="5" fill="${d.raised?'#0066ff':'#53616C'}"${op}/>`;
+    if(c>1) g+=`<text x="${d.x}" y="${d.y+3.5}" text-anchor="middle" font-family="Inter" font-size="${c>9?9.5:10}" font-weight="700" fill="#fff"${op}>${c}</text>`;
+    if(S.big){ const left=d.x>350, lx=left?d.x-r-5:d.x+r+5;
+      g+=`<text x="${lx}" y="${d.y+3}" text-anchor="${left?'end':'start'}" font-family="Inter" font-size="7.5" font-weight="700" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke"${op}>${d.t}</text>`; }
+    g+='</g>';
+  });
+  const m=$('map'), box=$('mapBox');
+  if(S.big){ const h=440*box.offsetHeight/box.offsetWidth; m.setAttribute('viewBox',`0 ${Math.round(107-h/2)} 440 ${Math.round(h)}`); m.setAttribute('preserveAspectRatio','xMidYMid meet'); }
+  else { m.setAttribute('viewBox','0 0 440 214'); m.setAttribute('preserveAspectRatio','xMidYMid slice'); }
+  m.innerHTML=roads+g;
+  m.querySelectorAll('g[data-id]').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
+  $('mx').innerHTML=S.big?'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>Close map':'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7"/></svg>Enlarge map';
+  const sd=S.big&&S.sel&&v.find(d=>d.id===S.sel), pop=$('pop');
+  if(sd){ pop.className='pop'; pop.innerHTML=`<div class="r1"><span class="sh ${shape(sd)}"></span><b>${sd.t}</b><span class="due${sd.due==='Now'?' now':''}">${sd.due}</span></div><p>${sd.p}</p><div class="tags">${tags(sd)}</div>`; }
+  else { pop.className=''; pop.innerHTML=''; }
+  // neighbouring stations sit just off this map: an edge chip says which way, and how many patrols are free
+  $('stx').innerHTML=S.big&&S.mode!=='normal'?ST.map(s=>{ const f=stFree(s), arrow={top:'↑',right:'→',bottom:'↓',left:'←'}[s.pos];
+    return `<div class="stc ${s.pos}${f>0?'':' full'}">${arrow} ${s.name} · ${f>0?f+' free':'full'}${S.lent[s.id]?' · '+S.lent[s.id]+' with you':''}</div>`; }).join(''):'';
+}
+
+function setMode(m){
+  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.tab='ai'; S.mobN=0;
+  ['mNormal','mSurge','mMob'].forEach(id=>$(id).classList.toggle('on',id==={normal:'mNormal',surge:'mSurge',mob:'mMob'}[m]));
+  if(m==='normal'){ S.acc=new Set(); S.streaming=false; S.shown=D.filter(d=>d.nn>0).map(d=>d.id); render(); return; }
+  if(m==='surge'){
+    S.acc=new Set(); S.shown=[]; S.streaming=true; render();
+    let i=0; S.timer=setInterval(()=>{ S.shown.push(ORDER[i++]); if(i>=ORDER.length){ clearInterval(S.timer); S.streaming=false; } render(); },420);
+    return;
+  }
+  // later the same night: the surge is handled and the station is at its limit, then a fight breaks out at the market
+  S.acc=new Set(['civic','route','backup','tell']); S.lent={YPR:3}; S.shown=[...ORDER]; ORDER.forEach(id=>S.seen.add(id)); S.seen.add('sum');
+  S.streaming=true; render();
+  setTimeout(()=>{ S.shown.unshift('M1'); S.timer=setInterval(()=>{ S.mobN+=2; if(S.mobN>=23){ S.mobN=23; clearInterval(S.timer); S.streaming=false; } render(); },160); },900);
+}
+$('mNormal').onclick=()=>setMode('normal');
+$('mSurge').onclick=()=>setMode('surge');
+$('mMob').onclick=()=>setMode('mob');
+$('mx').onclick=()=>{ S.big=!S.big; document.querySelector('.main').classList.toggle('big',S.big); render(); };
+
+function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a.style.transform=`scale(${s})`; a.style.left=(innerWidth-1280*s)/2+'px'; a.style.top=(innerHeight-720*s)/2+'px'; }
+addEventListener('resize',fit); fit();
+// inside the board: hand slide keys back to the deck
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.big){ e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if(parent!==window&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace','n','N'].includes(e.key)){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
+setMode('normal');
+</script>
+</body>
+</html>

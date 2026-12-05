@@ -165,6 +165,70 @@
   .pn-p figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 24px var(--display);color:var(--ink)}
   .pn-p figcaption i{font-style:normal;display:flex;flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);align-items:center;justify-content:center;font:800 15px var(--display)}
   .pn-p.dark figcaption i{background:#C54343;color:#fff}
+  /* police side: what the control room sees (design mock, illustrative) */
+  #pol0,#pol1,#pol2{left:4600px;width:1900px;display:flex;flex-direction:column}
+  #pol0{top:4100px;height:950px}#pol1{top:5350px;height:1250px}#pol2{top:6900px;height:1000px}
+  #pol3{left:5800px;top:8200px;width:1900px;height:1250px;display:flex;flex-direction:column}
+  #pol3 h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 56px}
+  #pol3 h2 em{font-style:italic;font-weight:400}
+  .pol-frame{width:1820px;height:1024px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid #e2e8f0;background:#F4F3F0}
+  .pol-frame iframe{display:block;width:100%;height:100%;border:0}
+  #pol0 h2,#pol1 h2,#pol2 h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 64px}
+  #pol0 h2 em,#pol1 h2 em,#pol2 h2 em{font-style:italic;font-weight:400}
+  .pd{flex:1;display:flex;flex-direction:column;border-radius:28px;background:#fff;box-shadow:var(--shadow);border:1.5px solid #e2e8f0;overflow:hidden}
+  .pd-bar{display:flex;align-items:center;gap:18px;padding:20px 32px;background:#0E1A2B;color:#fff;font:700 22px var(--display)}
+  .pd-bar .sp{flex:1}
+  .pd-bar .chip{font:600 17px Inter,sans-serif;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12)}
+  .pd-bar .chip.on{background:#fff;color:#0E1A2B}
+  .pd-bar .ill{font:600 15px Inter,sans-serif;opacity:.6}
+  .pd-main{flex:1;display:grid;grid-template-columns:560px 1fr 520px;min-height:0}
+  .pd-q{border-right:1.5px solid #e2e8f0;padding:10px 0}
+  .pd-r{display:flex;align-items:center;gap:18px;padding:20px 28px;border-bottom:1px solid #eef0f3}
+  .pd-r.sel{background:#F4F7FF;box-shadow:inset 6px 0 0 #0066ff}
+  .pd-dot{flex:none;width:22px;height:22px;border-radius:50%}
+  .s1{background:#C54343;box-shadow:0 0 0 7px rgba(197,67,67,.2)}.s2{background:#fff;border:5px solid #C54343}.s3{background:#0066ff}.s4{background:#53616C}
+  .pd-r b{display:block;font:700 25px var(--display);color:var(--ink)}
+  .pd-r small{display:block;margin-top:3px;font:500 18px Inter,sans-serif;color:var(--ink2)}
+  .pd-r em{margin-left:auto;font:700 18px Inter,sans-serif;font-style:normal;color:var(--ink2);white-space:nowrap}
+  .pd-map{position:relative;background:#F4F3F0}
+  .pd-map svg{position:absolute;inset:0;width:100%;height:100%}
+  .pd-d{border-left:1.5px solid #e2e8f0;padding:28px 32px;display:flex;flex-direction:column;gap:22px}
+  .pd-tag{align-self:flex-start;font:700 16px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#C54343;padding:7px 16px;border-radius:99px}
+  .pd-d h3{margin:0;font:800 38px/1.1 var(--display);letter-spacing:-1px}
+  .pd-ai{border-radius:18px;background:#EAF1FF;padding:18px 22px;font:600 21px/1.4 Inter,sans-serif;color:var(--ink)}
+  .pd-ai span{display:block;margin-bottom:6px;font:700 15px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#0066ff}
+  .pd-f{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pd-f div{border-top:4px solid var(--ink);padding-top:10px;font:500 17px Inter,sans-serif;color:var(--ink2)}
+  .pd-f strong{display:block;font:800 34px var(--display);color:var(--ink)}
+  .pd-btn{margin-top:auto;display:flex;gap:14px}
+  .pd-btn span{flex:1;text-align:center;padding:16px;border-radius:99px;font:700 20px Inter,sans-serif;background:#0E1A2B;color:#fff}
+  .pd-btn span+span{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #cbd5e1}
+  .sh{display:inline-block;flex:none;width:22px;height:22px;vertical-align:middle;margin-right:10px;background:#53616C}
+  .sh.c{border-radius:50%;background:#C54343}.sh.d{transform:rotate(45deg) scale(.78);background:#C54343;margin-right:14px}.sh.s{border-radius:4px;width:20px;height:20px;background:#53616C}
+  .sh.b{background:#0066ff}.sh.g{background:#53616C}.sh.r.c{box-shadow:0 0 0 7px rgba(197,67,67,.2)}
+  .ln{display:grid;grid-template-columns:230px repeat(3,1fr);border-top:2px solid var(--ink)}
+  .ln>div{padding:26px 28px;border-bottom:1.5px solid #e2e8f0;font:600 27px/1.3 Inter,sans-serif;color:var(--ink)}
+  .ln .ln-c{display:flex;align-items:center;font:700 17px Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#C54343;padding-left:0}
+  .ln .ln-h{display:flex;align-items:center;font:800 40px var(--display);letter-spacing:-1px;padding-top:34px}
+  .ln b{font-weight:800}
+  .ln .pd-dot{display:inline-block;vertical-align:-2px;width:20px;height:20px;margin:0 10px 0 4px}
+  .ln-rule{display:flex;align-items:center;gap:6px;margin-top:40px;padding:26px 34px;border-radius:20px;background:#F3FAF6;border-left:8px solid #287C55;font:600 25px/1.4 Inter,sans-serif;color:var(--ink)}
+  .ln-rule .sh{margin-right:6px}
+  .pd-bar .chip{display:flex;align-items:center}.pd-bar .chip .sh{width:14px;height:14px;margin-right:8px;background:#fff}.pd-bar .chip .sh.d{margin-right:10px}
+  .pd-bar .chip.on .sh{background:#0E1A2B}
+  .pd-r .sh{margin:0 6px 0 0}
+  .due{padding:6px 14px;border-radius:99px;background:#F1F2F4;font-size:17px !important}.due.red{background:#C54343;color:#fff !important}
+  .pd-leg{position:absolute;left:20px;bottom:18px;display:flex;gap:22px;padding:10px 18px;border-radius:99px;background:#fff;font:600 17px Inter,sans-serif;box-shadow:0 0 0 1px #e2e8f0}
+  .pd-leg span{display:flex;align-items:center}.pd-leg i{margin-right:8px;width:16px;height:16px}.pd-leg i.d{margin-right:12px}.pd-leg i.r.c{box-shadow:none}
+  .pd-steps{display:flex;gap:6px}.pd-steps span{flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:#F1F2F4;font:600 16px Inter,sans-serif;color:var(--ink2)}.pd-steps span.on{background:#0E1A2B;color:#fff}
+  .pd-main{min-height:720px}.pd-r{padding:26px 28px}
+  .cps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .cp .pd-steps{margin-bottom:18px}
+  .cp{display:flex;flex-direction:column;gap:22px;border-radius:26px;background:#fff;box-shadow:var(--shadow);border-top:10px solid var(--c);padding:30px 34px}
+  .cp-t{display:flex;align-items:center;font:800 36px var(--display);letter-spacing:-1px}
+  .cp-t .sh.s{background:#53616C}
+  .cp ul{list-style:none;margin:0;padding:0}.cp li{padding:13px 0;border-bottom:1px solid #eef0f3;font:600 23px Inter,sans-serif}
+  .cp .pd-btn{margin-top:auto}
   .htree{display:block;width:100%;margin:0;height:50px}
   .umb{display:flex;align-items:stretch;border-radius:26px;background:#fff;box-shadow:var(--shadow);border-top:8px solid #C54343;overflow:hidden;--c:#C54343}
   .umb-l{flex:1;padding:28px 36px}
@@ -616,6 +680,94 @@
         <figure class="pn-p"><img data-lz="images/persona-6.jpg" alt="She reaches her home gate, relieved"><figcaption><i>6</i>Home, relieved</figcaption></figure>
       </div>
     </div>
+  </section>
+
+  <!-- Police side: three kinds of report, the control-room dashboard, and the case panels (design mocks, illustrative, not built) -->
+  <section class="scene" id="pol0">
+    <p class="kicker">The police side · designed, not built</p>
+    <h2>Not every report is the same, <em>so not every clock is</em></h2>
+    <div class="ln">
+      <div class="ln-c"></div>
+      <div class="ln-h"><span class="sh c"></span>Live emergency</div>
+      <div class="ln-h"><span class="sh d"></span>Crime report</div>
+      <div class="ln-h"><span class="sh s"></span>Upkeep</div>
+      <div class="ln-c">Example</div><div>SOS, no reply to the fall check</div><div>Phone or chain snatched</div><div>Pothole, broken light</div>
+      <div class="ln-c">Who acts</div><div>Police, people nearby</div><div>Police</div><div>Civic body</div>
+      <div class="ln-c">Clock</div><div><b>Minutes</b></div><div><b>Hours</b>, case stays open</div><div><b>1–2 days</b></div>
+      <div class="ln-c">Police do</div><div>Send a patrol, call her</div><div>Open a complaint, block the IMEI, link similar cases</div><div>Only watch</div>
+      <div class="ln-c">Severity</div><div><span class="pd-dot s1"></span>Critical</div><div><span class="pd-dot s2"></span>High</div><div><span class="pd-dot s3"></span>Watch · <span class="pd-dot s4"></span>Info</div>
+    </div>
+    <div class="ln-rule"><span class="sh s"></span><span class="sh d"></span><b>Upkeep near repeated crime is raised to the police queue.</b> An unlit lane beside three snatchings stops being a 2-day job.</div>
+  </section>
+
+  <section class="scene" id="pol1">
+    <p class="kicker">The police side · design mock, illustrative data</p>
+    <h2>One queue, <em>sorted by what is due first</em></h2>
+    <div class="pd">
+      <div class="pd-bar">Sajag · Control room<span class="sp"></span><span class="chip on">All 6</span><span class="chip"><span class="sh c"></span>Live 1</span><span class="chip"><span class="sh d"></span>Crime 2</span><span class="chip"><span class="sh s"></span>Upkeep 3</span></div>
+      <div class="pd-main">
+        <div class="pd-q">
+          <div class="pd-r"><span class="sh c r"></span><div><b>SOS · no reply</b><small>Near Peenya bus stop</small></div><em class="due red">Now</em></div>
+          <div class="pd-r sel"><span class="sh d r"></span><div><b>Phone snatched</b><small>Peenya Rd · IMEI saved</small></div><em class="due">2 h left</em></div>
+          <div class="pd-r"><span class="sh d r"></span><div><b>Chain snatched</b><small>Dark stretch</small></div><em class="due">3 h left</em></div>
+          <div class="pd-r"><span class="sh s b"></span><div><b>Unlit lane</b><small>Raised: 2 snatchings nearby</small></div><em class="due">6 h left</em></div>
+          <div class="pd-r"><span class="sh s g"></span><div><b>Pothole</b><small>With civic body</small></div><em class="due">1 d left</em></div>
+          <div class="pd-r"><span class="sh s g"></span><div><b>Broken light</b><small>With civic body</small></div><em class="due red">Overdue</em></div>
+        </div>
+        <div class="pd-map"><svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#fff" stroke-width="16" fill="none"><path d="M-10 140 L650 90"/><path d="M-10 400 L650 350"/><path d="M180 -10 L230 530"/><path d="M450 -10 L400 530"/></g>
+          <g stroke="#e2e8f0" stroke-width="7" fill="none"><path d="M-10 270 L650 240"/><path d="M320 -10 L310 530"/></g>
+          <circle cx="290" cy="300" r="118" fill="#C54343" opacity=".07" stroke="#C54343" stroke-width="2" stroke-dasharray="7 8"/>
+          <circle cx="500" cy="130" r="30" fill="#C54343" opacity=".12"/><circle cx="500" cy="130" r="12" fill="#C54343"/>
+          <circle cx="250" cy="290" r="30" fill="none" stroke="#0066ff" stroke-width="4"/>
+          <rect x="239" y="279" width="22" height="22" transform="rotate(45 250 290)" fill="#C54343"/>
+          <rect x="324" y="324" width="22" height="22" transform="rotate(45 335 335)" fill="#C54343"/>
+          <rect x="294" y="248" width="20" height="20" rx="3" fill="#0066ff"/>
+          <rect x="108" y="150" width="18" height="18" rx="3" fill="#53616C"/><rect x="470" y="400" width="18" height="18" rx="3" fill="#53616C"/><rect x="120" y="430" width="18" height="18" rx="3" fill="#53616C"/>
+          <circle cx="400" cy="250" r="9" fill="#287C55"/><text x="416" y="256" font-family="Inter" font-size="16" font-weight="700" fill="#287C55">Patrol 2</text>
+          <text x="165" y="425" font-family="Inter" font-size="15" font-weight="600" fill="#C54343">Repeat-crime area</text>
+        </svg>
+          <div class="pd-leg"><span><i class="sh c r"></i>Live</span><span><i class="sh d r"></i>Crime</span><span><i class="sh s g"></i>Upkeep</span></div>
+        </div>
+        <div class="pd-d">
+          <span class="pd-tag">High · Crime</span>
+          <h3>Phone snatched, 7:40 PM</h3>
+          <div class="pd-ai"><span>AI</span>2 similar snatchings on this road this week, same hour.</div>
+          <div class="pd-f"><div><strong>Peenya</strong>where</div><div><strong>IMEI</strong>saved</div><div><strong>0.4 km</strong>Patrol 2</div></div>
+          <div class="pd-steps"><span class="on">Reported</span><span>Complaint</span><span>Blocked</span><span>Traced</span></div>
+          <div class="pd-btn"><span>Block IMEI</span><span>Alert patrol</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="pol2">
+    <p class="kicker">The police side · design mock, illustrative data</p>
+    <h2>One screen, <em>a different panel for each report</em></h2>
+    <div class="cps">
+      <div class="cp" style="--c:#C54343"><div class="cp-t"><span class="sh d"></span>Phone snatched</div>
+        <ul><li>Time and place, her pin</li><li>IMEI and last location</li><li>Her description</li></ul>
+        <div class="pd-ai"><span>AI</span>Links it to similar snatchings.</div>
+        <div class="pd-steps"><span class="on">Reported</span><span>Complaint</span><span>Blocked</span><span>Traced</span></div>
+        <div class="pd-btn"><span>Block IMEI</span><span>Alert patrol</span></div></div>
+      <div class="cp" style="--c:#C54343"><div class="cp-t"><span class="sh d"></span>Chain snatched</div>
+        <ul><li>Photo and description</li><li>Direction he left in</li><li>Who saw it</li></ul>
+        <div class="pd-ai"><span>AI</span>Same bike as 2 other reports.</div>
+        <div class="pd-steps"><span class="on">Reported</span><span>Patrol alerted</span><span>Traced</span><span>Closed</span></div>
+        <div class="pd-btn"><span>Alert patrols</span><span>Add to case</span></div></div>
+      <div class="cp" style="--c:#53616C"><div class="cp-t"><span class="sh s"></span>Pothole, broken light</div>
+        <ul><li>Photo and pin</li><li>Sent to the civic body</li><li>Due in 1–2 days</li></ul>
+        <div class="pd-ai"><span>AI</span>5 reports merged into 1 job.</div>
+        <div class="pd-steps"><span class="on">Reported</span><span>Assigned</span><span>Fixed</span></div>
+        <div class="pd-btn"><span>Escalate if overdue</span></div></div>
+    </div>
+    <div class="ln-rule"><b>AI groups, links and flags. An officer decides.</b> Doubtful reports are held for review, never deleted.</div>
+  </section>
+
+  <section class="scene" id="pol3">
+    <p class="kicker">The police side · working prototype, illustrative data</p>
+    <h2>A heavy rain night, <em>when reports pile up</em></h2>
+    <div class="pol-frame"><iframe data-src="police/index.html" title="Control room overload prototype" loading="lazy"></iframe></div>
   </section>
 
   <!-- People: illustration from the case study (06_people_and_journeys) -->
@@ -1147,6 +1299,10 @@ const STEPS=[
   {t:'Leverage points', els:['sys-leverage'], n:'A seesaw. The further from the pivot, the more a push moves it. Reliable transport and safer spaces are parameters: small shifts. Proactive assessment and verified fixes change the design. Civic participation and shared ownership is the intent: the furthest out, so it moves the system most. That is where Sajag aims.'},
   {t:'Current stakeholder ecosystem', els:['sys-eco'], reveal:1, sub:[0,.12,1,.95], n:'Who keeps a street safe today. People reach the police through 112, the city through helplines and portals, and community groups through maps and workshops. Nine links, and people touch four. Along the rest a report stalls, and a warning never reaches the next person. The people nearby, shopkeepers, guards, auto drivers, are linked to nobody: help only if they happen to be there.'},
   {t:'Where Sajag intervenes', els:['sys-eco'], reveal:2, sub:[0,.12,1,.95], n:'One door. People report, ask to walk with someone, or ask for help, and get warnings, status and a confirmed fix back. Sajag passes pinned reports to the departments, a located alert to 112, and asks the people nearby to help or confirm. Community groups share one map. Response times are in the open for oversight. The police and the city still do the work.'},
+  {t:'Not every report is the same', els:['pol0'], n:'Until now everything was designed for the public. This is what the police would see, and the first problem is that reports are not alike. A live emergency (an SOS, or no reply to the fall check) is a matter of minutes. A crime report, a phone or a chain snatched, needs police action and stays open for hours or more. Upkeep, a pothole or a broken light, belongs to the civic body and takes 1 to 2 days. So each kind gets its own clock and its own owner. The one rule that joins them: upkeep near repeated crime, like an unlit lane beside three snatchings, is raised to the police queue. Designed, not built. The levels and clocks are my proposal.'},
+  {t:'One queue, sorted by what is due first', els:['pol1'], n:'The control room as one screen. Shape says the type: circle live, diamond crime, square upkeep. Colour says severity. The queue is sorted by what is due soonest, not by type, so an overdue broken light still shows up. The map shows the same shapes, with a dashed ring where crime repeats and an unlit lane inside it raised to police. The open case is a phone snatching: the place, the saved IMEI, the nearest patrol, one line of AI, and the steps from reported to traced. Block IMEI follows the CEIR process the app already guides her through. Mock only: made-up entries, not built, not tested with police.'},
+  {t:'One screen, a different panel for each report', els:['pol2'], n:'The same screen opens a different panel per report. A phone snatching: her pin, the IMEI and last location, a block-the-IMEI action. A chain snatching: photo and description, direction, witnesses, and an alert to nearby patrols. Upkeep: photo and pin, the civic body, due in 1 to 2 days, with escalation only if it is overdue. AI groups duplicates, links similar snatchings and flags patterns. An officer decides, and doubtful reports are held for review, never deleted. Designed, not built, and the examples are illustrative.'},
+  {t:'When reports pile up', els:['pol3'], n:'What happens when it overloads. Switch to the heavy rain night: reports pour in, 149 of them, and AI groups the ones about the same thing into 13 incidents. Patrols needed outrun patrols free, so the strip turns red. Live alerts are pinned and never wait. AI then suggests four moves and the officer accepts each one: send the 6 upkeep jobs to the civic body, give Patrol 2 one route for the three crimes on Peenya Road, ask Yeshwanthpur for 3 patrols, and tell every reporter it is seen, with who has it and by when. Patrols needed now match patrols on hand. Then, later the same night, a crowd fight breaks out at the market while the station is already at its limit: 23 reports in two minutes become one Critical incident that needs 4 patrols, and the station is 4 short. The Nearby stations tab shows the patrols of each neighbouring station as busy, lent or free, with the distance; Nandini Layout is full, Jalahalli has 3 free. AI suggests holding two low follow-ups for an hour (their reporters are told), asking Jalahalli for 2 patrols, and warning Sajag users near the market so walks are rerouted. The desk at the other station approves each ask; nothing is taken without it. On the big map, each neighbouring station sits at the edge with its free patrols. It is a clickable prototype with made-up numbers, not built into Sajag and not tested with police. Layout taken from two Pinterest references: incident.io (tinted stat tiles over card columns) and a logistics bento dashboard (map tile and a capacity tile).'},
   {t:'Her walk home: the core persona', els:['persona'], n:'The core persona, as a storyboard. A woman who works late and walks the last stretch home alone. The bus stop, an empty street, the stretch with no light, a group standing where she has to pass, and she hurries on. Home, relieved. Drawn for this deck to show the moment, not a recorded case. What I did find: 12 of 18 who felt unsafe said it was after 9 PM. She is the person the next slide is about.'},
   {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments, and Sajag answers each. On the way home: walk with someone from your bus, share an auto, a contact follows the trip. In the moment: SOS and 112 in one tap, help from people nearby, and a lent phone in stranger mode if hers is snatched. After it happens: report with a photo and a pin, see it move to fixed, Heads-up warns the next person.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
@@ -1207,6 +1363,17 @@ const STEPS=[
   ['Back to the news','What testing changed, and what is still open'].forEach(t=>{ const i=STEPS.findIndex(s=>s.t===t); if(i>=0) STEPS.splice(i,1); });
   ['decision','dp-next'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; });
   [['Then, and now','Closing: nobody faces the city alone']].forEach(([t,b])=>{ const x=pick(t); STEPS.splice(STEPS.indexOf(x),1); STEPS.splice(STEPS.indexOf(pick(b)),0,x); });
+  // the police side sits just before trust and privacy
+  // the static dashboard mock is replaced by the working prototype ('When reports pile up'); its page stays on the board, out of the talk
+  { const q=pick('One queue, sorted by what is due first'); STEPS.splice(STEPS.indexOf(q),1); const e=document.getElementById('pol1'); if(e) e.style.display='none'; }
+  const polS=['Not every report is the same','One screen, a different panel for each report','When reports pile up'].map(pick);
+  polS.forEach(x=>STEPS.splice(STEPS.indexOf(x),1));
+  STEPS.splice(STEPS.indexOf(pick('Trust, safety and privacy')),0,...polS);
+  // the phone-gone page follows the lend-my-phone screens, so the snatching reads as one flow; the step-by-step page repeats it and is hidden
+  { const pg=pick('When the phone itself is gone'); STEPS.splice(STEPS.indexOf(pg),1);
+    const at=STEPS.findIndex(s=>s.t.startsWith('Moment 02: the screens (14')); STEPS.splice(at+1,0,pg);
+    const sn=STEPS.findIndex(s=>s.t==='A snatching, step by step'); if(sn>=0) STEPS.splice(sn,1);
+    const e=document.getElementById('all-snatch'); if(e) e.style.display='none'; }
   // index.html?short : the 15-minute cut for presenting live; the full board stays for reading on your own
   if(/[?&]short(&|$)/.test(location.search)){
     const T=new Set(['Sajag','Read the news. Look closer.','Safety in the city is not in our hands','The gap in the record',
@@ -1310,6 +1477,7 @@ function go(i){
     setBody(s.cls);
     if(window.onStepChange) onStepChange(s);
     if(s.els.includes('demo')){ const f=$('#demo iframe'); if(!f.src) f.src=f.dataset.src; }
+    if(s.els.includes('pol3')){ const f=$('#pol3 iframe'); if(!f.src) f.src=f.dataset.src; }
     document.querySelectorAll('.clip.active,.detail.on').forEach(e=>e.classList.remove('active','on'));
     document.querySelectorAll('.clip').forEach(c=>{ const it=INCIDENTS.find(x=>'clip-'+x.id===c.id); c.style.transform=`rotate(${it.r}deg)`; });
     if(s.clip){
