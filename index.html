@@ -56,6 +56,14 @@
   .cover-phone img{display:block;width:100%;border-radius:39px}
   .cover-phone.back{left:40px;top:120px;width:290px;transform:rotate(-8deg);opacity:.96}
   .cover-phone.front{left:270px;top:30px;width:340px}
+  /* the cover shows both sides: the public app (phones) and the police control room (laptop, real prototype screenshot) */
+  #title.both{width:2100px;height:1080px}
+  #title.both .cover-phones{right:auto;left:900px;top:400px;transform:scale(.8);transform-origin:0 0}
+  .cover-laptop{position:absolute;right:30px;top:110px;width:880px}
+  .cover-laptop .lid{border:12px solid #0E1A2B;border-bottom-width:26px;border-radius:24px 24px 8px 8px;background:#0E1A2B;overflow:hidden;box-shadow:0 40px 80px -30px rgba(14,26,43,.45)}
+  .cover-laptop .lid img{display:block;width:100%;border-radius:6px}
+  .cover-laptop .base{position:relative;height:20px;margin:0 -56px;border-radius:3px 3px 22px 22px;background:linear-gradient(#2A3A52,#0E1A2B)}
+  .cover-laptop .base::after{content:"";position:absolute;left:50%;top:0;width:120px;height:7px;margin-left:-60px;border-radius:0 0 8px 8px;background:#3A4B64}
   #problem blockquote{margin:0;font-family:var(--serif);font-size:52px;line-height:1.25;border-left:8px solid var(--blue);padding-left:40px;font-weight:500;letter-spacing:-.5px}
   #safe{left:3800px;top:0;width:1600px;height:900px}
   #safe .q{position:absolute;font-family:var(--hand);font-weight:700;line-height:1.05;white-space:nowrap}
@@ -539,12 +547,16 @@
 <div id="stage"><div id="world">
 
   <!-- 1. Title -->
-  <section class="scene" id="title">
+  <section class="scene both" id="title">
     <h1 class="lockup"><img src="images/sajag-mark.png" alt=""><span>Sajag</span></h1>
     <p class="kicker" style="margin-top:34px">Swacch · Surakshit · Sanchar</p>
     <p class="lede" style="margin-top:30px;max-width:760px">Getting home safe in the city, together.<br>
-      One app to report, warn and get help.</p>
+      One app to report, warn and get help,<br>and one screen for the police.</p>
     <!-- the real prototype: Home in front, the safety map behind -->
+    <div class="cover-laptop" aria-label="The police control room: a working prototype of the dashboard">
+      <div class="lid"><img src="images/cover-police.webp" alt="Sajag control room on a crowd-fight night: live, crime and upkeep columns, a map, and nearby stations with free patrols"></div>
+      <div class="base"></div>
+    </div>
     <div class="cover-phones" aria-label="The Sajag app: Home screen and safety map">
       <div class="cover-disc"></div>
       <div class="cover-phone back"><img src="images/cover-safety.webp" alt=""></div>

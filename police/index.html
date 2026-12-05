@@ -434,7 +434,8 @@ function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a
 addEventListener('resize',fit); fit();
 // inside the board: hand slide keys back to the deck
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sel){ e.preventDefault(); e.stopPropagation(); S.sel=null; render(); return; } if(e.key==='Escape'&&S.big){ e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if(parent!==window&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace','n','N'].includes(e.key)){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
-setMode('normal');
+setMode(location.hash==='#mob'?'mob':'normal');
+if(location.hash==='#mob') setTimeout(()=>{ S.tab='st'; render(); },3600);
 </script>
 </body>
 </html>
