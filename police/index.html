@@ -121,6 +121,32 @@
   .stc.top{top:12px;left:50%;transform:translateX(-50%)}.stc.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
   .stc.left{left:12px;top:50%;transform:translateY(-50%)}.stc.right{right:12px;bottom:46px}
   .ai h4{display:none}
+  .side{position:relative}
+  .case{position:absolute;inset:0;z-index:5;background:#fff;border-radius:16px;box-shadow:0 18px 40px -16px rgba(14,26,43,.45),0 0 0 1px var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px;overflow:auto;animation:in .25s both}
+  .main.big .case{left:auto;width:380px}
+  .case .hd{display:flex;align-items:center;gap:8px}
+  .case .hd b{flex:1;font:800 17px var(--d)}
+  .case .x{border:0;background:#F1F2F4;border-radius:99px;width:26px;height:26px;font:700 13px Inter;cursor:pointer;color:var(--ink)}
+  .case .meta{font:500 11.5px Inter;color:var(--ink2);margin-top:-6px}
+  .case ul{list-style:none;margin:0;padding:0}
+  .case li{font:600 12px/1.3 Inter;padding:4px 0 4px 14px;border-bottom:1px solid #EEF0F3;position:relative}
+  .case li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--ink2)}
+  .cai{border-radius:14px;background:#EAF1FF;padding:9px 12px}
+  .cai .lab{display:flex;align-items:center;gap:8px;font:700 9.5px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+  .cai .lab em{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;font:800 15px var(--d);color:var(--ink)}
+  .cai p{margin:5px 0 7px;font:700 13px/1.3 var(--d);color:var(--ink)}
+  .bar{height:6px;border-radius:99px;background:rgba(14,26,43,.1);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .cai small{display:block;margin-top:6px;font:500 10.5px/1.35 Inter;color:var(--ink2)}
+  .who{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;font:700 11.5px Inter}
+  .who.call{background:#FDEDED;color:var(--red)}.who.confirm{background:#F1F2F4;color:var(--ink)}.who.auto{background:#E7F4EC;color:var(--green)}
+  .who span{font:500 10.5px Inter;opacity:.85;margin-left:auto;text-align:right}
+  .acts{display:flex;flex-direction:column;gap:6px}
+  .acts button{text-align:left;border:0;border-radius:10px;padding:8px 12px;background:var(--ink);color:#fff;font:700 12px Inter;cursor:pointer}
+  .acts button.done{background:#E7F4EC;color:var(--green);cursor:default}
+  .acts .h{font:700 9.5px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2)}
+  .sms{align-self:flex-start;max-width:92%;border-radius:14px 14px 14px 4px;background:#F1F2F4;padding:9px 11px;font:500 11.5px/1.4 Inter;animation:in .3s both}
+  .sms b{display:block;font:700 9.5px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -150,6 +176,7 @@
           <button class="mx" id="mx"></button>
           <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i class="sh b"></i>Raised</span><span><i class="sh"></i>Upkeep</span></div></div>
         <div class="ai" id="ai"></div>
+        <div id="case"></div>
       </div>
     </div>
   </div>
@@ -194,7 +221,7 @@ const SG={
     {id:'warn',t:'Warn Sajag users near the market',s:'Avoid the area · walks rerouted'},
   ],
 };
-const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},tab:'ai',mobN:0};
+const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},tab:'ai',mobN:0,done:new Set()};
 const $=id=>document.getElementById(id);
 const cnt=d=>d.mob?S.mobN:(S.mode==='normal'?d.nn:d.n);
 const vis=()=>D.filter(d=>S.shown.includes(d.id));
@@ -246,6 +273,7 @@ function render(){
     if(d.raised) t.push('<span class="tag b">Raised</span>');
     if(d.road&&S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
     if(onHold(d)) t.push('<span class="tag">On hold 1 h</span>');
+    if(d.id==='C1'&&S.done.has('C1:0')) t.push('<span class="tag g">Car sent</span>');
     if(d.lane==='up'&&S.acc.has('civic')) t.push('<span class="tag g">With civic body</span>');
     return t.join(''); };
   const card=d=>{
@@ -264,6 +292,7 @@ function render(){
 
   drawMap(v,tags);
   drawSide(N,short);
+  drawCase(v);
 }
 
 function drawSide(N,short){
@@ -321,7 +350,7 @@ function drawMap(v,tags){
   m.innerHTML=roads+g;
   m.querySelectorAll('g[data-id]').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
   $('mx').innerHTML=S.big?'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>Close map':'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7"/></svg>Enlarge map';
-  const sd=S.big&&S.sel&&v.find(d=>d.id===S.sel), pop=$('pop');
+  const sd=null, pop=$('pop');
   if(sd){ pop.className='pop'; pop.innerHTML=`<div class="r1"><span class="sh ${shape(sd)}"></span><b>${sd.t}</b><span class="due${sd.due==='Now'?' now':''}">${sd.due}</span></div><p>${sd.p}</p><div class="tags">${tags(sd)}</div>`; }
   else { pop.className=''; pop.innerHTML=''; }
   // neighbouring stations sit just off this map: an edge chip says which way, and how many patrols are free
@@ -329,8 +358,61 @@ function drawMap(v,tags){
     return `<div class="stc ${s.pos}${f>0?'':' full'}">${arrow} ${s.name} · ${f>0?f+' free':'full'}${S.lent[s.id]?' · '+S.lent[s.id]+' with you':''}</div>`; }).join(''):'';
 }
 
+// what the officer sees when a case is opened: what we know, what AI suggests and how sure it is, who decides, and the next steps (all illustrative)
+const CASE={
+  M1:{facts:['23 reports in 2 minutes, same place','3 photos and 1 video','People are hurt: not confirmed yet'],ai:'Send 4 patrols and warn people nearby',conf:88,why:'23 reporters agree on the place and time',acts:['Ask Jalahalli for 2 patrols','Warn Sajag users near the market','Tell the city control room']},
+  L1:{facts:['SOS pressed at 9:12 PM','No answer when called back','2 Sajag helpers within 300 m'],ai:'Send the nearest patrol now and alert the 2 helpers',conf:94,why:'SOS, no answer, and her location is live',acts:['Send Patrol 1 · 4 min','Call her again','Alert the 2 nearby helpers']},
+  L2:{facts:['A hard fall, then still for 15 s','No answer to “Are you okay?”','Her contact is calling her'],ai:'Send a patrol and call an ambulance (108)',conf:81,why:'Fall and stillness; a dropped phone can look the same',acts:['Send a patrol','Call 108','Call her contact']},
+  C1:{facts:['Raised from a stranger’s lent phone','Her own phone is gone: no way to call her back','IMEI saved at sign-up'],ai:'Send a car to bring her to the station, then block the IMEI',conf:76,why:'Her police card and 3 more reports on this road · no photo',conf1:62,why1:'Only her police card · no photo yet',acts:['Send a car to pick her up','Prefill the CEIR block with her IMEI','Start the complaint'],
+      sms:'Sajag · Peenya Police: Patrol 3 is coming to the Peenya Rd bus stop to take you to the station to report it. Please stay there. About 6 min.'},
+  C2:{facts:['Gold chain, two men on a bike','Photo of the bike, no plate seen','Looks like 2 earlier reports'],ai:'Alert patrols on the exit roads',conf:64,why:'The bike match comes from one blurry photo',acts:['Alert patrols on the exit roads','Call the reporter','Link to the 2 earlier reports']},
+  C3:{facts:['3 women reported the same group','Last seen at 9:05 PM','Heading to the bus stop'],ai:'Send Patrol 2 past the bus stop',conf:70,why:'3 reports agree; nobody has been touched',acts:['Send Patrol 2','Tell the 3 reporters a patrol is coming']},
+  C4:{facts:['Bag with a wallet, no phone','No suspect seen','She is home now'],ai:'Take her statement by phone; no patrol needed',conf:83,why:'She is safe and there is nobody to chase',acts:['Call her for the statement','Open the complaint']},
+  R1:{facts:['38 reports, 14 streetlights out','2 snatchings within 200 m','Civic body told at 7:50 PM'],ai:'Raise it: a patrol passes every hour until the lights are back',conf:91,why:'38 reports agree; snatchings close by',acts:['Add hourly patrol passes','Ask the civic body to fix it first']},
+};
+function caseFor(d){
+  if(CASE[d.id]){ const c=CASE[d.id]; if(c.conf1&&cnt(d)<=1) return {...c,conf:c.conf1,why:c.why1}; return c; }
+  const conf={U1:96,U2:92,U3:88,U4:93,U5:95,U6:97}[d.id]||90, c=cnt(d);
+  return {facts:[`${c} report${c>1?'s':''}, with photos`,'Owner: the civic body','Due in 1–2 days'],ai:'Send it to the civic body',conf,why:c>1?`${c} reports of the same place agree`:'One report with a photo',acts:['Send to the civic body','Mark as a duplicate']};
+}
+// how far AI may go depends on how severe the case is, not only on how sure it is
+function whoDecides(d,conf){
+  if(d.lane==='live') return ['call','Your call · AI only drafts','Severe: you decide, whatever the %'];
+  if(d.lane==='crime') return ['confirm','You confirm each step','A crime: AI never acts alone'];
+  return conf>=90?['auto','AI can route it · you can undo','Low severity and over 90% sure']:['confirm','You confirm','Under 90% sure'];
+}
+function caseDone(d,i){
+  if(d.id==='M1'&&i===0) return !!S.lent.JLH; if(d.id==='M1'&&i===1) return S.acc.has('warn');
+  if(d.lane==='up'&&i===0) return S.acc.has('civic');
+  return S.done.has(d.id+':'+i);
+}
+function drawCase(v){
+  const box=$('case'), d=S.sel&&v.find(x=>x.id===S.sel);
+  if(!d){ box.className=''; box.innerHTML=''; return; }
+  const c=caseFor(d), [wc,wt,ws]=whoDecides(d,c.conf), col=c.conf>=85?'#287C55':c.conf>=70?'#0066ff':'#C54343';
+  const sms=c.sms&&S.done.has(d.id+':0')?`<div class="sms"><b>Sent to the lent phone</b>${c.sms}</div>`:'';
+  const acts=c.acts.map((a,i)=>{ const done=caseDone(d,i), wait=d.id==='M1'&&i===0&&S.asking.JLH; return `<button data-a="${i}" class="${done?'done':''}">${done?'✓ ':''}${wait?'Asking Jalahalli…':a}</button>`+(i===0?sms:''); }).join('');
+  const fresh=box.dataset.id!==d.id; box.dataset.id=d.id;
+  box.className='case'+(fresh?'':' still');
+  box.innerHTML=`<div class="hd"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span><button class="x" aria-label="Close">✕</button></div>
+    <div class="meta">${d.p}${cnt(d)>1?' · '+cnt(d)+' reports':''}</div>
+    <ul>${c.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <div class="cai"><div class="lab">AI suggests<em>${c.conf}% sure</em></div><p>${c.ai}</p><div class="bar"><i style="width:${c.conf}%;background:${col}"></i></div><small>Based on: ${c.why}</small></div>
+    <div class="who ${wc}">${wt}<span>${ws}</span></div>
+    <div class="acts"><div class="h">Next steps</div>${acts}</div>`;
+  if(sms&&box.dataset.sms!==d.id){ box.dataset.sms=d.id; box.scrollTop=box.scrollHeight; }
+  if(!fresh) box.style.animation='none';
+  else box.style.animation='';
+  box.querySelector('.x').onclick=()=>{ S.sel=null; render(); };
+  box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.a; if(caseDone(d,i)) return;
+    if(d.id==='M1'&&i===0) return ask('JLH',2);
+    if(d.id==='M1'&&i===1){ S.acc.add('warn'); return render(); }
+    if(d.lane==='up'&&i===0){ S.acc.add('civic'); return render(); }
+    S.done.add(d.id+':'+i); render(); });
+}
+
 function setMode(m){
-  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.tab='ai'; S.mobN=0;
+  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.tab='ai'; S.mobN=0; S.done=new Set(); $('case').dataset.sms='';
   ['mNormal','mSurge','mMob'].forEach(id=>$(id).classList.toggle('on',id==={normal:'mNormal',surge:'mSurge',mob:'mMob'}[m]));
   if(m==='normal'){ S.acc=new Set(); S.streaming=false; S.shown=D.filter(d=>d.nn>0).map(d=>d.id); render(); return; }
   if(m==='surge'){
@@ -351,7 +433,7 @@ $('mx').onclick=()=>{ S.big=!S.big; document.querySelector('.main').classList.to
 function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a.style.transform=`scale(${s})`; a.style.left=(innerWidth-1280*s)/2+'px'; a.style.top=(innerHeight-720*s)/2+'px'; }
 addEventListener('resize',fit); fit();
 // inside the board: hand slide keys back to the deck
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.big){ e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if(parent!==window&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace','n','N'].includes(e.key)){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sel){ e.preventDefault(); e.stopPropagation(); S.sel=null; render(); return; } if(e.key==='Escape'&&S.big){ e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if(parent!==window&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace','n','N'].includes(e.key)){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
 setMode('normal');
 </script>
 </body>
