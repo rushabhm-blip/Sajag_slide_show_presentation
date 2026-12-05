@@ -68,8 +68,9 @@
   .side{display:flex;flex-direction:column;gap:10px;min-height:0}
   .map{flex:none;height:200px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative}
   .map svg{display:block;width:100%;height:100%}
-  .leg{position:absolute;left:10px;bottom:8px;display:flex;gap:12px;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 10.5px Inter;color:var(--ink2)}
-  .leg span{display:flex;align-items:center;gap:5px}.leg .sh{width:9px;height:9px}
+  .leg{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 10.5px Inter;color:var(--ink2)}
+  .leg span{display:flex;align-items:center;gap:5px}
+  .leg .me{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:3px;background:var(--ink);color:#fff;font-size:8px}.leg .sh{width:9px;height:9px}
   .mx{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 12px;background:var(--ink);color:#fff;font:700 11px Inter;cursor:pointer;box-shadow:0 4px 10px -4px rgba(14,26,43,.4)}
   .mx svg{width:12px;height:12px}
   .main.big{grid-template-columns:1fr}
@@ -118,7 +119,7 @@
   .skey span{display:flex;align-items:center;gap:4px}.skey em{margin-left:auto;font-style:normal}
   .stc{position:absolute;padding:5px 11px;border-radius:99px;background:#fff;font:700 11px Inter;color:var(--green);box-shadow:0 4px 14px -6px rgba(14,26,43,.35),0 0 0 1px #C7E5D3;white-space:nowrap}
   .stc.full{color:var(--ink2);box-shadow:0 4px 14px -6px rgba(14,26,43,.25),0 0 0 1px var(--line)}
-  .stc.top{top:12px;left:50%;transform:translateX(-50%)}.stc.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
+  .stc.top{top:12px;left:12px}.stc.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
   .stc.left{left:12px;top:50%;transform:translateY(-50%)}.stc.right{right:12px;bottom:46px}
   .ai h4{display:none}
   .side{position:relative}
@@ -174,7 +175,7 @@
           <div id="stx"></div>
           <div id="pop"></div>
           <button class="mx" id="mx"></button>
-          <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i class="sh b"></i>Raised</span><span><i class="sh"></i>Upkeep</span></div></div>
+          <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i class="sh b"></i>Upkeep raised to police</span><span><i class="sh"></i>Upkeep</span><span><i class="me">★</i>You</span></div></div>
         <div class="ai" id="ai"></div>
         <div id="case"></div>
       </div>
@@ -270,7 +271,7 @@ function render(){
   const tags=d=>{ const c=cnt(d), t=[];
     if(c>1) t.push(`<span class="tag">×${c} reports</span>`);
     if(d.mob) t.push('<span class="tag r">Needs 4 patrols</span>');
-    if(d.raised) t.push('<span class="tag b">Raised</span>');
+    if(d.raised) t.push('<span class="tag b">Raised to police</span>');
     if(d.road&&S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
     if(onHold(d)) t.push('<span class="tag">On hold 1 h</span>');
     if(d.id==='C1'&&S.done.has('C1:0')) t.push('<span class="tag g">Car sent</span>');
@@ -347,7 +348,9 @@ function drawMap(v,tags){
   const m=$('map'), box=$('mapBox');
   if(S.big){ const h=440*box.offsetHeight/box.offsetWidth; m.setAttribute('viewBox',`0 ${Math.round(107-h/2)} 440 ${Math.round(h)}`); m.setAttribute('preserveAspectRatio','xMidYMid meet'); }
   else { m.setAttribute('viewBox','0 0 440 214'); m.setAttribute('preserveAspectRatio','xMidYMid slice'); }
-  m.innerHTML=roads+g;
+  // your own station: everything on this map is measured from here
+  const me='<g class="st-me"><circle cx="240" cy="36" r="15" fill="#0E1A2B" fill-opacity=".1"/><rect x="230" y="26" width="20" height="20" rx="5" fill="#0E1A2B"/><text x="240" y="40.5" text-anchor="middle" font-size="12" fill="#fff">★</text><text x="240" y="17" text-anchor="middle" font-family="Inter" font-size="8.5" font-weight="800" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">Peenya station · you</text></g>';
+  m.innerHTML=roads+me+g;
   m.querySelectorAll('g[data-id]').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
   $('mx').innerHTML=S.big?'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>Close map':'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7"/></svg>Enlarge map';
   const sd=null, pop=$('pop');
