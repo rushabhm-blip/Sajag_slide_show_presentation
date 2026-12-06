@@ -257,6 +257,47 @@
   .fc .mb{flex:none;width:64px;height:28px;display:flex;align-items:flex-end;gap:2px}.fc .mb i{flex:1;border-radius:2px}
   .fc .rg{flex:none;width:32px;height:32px}
   .fc.no .fs{color:#B4BBC4}
+  .lead-card{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:#0E1A2B;color:#fff;cursor:pointer;border:0;text-align:left;width:100%;transition:transform .15s}
+  .lead-card:hover{transform:translateY(-1px)}
+  .lead-card .lc-t{flex:1}.lead-card .lc-t b{display:block;font:700 12.5px var(--d)}.lead-card .lc-t small{display:block;font:500 10.5px Inter;color:rgba(255,255,255,.72);margin-top:2px}
+  .lead-card .lc-b{flex:none;font:700 10.5px Inter;padding:3px 9px;border-radius:99px;background:var(--blue);color:#fff}
+  #inv{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 18px;min-height:0}
+  .inv-hd{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 14px;box-shadow:0 0 0 1px var(--line)}
+  .inv-bk{border:0;border-radius:99px;padding:6px 12px;background:#F1F2F4;color:var(--ink);font:700 12px Inter;cursor:pointer}
+  .inv-hd b{font:800 16px var(--d)}
+  .inv-hd .inv-m{font:500 12px Inter;color:var(--ink2)}
+  .inv-hd .priv{margin-left:auto}
+  .inv-grid{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:14px;min-height:0}
+  .inv-l,.inv-r{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .inv-cam{flex:1;min-height:0;border-radius:16px;overflow:hidden;position:relative;background:#111}
+  .inv-cam img{display:block;width:100%;height:100%;object-fit:cover}
+  .inv-cams{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .icm{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);border:0;text-align:left;cursor:pointer}
+  .icm.on{box-shadow:0 0 0 2px var(--blue);background:#F5F8FF}
+  .icm img{width:56px;height:36px;border-radius:6px;object-fit:cover;flex:none;background:#111}
+  .icm span{flex:1;min-width:0}.icm b{display:block;font:700 11.5px var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.icm small{display:block;font:500 10px Inter;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .inv-clues{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 0 0 1px var(--line)}
+  .inv-clues em{font:700 10px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);font-style:normal;margin-right:4px}
+  .inv-clues span{font:600 11px Inter;padding:3px 9px;border-radius:99px;background:#F1F2F4;color:var(--ink)}
+  .inv-rh{display:flex;align-items:center;gap:8px;padding:2px 2px}
+  .inv-rh b{font:800 16px var(--d)}.inv-rh small{margin-left:auto;font:500 11px Inter;color:var(--ink2)}
+  .rec-list{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+  .rec{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:9px}
+  .rec.dim{opacity:.5}
+  .rec-top{display:flex;align-items:center;gap:12px}
+  .rec-top img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none;background:#EAE9E5}
+  .rec-id{flex:1;min-width:0}.rec-id b{display:block;font:800 15px var(--d)}.rec-id small{display:block;font:500 11.5px Inter;color:var(--ink2);margin-top:2px}
+  .rec-pct{flex:none;font:800 14px var(--d);padding:4px 11px;border-radius:99px;background:#EAF1FF;color:var(--blue)}
+  .rec-pct.hi{background:#FDEDED;color:var(--red)}
+  .rec-why{background:#F7F8FA;border-radius:10px;padding:8px 10px;font:500 11.5px/1.45 Inter;color:var(--ink)}
+  .rec-why b{font-weight:700;color:var(--ink)}
+  .rec-fir{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px;font:500 11px/1.45 Inter;color:var(--ink)}
+  .rec-acts{display:flex;align-items:center;gap:7px}
+  .rec-acts button{border:0;border-radius:99px;padding:7px 13px;font:700 11.5px Inter;cursor:pointer;background:#F1F2F4;color:var(--ink)}
+  .rec-acts button.pri{background:var(--ink);color:#fff}
+  .rec-acts button.done{background:#E7F4EC;color:var(--green)}
+  .rec-acts button.dis{margin-left:auto;background:none;color:var(--ink2);font-weight:600}
+  .inv-rule{flex:none;font:600 11px Inter;color:var(--green);background:#E7F4EC;border-radius:12px;padding:8px 12px;text-align:center}
 </style>
 </head>
 <body>
@@ -293,6 +334,7 @@
   </div>
   <div id="pat" style="display:none"></div>
   <div id="stv" style="display:none"></div>
+  <div id="inv" style="display:none"></div>
   <div class="htip" id="htip"></div>
 </div>
 <script>
@@ -514,11 +556,14 @@ function drawCase(v){
     <div class="meta">${d.p}${cnt(d)>1?' · '+cnt(d)+' reports':''}</div>
     <div class="facts">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>
     <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}% sure</em><span class="wp ${wc}" title="${ws}">${{call:'You decide · severe',confirm:'You confirm each step',auto:'AI may route it · undo'}[wc]}</span></div><p>${c.ai}</p><small>${c.why}</small></div>
+    ${INV[d.id]?`<button class="lead-card" data-inv="${d.id}"><span class="aib">AI</span><span class="lc-t"><b>Checked ${INV[d.id].cams.length} nearby cameras &amp; police records</b><small>${INV[d.id].recs.length} possible record matches · click to inspect</small></span><span class="lc-b">Open →</span></button>`:''}
     <div class="acts">${acts}</div>`;
   if(sms&&box.dataset.sms!==d.id){ box.dataset.sms=d.id; box.scrollTop=box.scrollHeight; }
   if(!fresh) box.style.animation='none';
   else box.style.animation='';
   box.querySelector('.x').onclick=()=>{ S.sel=null; render(); };
+  const invBtn=box.querySelector('[data-inv]');
+  if(invBtn) invBtn.onclick=()=>openInv(invBtn.dataset.inv);
   box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.a; if(caseDone(d,i)) return;
     if(d.id==='M1'&&i===0) return ask('JLH',2);
     if(d.id==='M1'&&i===1){ S.acc.add('warn'); return render(); }
@@ -851,11 +896,114 @@ function drawSt(){
   root.querySelectorAll('.sg2 i').forEach(c=>{ c.onmouseenter=()=>{ const t=$('htip'); t.textContent=c.dataset.tip; t.style.display='block'; const r=c.getBoundingClientRect(), ar=$('app').getBoundingClientRect(), sc=ar.width/1280; t.style.left=((r.left-ar.left)/sc)+'px'; t.style.top=((r.top-ar.top)/sc-34)+'px'; }; c.onmouseleave=()=>$('htip').style.display='none'; });
 }
 
+// ===== Case investigation: AI checks available nearby CCTV footage and matches against police records (illustrative) =====
+const INV={
+  C2:{
+    title:'Chain snatched · Peenya Rd, dark stretch',
+    meta:'Reported 9:04 PM · Gold chain, two men on a black bike',
+    clues:['Black 150cc bike','Pillion in dark red jacket','Partial plate KA-04-··-48··','Exit: Peenya Rd → Jalahalli'],
+    cams:[
+      {img:'cctv-snatch-1.jpg',cam:'Cam 14 · Peenya Rd, dark stretch',t:'9:03 PM',dist:'80 m from pin',
+       box:[44,42,24,34,'Bike · 2 riders · red jacket'],note:'Matches reporter’s time & direction'},
+      {img:'cctv-snatch-2.jpg',cam:'Cam 12 · 8th Cross junction',t:'9:06 PM',dist:'420 m east',
+       box:[48,48,22,28,'Partial plate KA-04-··-48··'],note:'Same bike heading toward Jalahalli'},
+      {img:'cctv-1.jpg',cam:'Cam 15 · Peenya bus stop',t:'8:58 PM',dist:'300 m west',
+       box:[61,51,10,30,'Same bike circling 6 min prior'],note:'Seen passing slowly before the snatching'},
+    ],
+    recs:[
+      {id:'r1',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:82,
+       why:'Booked in 2 similar chain snatchings on Peenya Rd (Oct 14 & Oct 29). Linked bike KA-04-EM-4812 matches partial plate and Peenya–Jalahalli exit route.',
+       meta:'Last known: Jalahalli Cross · Out on bail (Peenya PS)',
+       fir:'FIR #312/2025 (Peenya PS) & FIR #188/2025 (Jalahalli PS). Pillion snatching on black Pulsar, 8–10 PM window.'},
+      {id:'r2',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:64,
+       why:'Matches rider build and red-jacket description from an earlier Nov 4 complaint near Ring Rd. No plate link confirmed.',
+       meta:'Last known: Yeshwanthpur · History: 1 prior theft',
+       fir:'FIR #401/2025 (Yeshwanthpur PS). Two-wheeler snatching, dark stretch, no weapon.'},
+    ]
+  },
+  C1:{
+    title:'Phone snatched · Peenya Rd',
+    meta:'Reported 9:09 PM · Raised from a lent phone · IMEI saved',
+    clues:['Black commuter bike','Single rider · dark helmet','Heading north on Tumkur Rd','IMEI flagged for CEIR'],
+    cams:[
+      {img:'cctv-1.jpg',cam:'Cam 14 · Peenya Rd, dark stretch',t:'9:11 PM',dist:'110 m from pin',
+       box:[61,51,10,30,'Bike · fast exit · 9:11 PM'],note:'2 min after complaint timestamp'},
+      {img:'cctv-snatch-2.jpg',cam:'Cam 12 · 8th Cross junction',t:'9:14 PM',dist:'450 m north',
+       box:[48,48,22,28,'Same rider turning to Ring Rd'],note:'Tracked across 2 consecutive cameras'},
+      {img:'cctv-4.jpg',cam:'Cam 15 · Peenya bus stop',t:'9:05 PM',dist:'250 m south',
+       box:[66,24,17,26,'Dark stretch · 2 lights out'],note:'Low visibility where phone was snatched'},
+    ],
+    recs:[
+      {id:'r3',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:74,
+       why:'Repeat phone-snatching MO on Tumkur Rd service lane. Same fast-exit route toward Ring Rd underpass.',
+       meta:'Last known: Yeshwanthpur · Active lookout',
+       fir:'FIR #401/2025 (Yeshwanthpur PS). Phone snatching near bus stops, 8:30–10 PM.'},
+      {id:'r4',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:58,
+       why:'Active in Peenya–Jalahalli corridor after 9 PM, though usually operates with a pillion rider.',
+       meta:'Last known: Jalahalli Cross · Out on bail',
+       fir:'FIR #312/2025 (Peenya PS). Usually two-person bike team.'},
+    ]
+  }
+};
+const IV={id:'C2',cam:0,flag:new Set(),dis:new Set(),fir:new Set(),from:'desk'};
+function openInv(id,from='desk'){ IV.id=INV[id]?id:'C2'; IV.cam=0; IV.from=from; setView('inv'); }
+function drawInv(){
+  const d=INV[IV.id], c=d.cams[IV.cam], [x,y,w,h,lab]=c.box;
+  $('inv').innerHTML=`
+   <div class="inv-hd">
+     <button class="inv-bk" id="invBack">← Back to Live desk</button>
+     <b>${d.title}</b>
+     <span class="inv-m">${d.meta}</span>
+     <span class="priv">Opened for active case · Every view logged · Officer verifies</span>
+   </div>
+   <div class="inv-grid">
+     <div class="inv-l">
+       <div class="inv-cam">
+         <img src="../images/${c.img}" alt="${c.cam}">
+         <div class="ctop"><i></i>${c.cam}<span>${c.t} · ${c.dist}</span></div>
+         <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div>
+         <div class="cgen">Sample image · AI generated · ${c.note}</div>
+       </div>
+       <div class="inv-cams">
+         ${d.cams.map((m,i)=>`<button class="icm${i===IV.cam?' on':''}" data-icam="${i}"><img src="../images/${m.img}" alt="${m.cam}"><span><b>${m.cam.split('·')[0].trim()} · ${m.t}</b><small>${m.dist}</small></span></button>`).join('')}
+       </div>
+       <div class="inv-clues"><em>AI extracted from footage</em>${d.clues.map(t=>`<span>${t}</span>`).join('')}</div>
+     </div>
+     <div class="inv-r">
+       <div class="inv-rh"><span class="aib">AI</span><b>Police record matches</b><small>Ranked by MO, bike &amp; route · illustrative</small></div>
+       <div class="rec-list">
+         ${d.recs.map(r=>{ const fl=IV.flag.has(r.id), dm=IV.dis.has(r.id), fr=IV.fir.has(r.id);
+           return `<div class="rec${dm?' dim':''}">
+             <div class="rec-top">
+               <img src="../images/${r.img}" alt="${r.name}">
+               <div class="rec-id"><b>${r.name} · ${r.rec}</b><small>${r.meta}</small></div>
+               <span class="rec-pct${r.pct>=75?' hi':''}">${r.pct}% match</span>
+             </div>
+             <div class="rec-why"><b>Why AI matched:</b> ${r.why}</div>
+             ${fr?`<div class="rec-fir"><b>Station record summary:</b> ${r.fir}</div>`:''}
+             <div class="rec-acts">
+               <button class="${fl?'done':'pri'}" data-flag="${r.id}">${fl?'✓ Flagged to patrols · undo':'Flag for patrol & BOLO'}</button>
+               <button data-fir="${r.id}">${fr?'Hide FIR summary':'View FIR summary'}</button>
+               <button class="dis" data-dis="${r.id}">${dm?'Restore':'Dismiss'}</button>
+             </div>
+           </div>`; }).join('')}
+       </div>
+       <div class="inv-rule">AI checks nearby cameras &amp; past records one step ahead. The officer verifies every lead before alerting patrols.</div>
+     </div>
+   </div>`;
+  const root=$('inv');
+  $('invBack').onclick=()=>setView('desk');
+  root.querySelectorAll('[data-icam]').forEach(b=>b.onclick=()=>{ IV.cam=+b.dataset.icam; drawInv(); });
+  root.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{ const id=b.dataset.flag; IV.flag.has(id)?IV.flag.delete(id):IV.flag.add(id); drawInv(); });
+  root.querySelectorAll('[data-fir]').forEach(b=>b.onclick=()=>{ const id=b.dataset.fir; IV.fir.has(id)?IV.fir.delete(id):IV.fir.add(id); drawInv(); });
+  root.querySelectorAll('[data-dis]').forEach(b=>b.onclick=()=>{ const id=b.dataset.dis; IV.dis.has(id)?IV.dis.delete(id):IV.dis.add(id); drawInv(); });
+}
+
 function setView(v){
-  P.view=v; [['vDesk','desk'],['vPat','pat'],['vSt','st']].forEach(([id,k])=>$(id).classList.toggle('on',v===k));
-  document.querySelector('.body').style.display=v==='desk'?'':'none'; $('pat').style.display=v==='pat'?'':'none'; $('stv').style.display=v==='st'?'':'none';
+  P.view=v; [['vDesk','desk'],['vPat','pat'],['vSt','st']].forEach(([id,k])=>$(id).classList.toggle('on',v===k||(v==='inv'&&k==='desk')));
+  document.querySelector('.body').style.display=v==='desk'?'':'none'; $('pat').style.display=v==='pat'?'':'none'; $('stv').style.display=v==='st'?'':'none'; $('inv').style.display=v==='inv'?'':'none';
   document.querySelector('.top .seg.modes').style.visibility=v==='desk'?'':'hidden';
-  if(v==='pat') drawPat(); if(v==='st') drawSt();
+  if(v==='pat') drawPat(); if(v==='st') drawSt(); if(v==='inv') drawInv();
 }
 $('vDesk').onclick=()=>setView('desk');
 $('vPat').onclick=()=>setView('pat');
@@ -870,6 +1018,7 @@ if(location.hash==='#mob') setTimeout(()=>{ S.tab='st'; render(); },3600);
 if(location.hash==='#pat') setView('pat');
 if(location.hash.startsWith('#pat-')){ P.f=location.hash.slice(5); const f=FIND.find(x=>x.id===P.f); if(f) pickF(f); setView('pat'); }
 if(location.hash==='#st') setView('st');
+if(location.hash.startsWith('#inv-')){ setMode('surge'); S.streaming=false; S.shown=[...ORDER]; S.sel=location.hash.slice(5); render(); openInv(S.sel); }
 if(location.hash.startsWith('#case-')){ S.sel=location.hash.slice(6); render(); }
 if(location.hash==='#cam'){ P.side='cam'; P.cam=3; setView('pat'); }
 </script>
