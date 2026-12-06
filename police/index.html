@@ -291,6 +291,12 @@
   .rec-pct.hi{background:#FDEDED;color:var(--red)}
   .rec-why{background:#F7F8FA;border-radius:10px;padding:8px 10px;font:500 11.5px/1.45 Inter;color:var(--ink)}
   .rec-why b{font-weight:700;color:var(--ink)}
+  .rec-ev{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ev-i{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border-radius:9px;background:#F7F8FA;font:500 11px/1.3 Inter;color:var(--ink2)}
+  .ev-i.hit{background:#EBF3FF;color:var(--ink)}
+  .ev-i i{flex:none;width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 9.5px Inter;font-style:normal;margin-top:1px;background:#E4E7EC;color:var(--ink2)}
+  .ev-i.hit i{background:var(--blue);color:#fff}
+  .ev-i b{display:block;font:700 11px var(--d);color:var(--ink)}
   .rec-fir{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px;font:500 11px/1.45 Inter;color:var(--ink)}
   .rec-acts{display:flex;align-items:center;gap:7px}
   .rec-acts button{border:0;border-radius:99px;padding:7px 13px;font:700 11.5px Inter;cursor:pointer;background:#F1F2F4;color:var(--ink)}
@@ -912,11 +918,23 @@ const INV={
     ],
     recs:[
       {id:'r1',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:82,
-       why:'Booked in 2 similar chain snatchings on Peenya Rd (Oct 14 & Oct 29). Linked bike KA-04-EM-4812 matches partial plate and Peenya–Jalahalli exit route.',
+       ev:[
+         ['Vehicle no. matched','KA-04-EM-4812 · fits KA-04-··-48··',1],
+         ['Bike & clothing','Black 150cc · red jacket (Cam 14)',1],
+         ['Exit route','Peenya Rd → Jalahalli (Cam 12)',1],
+         ['Past record','2 prior chain snatchings · on bail',1]
+       ],
+       why:'Linked bike KA-04-EM-4812 matches the partial plate on Cam 12, and the Peenya–Jalahalli exit matches his Oct 14 & Oct 29 FIRs.',
        meta:'Last known: Jalahalli Cross · Out on bail (Peenya PS)',
        fir:'FIR #312/2025 (Peenya PS) & FIR #188/2025 (Jalahalli PS). Pillion snatching on black Pulsar, 8–10 PM window.'},
       {id:'r2',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:64,
-       why:'Matches rider build and red-jacket description from an earlier Nov 4 complaint near Ring Rd. No plate link confirmed.',
+       ev:[
+         ['Clothing & build','Dark red jacket · similar build',1],
+         ['Prior area','Booked near Ring Rd (Nov 4)',1],
+         ['Vehicle no.','No plate link confirmed yet',0],
+         ['Past record','1 prior theft · Yeshwanthpur PS',1]
+       ],
+       why:'Matches rider build and red-jacket description from an earlier Nov 4 complaint near Ring Rd. No vehicle plate match yet.',
        meta:'Last known: Yeshwanthpur · History: 1 prior theft',
        fir:'FIR #401/2025 (Yeshwanthpur PS). Two-wheeler snatching, dark stretch, no weapon.'},
     ]
@@ -935,10 +953,20 @@ const INV={
     ],
     recs:[
       {id:'r3',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:74,
-       why:'Repeat phone-snatching MO on Tumkur Rd service lane. Same fast-exit route toward Ring Rd underpass.',
+       ev:[
+         ['Vehicle no. matched','KA-02-HQ-7194 · flagged Oct 22',1],
+         ['Exit route','Tumkur Rd → Ring Rd (Cam 12)',1],
+         ['Modus operandi','Bus-stop phone snatch · 8:30–10 PM',1],
+         ['Helmet / bike','Black commuter bike · dark helmet',1]
+       ],
+       why:'Linked bike KA-02-HQ-7194 was flagged in an Oct 22 phone snatching, and the fast exit toward Ring Rd matches his prior MO.',
        meta:'Last known: Yeshwanthpur · Active lookout',
        fir:'FIR #401/2025 (Yeshwanthpur PS). Phone snatching near bus stops, 8:30–10 PM.'},
       {id:'r4',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:58,
+       ev:[
+         ['Active window','Peenya–Jalahalli after 9 PM',1],
+         ['Rider count','Usually 2 riders (1 seen here)',0]
+       ],
        why:'Active in Peenya–Jalahalli corridor after 9 PM, though usually operates with a pillion rider.',
        meta:'Last known: Jalahalli Cross · Out on bail',
        fir:'FIR #312/2025 (Peenya PS). Usually two-person bike team.'},
@@ -979,7 +1007,8 @@ function drawInv(){
                <div class="rec-id"><b>${r.name} · ${r.rec}</b><small>${r.meta}</small></div>
                <span class="rec-pct${r.pct>=75?' hi':''}">${r.pct}% match</span>
              </div>
-             <div class="rec-why"><b>Why AI matched:</b> ${r.why}</div>
+             <div class="rec-ev">${r.ev.map(([k,v,hit])=>`<div class="ev-i${hit?' hit':''}"><i>${hit?'✓':'?'}</i><span><b>${k}</b>${v}</span></div>`).join('')}</div>
+             <div class="rec-why"><b>Summary:</b> ${r.why}</div>
              ${fr?`<div class="rec-fir"><b>Station record summary:</b> ${r.fir}</div>`:''}
              <div class="rec-acts">
                <button class="${fl?'done':'pri'}" data-flag="${r.id}">${fl?'✓ Flagged to patrols · undo':'Flag for patrol & BOLO'}</button>
