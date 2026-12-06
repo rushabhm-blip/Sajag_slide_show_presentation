@@ -32,10 +32,22 @@
   .tile.bad{background:#FDEDED;box-shadow:0 0 0 1px #F3C9C9}.tile.bad b{color:var(--red)}
   .tile.good{background:#E7F4EC;box-shadow:0 0 0 1px #C7E5D3}.tile.good b{color:var(--green)}
 
-  .strip{flex:none;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:12px;font:600 13px Inter;background:#E7F4EC;color:var(--green);transition:background .3s,color .3s}
-  .strip.surge{background:var(--red);color:#fff}
-  .strip.wait{background:#fff;color:var(--ink2);box-shadow:0 0 0 1px var(--line)}
-  .strip i{flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
+  .strip{flex:none;display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;border-radius:12px;font:600 12px Inter;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:background .3s,color .3s}
+  .strip.surge{background:#FFF5F5;box-shadow:0 0 0 1px #F3C9C9}
+  .strip .spil{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font:700 11px Inter;background:#E7F4EC;color:var(--green)}
+  .strip.surge .spil{background:var(--red);color:#fff}
+  .strip.wait .spil{background:#F1F2F4;color:var(--ink2)}
+  .strip .spil i{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .capd{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+  .capbar{flex:1;height:12px;border-radius:99px;background:#F1F2F4;position:relative;display:flex;overflow:hidden}
+  .capbar .seg-l{background:var(--red);height:100%;transition:width .3s}
+  .capbar .seg-c{background:#E07A2E;height:100%;transition:width .3s}
+  .capbar .seg-u{background:#9AA3AF;height:100%;transition:width .3s}
+  .capmk{position:absolute;top:-2px;bottom:-2px;width:2.5px;background:var(--ink);z-index:2;transition:left .3s}
+  .capleg{flex:none;display:flex;align-items:center;gap:10px;font:600 11px Inter;color:var(--ink2)}
+  .capleg span{display:inline-flex;align-items:center;gap:4px}
+  .capleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .capnum{flex:none;font:700 11.5px var(--d);color:var(--ink)}
 
   .main{flex:1;display:grid;grid-template-columns:1fr 440px;gap:12px;min-height:0}
   .kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:0}
@@ -112,7 +124,12 @@
   .dots{flex:1;display:flex;flex-wrap:wrap;gap:3px}
   .u{display:inline-block;width:10px;height:10px;border-radius:3px}
   .u.b{background:var(--ink)}.u.l{background:var(--blue)}.u.f{background:#fff;box-shadow:inset 0 0 0 2px var(--green)}
-  .srow button{flex:none;border:0;border-radius:99px;padding:6px 12px;font:700 11px Inter;background:var(--ink);color:#fff;cursor:pointer}
+  .srow button{flex:none;border:0;border-radius:99px;padding:5px 10px;font:700 10.5px Inter;background:var(--ink);color:#fff;cursor:pointer}
+  .srow button.xf{background:#EAF1FF;color:var(--blue)}
+  .srow button.xf.done{background:#E7F4EC;color:var(--green);cursor:default}
+  .sacts{display:flex;align-items:center;gap:5px;flex:none}
+  .holdpill{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:10px;background:#F7F8FA;border:1px dashed #C3C8CF;font:600 11.5px Inter;color:var(--ink2)}
+  .holdpill b{color:var(--ink)}
   .sst{flex:none;font:700 10.5px Inter;padding:4px 10px;border-radius:99px;background:#F1F2F4;color:var(--ink2)}
   .sst.red{background:var(--red);color:#fff}.sst.ok{background:#E7F4EC;color:var(--green)}.sst.wait{background:#EAF1FF;color:var(--blue)}
   .skey{display:flex;align-items:center;gap:10px;padding-top:3px;font:600 10px Inter;color:var(--ink2)}
@@ -129,8 +146,12 @@
   .case .hd b{flex:1;font:800 17px var(--d)}
   .case .x{border:0;background:#F1F2F4;border-radius:99px;width:26px;height:26px;font:700 13px Inter;cursor:pointer;color:var(--ink)}
   .case .meta{font:500 11.5px Inter;color:var(--ink2);margin-top:-6px}
-  .facts{display:flex;flex-direction:column;gap:3px}
-  .facts span{font:500 12px/1.35 Inter;color:var(--ink2)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips span{font:600 11px Inter;padding:4px 9px;border-radius:99px;background:#F1F2F4;color:var(--ink)}
+  .prog{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 0}
+  .prog span{text-align:center;font:600 9.5px Inter;color:#8A93A0;position:relative;padding-top:12px}
+  .prog span::before{content:"";position:absolute;left:0;right:0;top:4px;height:4px;border-radius:99px;background:#E4E7EC}
+  .prog span.on{color:var(--blue);font-weight:700}.prog span.on::before{background:var(--blue)}
   .cai{border-radius:14px;background:#F5F8FF;box-shadow:inset 0 0 0 1px #DCE7FF;padding:10px 12px}
   .cai .lab{display:flex;align-items:center;gap:8px}
   .cai .lab em{font:800 15px var(--d);font-style:normal}
@@ -303,7 +324,12 @@
   .rec-acts button.pri{background:var(--ink);color:#fff}
   .rec-acts button.done{background:#E7F4EC;color:var(--green)}
   .rec-acts button.dis{margin-left:auto;background:none;color:var(--ink2);font-weight:600}
-  .inv-rule{flex:none;font:600 11px Inter;color:var(--green);background:#E7F4EC;border-radius:12px;padding:8px 12px;text-align:center}
+  .tl{flex:none;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 0 0 1px var(--line)}
+  .tl-n{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .tl-n em{font:700 10px Inter;font-style:normal;color:var(--blue)}
+  .tl-n b{font:700 11.5px var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tl-a{font:800 12px Inter;color:#8A93A0}
+  .inv-rule{display:none}
 </style>
 </head>
 <body>
@@ -311,7 +337,7 @@
   <div class="top">Sajag · Control room, Peenya
     <div class="seg view"><button id="vDesk" class="on">Live desk</button><button id="vPat">Patterns</button><button id="vSt">Stations</button></div>
     <div class="seg modes"><button id="mNormal" class="on">A usual night</button><button id="mSurge">Heavy rain, 9 PM</button><button id="mMob">Then, a crowd fight</button></div>
-    <span class="sp"></span><span class="ill">Prototype · illustrative data · not built</span>
+    <span class="sp"></span>
   </div>
   <div class="body">
     <div class="tiles">
@@ -349,10 +375,10 @@ const D=[
   {id:'M1',lane:'live',t:'Crowd fight',p:'Market square',due:'Now',n:23,nn:0,x:396,y:118,need:4,mob:1},
   {id:'L1',lane:'live',t:'SOS · no reply',p:'Peenya bus stop',due:'Now',n:1,nn:1,x:380,y:52},
   {id:'L2',lane:'live',t:'Fall check · no reply',p:'8th Cross',due:'Now',n:1,nn:0,x:70,y:120},
-  {id:'C3',lane:'crime',t:'Group following',p:'Peenya Rd',due:'1 h left',n:3,nn:0,x:190,y:70,road:1},
+  {id:'C3',lane:'crime',t:'Group following',p:'Peenya Rd',due:'1 h left',n:3,nn:0,x:190,y:70,road:1,border:'YPR'},
   {id:'C1',lane:'crime',t:'Phone snatched',p:'Peenya Rd',due:'2 h left',n:4,nn:1,x:225,y:98,road:1},
   {id:'C2',lane:'crime',t:'Chain snatched',p:'Peenya Rd, dark stretch',due:'3 h left',n:2,nn:0,x:262,y:124,road:1},
-  {id:'C4',lane:'crime',t:'Bag snatched',p:'Metro exit',due:'3 h left',n:1,nn:0,x:345,y:150,hold:1},
+  {id:'C4',lane:'crime',t:'Bag snatched',p:'Metro exit',due:'3 h left',n:1,nn:0,x:345,y:150,hold:1,border:'RJN'},
   {id:'R1',lane:'crime',t:'Lights out',p:'By the snatchings',due:'6 h left',n:38,nn:0,x:240,y:150,raised:1,hold:1},
   {id:'U1',lane:'up',t:'Waterlogging',p:'Underpass',due:'1 d',n:41,nn:0,x:330,y:95},
   {id:'U2',lane:'up',t:'Potholes',p:'Ring Rd',due:'2 d',n:27,nn:3,x:95,y:45},
@@ -372,33 +398,38 @@ const ST=[
 const OWN=4;
 const SG={
   surge:[
-    {id:'civic',t:'Send 6 upkeep jobs to the civic body',s:'99 reports · due in 1–2 days'},
-    {id:'route',t:'One route for Patrol 2',s:'3 crimes on Peenya Rd'},
-    {id:'backup',t:'Ask Yeshwanthpur for 3 patrols',s:'6 free · 9 min away'},
-    {id:'tell',t:'Tell every reporter it is seen',s:'Who has it, and by when'},
+    {id:'civic',t:'Route 6 upkeep jobs → Civic body',s:'99 reports · 1–2 d SLA'},
+    {id:'route',t:'Batch 3 Peenya Rd crimes → Patrol 2',s:'Saves 2 patrols'},
+    {id:'xfer',t:'Transfer 2 border cases → YPR / RJN',s:'Shifts queue load'},
+    {id:'backup',t:'Borrow 3 patrols ← Yeshwanthpur',s:'6 free · 9 min'},
   ],
   mob:[
-    {id:'hold',t:'Hold 2 follow-ups for an hour',s:'Bag snatched, Lights out · reporters told'},
-    {id:'ask',t:'Ask Jalahalli for 2 patrols',s:'3 free · 6 min away'},
-    {id:'warn',t:'Warn Sajag users near the market',s:'Avoid the area · walks rerouted'},
+    {id:'hold',t:'Shift 2 low follow-ups → 1h hold',s:'Bag snatched · Lights out'},
+    {id:'ask',t:'Borrow 2 patrols ← Jalahalli',s:'3 free · 6 min'},
+    {id:'warn',t:'Warn Sajag users near Market',s:'Reroutes walks'},
   ],
 };
-const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},tab:'ai',mobN:0,done:new Set()};
+const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},xfer:{},tab:'ai',mobN:0,done:new Set()};
 const $=id=>document.getElementById(id);
 const cnt=d=>d.mob?S.mobN:(S.mode==='normal'?d.nn:d.n);
 const vis=()=>D.filter(d=>S.shown.includes(d.id));
 const shape=d=>d.lane==='live'?'c':d.raised?'b':d.lane==='crime'?'d':'';
-const stFree=s=>s.total-s.busy-(S.lent[s.id]||0);
+const stFree=s=>s.total-s.busy-(S.lent[s.id]||0)-(S.xfer[s.id]||0);
 const onHold=d=>d.hold&&S.acc.has('hold');
+const isXfer=d=>!!(d.border&&(S.xfer[d.border]||S.acc.has('xfer')));
 
 function numbers(){
   const v=vis(), raw=v.reduce((a,d)=>a+cnt(d),0), inc=v.length;
   const up=v.filter(d=>d.lane==='up').length;
-  let need=v.reduce((a,d)=>a+(d.lane==='live'?(d.need||2):d.lane==='crime'&&!onHold(d)?1:0),0);
-  if(S.acc.has('route')) need-=2;
+  const liveN=v.filter(d=>d.lane==='live').reduce((a,d)=>a+(d.need||2),0);
+  let crimeN=v.filter(d=>d.lane==='crime'&&!onHold(d)&&!isXfer(d)).length;
+  if(S.acc.has('route')) crimeN=Math.max(0,crimeN-2);
+  const upN=S.acc.has('civic')?0:Math.min(2,up);
+  const need=liveN+crimeN;
   const lent=Object.values(S.lent).reduce((a,b)=>a+b,0), hand=OWN+lent;
-  const queue=v.filter(d=>d.lane!=='up').length+(S.acc.has('civic')?0:up);
-  return {raw,inc,need,hand,lent,queue,up};
+  const xferCount=v.filter(isXfer).length;
+  const queue=v.filter(d=>d.lane!=='up'&&!isXfer(d)).length+(S.acc.has('civic')?0:up);
+  return {raw,inc,need,hand,lent,queue,up,liveN,crimeN,upN,xferCount};
 }
 function tile(id,val,sub,cls){ const t=$(id); t.className='tile '+(cls||''); t.querySelector('b').textContent=val; t.querySelector('span').textContent=sub; }
 
@@ -407,6 +438,12 @@ function ask(id,k){
   if(S.asking[id]) return;
   S.asking[id]=k; render();
   setTimeout(()=>{ delete S.asking[id]; S.lent[id]=(S.lent[id]||0)+k; if(id==='JLH'&&S.mode==='mob') S.acc.add('ask'); if(id==='YPR'&&S.mode==='surge') S.acc.add('backup'); render(); },1300);
+}
+function xferTo(id){
+  if(S.xfer[id]) return;
+  S.xfer[id]=1;
+  if(id==='YPR'&&S.mode==='surge') S.acc.add('xfer');
+  render();
 }
 
 function render(){
@@ -417,39 +454,50 @@ function render(){
   tile('t3',N.need+' / '+N.hand, short>0?short+' short'+(helpers?' · '+helpers+' stations can help':''):(N.lent?'Covered · '+N.lent+' lent by others':'Covered'), short>0?'bad':'good');
   tile('t4',N.queue, S.acc.has('civic')?'Upkeep is with the civic body':'Includes upkeep', '');
 
-  const st=$('strip'); let cls='', msg='';
-  if(S.mode==='normal'){ msg='A usual night · everything covered'; }
-  else if(S.streaming&&S.mode==='mob'){ cls='surge'; msg='Station already at max · a crowd fight is being reported at the market'; }
-  else if(S.streaming){ cls='wait'; msg='Reports coming in · AI is grouping duplicates'; }
-  else if(S.mode==='mob'&&short>0){ cls='surge'; msg=`Station at max · the crowd fight needs 4 patrols. ${helpers} nearby stations have free patrols.`; }
-  else if(S.mode==='mob'){ msg='Crowd fight covered · '+(S.lent.JLH?S.lent.JLH+' patrols from Jalahalli, ':'')+(S.acc.has('hold')?'follow-ups on hold, ':'')+(S.acc.has('warn')?'people nearby warned':'people nearby not yet warned'); }
-  else if(short>0||!S.acc.has('civic')){ cls='surge'; msg='Surge · Live alerts first and never wait. Crime next. Upkeep can go to the civic body.'; }
-  else { msg='Surge, covered · live first, and every reporter knows who has it'+(S.acc.has('tell')?'':' (once told)'); }
-  st.className='strip '+cls; st.querySelector('span').textContent=msg;
+  const st=$('strip');
+  const cls=S.streaming&&S.mode!=='mob'?'wait':(short>0||(S.mode==='surge'&&!S.acc.has('civic')))?'surge':'';
+  const pil=S.streaming?'Grouping…':short>0?`Overload · −${short} patrols`:'Balanced';
+  const maxB=Math.max(12,N.liveN+N.crimeN+N.upN,N.hand+2);
+  const wL=Math.round(N.liveN/maxB*100), wC=Math.round(N.crimeN/maxB*100), wU=Math.round(N.upN/maxB*100), wH=Math.min(98,Math.round(N.hand/maxB*100));
+  st.className='strip '+cls;
+  st.innerHTML=`<span class="spil"><i></i>${pil}</span>
+    <div class="capd">
+      <div class="capbar" title="Demand vs Patrol capacity">
+        <div class="seg-l" style="width:${wL}%"></div>
+        <div class="seg-c" style="width:${wC}%"></div>
+        <div class="seg-u" style="width:${wU}%"></div>
+        <div class="capmk" style="left:${wH}%"></div>
+      </div>
+      <div class="capleg"><span><i style="background:var(--red)"></i>Live</span><span><i style="background:#E07A2E"></i>Crime</span><span><i style="background:#9AA3AF"></i>Upkeep</span><span><i style="background:var(--ink)"></i>Capacity (${N.hand})</span></div>
+    </div>
+    <span class="capnum">${N.need} need / ${N.hand} on hand${N.xferCount?` · ${N.xferCount} shifted`:''}</span>`;
 
   const hrs=d=>d.due==='Now'?0:parseFloat(d.due)*(/d$/.test(d.due)?24:1), v=vis();
   const by=l=>v.filter(d=>d.lane===l).sort((a,b)=>(b.mob||0)-(a.mob||0)||hrs(a)-hrs(b)||(onHold(a)?1:0)-(onHold(b)?1:0));
   const tags=d=>{ const c=cnt(d), t=[];
-    if(c>1) t.push(`<span class="tag">×${c} reports</span>`);
-    if(d.mob) t.push('<span class="tag r">Needs 4 patrols</span>');
-    if(d.raised) t.push('<span class="tag b">Raised to police</span>');
+    if(c>1) t.push(`<span class="tag">×${c}</span>`);
+    if(d.mob) t.push('<span class="tag r">4 patrols</span>');
+    if(d.raised) t.push('<span class="tag b">Raised</span>');
     if(d.road&&S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
-    if(onHold(d)) t.push('<span class="tag">On hold 1 h</span>');
     if(d.id==='C1'&&S.done.has('C1:0')) t.push('<span class="tag g">Car sent</span>');
-    if(d.lane==='up'&&S.acc.has('civic')) t.push('<span class="tag g">With civic body</span>');
+    if(d.lane==='up'&&S.acc.has('civic')) t.push('<span class="tag g">Civic body</span>');
     return t.join(''); };
   const card=d=>{
     const fresh=!S.seen.has(d.id); S.seen.add(d.id);
-    return `<div class="card${S.sel===d.id?' sel':''}${fresh?' new':''}${d.mob?' mob':''}${onHold(d)?' held':''}" data-id="${d.id}"><div class="r1"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span></div><div class="r2"><span class="pl">${d.p}</span>${tags(d)}</div></div>`;
+    return `<div class="card${S.sel===d.id?' sel':''}${fresh?' new':''}${d.mob?' mob':''}" data-id="${d.id}"><div class="r1"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span></div><div class="r2"><span class="pl">${d.p}</span>${tags(d)}</div></div>`;
   };
   const head=(t,s,n,em)=>`<div class="ch"><span class="sh ${s}"></span>${t}<span class="n">${n}</span><em>${em}</em></div>`;
   const L=by('live'), C=by('crime'), U=by('up');
-  $('cLive').innerHTML=head('Live','c',L.length,'Never waits')+(L.map(card).join('')||'<div class="none">Nothing live</div>');
-  $('cCrime').innerHTML=head('Crime','d',C.length,'Hours')+(C.map(card).join('')||'<div class="none">No crime reports</div>');
+  const Cact=C.filter(d=>!onHold(d)&&!isXfer(d)), Cheld=C.filter(onHold), Cxfer=C.filter(isXfer);
+  $('cLive').innerHTML=head('Live','c',L.length,'Now')+(L.map(card).join('')||'<div class="none">None</div>');
+  $('cCrime').innerHTML=head('Crime','d',Cact.length,'Hours')
+    +(Cact.map(card).join('')||'<div class="none">None</div>')
+    +(Cheld.length?`<div class="holdpill"><span>⏸ <b>${Cheld.length}</b> deferred (1h hold)</span><span>Reporters notified</span></div>`:'')
+    +(Cxfer.length?`<div class="holdpill"><span>⇄ <b>${Cxfer.length}</b> transferred</span><span>YPR / RJN</span></div>`:'');
   if(S.acc.has('civic')&&U.length){
     const r=U.reduce((a,d)=>a+cnt(d),0);
-    $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 days')+`<div class="sum${S.seen.has('sum')?'':' new'}"><b>With the civic body</b><p>${U.length} jobs · ${r} reports<br>Due in 1–2 days. Back here only if overdue.</p></div>`; S.seen.add('sum');
-  } else $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 days')+(U.map(card).join('')||'<div class="none">No upkeep reports</div>');
+    $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 d')+`<div class="sum${S.seen.has('sum')?'':' new'}"><b>With civic body</b><p>${U.length} jobs · ${r} reports</p></div>`; S.seen.add('sum');
+  } else $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 d')+(U.map(card).join('')||'<div class="none">None</div>');
   document.querySelectorAll('.card').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
 
   drawMap(v,tags);
@@ -459,30 +507,32 @@ function render(){
 
 function drawSide(N,short){
   const ai=$('ai'), free=ST.reduce((a,s)=>a+Math.max(0,stFree(s)),0);
-  const tabs=`<div class="tabs"><button data-t="ai" class="${S.tab==='ai'?'on':''}"><span class="aib">AI</span>Suggestions</button><button data-t="st" class="${S.tab==='st'?'on':''}">Nearby stations<span class="fr${short>0?' hot':''}">${free} free</span></button></div>`;
+  const tabs=`<div class="tabs"><button data-t="ai" class="${S.tab==='ai'?'on':''}"><span class="aib">AI</span>Triage</button><button data-t="st" class="${S.tab==='st'?'on':''}">Load &amp; transfer<span class="fr${short>0?' hot':''}">${free} free</span></button></div>`;
   let body='';
   if(S.tab==='st'){
     const dots=(busy,lent,fr)=>'<i class="u b"></i>'.repeat(busy)+'<i class="u l"></i>'.repeat(lent)+'<i class="u f"></i>'.repeat(Math.max(0,fr));
     const lentOut=N.lent;
     body=`<div class="srow you"><div class="sn"><b>Peenya · you</b><small>${OWN} own${lentOut?' + '+lentOut+' lent':''}</small></div><div class="dots">${dots(Math.min(N.need,N.hand),0,N.hand-N.need)}</div><span class="sst ${short>0?'red':'ok'}">${short>0?'At max':'OK'}</span></div>`+
-    ST.map(s=>{ const f=stFree(s), lent=S.lent[s.id]||0, k=Math.min(f,Math.max(1,short)), asking=S.asking[s.id];
-      const btn=asking?`<span class="sst wait">Asking…</span>`:f<=0?`<span class="sst">Full</span>`:`<button data-ask="${s.id}" data-k="${k}">Ask for ${k}</button>`;
-      return `<div class="srow"><div class="sn"><b>${s.name}</b><small>${s.km} km · ${s.eta} min away</small></div><div class="dots">${dots(s.busy,lent,f)}</div>${btn}</div>`; }).join('')+
-    '<div class="skey"><span><i class="u b"></i>Busy</span><span><i class="u l"></i>Lent to Peenya</span><span><i class="u f"></i>Free</span><em>Their desk approves each ask</em></div>';
-  } else if(S.mode==='normal') body='<div class="idle">Nothing to suggest. Everything has an owner.</div>';
-  else if(S.streaming) body=`<div class="idle">${S.mode==='mob'?'23 reports from one place in two minutes. Grouping them into one incident…':'Grouping reports of the same thing into one incident…'}</div>`;
+    ST.map(s=>{ const f=stFree(s), lent=S.lent[s.id]||0, k=Math.min(f,Math.max(1,short)), asking=S.asking[s.id], xf=S.xfer[s.id]||(s.id==='YPR'&&S.acc.has('xfer'));
+      const btn=asking?`<span class="sst wait">Asking…</span>`:f<=0?`<span class="sst">Full</span>`:`<div class="sacts"><button data-ask="${s.id}" data-k="${k}">+${k} patrol</button><button class="xf${xf?' done':''}" data-xfer="${s.id}">${xf?'Shifted ✓':'Shift case →'}</button></div>`;
+      return `<div class="srow"><div class="sn"><b>${s.name}</b><small>${s.km} km · ${s.eta} min</small></div><div class="dots">${dots(s.busy,lent,f)}</div>${btn}</div>`; }).join('')+
+    '<div class="skey"><span><i class="u b"></i>Busy</span><span><i class="u l"></i>Lent</span><span><i class="u f"></i>Free</span><em>Borrow patrols or shift border cases</em></div>';
+  } else if(S.mode==='normal') body='<div class="idle">All queues balanced.</div>';
+  else if(S.streaming) body=`<div class="idle">${S.mode==='mob'?'Grouping 23 market reports…':'Grouping incoming reports…'}</div>`;
   else {
     const list=SG[S.mode], key='sg-'+S.mode, fresh=!S.seen.has(key);
-    body=`<div class="aih">${S.mode==='mob'?'To cover the crowd fight':'To clear the surge'}</div>`+list.map((g,i)=>{ const done=S.acc.has(g.id), wait=(g.id==='ask'&&S.asking.JLH)||(g.id==='backup'&&S.asking.YPR);
+    body=list.map((g,i)=>{ const done=S.acc.has(g.id), wait=(g.id==='ask'&&S.asking.JLH)||(g.id==='backup'&&S.asking.YPR);
       return `<div class="sg${done?' done':''}${fresh?' new':''}" style="animation-delay:${i*.12}s"><p>${g.t}<small>${g.s}</small></p><button data-g="${g.id}">${done?'Done ✓':wait?'Asking…':'Accept'}</button></div>`; }).join('');
     S.seen.add(key);
   }
-  ai.innerHTML=tabs+'<div class="pane">'+body+'</div>'+(S.tab==='st'?'':'<div class="rule">AI suggests. The officer decides.</div>');
+  ai.innerHTML=tabs+'<div class="pane">'+body+'</div>';
   ai.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.t; render(); });
   ai.querySelectorAll('button[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask,+b.dataset.k));
+  ai.querySelectorAll('button[data-xfer]').forEach(b=>b.onclick=()=>xferTo(b.dataset.xfer));
   ai.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{ const g=b.dataset.g; if(S.acc.has(g)) return;
     if(g==='backup') return ask('YPR',3);
     if(g==='ask') return ask('JLH',2);
+    if(g==='xfer'){ S.xfer.YPR=1; S.xfer.RJN=1; }
     S.acc.add(g); render(); });
 }
 
@@ -493,8 +543,10 @@ function drawMap(v,tags){
   if(S.acc.has('warn')) g+='<circle cx="396" cy="118" r="46" fill="#0066ff" fill-opacity=".05" stroke="#0066ff" stroke-width="1.4" stroke-dasharray="3 4"/><text x="396" y="178" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Sajag users warned</text>';
   if(S.acc.has('route')) g+='<path d="M190 70 L225 98 L262 124" stroke="#287C55" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="168" cy="58" r="6" fill="#287C55"/><text x="150" y="44" font-family="Inter" font-size="10" font-weight="700" fill="#287C55" stroke="#fff" stroke-width="3" paint-order="stroke">Patrol 2</text>';
   if(S.lent.JLH&&S.mode==='mob') g+='<path d="M396 -30 L396 92" stroke="#0066ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><text x="404" y="20" font-family="Inter" font-size="9" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Jalahalli ×'+S.lent.JLH+'</text>';
+  if(S.xfer.YPR||S.acc.has('xfer')) g+='<path d="M190 70 Q310 50 440 70" stroke="#0066ff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><text x="392" y="56" text-anchor="end" font-family="Inter" font-size="8.5" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Shifted → YPR</text>';
+  if(S.xfer.RJN||S.acc.has('xfer')) g+='<path d="M345 150 Q240 200 10 180" stroke="#0066ff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><text x="64" y="196" font-family="Inter" font-size="8.5" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Shifted → RJN</text>';
   v.forEach(d=>{
-    const c=cnt(d), r=6+Math.sqrt(Math.max(1,c))*1.8, sel=S.sel===d.id, faded=(d.lane==='up'&&S.acc.has('civic'))||onHold(d);
+    const c=cnt(d), r=6+Math.sqrt(Math.max(1,c))*1.8, sel=S.sel===d.id, faded=(d.lane==='up'&&S.acc.has('civic'))||onHold(d)||isXfer(d);
     const op=faded?' opacity=".35"':'';
     g+=`<g data-id="${d.id}">`;
     if(sel) g+=`<circle cx="${d.x}" cy="${d.y}" r="${r+7}" fill="none" stroke="#0066ff" stroke-width="2.5"/>`;
@@ -558,11 +610,14 @@ function drawCase(v){
   const acts=c.acts.map((a,i)=>{ const done=caseDone(d,i), wait=d.id==='M1'&&i===0&&S.asking.JLH; return `<button data-a="${i}" class="${done?'done':''}">${done?'✓ ':''}${wait?'Asking Jalahalli…':a}</button>`+(i===0?sms:''); }).join('');
   const fresh=box.dataset.id!==d.id; box.dataset.id=d.id;
   box.className='case'+(fresh?'':' still');
+  const doneCount=c.acts.filter((_,i)=>caseDone(d,i)).length;
+  const stp=['Reported','Assigned',doneCount?'En route':'Active',doneCount>=2?'Closing':'Open'];
   box.innerHTML=`<div class="hd"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span><button class="x" aria-label="Close">✕</button></div>
     <div class="meta">${d.p}${cnt(d)>1?' · '+cnt(d)+' reports':''}</div>
-    <div class="facts">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>
-    <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}% sure</em><span class="wp ${wc}" title="${ws}">${{call:'You decide · severe',confirm:'You confirm each step',auto:'AI may route it · undo'}[wc]}</span></div><p>${c.ai}</p><small>${c.why}</small></div>
-    ${INV[d.id]?`<button class="lead-card" data-inv="${d.id}"><span class="aib">AI</span><span class="lc-t"><b>Checked ${INV[d.id].cams.length} nearby cameras &amp; police records</b><small>${INV[d.id].recs.length} possible record matches · click to inspect</small></span><span class="lc-b">Open →</span></button>`:''}
+    <div class="prog">${stp.map((t,i)=>`<span class="${i<=Math.min(3,1+doneCount)?'on':''}">${t}</span>`).join('')}</div>
+    <div class="chips">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+    <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}%</em><span class="wp ${wc}" title="${ws}">${{call:'Officer call',confirm:'Confirm step',auto:'Auto · undo'}[wc]}</span></div><p>${c.ai}</p></div>
+    ${INV[d.id]?`<button class="lead-card" data-inv="${d.id}"><span class="aib">AI</span><span class="lc-t"><b>${INV[d.id].cams.length} cameras · ${INV[d.id].recs.length} record matches</b><small>Inspect footage &amp; vehicle match</small></span><span class="lc-b">Open →</span></button>`:''}
     <div class="acts">${acts}</div>`;
   if(sms&&box.dataset.sms!==d.id){ box.dataset.sms=d.id; box.scrollTop=box.scrollHeight; }
   if(!fresh) box.style.animation='none';
@@ -578,7 +633,7 @@ function drawCase(v){
 }
 
 function setMode(m){
-  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.tab='ai'; S.mobN=0; S.done=new Set(); $('case').dataset.sms='';
+  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.xfer={}; S.tab='ai'; S.mobN=0; S.done=new Set(); $('case').dataset.sms='';
   ['mNormal','mSurge','mMob'].forEach(id=>$(id).classList.toggle('on',id==={normal:'mNormal',surge:'mSurge',mob:'mMob'}[m]));
   if(m==='normal'){ S.acc=new Set(); S.streaming=false; S.shown=D.filter(d=>d.nn>0).map(d=>d.id); render(); return; }
   if(m==='surge'){
@@ -979,26 +1034,32 @@ function drawInv(){
   const d=INV[IV.id], c=d.cams[IV.cam], [x,y,w,h,lab]=c.box;
   $('inv').innerHTML=`
    <div class="inv-hd">
-     <button class="inv-bk" id="invBack">← Back to Live desk</button>
+     <button class="inv-bk" id="invBack">← Live desk</button>
      <b>${d.title}</b>
      <span class="inv-m">${d.meta}</span>
-     <span class="priv">Opened for active case · Every view logged · Officer verifies</span>
+     <span class="priv">Logged</span>
    </div>
    <div class="inv-grid">
      <div class="inv-l">
        <div class="inv-cam">
          <img src="../images/${c.img}" alt="${c.cam}">
          <div class="ctop"><i></i>${c.cam}<span>${c.t} · ${c.dist}</span></div>
-         <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div>
-         <div class="cgen">Sample image · AI generated · ${c.note}</div>
+         <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>${lab}</em></div>
        </div>
        <div class="inv-cams">
          ${d.cams.map((m,i)=>`<button class="icm${i===IV.cam?' on':''}" data-icam="${i}"><img src="../images/${m.img}" alt="${m.cam}"><span><b>${m.cam.split('·')[0].trim()} · ${m.t}</b><small>${m.dist}</small></span></button>`).join('')}
        </div>
-       <div class="inv-clues"><em>AI extracted from footage</em>${d.clues.map(t=>`<span>${t}</span>`).join('')}</div>
+       <div class="tl">
+         <div class="tl-n"><em>${d.cams[0].t}</em><b>${d.cams[0].cam.split('·')[0].trim()} · Spotted</b></div>
+         <span class="tl-a">→</span>
+         <div class="tl-n"><em>Incident</em><b>${d.title.split('·')[1]?.trim()||'Pin'}</b></div>
+         <span class="tl-a">→</span>
+         <div class="tl-n"><em>${d.cams[1].t}</em><b>${d.cams[1].cam.split('·')[0].trim()} · Exit</b></div>
+       </div>
+       <div class="inv-clues"><em>Clues</em>${d.clues.map(t=>`<span>${t}</span>`).join('')}</div>
      </div>
      <div class="inv-r">
-       <div class="inv-rh"><span class="aib">AI</span><b>Police record matches</b><small>Ranked by MO, bike &amp; route · illustrative</small></div>
+       <div class="inv-rh"><span class="aib">AI</span><b>Record matches</b><small>Ranked by vehicle, MO &amp; route</small></div>
        <div class="rec-list">
          ${d.recs.map(r=>{ const fl=IV.flag.has(r.id), dm=IV.dis.has(r.id), fr=IV.fir.has(r.id);
            return `<div class="rec${dm?' dim':''}">
@@ -1008,8 +1069,7 @@ function drawInv(){
                <span class="rec-pct${r.pct>=75?' hi':''}">${r.pct}% match</span>
              </div>
              <div class="rec-ev">${r.ev.map(([k,v,hit])=>`<div class="ev-i${hit?' hit':''}"><i>${hit?'✓':'?'}</i><span><b>${k}</b>${v}</span></div>`).join('')}</div>
-             <div class="rec-why"><b>Summary:</b> ${r.why}</div>
-             ${fr?`<div class="rec-fir"><b>Station record summary:</b> ${r.fir}</div>`:''}
+             ${fr?`<div class="rec-fir"><b>FIR:</b> ${r.fir}</div>`:''}
              <div class="rec-acts">
                <button class="${fl?'done':'pri'}" data-flag="${r.id}">${fl?'✓ Flagged to patrols · undo':'Flag for patrol & BOLO'}</button>
                <button data-fir="${r.id}">${fr?'Hide FIR summary':'View FIR summary'}</button>
