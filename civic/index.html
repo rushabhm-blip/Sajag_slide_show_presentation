@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sajag · Ward 38 Civic Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{--ink:#0E1A2B;--ink2:#647080;--line:#E5E7EB;--bg:#F4F3F0;--red:#C54343;--amber:#D97706;--blue:#0066ff;--green:#287C55;--d:'Plus Jakarta Sans',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  button{font-family:inherit}
+  #app{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+
+  /* 1. Top Pulse Bar (52px) */
+  .top{height:52px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;font:700 14.5px var(--d)}
+  .seg{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+  .seg button{border:0;background:none;color:#fff;font:600 11.5px Inter;padding:5px 11px;border-radius:99px;cursor:pointer;opacity:.7}
+  .seg button.on{background:#fff;color:var(--ink);opacity:1}
+  .adv{border:0;border-radius:99px;padding:5px 11px;background:var(--blue);color:#fff;font:700 11.5px Inter;cursor:pointer}
+  .top .sp{flex:1}
+  .pulse{display:flex;align-items:center;gap:14px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.08)}
+  .pm{display:flex;align-items:center;gap:6px;font:600 11px Inter;color:rgba(255,255,255,.85)}
+  .pm b{font:800 13px var(--d);color:#fff}
+  .pm.bad b{color:#FCA5A5}
+  .nav-lk{text-decoration:none;border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font:600 11.5px Inter}
+  .nav-lk:hover{background:rgba(255,255,255,.24)}
+
+  /* 2. 4-Zone Bento Workspace */
+  .grid{flex:1;display:grid;grid-template-columns:748px 1fr;grid-template-rows:1fr 206px;gap:12px;padding:14px 16px;min-height:0}
+  .card-z{background:#fff;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+  .zh{flex:none;display:flex;align-items:center;gap:8px;padding:11px 14px 6px}
+  .zh b{font:800 13.5px var(--d);letter-spacing:-.2px}
+  .zh small{font:500 11px Inter;color:var(--ink2);margin-left:auto}
+  .zh .clr{border:0;background:#F1F2F4;color:var(--ink);font:700 10.5px Inter;padding:3px 9px;border-radius:99px;cursor:pointer}
+
+  /* Map Zone */
+  .map-wrap{flex:1;min-height:0;position:relative;background:#EEF1F4}
+  #map{width:100%;height:100%;z-index:1}
+  .leaflet-tile-pane{filter:grayscale(90%) brightness(105%) contrast(90%)}
+  .leaflet-control-attribution{font-size:9px!important;opacity:.65}
+  .pin-pulse{border-radius:50%;background:rgba(197,67,67,.24);animation:mpulse 1.6s infinite}
+  @keyframes mpulse{0%{transform:scale(.75);opacity:.9}70%{transform:scale(1.65);opacity:0}100%{transform:scale(.75);opacity:0}}
+  .mleg{position:absolute;left:12px;bottom:10px;z-index:400;display:flex;gap:10px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid var(--line);font:600 10.5px Inter;color:var(--ink2)}
+  .mleg span{display:flex;align-items:center;gap:5px}
+  .mleg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  /* Agency Workload + Aging Histogram */
+  .bot-l{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;padding:0 14px 12px;flex:1;min-height:0;align-items:center}
+  .ag-list{display:flex;flex-direction:column;gap:9px}
+  .ag-row{display:grid;grid-template-columns:92px 1fr 26px;align-items:center;gap:8px;cursor:pointer;padding:2px 4px;border-radius:7px}
+  .ag-row:hover,.ag-row.on{background:#F4F6FA}
+  .ag-row span{font:600 11.5px Inter;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-bar{height:10px;border-radius:99px;background:#F1F2F4;display:flex;overflow:hidden;gap:1px}
+  .ag-bar i{height:100%;display:block}
+  .ag-row em{font:700 11.5px var(--d);font-style:normal;text-align:right;color:var(--ink2)}
+  .hist-box{display:flex;flex-direction:column;height:100%;justify-content:flex-end;border-left:1px solid var(--line);padding-left:14px}
+  .hist-h{font:700 11px Inter;color:var(--ink2);margin-bottom:8px;display:flex;justify-content:space-between}
+  .hist{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:104px;padding-top:12px}
+  .hbar{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .hbar b{font:700 11px var(--d);color:var(--ink)}
+  .hbar i{width:18px;border-radius:99px;background:#CBD5E1;transition:height .25s}
+  .hbar.w i{background:var(--amber)}.hbar.r i{background:var(--red)}
+  .hbar span{font:600 10px Inter;color:var(--ink2)}
+
+  /* Single-Line Priority Queue */
+  .q-list{flex:1;overflow:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:5px}
+  .q-row{height:44px;flex:none;display:grid;grid-template-columns:12px 1fr 68px 72px;align-items:center;gap:9px;padding:0 10px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .q-row:hover{background:#FAFAFA}
+  .q-row.sel{border-color:var(--blue);background:#F5F8FF}
+  .q-row.fixed{opacity:.5}
+  .q-dot{width:9px;height:9px;border-radius:50%;background:#94A3B8}
+  .q-dot.urg{background:var(--red);box-shadow:0 0 0 3px rgba(197,67,67,.18)}
+  .q-dot.warn{background:var(--amber)}
+  .q-dot.ok{background:var(--green)}
+  .q-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12.5px Inter}
+  .q-title em{font-style:normal;color:var(--ink2);font-weight:500;margin-left:5px;font-size:11.5px}
+  .q-sla{height:6px;border-radius:99px;background:#EEF0F3;overflow:hidden}
+  .q-sla i{display:block;height:100%;border-radius:99px}
+  .q-stg{font:700 10.5px Inter;text-align:center;padding:3px 7px;border-radius:99px;background:#F1F2F4;color:var(--ink2)}
+  .q-stg.urg{background:#FDEDED;color:var(--red)}
+  .q-stg.warn{background:#FEF3C7;color:#B45309}
+  .q-stg.ok{background:#E7F4EC;color:var(--green)}
+
+  /* Escalation Node-Flow & Ping Dot-Timeline (Right-Bottom) */
+  .flow-wrap{flex:1;padding:2px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+  .nodes{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:center;gap:4px;margin-top:4px}
+  .node{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;padding:2px 4px}
+  .ncir{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 11.5px var(--d);background:#F1F2F4;color:var(--ink2);border:2px solid #E2E8F0;transition:all .2s}
+  .node.done .ncir{background:#E7F4EC;color:var(--green);border-color:var(--green)}
+  .node.act .ncir{background:var(--amber);color:#fff;border-color:var(--amber);box-shadow:0 0 0 4px rgba(217,119,6,.18)}
+  .node.mla .ncir{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 0 4px rgba(197,67,67,.2)}
+  .node.skip .ncir{background:#fff;border-style:dashed;color:#CBD5E1}
+  .node span{font:700 10.5px Inter;color:var(--ink2)}
+  .node.act span,.node.mla span{color:var(--ink)}
+  .nline{height:2.5px;background:#E2E8F0;border-radius:99px;position:relative;margin-bottom:16px}
+  .nline.ok{background:var(--green)}.nline.bad{background:var(--red)}
+  .nline em{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:700 9.5px Inter;font-style:normal;color:var(--ink2);white-space:nowrap}
+
+  .ptl{display:flex;align-items:center;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+  .ptl-track{flex:1;height:22px;position:relative;display:flex;align-items:center}
+  .ptl-axis{position:absolute;left:0;right:0;height:2px;background:#E2E8F0}
+  .pdot{position:absolute;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--blue);cursor:pointer}
+  .pdot.solid{background:var(--blue)}
+  .pdot.red{border-color:var(--red);background:var(--red)}
+  .ptl-act{border:0;border-radius:99px;padding:6px 13px;background:var(--ink);color:#fff;font:700 11.5px Inter;cursor:pointer;flex:none}
+  .ptl-act:hover{background:var(--blue)}
+
+  /* 3. Layer 2 Slide-Over Accountability Drawer */
+  .drawer{position:absolute;top:52px;right:0;bottom:0;width:410px;background:#fff;border-left:1px solid var(--line);box-shadow:-16px 0 40px -20px rgba(14,26,43,.35);z-index:10;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;padding:16px 18px;gap:12px}
+  .drawer.open{transform:translateX(0)}
+  .dr-hd{display:flex;align-items:center;gap:10px}
+  .dr-hd b{flex:1;font:800 17px var(--d)}
+  .dr-x{border:0;background:#F1F2F4;border-radius:99px;width:28px;height:28px;font:700 13px Inter;cursor:pointer}
+  .dr-sub{font:500 12px Inter;color:var(--ink2);margin-top:-8px}
+  .dr-pol{padding:8px 11px;border-radius:10px;background:#FFF5F5;border:1px solid #F3C9C9;color:var(--red);font:600 11.5px Inter}
+  .off-card{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .off-card small{display:block;font:700 10px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+  .off-card b{display:block;font:700 14px var(--d);margin-top:2px}
+  .off-rate{font:700 11px Inter;padding:4px 9px;border-radius:99px;background:#E7F4EC;color:var(--green)}
+  .off-rate.low{background:#FEF3C7;color:#B45309}
+  .dr-acts{display:flex;flex-direction:column;gap:7px}
+  .dr-acts button{border:0;border-radius:10px;padding:9px 13px;font:700 12px Inter;cursor:pointer;text-align:left;background:#F1F2F4;color:var(--ink)}
+  .dr-acts button.pri{background:var(--ink);color:#fff}
+  .dr-acts button.done{background:#E7F4EC;color:var(--green);cursor:default}
+  .dr-log{flex:1;overflow:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+  .dr-log small{font:700 10px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+  .dr-log div{font:500 11.5px/1.4 Inter;display:flex;gap:8px}
+  .dr-log em{font-style:normal;font-weight:700;color:var(--blue);min-width:44px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    Sajag · Ward 38 (Peenya)
+    <div class="seg" id="daySeg">
+      <button data-d="0" class="on">Day 0</button>
+      <button data-d="2">Day 2</button>
+      <button data-d="4">Day 4</button>
+    </div>
+    <button class="adv" id="nextDay">+1d</button>
+    <div class="seg" id="fltSeg">
+      <button data-f="all" class="on">All</button>
+      <button data-f="breach">Urgent / Breached</button>
+    </div>
+    <span class="sp"></span>
+    <div class="pulse" id="pulse"></div>
+    <a class="nav-lk" href="../police/index.html">← Police Desk</a>
+  </div>
+
+  <div class="grid">
+    <!-- Left-Top: Ward 38 Spatial Pin Map -->
+    <div class="card-z">
+      <div class="zh"><b>Ward 38 · Peenya, Bengaluru</b><small id="mapHint">Click a pin to inspect flow</small></div>
+      <div class="map-wrap" id="mapWrap">
+        <div id="map"></div>
+        <div class="mleg">
+          <span><i style="background:var(--red)"></i>Safety-Urgent / Breached</span>
+          <span><i style="background:var(--amber)"></i>Due Soon</span>
+          <span><i style="background:#94A3B8"></i>On-Track</span>
+          <span><i style="background:var(--green)"></i>Fixed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right-Top: Single-Line Priority Queue -->
+    <div class="card-z">
+      <div class="zh"><b>Priority Queue</b><small id="qSub">Sorted by SLA risk</small></div>
+      <div class="q-list" id="qList"></div>
+    </div>
+
+    <!-- Left-Bottom: Agency Workload Bars + SLA Aging Histogram -->
+    <div class="card-z">
+      <div class="zh"><b>Agency Workload &amp; SLA Aging</b><span id="agClr"></span><small>Click agency to filter</small></div>
+      <div class="bot-l">
+        <div class="ag-list" id="agList"></div>
+        <div class="hist-box">
+          <div class="hist-h"><span>Age Distribution</span><span>Issues</span></div>
+          <div class="hist" id="hist"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right-Bottom: Escalation Node-Flow & Ping Dot-Timeline -->
+    <div class="card-z">
+      <div class="zh"><b id="flowTitle">Ward Escalation Funnel</b><small id="flowSub">Click any issue for timeline</small></div>
+      <div class="flow-wrap" id="flowWrap"></div>
+    </div>
+  </div>
+
+  <!-- Layer 2: Slide-Over Accountability Drawer -->
+  <div class="drawer" id="drawer"></div>
+</div>
+
+<script>
+const WARD={corp:'Meera R. (Corporator)',mla:'S. Venkatesh (MLA · Peenya)'};
+const ITEMS=[
+  {id:'R1',t:'Streetlights out',loc:'Peenya Rd, dark stretch',dept:'BESCOM',lat:13.0285,lng:77.5197,policeUrgent:true,slaH:6,baseDay:0,eng:'K. Nataraj (AE)',zonal:'R. Deshmukh (EE)',rate:68,crimeRing:true},
+  {id:'U1',t:'Waterlogging',loc:'Peenya Underpass',dept:'BBMP SWD',lat:13.0315,lng:77.5270,policeUrgent:false,slaH:48,baseDay:1,eng:'S. Hegde (AEE)',zonal:'A. Rao (Zonal)',rate:74},
+  {id:'U6',t:'Garbage pile',loc:'Peenya Bus Depot',dept:'BBMP Waste',lat:13.0258,lng:77.5235,policeUrgent:false,slaH:24,baseDay:2,eng:'M. Gowda (SI)',zonal:'A. Rao (Zonal)',rate:52},
+  {id:'U2',t:'Potholes',loc:'Ring Rd service lane',dept:'BBMP Roads',lat:13.0355,lng:77.5135,policeUrgent:false,slaH:48,baseDay:1,eng:'P. Kumar (AE)',zonal:'A. Rao (Zonal)',rate:81},
+  {id:'U4',t:'Open drain',loc:'Market cross',dept:'BBMP SWD',lat:13.0225,lng:77.5155,policeUrgent:false,slaH:48,baseDay:0,eng:'S. Hegde (AEE)',zonal:'A. Rao (Zonal)',rate:74},
+  {id:'U3',t:'Tree fallen',loc:'5th Main',dept:'BBMP Roads',lat:13.0272,lng:77.5112,policeUrgent:false,slaH:24,baseDay:0,eng:'V. Nair (Forest)',zonal:'A. Rao (Zonal)',rate:88},
+  {id:'U5',t:'Signal down',loc:'8th Cross Junction',dept:'BESCOM',lat:13.0328,lng:77.5180,policeUrgent:false,slaH:24,baseDay:1,eng:'K. Nataraj (AE)',zonal:'R. Deshmukh (EE)',rate:68},
+];
+
+const S={day:0,flt:'all',ag:null,sel:null,drawer:false,crew:new Set(),fixed:new Set(),extraPing:{}};
+const $=id=>document.getElementById(id);
+
+function stateOf(it){
+  const localFix=JSON.parse(localStorage.getItem('sajag_civic_fixed')||'[]');
+  if(localFix.includes(it.id)) S.fixed.add(it.id);
+  const pushed=JSON.parse(localStorage.getItem('sajag_civic_push')||'[]');
+  const isPol=it.policeUrgent||pushed.includes(it.id);
+  const fixed=S.fixed.has(it.id);
+  const day=it.baseDay+S.day;
+  const boost=S.extraPing[it.id]||0;
+  const eff=day+boost;
+  const rung=isPol?(eff>=3?4:2):(eff>=4?4:eff>=3?3:eff>=2?2:1);
+  const status=fixed?'ok':(isPol||day*24>=it.slaH)?'urg':(day*24>=it.slaH*0.5)?'warn':'ok_open';
+  const pct=fixed?100:isPol?92:Math.min(100,Math.round((day*24+8)/it.slaH*100));
+  return {it,isPol,fixed,day,rung,status,pct};
+}
+
+function render(){
+  const all=ITEMS.map(stateOf);
+  const open=all.filter(x=>!x.fixed);
+  const breached=open.filter(x=>x.status==='urg').length;
+  const slaPct=Math.round((all.length-breached)/all.length*100);
+
+  // Top Pulse Bar micro-visuals
+  const r=10, C=2*Math.PI*r;
+  const trend=[4,5,5,6,5,7,open.length];
+  const spk=trend.map((v,i)=>`${i*7},${18-v*2}`).join(' ');
+  $('pulse').innerHTML=`
+    <div class="pm"><svg width="24" height="24" viewBox="0 0 26 26"><circle cx="13" cy="13" r="${r}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="13" cy="13" r="${r}" fill="none" stroke="${slaPct>=70?'#4ADE80':'#FCA5A5'}" stroke-width="3" stroke-dasharray="${C*slaPct/100} ${C}" transform="rotate(-90 13 13)"/></svg><b>${slaPct}%</b> SLA</div>
+    <div class="pm"><svg width="44" height="20" viewBox="0 0 44 20"><polyline points="${spk}" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${open.length}</b> Open</div>
+    <div class="pm ${breached?'bad':''}"><b>${breached}</b> Breached</div>`;
+
+  // Filtered list
+  let vis=all.filter(x=>(S.flt==='all'||x.status==='urg')&&(!S.ag||x.it.dept===S.ag));
+  vis.sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||(b.status==='urg'?1:0)-(a.status==='urg'?1:0)||b.rung-a.rung||b.pct-a.pct);
+
+  drawMap(all,vis);
+  drawQueue(vis);
+  drawWorkload(all);
+  drawFlow(all);
+  drawDrawer(all);
+}
+
+let Lmap=null, Llayer=null;
+function initMap(){
+  if(Lmap||typeof L==='undefined') return;
+  Lmap=L.map('map',{zoomControl:false,attributionControl:true}).setView([13.0285,77.5190],15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(Lmap);
+  L.control.zoom({position:'topright'}).addTo(Lmap);
+  Llayer=L.layerGroup().addTo(Lmap);
+  Lmap.on('click',()=>{ if(S.sel){ S.sel=null; S.drawer=false; render(); } });
+}
+
+function drawMap(all,vis){
+  initMap();
+  if(!Llayer) return;
+  Llayer.clearLayers();
+  const visIds=new Set(vis.map(x=>x.it.id));
+  // Crime-hotspot radius around Peenya Rd dark stretch
+  L.circle([13.0285,77.5197],{radius:220,color:'#C54343',weight:1.2,dashArray:'4 4',fillColor:'#C54343',fillOpacity:0.06,interactive:false}).addTo(Llayer);
+
+  all.forEach(s=>{
+    const {it,status,fixed,isPol}=s;
+    const dim=(S.sel&&S.sel!==it.id)||!visIds.has(it.id);
+    const col=fixed?'#287C55':status==='urg'?'#C54343':status==='warn'?'#D97706':'#64748B';
+    const sel=S.sel===it.id;
+    if(isPol&&!fixed){
+      L.marker([it.lat,it.lng],{icon:L.divIcon({className:'',html:`<div class="pin-pulse" style="width:32px;height:32px;margin:-16px 0 0 -16px"></div>`}),interactive:false}).addTo(Llayer);
+    }
+    const m=L.circleMarker([it.lat,it.lng],{
+      radius:sel?11:8, color:sel?'#0066ff':'#ffffff', weight:sel?3:2.5,
+      fillColor:col, fillOpacity:dim?0.25:0.95, opacity:dim?0.3:1
+    }).addTo(Llayer);
+    m.bindTooltip(`${it.t} · ${it.loc} (${it.dept})`,{direction:'top',offset:[0,-8]});
+    m.on('click',e=>{ L.DomEvent.stopPropagation(e); S.sel=it.id; render(); });
+  });
+  $('mapHint').textContent=S.sel?'Click map to clear':'Click a pin to inspect flow';
+}
+
+function drawQueue(vis){
+  const stgNames={1:'JE',2:'AEE',3:'Corp',4:'MLA'};
+  $('qList').innerHTML=vis.map(s=>{
+    const {it,status,fixed,rung,pct}=s;
+    const dotCls=fixed?'ok':status==='urg'?'urg':status==='warn'?'warn':'';
+    const stgCls=fixed?'ok':rung>=4?'urg':rung>=2?'warn':'';
+    const barCol=fixed?'var(--green)':status==='urg'?'var(--red)':status==='warn'?'var(--amber)':'#94A3B8';
+    return `<div class="q-row${S.sel===it.id?' sel':''}${fixed?' fixed':''}" data-id="${it.id}">
+      <span class="q-dot ${dotCls}"></span>
+      <span class="q-title">${it.t}<em>${it.loc}</em></span>
+      <span class="q-sla"><i style="width:${pct}%;background:${barCol}"></i></span>
+      <span class="q-stg ${stgCls}">${fixed?'Fixed':stgNames[rung]}</span>
+    </div>`;
+  }).join('')||'<div style="padding:16px;font:500 12px Inter;color:var(--ink2)">No matching issues.</div>';
+  $('qList').querySelectorAll('.q-row').forEach(r=>r.onclick=()=>{ S.sel=r.dataset.id; render(); });
+}
+
+function drawWorkload(all){
+  const depts=['BESCOM','BBMP SWD','BBMP Waste','BBMP Roads'];
+  $('agClr').innerHTML=S.ag?`<button class="clr" id="clrAg">Clear: ${S.ag} ×</button>`:'';
+  if($('clrAg')) $('clrAg').onclick=()=>{ S.ag=null; render(); };
+
+  $('agList').innerHTML=depts.map(d=>{
+    const list=all.filter(x=>x.it.dept===d&&!x.fixed);
+    const u=list.filter(x=>x.status==='urg').length, w=list.filter(x=>x.status==='warn').length, o=list.length-u-w;
+    const tot=Math.max(1,list.length);
+    return `<div class="ag-row${S.ag===d?' on':''}" data-ag="${d}">
+      <span>${d}</span>
+      <div class="ag-bar">
+        ${u?`<i style="width:${u/tot*100}%;background:var(--red)"></i>`:''}
+        ${w?`<i style="width:${w/tot*100}%;background:var(--amber)"></i>`:''}
+        ${o?`<i style="width:${o/tot*100}%;background:#CBD5E1"></i>`:''}
+      </div>
+      <em>${list.length}</em>
+    </div>`;
+  }).join('');
+  $('agList').querySelectorAll('.ag-row').forEach(r=>r.onclick=()=>{ S.ag=S.ag===r.dataset.ag?null:r.dataset.ag; render(); });
+
+  const open=all.filter(x=>!x.fixed);
+  const bins=[
+    {l:'<24h',c:open.filter(x=>x.day===0).length,cls:''},
+    {l:'1–2d',c:open.filter(x=>x.day>=1&&x.day<=2).length,cls:'w'},
+    {l:'3–4d',c:open.filter(x=>x.day>=3&&x.day<=4).length,cls:'r'},
+    {l:'5d+',c:open.filter(x=>x.day>=5).length,cls:'r'},
+  ];
+  const mx=Math.max(1,...bins.map(b=>b.c));
+  $('hist').innerHTML=bins.map(b=>`<div class="hbar ${b.cls}"><b>${b.c}</b><i style="height:${Math.max(8,b.c/mx*54)}px"></i><span>${b.l}</span></div>`).join('');
+}
+
+function drawFlow(all){
+  const cur=S.sel&&all.find(x=>x.it.id===S.sel);
+  if(!cur){
+    // Layer 0: Aggregate Ward 38 Escalation Funnel
+    const open=all.filter(x=>!x.fixed);
+    const counts=[1,2,3,4].map(r=>open.filter(x=>x.rung===r).length);
+    const labs=['JE','AEE','Corp','MLA'];
+    $('flowTitle').textContent='Ward 38 Escalation Funnel';
+    $('flowSub').textContent='Select pin or row to inspect';
+    $('flowWrap').innerHTML=`
+      <div class="nodes">
+        ${labs.map((l,i)=>`
+          <button class="node ${counts[i]?(i===3?'mla':'act'):''}" data-r="${i+1}">
+            <div class="ncir">${counts[i]}</div><span>${l}</span>
+          </button>${i<3?'<div class="nline"></div>':''}`).join('')}
+      </div>
+      <div class="ptl">
+        <span style="font:500 11.5px Inter;color:var(--ink2)">Counts show active issues at each escalation rung.</span>
+      </div>`;
+    return;
+  }
+
+  // Layer 1: Selected Issue Horizontal Flow + Ping Dot-Timeline
+  const {it,isPol,fixed,rung,day}=cur;
+  $('flowTitle').textContent=it.t;
+  $('flowSub').textContent=`${it.dept} · ${isPol?'6h Safety SLA':`Day ${day}`}`;
+  const stages=[
+    {r:1,l:'JE',skip:isPol},
+    {r:2,l:'AEE',t:isPol?'6h':'48h'},
+    {r:3,l:'Corp',t:'72h'},
+    {r:4,l:'MLA',t:'96h'},
+  ];
+
+  // Ping dots along 0..100% axis
+  const dots=[{x:8,cls:'',tip:'Day 0 · Auto-assigned to JE'}];
+  if(isPol) dots.push({x:28,cls:'red',tip:'Police Push · Escalated to AEE (6h SLA)'});
+  if(rung>=2&&!isPol) dots.push({x:42,cls:'solid',tip:'Day 2 · Auto-pinged AEE'});
+  if(rung>=3) dots.push({x:66,cls:'solid',tip:'Day 3 · Pinged Corporator'});
+  if(rung>=4) dots.push({x:88,cls:'red',tip:'Day 4 · Escalated to MLA Scorecard'});
+  if(fixed) dots.push({x:96,cls:'solid',tip:'Closed · Marked Fixed'});
+
+  $('flowWrap').innerHTML=`
+    <div class="nodes">
+      ${stages.map((st,i)=>{
+        const cls=fixed?'done':st.skip?'skip':rung>st.r?'done':rung===st.r?(st.r===4?'mla':'act'):'';
+        const lcls=i>0?(rung>st.r?'ok':rung===st.r&&isPol?'bad':''):'';
+        return `${i>0?`<div class="nline ${lcls}"><em>${st.t}</em></div>`:''}
+          <button class="node ${cls}" data-node="${st.r}"><div class="ncir">${st.skip?'–':fixed||rung>st.r?'✓':st.r}</div><span>${st.l}</span></button>`;
+      }).join('')}
+    </div>
+    <div class="ptl">
+      <div class="ptl-track">
+        <div class="ptl-axis"></div>
+        ${dots.map(d=>`<span class="pdot ${d.cls}" style="left:${d.x}%" title="${d.tip}"></span>`).join('')}
+      </div>
+      <button class="ptl-act" id="openDr">Manage / Act →</button>
+    </div>`;
+
+  $('openDr').onclick=()=>{ S.drawer=true; render(); };
+  $('flowWrap').querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{ S.drawer=true; render(); });
+}
+
+function drawDrawer(all){
+  const dr=$('drawer');
+  const cur=S.sel&&all.find(x=>x.it.id===S.sel);
+  if(!S.drawer||!cur){ dr.className='drawer'; return; }
+  dr.className='drawer open';
+  const {it,isPol,fixed,rung,day}=cur;
+  const official=rung>=4?WARD.mla:rung===3?WARD.corp:rung===2?it.zonal:it.eng;
+  const role=rung>=4?'Constituency MLA':rung===3?'Ward Corporator':rung===2?'Zonal Officer':'Ward Engineer';
+
+  const logs=[`<div><em>Day 0</em><span>Assigned to ${it.eng}</span></div>`];
+  if(isPol) logs.push(`<div><em>Police</em><span>Peenya PS flagged Safety-Urgent (2 snatchings nearby)</span></div>`);
+  if(rung>=2) logs.push(`<div><em>${isPol?'Urgent':'Day 2'}</em><span>Auto-pinged ${it.zonal}</span></div>`);
+  if(rung>=3) logs.push(`<div><em>Day 3</em><span>Pinged ${WARD.corp}</span></div>`);
+  if(rung>=4) logs.push(`<div><em>Day 4</em><span>Escalated to ${WARD.mla}</span></div>`);
+  if(S.crew.has(it.id)&&!fixed) logs.push(`<div><em>Now</em><span>Crew dispatched to ${it.loc}</span></div>`);
+  if(fixed) logs.push(`<div><em>Closed</em><span>Fixed · Police &amp; citizens notified</span></div>`);
+
+  dr.innerHTML=`
+    <div class="dr-hd"><b>${it.t}</b><button class="dr-x" id="drX">✕</button></div>
+    <div class="dr-sub">${it.loc} · ${it.dept}</div>
+    ${isPol&&!fixed?`<div class="dr-pol">🚨 Police Safety Push · 6h Urgent SLA</div>`:''}
+    <div class="off-card">
+      <div><small>${role}</small><b>${official}</b></div>
+      <span class="off-rate ${it.rate<70?'low':''}">${it.rate}% on-time</span>
+    </div>
+    <div class="dr-acts">
+      <button class="${S.crew.has(it.id)||fixed?'done':'pri'}" id="drCrew">${fixed?'Fixed ✓':S.crew.has(it.id)?'✓ Crew Dispatched':'Dispatch Repair Crew'}</button>
+      ${!fixed&&rung<4?'<button id="drPing">Escalate / Ping Next Level →</button>':''}
+      <button class="${fixed?'done':''}" id="drFix">${fixed?'✓ Police & Citizens Notified':'Mark Fixed & Clear Safety Flag'}</button>
+    </div>
+    <div class="dr-log"><small>Chronological Ping Log</small>${logs.join('')}</div>`;
+
+  $('drX').onclick=()=>{ S.drawer=false; render(); };
+  $('drCrew').onclick=()=>{ if(!fixed){ S.crew.add(it.id); render(); } };
+  $('drFix').onclick=()=>{
+    if(fixed) return;
+    S.fixed.add(it.id);
+    const arr=JSON.parse(localStorage.getItem('sajag_civic_fixed')||'[]');
+    if(!arr.includes(it.id)) arr.push(it.id);
+    localStorage.setItem('sajag_civic_fixed',JSON.stringify(arr));
+    render();
+  };
+  if($('drPing')) $('drPing').onclick=()=>{ S.extraPing[it.id]=(S.extraPing[it.id]||0)+1; render(); };
+}
+
+$('daySeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  C_setDay(+b.dataset.d);
+});
+function C_setDay(d){
+  S.day=d;
+  $('daySeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.d===S.day));
+  render();
+}
+$('nextDay').onclick=()=>C_setDay(Math.min(6,S.day+1));
+$('fltSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  S.flt=b.dataset.f;
+  $('fltSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===S.flt));
+  render();
+});
+
+function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a.style.transform=`scale(${s})`; a.style.left=(innerWidth-1280*s)/2+'px'; a.style.top=(innerHeight-720*s)/2+'px'; }
+addEventListener('resize',fit); fit();
+render();
+</script>
+</body>
+</html>

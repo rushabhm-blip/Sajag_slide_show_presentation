@@ -1,20 +1,61 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sajag · Control room, overload prototype</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  /* Prototype of the police control room on an overloaded night. Illustrative data, not built into Sajag.
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sajag · Control room, overload prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    /* Prototype of the police control room on an overloaded night. Illustrative data, not built into Sajag.
      References (Pinterest): incident.io home (tinted stat tiles over card columns), a logistics bento dashboard (map tile + big capacity tile). */
-  :root{--ink:#0E1A2B;--ink2:#5B6675;--line:#E4E7EC;--bg:#F4F3F0;--red:#C54343;--blue:#0066ff;--green:#287C55;--slate:#53616C;--d:'Plus Jakarta Sans',system-ui,sans-serif}
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-  button{font-family:inherit}
-  #app{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column}
+    :root {
+      --ink: #0E1A2B;
+      --ink2: #5B6675;
+      --line: #E4E7EC;
+      --bg: #F4F3F0;
+      --red: #C54343;
+      --blue: #0066ff;
+      --green: #287C55;
+      --slate: #53616C;
+      --d: 'Plus Jakarta Sans', system-ui, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #fff;
+      overflow: hidden;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--ink)
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    #app {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 0 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column
+    }
 
   .top{height:52px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;font:700 15px var(--d)}
   .top .sp{flex:1}
@@ -66,6 +107,11 @@
   .card .r2{display:flex;align-items:center;gap:6px;margin-top:4px;font:500 11.5px Inter;color:var(--ink2);white-space:nowrap}
   .card .r2 .pl{overflow:hidden;text-overflow:ellipsis}
   .card.mob .r2{flex-wrap:wrap;row-gap:4px}
+  .up-row{display:flex;align-items:center;gap:9px}
+  .up-th{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none;background:#EAE9E5}
+  .up-bd{flex:1;min-width:0}
+  .tag.hi{background:#FDEDED;color:var(--red)}.tag.md{background:#FEF3C7;color:#B45309}
+  .case-img{width:100%;height:110px;border-radius:11px;object-fit:cover;background:#EAE9E5}
   .tag{flex:none;font:700 10px Inter;padding:2px 7px;border-radius:99px;background:#F1F2F4;color:var(--ink)}
   .tag.b{background:#EAF1FF;color:var(--blue)}.tag.g{background:#E7F4EC;color:var(--green)}
   .sum{background:#fff;border-radius:12px;padding:12px 13px;border:1.5px dashed #C3C8CF}
@@ -78,12 +124,27 @@
   .none{font:500 12px Inter;color:var(--ink2);padding:4px 6px}
 
   .side{display:flex;flex-direction:column;gap:10px;min-height:0}
-  .map{flex:none;height:200px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative}
-  .map svg{display:block;width:100%;height:100%}
-  .leg{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 10.5px Inter;color:var(--ink2)}
+  .map{flex:none;height:200px;border-radius:16px;overflow:hidden;background:#EEF1F4;box-shadow:0 0 0 1px var(--line);position:relative}
+  .map > svg{display:block;width:100%;height:100%}
+  .leaflet-attribution-flag{width:12px!important;height:8px!important;display:inline!important}
+  #map{width:100%;height:100%;z-index:1}
+  .leaflet-tile-pane{filter:grayscale(90%) brightness(105%) contrast(90%)}
+  .leaflet-control-attribution{font-size:8.5px!important;opacity:.65}
+  .leg{position:absolute;left:10px;bottom:8px;z-index:450;display:flex;gap:10px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line);font:600 10.5px Inter;color:var(--ink2)}
   .leg span{display:flex;align-items:center;gap:5px}
   .leg .me{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:3px;background:var(--ink);color:#fff;font-size:8px}.leg .sh{width:9px;height:9px}
-  .mx{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 12px;background:var(--ink);color:#fff;font:700 11px Inter;cursor:pointer;box-shadow:0 4px 10px -4px rgba(14,26,43,.4)}
+  .mx{position:absolute;right:10px;top:10px;z-index:450;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 12px;background:var(--ink);color:#fff;font:700 11px Inter;cursor:pointer;box-shadow:0 4px 10px -4px rgba(14,26,43,.4)}
+  .stc{z-index:450}
+  .pmk{display:flex;align-items:center;justify-content:center;font:700 9.5px Inter;color:#fff;box-shadow:0 2px 6px rgba(14,26,43,.35);border:2px solid #fff;cursor:pointer}
+  .pmk.live{border-radius:50%;background:var(--red)}
+  .pmk.crime{border-radius:3px;background:var(--red);transform:rotate(45deg)}
+  .pmk.crime b{transform:rotate(-45deg);display:block}
+  .pmk.up{border-radius:5px;background:var(--slate)}
+  .pmk.raised{border-radius:5px;background:var(--blue)}
+  .pmk.sel{box-shadow:0 0 0 3px var(--blue),0 2px 8px rgba(14,26,43,.4)}
+  .pmk-pulse{position:absolute;border-radius:50%;background:rgba(197,67,67,.25);animation:mpulse 1.5s infinite;pointer-events:none}
+  @keyframes mpulse{0%{transform:scale(.7);opacity:.9}75%{transform:scale(1.8);opacity:0}100%{transform:scale(.7);opacity:0}}
+  .pmk-lbl{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;font:700 10px Inter;color:var(--ink);background:rgba(255,255,255,.92);padding:1px 6px;border-radius:6px;box-shadow:0 1px 4px rgba(14,26,43,.2);pointer-events:none}
   .mx svg{width:12px;height:12px}
   .main.big{grid-template-columns:1fr}
   .main.big .kb{display:none}
@@ -136,11 +197,11 @@
   .skey span{display:flex;align-items:center;gap:4px}.skey em{margin-left:auto;font-style:normal}
   .stc{position:absolute;padding:5px 11px;border-radius:99px;background:#fff;font:700 11px Inter;color:var(--green);box-shadow:0 4px 14px -6px rgba(14,26,43,.35),0 0 0 1px #C7E5D3;white-space:nowrap}
   .stc.full{color:var(--ink2);box-shadow:0 4px 14px -6px rgba(14,26,43,.25),0 0 0 1px var(--line)}
-  .stc.top{top:12px;left:12px}.stc.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
+  .stc.top{top:12px;left:12px}.stc.bottom{bottom:42px;left:50%;transform:translateX(-50%)}
   .stc.left{left:12px;top:50%;transform:translateY(-50%)}.stc.right{right:12px;bottom:46px}
   .ai h4{display:none}
   .side{position:relative}
-  .case{position:absolute;inset:0;z-index:5;background:#fff;border-radius:16px;box-shadow:0 18px 40px -16px rgba(14,26,43,.45),0 0 0 1px var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px;overflow:auto;animation:in .25s both}
+  .case{position:absolute;inset:0;z-index:500;background:#fff;border-radius:16px;box-shadow:0 18px 40px -16px rgba(14,26,43,.45),0 0 0 1px var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px;overflow:auto;animation:in .25s both}
   .main.big .case{left:auto;width:380px}
   .case .hd{display:flex;align-items:center;gap:8px}
   .case .hd b{flex:1;font:800 17px var(--d)}
@@ -168,6 +229,8 @@
   .sms{align-self:flex-start;max-width:92%;border-radius:14px 14px 14px 4px;background:#F1F2F4;padding:9px 11px;font:500 11.5px/1.4 Inter;animation:in .3s both}
   .sms b{display:block;font:700 9.5px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
   .seg.view button.on{background:var(--blue);color:#fff}
+  .civic-lk{text-decoration:none;border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font:600 12px Inter}
+  .civic-lk:hover{background:rgba(255,255,255,.24)}
   #pat{flex:1;display:grid;grid-template-columns:380px 1fr;gap:14px;padding:16px 18px;min-height:0}
   .pl,.pr{display:flex;flex-direction:column;gap:12px;min-height:0}
   .sent{display:flex;align-items:center;gap:7px;white-space:nowrap;font:500 13px Inter;color:var(--ink2);height:36px}
@@ -332,707 +395,829 @@
   .inv-rule{display:none}
 </style>
 </head>
+
 <body>
-<div id="app">
-  <div class="top">Sajag · Control room, Peenya
-    <div class="seg view"><button id="vDesk" class="on">Live desk</button><button id="vPat">Patterns</button><button id="vSt">Stations</button></div>
-    <div class="seg modes"><button id="mNormal" class="on">A usual night</button><button id="mSurge">Heavy rain, 9 PM</button><button id="mMob">Then, a crowd fight</button></div>
-    <span class="sp"></span>
+  <div id="app">
+    <div class="top">Sajag · Control room, Peenya
+      <div class="seg view"><button id="vDesk" class="on">Live desk</button><button id="vPat">Patterns</button><button
+          id="vSt">Stations</button></div>
+      <div class="seg modes"><button id="mNormal" class="on">A usual night</button><button id="mSurge">Heavy rain, 9
+          PM</button><button id="mMob">Then, a crowd fight</button></div>
+      <span class="sp"></span>
+      <a class="civic-lk" href="../civic/index.html">Civic Desk →</a>
+    </div>
+    <div class="body">
+      <div class="tiles">
+        <div class="tile" id="t1"><small>Reports in</small><b>0</b><span></span></div>
+        <div class="tile" id="t2"><small>After AI grouping</small><b>0</b><span></span></div>
+        <div class="tile" id="t3"><small>Patrols needed / on hand</small><b>0</b><span></span></div>
+        <div class="tile" id="t4"><small>On the officer's queue</small><b>0</b><span></span></div>
+      </div>
+      <div class="strip" id="strip"><i></i><span></span></div>
+      <div class="main">
+        <div class="kb">
+          <div class="col" id="cLive"></div>
+          <div class="col" id="cCrime"></div>
+          <div class="col" id="cUp"></div>
+        </div>
+        <div class="side">
+          <div class="map" id="mapBox">
+            <div id="map"></div>
+            <div id="stx"></div>
+            <div id="pop"></div>
+            <button class="mx" id="mx"></button>
+            <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i
+                  class="sh b"></i>Upkeep raised to police</span><span><i class="sh"></i>Upkeep</span><span><i
+                  class="me">★</i>You</span></div>
+          </div>
+          <div class="ai" id="ai"></div>
+          <div id="case"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pat" style="display:none"></div>
+    <div id="stv" style="display:none"></div>
+    <div id="inv" style="display:none"></div>
+    <div class="htip" id="htip"></div>
   </div>
-  <div class="body">
-    <div class="tiles">
-      <div class="tile" id="t1"><small>Reports in</small><b>0</b><span></span></div>
-      <div class="tile" id="t2"><small>After AI grouping</small><b>0</b><span></span></div>
-      <div class="tile" id="t3"><small>Patrols needed / on hand</small><b>0</b><span></span></div>
-      <div class="tile" id="t4"><small>On the officer's queue</small><b>0</b><span></span></div>
+  <script>
+    // n: reports on the rain night, nn: reports on a usual night (0 = not there). All illustrative.
+    const D = [
+      { id: 'M1', lane: 'live', t: 'Crowd fight', p: 'Market square', due: 'Now', n: 23, nn: 0, x: 396, y: 118, lat: 13.0268, lng: 77.5262, need: 4, mob: 1 },
+      { id: 'L1', lane: 'live', t: 'SOS · no reply', p: 'Peenya bus stop', due: '1m ago', n: 1, nn: 1, x: 380, y: 52, lat: 13.0308, lng: 77.5250 },
+      { id: 'L2', lane: 'live', t: 'Fall check · no reply', p: '8th Cross', due: '2m ago', n: 1, nn: 0, x: 70, y: 120, lat: 13.0282, lng: 77.5122 },
+      { id: 'C3', lane: 'crime', t: 'Group following', p: 'Peenya Rd', due: '4m ago', n: 3, nn: 0, x: 190, y: 70, lat: 13.0302, lng: 77.5168, road: 1, border: 'YPR' },
+      { id: 'C1', lane: 'crime', t: 'Phone snatched', p: 'Peenya Rd', due: '8m ago', n: 4, nn: 1, x: 225, y: 98, lat: 13.0288, lng: 77.5186, road: 1 },
+      { id: 'C2', lane: 'crime', t: 'Chain snatched', p: 'Peenya Rd, dark stretch', due: '12m ago', n: 2, nn: 0, x: 262, y: 124, lat: 13.0274, lng: 77.5204, road: 1, border: 'JLH' },
+      { id: 'C4', lane: 'crime', t: 'Bag snatched', p: 'Metro exit', due: '18m ago', n: 1, nn: 0, x: 345, y: 150, lat: 13.0252, lng: 77.5240, hold: 1, border: 'RJN' },
+      { id: 'R1', lane: 'crime', t: 'Lights out', p: 'By the snatchings', due: '3h ago', n: 38, nn: 0, x: 240, y: 150, lat: 13.0265, lng: 77.5192, raised: 1, hold: 1 },
+      { id: 'U5', lane: 'up', t: 'Signal down', p: 'Junction', due: '6h ago', n: 6, nn: 0, x: 140, y: 170, lat: 13.0242, lng: 77.5155, safety: 3, risk: 'Crash risk', img: 'cctv-3.jpg' },
+      { id: 'U1', lane: 'up', t: 'Waterlogging', p: 'Underpass', due: '1d ago', n: 41, nn: 0, x: 330, y: 95, lat: 13.0315, lng: 77.5270, safety: 3, risk: 'Flooded · stalls', img: 'cctv-2.jpg' },
+      { id: 'U3', lane: 'up', t: 'Tree fallen', p: '5th Main', due: '1d ago', n: 12, nn: 0, x: 45, y: 175, lat: 13.0245, lng: 77.5112, safety: 2, risk: 'Road blocked' },
+      { id: 'U4', lane: 'up', t: 'Open drain', p: 'Market', due: '1d ago', n: 9, nn: 0, x: 300, y: 30, lat: 13.0332, lng: 77.5222, safety: 2, risk: 'Fall hazard' },
+      { id: 'U2', lane: 'up', t: 'Potholes', p: 'Ring Rd', due: '2d ago', n: 27, nn: 3, x: 95, y: 45, lat: 13.0345, lng: 77.5135, safety: 2, risk: '2-wheeler risk', img: 'clip-pothole.jpg' },
+      { id: 'U6', lane: 'up', t: 'Garbage', p: 'Bus depot', due: '2d ago', n: 4, nn: 2, x: 405, y: 180, lat: 13.0235, lng: 77.5258, safety: 1, risk: 'Low safety risk' },
+    ];
+    const ORDER = ['L1', 'U1', 'C1', 'U2', 'C3', 'R1', 'U3', 'C2', 'L2', 'U4', 'U5', 'C4', 'U6'];
+    // nearby stations: patrol cars in all, and how many are busy on their own calls (illustrative)
+    const ST = [
+      { id: 'JLH', name: 'Jalahalli', km: 2.1, eta: 6, total: 6, busy: 3, pos: 'top' },
+      { id: 'YPR', name: 'Yeshwanthpur', km: 3.4, eta: 9, total: 8, busy: 2, pos: 'right' },
+      { id: 'NDL', name: 'Nandini Layout', km: 4.0, eta: 11, total: 5, busy: 5, pos: 'bottom' },
+      { id: 'RJN', name: 'Rajajinagar', km: 5.2, eta: 14, total: 7, busy: 4, pos: 'left' },
+    ];
+    const OWN = 4;
+    const SG = {
+      surge: [
+        { id: 'civic', t: 'Route 6 upkeep jobs → Civic body', s: '99 reports · 1–2 d SLA' },
+        { id: 'route', t: 'Batch 3 Peenya Rd crimes → Patrol 2', s: 'Saves 2 patrols' },
+        { id: 'xfer', t: 'Transfer 2 border cases → YPR / RJN', s: 'Shifts queue load' },
+        { id: 'backup', t: 'Borrow 3 patrols ← Yeshwanthpur', s: '6 free · 9 min' },
+      ],
+      mob: [
+        { id: 'hold', t: 'Shift 2 low follow-ups → 1h hold', s: 'Bag snatched · Lights out' },
+        { id: 'ask', t: 'Borrow 2 patrols ← Jalahalli', s: '3 free · 6 min' },
+        { id: 'warn', t: 'Warn Sajag users near Market', s: 'Reroutes walks' },
+      ],
+    };
+    const S = { mode: 'normal', shown: [], acc: new Set(), streaming: false, sel: null, timer: null, seen: new Set(), big: false, lent: {}, asking: {}, xfer: {}, xferAsking: {}, xferCases: {}, tab: 'ai', mobN: 0, done: new Set(), ackFix: false };
+    const $ = id => document.getElementById(id);
+    const cnt = d => d.mob ? S.mobN : (S.mode === 'normal' ? d.nn : d.n);
+    const vis = () => D.filter(d => S.shown.includes(d.id));
+    const shape = d => d.lane === 'live' ? 'c' : d.raised ? 'b' : d.lane === 'crime' ? 'd' : '';
+    const stFree = s => s.total - s.busy - (S.lent[s.id] || 0) - (S.xfer[s.id] || 0);
+    const onHold = d => d.hold && S.acc.has('hold');
+    const isFixed = d => d.id === 'R1' && (JSON.parse(localStorage.getItem('sajag_civic_fixed') || '[]')).includes('R1');
+    const isXfer = d => !!(S.xferCases[d.id] || (S.acc.has('xfer') && d.border && d.border !== 'JLH'));
+
+    function numbers() {
+      const v = vis(), raw = v.reduce((a, d) => a + cnt(d), 0), inc = v.filter(d => !isXfer(d) && !isFixed(d)).length;
+      const up = v.filter(d => d.lane === 'up').length;
+      const liveN = v.filter(d => d.lane === 'live').reduce((a, d) => a + (d.need || 2), 0);
+      let crimeN = v.filter(d => d.lane === 'crime' && !onHold(d) && !isXfer(d) && !isFixed(d)).length;
+      if (S.acc.has('route')) crimeN = Math.max(0, crimeN - 2);
+      const upN = S.acc.has('civic') ? 0 : Math.min(2, up);
+      const need = liveN + crimeN;
+      const lent = Object.values(S.lent).reduce((a, b) => a + b, 0), hand = OWN + lent;
+      const xferCount = v.filter(isXfer).length;
+      const queue = v.filter(d => d.lane !== 'up' && !isXfer(d) && !isFixed(d)).length + (S.acc.has('civic') ? 0 : up);
+      return { raw, inc, need, hand, lent, queue, up, liveN, crimeN, upN, xferCount };
+    }
+    function tile(id, val, sub, cls) { const t = $(id); t.className = 'tile ' + (cls || ''); t.querySelector('b').textContent = val; t.querySelector('span').textContent = sub; }
+
+    // ask another station: their desk approves, then the patrols count as yours
+    function ask(id, k) {
+      if (S.asking[id]) return;
+      S.asking[id] = k; render();
+      setTimeout(() => { delete S.asking[id]; S.lent[id] = (S.lent[id] || 0) + k; if (id === 'JLH' && S.mode === 'mob') S.acc.add('ask'); if (id === 'YPR' && S.mode === 'surge') S.acc.add('backup'); render(); }, 1300);
+    }
+    function xferTo(id) {
+      if (S.xfer[id] || S.xferAsking[id]) return;
+      S.xferAsking[id] = 1; render();
+      setTimeout(() => {
+        delete S.xferAsking[id];
+        const v = vis();
+        const cand = v.find(d => d.lane === 'crime' && !isXfer(d) && d.border === id) || v.find(d => d.lane === 'crime' && !isXfer(d) && !onHold(d));
+        if (cand) { S.xferCases[cand.id] = id; if (S.sel === cand.id) S.sel = null; }
+        S.xfer[id] = 1;
+        if (id === 'YPR' && S.mode === 'surge') S.acc.add('xfer');
+        render();
+      }, 1100);
+    }
+
+    function render() {
+      const N = numbers(), usual = D.reduce((a, d) => a + d.nn, 0), short = N.need - N.hand;
+      const helpers = ST.filter(s => stFree(s) > 0).length;
+      tile('t1', N.raw, S.mode === 'normal' ? 'A usual night' : (N.raw > usual ? Math.round(N.raw / usual) + '× a usual night' : 'Rising'), S.mode !== 'normal' && N.raw > usual * 3 ? 'bad' : '');
+      tile('t2', N.inc + ' incidents', N.raw ? ('−' + Math.round(100 - N.inc / N.raw * 100) + '% duplicates merged') : '', '');
+      tile('t3', N.need + ' / ' + N.hand, short > 0 ? short + ' short' + (helpers ? ' · ' + helpers + ' stations can help' : '') : (N.lent ? 'Covered · ' + N.lent + ' lent by others' : 'Covered'), short > 0 ? 'bad' : 'good');
+      tile('t4', N.queue, S.acc.has('civic') ? 'Upkeep is with the civic body' : 'Includes upkeep', '');
+
+      const st = $('strip');
+      const cls = S.streaming && S.mode !== 'mob' ? 'wait' : short > 0 ? 'surge' : '';
+      const pil = S.streaming ? 'Grouping…' : short > 0 ? `Overload · −${short}` : 'Balanced';
+      const maxB = Math.max(8, N.need, N.hand + 1);
+      const wL = Math.round(N.liveN / maxB * 100), wC = Math.round(N.crimeN / maxB * 100), wH = Math.min(98, Math.round(N.hand / maxB * 100));
+      st.className = 'strip ' + cls;
+      st.innerHTML = `<span class="spil"><i></i>${pil}</span>
+    <div class="capbar" title="Patrol demand vs capacity">
+      <div class="seg-l" style="width:${wL}%"></div>
+      <div class="seg-c" style="width:${wC}%"></div>
+      <div class="capmk" style="left:${wH}%"></div>
     </div>
-    <div class="strip" id="strip"><i></i><span></span></div>
-    <div class="main">
-      <div class="kb">
-        <div class="col" id="cLive"></div>
-        <div class="col" id="cCrime"></div>
-        <div class="col" id="cUp"></div>
-      </div>
-      <div class="side">
-        <div class="map" id="mapBox"><svg id="map" viewBox="0 0 440 214" preserveAspectRatio="xMidYMid slice"></svg>
-          <div id="stx"></div>
-          <div id="pop"></div>
-          <button class="mx" id="mx"></button>
-          <div class="leg"><span><i class="sh c"></i>Live</span><span><i class="sh d"></i>Crime</span><span><i class="sh b"></i>Upkeep raised to police</span><span><i class="sh"></i>Upkeep</span><span><i class="me">★</i>You</span></div></div>
-        <div class="ai" id="ai"></div>
-        <div id="case"></div>
-      </div>
-    </div>
-  </div>
-  <div id="pat" style="display:none"></div>
-  <div id="stv" style="display:none"></div>
-  <div id="inv" style="display:none"></div>
-  <div class="htip" id="htip"></div>
-</div>
-<script>
-// n: reports on the rain night, nn: reports on a usual night (0 = not there). All illustrative.
-const D=[
-  {id:'M1',lane:'live',t:'Crowd fight',p:'Market square',due:'Now',n:23,nn:0,x:396,y:118,need:4,mob:1},
-  {id:'L1',lane:'live',t:'SOS · no reply',p:'Peenya bus stop',due:'Now',n:1,nn:1,x:380,y:52},
-  {id:'L2',lane:'live',t:'Fall check · no reply',p:'8th Cross',due:'Now',n:1,nn:0,x:70,y:120},
-  {id:'C3',lane:'crime',t:'Group following',p:'Peenya Rd',due:'1 h left',n:3,nn:0,x:190,y:70,road:1,border:'YPR'},
-  {id:'C1',lane:'crime',t:'Phone snatched',p:'Peenya Rd',due:'2 h left',n:4,nn:1,x:225,y:98,road:1},
-  {id:'C2',lane:'crime',t:'Chain snatched',p:'Peenya Rd, dark stretch',due:'3 h left',n:2,nn:0,x:262,y:124,road:1},
-  {id:'C4',lane:'crime',t:'Bag snatched',p:'Metro exit',due:'3 h left',n:1,nn:0,x:345,y:150,hold:1,border:'RJN'},
-  {id:'R1',lane:'crime',t:'Lights out',p:'By the snatchings',due:'6 h left',n:38,nn:0,x:240,y:150,raised:1,hold:1},
-  {id:'U1',lane:'up',t:'Waterlogging',p:'Underpass',due:'1 d',n:41,nn:0,x:330,y:95},
-  {id:'U2',lane:'up',t:'Potholes',p:'Ring Rd',due:'2 d',n:27,nn:3,x:95,y:45},
-  {id:'U3',lane:'up',t:'Tree fallen',p:'5th Main',due:'1 d',n:12,nn:0,x:45,y:175},
-  {id:'U4',lane:'up',t:'Open drain',p:'Market',due:'1 d',n:9,nn:0,x:300,y:30},
-  {id:'U5',lane:'up',t:'Signal down',p:'Junction',due:'1 d',n:6,nn:0,x:140,y:170},
-  {id:'U6',lane:'up',t:'Garbage',p:'Bus depot',due:'2 d',n:4,nn:2,x:405,y:180},
-];
-const ORDER=['L1','U1','C1','U2','C3','R1','U3','C2','L2','U4','U5','C4','U6'];
-// nearby stations: patrol cars in all, and how many are busy on their own calls (illustrative)
-const ST=[
-  {id:'JLH',name:'Jalahalli',km:2.1,eta:6,total:6,busy:3,pos:'top'},
-  {id:'YPR',name:'Yeshwanthpur',km:3.4,eta:9,total:8,busy:2,pos:'right'},
-  {id:'NDL',name:'Nandini Layout',km:4.0,eta:11,total:5,busy:5,pos:'bottom'},
-  {id:'RJN',name:'Rajajinagar',km:5.2,eta:14,total:7,busy:4,pos:'left'},
-];
-const OWN=4;
-const SG={
-  surge:[
-    {id:'civic',t:'Route 6 upkeep jobs → Civic body',s:'99 reports · 1–2 d SLA'},
-    {id:'route',t:'Batch 3 Peenya Rd crimes → Patrol 2',s:'Saves 2 patrols'},
-    {id:'xfer',t:'Transfer 2 border cases → YPR / RJN',s:'Shifts queue load'},
-    {id:'backup',t:'Borrow 3 patrols ← Yeshwanthpur',s:'6 free · 9 min'},
-  ],
-  mob:[
-    {id:'hold',t:'Shift 2 low follow-ups → 1h hold',s:'Bag snatched · Lights out'},
-    {id:'ask',t:'Borrow 2 patrols ← Jalahalli',s:'3 free · 6 min'},
-    {id:'warn',t:'Warn Sajag users near Market',s:'Reroutes walks'},
-  ],
-};
-const S={mode:'normal',shown:[],acc:new Set(),streaming:false,sel:null,timer:null,seen:new Set(),big:false,lent:{},asking:{},xfer:{},tab:'ai',mobN:0,done:new Set()};
-const $=id=>document.getElementById(id);
-const cnt=d=>d.mob?S.mobN:(S.mode==='normal'?d.nn:d.n);
-const vis=()=>D.filter(d=>S.shown.includes(d.id));
-const shape=d=>d.lane==='live'?'c':d.raised?'b':d.lane==='crime'?'d':'';
-const stFree=s=>s.total-s.busy-(S.lent[s.id]||0)-(S.xfer[s.id]||0);
-const onHold=d=>d.hold&&S.acc.has('hold');
-const isXfer=d=>!!(d.border&&(S.xfer[d.border]||S.acc.has('xfer')));
+    <span class="capnum">${N.need} / ${N.hand} patrols${N.xferCount ? ` · ${N.xferCount} shifted` : ''}</span>`;
 
-function numbers(){
-  const v=vis(), raw=v.reduce((a,d)=>a+cnt(d),0), inc=v.length;
-  const up=v.filter(d=>d.lane==='up').length;
-  const liveN=v.filter(d=>d.lane==='live').reduce((a,d)=>a+(d.need||2),0);
-  let crimeN=v.filter(d=>d.lane==='crime'&&!onHold(d)&&!isXfer(d)).length;
-  if(S.acc.has('route')) crimeN=Math.max(0,crimeN-2);
-  const upN=S.acc.has('civic')?0:Math.min(2,up);
-  const need=liveN+crimeN;
-  const lent=Object.values(S.lent).reduce((a,b)=>a+b,0), hand=OWN+lent;
-  const xferCount=v.filter(isXfer).length;
-  const queue=v.filter(d=>d.lane!=='up'&&!isXfer(d)).length+(S.acc.has('civic')?0:up);
-  return {raw,inc,need,hand,lent,queue,up,liveN,crimeN,upN,xferCount};
-}
-function tile(id,val,sub,cls){ const t=$(id); t.className='tile '+(cls||''); t.querySelector('b').textContent=val; t.querySelector('span').textContent=sub; }
+      const hrs = d => d.due === 'Now' ? 0 : parseFloat(d.due) * (/d ago$/.test(d.due) ? 1440 : /h ago$/.test(d.due) ? 60 : 1), v = vis();
+      const by = l => v.filter(d => d.lane === l).sort((a, b) => l === 'up' ? (b.safety || 0) - (a.safety || 0) || hrs(a) - hrs(b) : (b.mob || 0) - (a.mob || 0) || hrs(a) - hrs(b) || (onHold(a) ? 1 : 0) - (onHold(b) ? 1 : 0));
+      const tags = d => {
+        const c = cnt(d), t = [];
+        if (c > 1) t.push(`<span class="tag">×${c}</span>`);
+        if (d.safety === 3) t.push(`<span class="tag hi">${d.risk}</span>`);
+        else if (d.safety === 2) t.push(`<span class="tag md">${d.risk}</span>`);
+        if (d.mob) t.push('<span class="tag r">4 patrols</span>');
+        if (d.raised) t.push('<span class="tag b">Raised</span>');
+        if (d.road && S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
+        if (d.id === 'C1' && S.done.has('C1:0')) t.push('<span class="tag g">Car sent</span>');
+        if (d.id === 'R1' && (JSON.parse(localStorage.getItem('sajag_civic_fixed') || '[]')).includes('R1')) t.push('<span class="tag g">Fixed by BESCOM</span>');
+        if (d.lane === 'up' && S.acc.has('civic')) t.push('<span class="tag g">Civic body</span>');
+        return t.join('');
+      };
+      const card = d => {
+        const fresh = !S.seen.has(d.id); S.seen.add(d.id);
+        const inner = `<div class="r1"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due === 'Now' ? ' now' : ''}">${d.due}</span></div><div class="r2"><span class="pl">${d.p}</span>${tags(d)}</div>`;
+        return `<div class="card${S.sel === d.id ? ' sel' : ''}${fresh ? ' new' : ''}${d.mob ? ' mob' : ''}" data-id="${d.id}">${d.lane === 'up' && d.img ? `<div class="up-row"><img class="up-th" src="../images/${d.img}" alt="${d.t}"><div class="up-bd">${inner}</div></div>` : inner}</div>`;
+      };
+      const head = (t, s, n, em) => `<div class="ch"><span class="sh ${s}"></span>${t}<span class="n">${n}</span><em>${em}</em></div>`;
+      const L = by('live'), C = by('crime'), U = by('up');
+      const Cact = C.filter(d => !onHold(d) && !isXfer(d) && !isFixed(d)), Cheld = C.filter(onHold), Cxfer = C.filter(isXfer), Cfix = C.filter(isFixed);
+      $('cLive').innerHTML = head('Live', 'c', L.length, 'Now') + (L.map(card).join('') || '<div class="none">None</div>');
+      $('cCrime').innerHTML = head('Crime', 'd', Cact.length, 'Minutes')
+        + (Cact.map(card).join('') || '<div class="none">None</div>')
+        + (Cheld.length ? `<div class="holdpill"><span>⏸ <b>${Cheld.length}</b> deferred (1h hold)</span><span>Reporters notified</span></div>` : '')
+        + (Cxfer.length ? `<div class="holdpill"><span>⇄ <b>${Cxfer.length}</b> transferred</span><span>YPR / RJN</span></div>` : '');
+      const fixNote = (Cfix.length && !S.ackFix) ? `<div class="holdpill" style="background:#E7F4EC;border-color:#C7E5D3;color:var(--green)"><span>✓ <b>Lights out</b> fixed by BESCOM</span><button id="ackFix" style="border:0;border-radius:99px;padding:3px 9px;background:var(--green);color:#fff;font:700 10.5px Inter;cursor:pointer">Done</button></div>` : '';
+      if (S.acc.has('civic') && U.length) {
+        const r = U.reduce((a, d) => a + cnt(d), 0);
+        $('cUp').innerHTML = head('Upkeep', '', U.length, '1–2 d') + fixNote + `<div class="sum${S.seen.has('sum') ? '' : ' new'}"><b>With civic body</b><p>${U.length} jobs · ${r} reports</p></div>`; S.seen.add('sum');
+      } else $('cUp').innerHTML = head('Upkeep', '', U.length, '1–2 d') + fixNote + (U.map(card).join('') || '<div class="none">None</div>');
+      if ($('ackFix')) $('ackFix').onclick = () => { S.ackFix = true; render(); };
+      document.querySelectorAll('.card').forEach(el => el.onclick = () => { S.sel = S.sel === el.dataset.id ? null : el.dataset.id; render(); });
 
-// ask another station: their desk approves, then the patrols count as yours
-function ask(id,k){
-  if(S.asking[id]) return;
-  S.asking[id]=k; render();
-  setTimeout(()=>{ delete S.asking[id]; S.lent[id]=(S.lent[id]||0)+k; if(id==='JLH'&&S.mode==='mob') S.acc.add('ask'); if(id==='YPR'&&S.mode==='surge') S.acc.add('backup'); render(); },1300);
-}
-function xferTo(id){
-  if(S.xfer[id]) return;
-  S.xfer[id]=1;
-  if(id==='YPR'&&S.mode==='surge') S.acc.add('xfer');
-  render();
-}
+      drawMap(v, tags);
+      drawSide(N, short);
+      drawCase(v);
+    }
 
-function render(){
-  const N=numbers(), usual=D.reduce((a,d)=>a+d.nn,0), short=N.need-N.hand;
-  const helpers=ST.filter(s=>stFree(s)>0).length;
-  tile('t1',N.raw, S.mode==='normal'?'A usual night':(N.raw>usual?Math.round(N.raw/usual)+'× a usual night':'Rising'), S.mode!=='normal'&&N.raw>usual*3?'bad':'');
-  tile('t2',N.inc+' incidents', N.raw?('−'+Math.round(100-N.inc/N.raw*100)+'% duplicates merged'):'', '');
-  tile('t3',N.need+' / '+N.hand, short>0?short+' short'+(helpers?' · '+helpers+' stations can help':''):(N.lent?'Covered · '+N.lent+' lent by others':'Covered'), short>0?'bad':'good');
-  tile('t4',N.queue, S.acc.has('civic')?'Upkeep is with the civic body':'Includes upkeep', '');
+    function drawSide(N, short) {
+      const ai = $('ai'), free = ST.reduce((a, s) => a + Math.max(0, stFree(s)), 0);
+      const tabs = `<div class="tabs"><button data-t="ai" class="${S.tab === 'ai' ? 'on' : ''}"><span class="aib">AI</span>Triage</button><button data-t="st" class="${S.tab === 'st' ? 'on' : ''}">Load &amp; transfer<span class="fr${short > 0 ? ' hot' : ''}">${free} free</span></button></div>`;
+      let body = '';
+      if (S.tab === 'st') {
+        const dots = (busy, lent, fr) => '<i class="u b"></i>'.repeat(busy) + '<i class="u l"></i>'.repeat(lent) + '<i class="u f"></i>'.repeat(Math.max(0, fr));
+        const lentOut = N.lent;
+        body = `<div class="srow you"><div class="sn"><b>Peenya · you</b><small>${OWN} own${lentOut ? ' + ' + lentOut + ' lent' : ''}</small></div><div class="dots">${dots(Math.min(N.need, N.hand), 0, N.hand - N.need)}</div><span class="sst ${short > 0 ? 'red' : 'ok'}">${short > 0 ? 'At max' : 'OK'}</span></div>` +
+          ST.map(s => {
+            const f = stFree(s), lent = S.lent[s.id] || 0, k = Math.min(f, Math.max(1, short)), asking = S.asking[s.id], xasking = S.xferAsking[s.id], xf = S.xfer[s.id] || (s.id === 'YPR' && S.acc.has('xfer'));
+            const btn = asking ? `<span class="sst wait">Asking…</span>` : f <= 0 && !xf ? `<span class="sst">Full</span>` : `<div class="sacts">${f > 0 ? `<button data-ask="${s.id}" data-k="${k}">+${k} patrol</button>` : ''}${xasking ? `<span class="sst wait">Pending ack…</span>` : `<button class="xf${xf ? ' done' : ''}" data-xfer="${s.id}">${xf ? 'Shifted ✓' : 'Shift case →'}</button>`}</div>`;
+            return `<div class="srow"><div class="sn"><b>${s.name}</b><small>${s.km} km · ${s.eta} min</small></div><div class="dots">${dots(s.busy, lent, f)}</div>${btn}</div>`;
+          }).join('') +
+          '<div class="skey"><span><i class="u b"></i>Busy</span><span><i class="u l"></i>Lent</span><span><i class="u f"></i>Free</span><em>Borrow patrols or shift border cases</em></div>';
+      } else if (S.mode === 'normal') body = '<div class="idle">All queues balanced.</div>';
+      else if (S.streaming) body = `<div class="idle">${S.mode === 'mob' ? 'Grouping 23 market reports…' : 'Grouping incoming reports…'}</div>`;
+      else {
+        const list = SG[S.mode], key = 'sg-' + S.mode, fresh = !S.seen.has(key);
+        body = list.map((g, i) => {
+          const done = S.acc.has(g.id), wait = (g.id === 'ask' && S.asking.JLH) || (g.id === 'backup' && S.asking.YPR);
+          return `<div class="sg${done ? ' done' : ''}${fresh ? ' new' : ''}" style="animation-delay:${i * .12}s"><p>${g.t}<small>${g.s}</small></p><button data-g="${g.id}">${done ? 'Done ✓' : wait ? 'Asking…' : 'Accept'}</button></div>`;
+        }).join('');
+        S.seen.add(key);
+      }
+      ai.innerHTML = tabs + '<div class="pane">' + body + '</div>';
+      ai.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); });
+      ai.querySelectorAll('button[data-ask]').forEach(b => b.onclick = () => ask(b.dataset.ask, +b.dataset.k));
+      ai.querySelectorAll('button[data-xfer]').forEach(b => b.onclick = () => xferTo(b.dataset.xfer));
+      ai.querySelectorAll('button[data-g]').forEach(b => b.onclick = () => {
+        const g = b.dataset.g; if (S.acc.has(g)) return;
+        if (g === 'backup') return ask('YPR', 3);
+        if (g === 'ask') return ask('JLH', 2);
+        if (g === 'xfer') { S.xfer.YPR = 1; S.xfer.RJN = 1; }
+        S.acc.add(g); render();
+      });
+    }
 
-  const st=$('strip');
-  const cls=S.streaming&&S.mode!=='mob'?'wait':(short>0||(S.mode==='surge'&&!S.acc.has('civic')))?'surge':'';
-  const pil=S.streaming?'Grouping…':short>0?`Overload · −${short} patrols`:'Balanced';
-  const maxB=Math.max(12,N.liveN+N.crimeN+N.upN,N.hand+2);
-  const wL=Math.round(N.liveN/maxB*100), wC=Math.round(N.crimeN/maxB*100), wU=Math.round(N.upN/maxB*100), wH=Math.min(98,Math.round(N.hand/maxB*100));
-  st.className='strip '+cls;
-  st.innerHTML=`<span class="spil"><i></i>${pil}</span>
-    <div class="capd">
-      <div class="capbar" title="Demand vs Patrol capacity">
-        <div class="seg-l" style="width:${wL}%"></div>
-        <div class="seg-c" style="width:${wC}%"></div>
-        <div class="seg-u" style="width:${wU}%"></div>
-        <div class="capmk" style="left:${wH}%"></div>
-      </div>
-      <div class="capleg"><span><i style="background:var(--red)"></i>Live</span><span><i style="background:#E07A2E"></i>Crime</span><span><i style="background:#9AA3AF"></i>Upkeep</span><span><i style="background:var(--ink)"></i>Capacity (${N.hand})</span></div>
-    </div>
-    <span class="capnum">${N.need} need / ${N.hand} on hand${N.xferCount?` · ${N.xferCount} shifted`:''}</span>`;
+    let Pmap = null, Player = null;
+    function initPoliceMap() {
+      if (Pmap || typeof L === 'undefined') return;
+      Pmap = L.map('map', { zoomControl: false, attributionControl: true }).setView([13.0285, 77.5190], 15);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(Pmap);
+      Player = L.layerGroup().addTo(Pmap);
+    }
 
-  const hrs=d=>d.due==='Now'?0:parseFloat(d.due)*(/d$/.test(d.due)?24:1), v=vis();
-  const by=l=>v.filter(d=>d.lane===l).sort((a,b)=>(b.mob||0)-(a.mob||0)||hrs(a)-hrs(b)||(onHold(a)?1:0)-(onHold(b)?1:0));
-  const tags=d=>{ const c=cnt(d), t=[];
-    if(c>1) t.push(`<span class="tag">×${c}</span>`);
-    if(d.mob) t.push('<span class="tag r">4 patrols</span>');
-    if(d.raised) t.push('<span class="tag b">Raised</span>');
-    if(d.road&&S.acc.has('route')) t.push('<span class="tag g">Patrol 2</span>');
-    if(d.id==='C1'&&S.done.has('C1:0')) t.push('<span class="tag g">Car sent</span>');
-    if(d.lane==='up'&&S.acc.has('civic')) t.push('<span class="tag g">Civic body</span>');
-    return t.join(''); };
-  const card=d=>{
-    const fresh=!S.seen.has(d.id); S.seen.add(d.id);
-    return `<div class="card${S.sel===d.id?' sel':''}${fresh?' new':''}${d.mob?' mob':''}" data-id="${d.id}"><div class="r1"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span></div><div class="r2"><span class="pl">${d.p}</span>${tags(d)}</div></div>`;
-  };
-  const head=(t,s,n,em)=>`<div class="ch"><span class="sh ${s}"></span>${t}<span class="n">${n}</span><em>${em}</em></div>`;
-  const L=by('live'), C=by('crime'), U=by('up');
-  const Cact=C.filter(d=>!onHold(d)&&!isXfer(d)), Cheld=C.filter(onHold), Cxfer=C.filter(isXfer);
-  $('cLive').innerHTML=head('Live','c',L.length,'Now')+(L.map(card).join('')||'<div class="none">None</div>');
-  $('cCrime').innerHTML=head('Crime','d',Cact.length,'Hours')
-    +(Cact.map(card).join('')||'<div class="none">None</div>')
-    +(Cheld.length?`<div class="holdpill"><span>⏸ <b>${Cheld.length}</b> deferred (1h hold)</span><span>Reporters notified</span></div>`:'')
-    +(Cxfer.length?`<div class="holdpill"><span>⇄ <b>${Cxfer.length}</b> transferred</span><span>YPR / RJN</span></div>`:'');
-  if(S.acc.has('civic')&&U.length){
-    const r=U.reduce((a,d)=>a+cnt(d),0);
-    $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 d')+`<div class="sum${S.seen.has('sum')?'':' new'}"><b>With civic body</b><p>${U.length} jobs · ${r} reports</p></div>`; S.seen.add('sum');
-  } else $('cUp').innerHTML=head('Upkeep','',U.length,'1–2 d')+(U.map(card).join('')||'<div class="none">None</div>');
-  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
+    function drawMap(v, tags) {
+      initPoliceMap();
+      if (Player) {
+        Player.clearLayers();
+        if (S.mode !== 'normal' && !(S.streaming && S.mode === 'surge') && v.some(d => d.road)) {
+          L.circle([13.0282, 77.5190], { radius: 250, color: '#C54343', weight: 1.4, dashArray: '4 4', fillColor: '#C54343', fillOpacity: .06, interactive: false }).addTo(Player);
+        }
+        if (S.acc.has('warn')) {
+          L.circle([13.0268, 77.5262], { radius: 220, color: '#0066ff', weight: 1.5, dashArray: '3 4', fillColor: '#0066ff', fillOpacity: .06, interactive: false }).addTo(Player);
+        }
+        if (S.acc.has('route')) {
+          L.polyline([[13.0302, 77.5168], [13.0288, 77.5186], [13.0274, 77.5204]], { color: '#287C55', weight: 3.5, dashArray: '4 6', interactive: false }).addTo(Player);
+          L.circleMarker([13.0312, 77.5155], { radius: 6, color: '#fff', weight: 2, fillColor: '#287C55', fillOpacity: 1 }).bindTooltip('Patrol 2', { permanent: true, direction: 'top', offset: [0, -4] }).addTo(Player);
+        }
+        if (S.lent.JLH && S.mode === 'mob') {
+          L.polyline([[13.0365, 77.5250], [13.0268, 77.5262]], { color: '#0066ff', weight: 3, dashArray: '4 6', interactive: false }).addTo(Player);
+        }
+        if (S.xfer.YPR || S.acc.has('xfer')) {
+          L.polyline([[13.0302, 77.5168], [13.0335, 77.5290]], { color: '#0066ff', weight: 2.5, dashArray: '4 4', interactive: false }).addTo(Player);
+        }
+        if (S.xfer.RJN || S.acc.has('xfer')) {
+          L.polyline([[13.0252, 77.5240], [13.0210, 77.5100]], { color: '#0066ff', weight: 2.5, dashArray: '4 4', interactive: false }).addTo(Player);
+        }
+        // Your station marker
+        L.marker([13.0318, 77.5205], {
+          icon: L.divIcon({ className: '', html: `<div style="width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:5px;background:#0E1A2B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff;box-shadow:0 2px 6px rgba(14,26,43,.4)">★</div><div class="pmk-lbl" style="top:14px;bottom:auto">Peenya station · you</div>` }),
+          interactive: false
+        }).addTo(Player);
 
-  drawMap(v,tags);
-  drawSide(N,short);
-  drawCase(v);
-}
+        // Incident markers
+        v.forEach(d => {
+          const c = cnt(d), sz = Math.round(14 + Math.sqrt(Math.max(1, c)) * 3), sel = S.sel === d.id, faded = (d.lane === 'up' && S.acc.has('civic')) || onHold(d) || isXfer(d) || isFixed(d);
+          const cls = d.lane === 'live' ? 'live' : (d.lane === 'crime' && !d.raised) ? 'crime' : d.raised ? 'raised' : 'up';
+          const pulse = d.lane === 'live' ? `<div class="pmk-pulse" style="width:${sz + 14}px;height:${sz + 14}px;margin:-${(sz + 14) / 2}px 0 0 -${(sz + 14) / 2}px"></div>` : '';
+          const lbl = S.big ? `<div class="pmk-lbl">${d.t}</div>` : '';
+          const html = `<div style="position:relative;opacity:${faded ? .35 : 1}">${pulse}<div class="pmk ${cls}${sel ? ' sel' : ''}" style="width:${sz}px;height:${sz}px;margin:-${sz / 2}px 0 0 -${sz / 2}px">${c > 1 ? `<b>${c}</b>` : ''}</div>${lbl}</div>`;
+          const mk = L.marker([d.lat, d.lng], { icon: L.divIcon({ className: '', html }) }).addTo(Player);
+          mk.bindTooltip(`${d.t} · ${d.p}`, { direction: 'top', offset: [0, -sz / 2] });
+          mk.on('click', () => { S.sel = S.sel === d.id ? null : d.id; render(); });
+        });
+      }
+      $('mx').innerHTML = S.big ? '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>Close map' : '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7"/></svg>Enlarge map';
+      $('pop').className = ''; $('pop').innerHTML = '';
+      // neighbouring stations sit just off this map: an edge chip says which way, and how many patrols are free
+      $('stx').innerHTML = S.big && S.mode !== 'normal' ? ST.map(s => {
+        const f = stFree(s), arrow = { top: '↑', right: '→', bottom: '↓', left: '←' }[s.pos];
+        return `<div class="stc ${s.pos}${f > 0 ? '' : ' full'}">${arrow} ${s.name} · ${f > 0 ? f + ' free' : 'full'}${S.lent[s.id] ? ' · ' + S.lent[s.id] + ' with you' : ''}</div>`;
+      }).join('') : '';
+    }
 
-function drawSide(N,short){
-  const ai=$('ai'), free=ST.reduce((a,s)=>a+Math.max(0,stFree(s)),0);
-  const tabs=`<div class="tabs"><button data-t="ai" class="${S.tab==='ai'?'on':''}"><span class="aib">AI</span>Triage</button><button data-t="st" class="${S.tab==='st'?'on':''}">Load &amp; transfer<span class="fr${short>0?' hot':''}">${free} free</span></button></div>`;
-  let body='';
-  if(S.tab==='st'){
-    const dots=(busy,lent,fr)=>'<i class="u b"></i>'.repeat(busy)+'<i class="u l"></i>'.repeat(lent)+'<i class="u f"></i>'.repeat(Math.max(0,fr));
-    const lentOut=N.lent;
-    body=`<div class="srow you"><div class="sn"><b>Peenya · you</b><small>${OWN} own${lentOut?' + '+lentOut+' lent':''}</small></div><div class="dots">${dots(Math.min(N.need,N.hand),0,N.hand-N.need)}</div><span class="sst ${short>0?'red':'ok'}">${short>0?'At max':'OK'}</span></div>`+
-    ST.map(s=>{ const f=stFree(s), lent=S.lent[s.id]||0, k=Math.min(f,Math.max(1,short)), asking=S.asking[s.id], xf=S.xfer[s.id]||(s.id==='YPR'&&S.acc.has('xfer'));
-      const btn=asking?`<span class="sst wait">Asking…</span>`:f<=0?`<span class="sst">Full</span>`:`<div class="sacts"><button data-ask="${s.id}" data-k="${k}">+${k} patrol</button><button class="xf${xf?' done':''}" data-xfer="${s.id}">${xf?'Shifted ✓':'Shift case →'}</button></div>`;
-      return `<div class="srow"><div class="sn"><b>${s.name}</b><small>${s.km} km · ${s.eta} min</small></div><div class="dots">${dots(s.busy,lent,f)}</div>${btn}</div>`; }).join('')+
-    '<div class="skey"><span><i class="u b"></i>Busy</span><span><i class="u l"></i>Lent</span><span><i class="u f"></i>Free</span><em>Borrow patrols or shift border cases</em></div>';
-  } else if(S.mode==='normal') body='<div class="idle">All queues balanced.</div>';
-  else if(S.streaming) body=`<div class="idle">${S.mode==='mob'?'Grouping 23 market reports…':'Grouping incoming reports…'}</div>`;
-  else {
-    const list=SG[S.mode], key='sg-'+S.mode, fresh=!S.seen.has(key);
-    body=list.map((g,i)=>{ const done=S.acc.has(g.id), wait=(g.id==='ask'&&S.asking.JLH)||(g.id==='backup'&&S.asking.YPR);
-      return `<div class="sg${done?' done':''}${fresh?' new':''}" style="animation-delay:${i*.12}s"><p>${g.t}<small>${g.s}</small></p><button data-g="${g.id}">${done?'Done ✓':wait?'Asking…':'Accept'}</button></div>`; }).join('');
-    S.seen.add(key);
-  }
-  ai.innerHTML=tabs+'<div class="pane">'+body+'</div>';
-  ai.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.t; render(); });
-  ai.querySelectorAll('button[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask,+b.dataset.k));
-  ai.querySelectorAll('button[data-xfer]').forEach(b=>b.onclick=()=>xferTo(b.dataset.xfer));
-  ai.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{ const g=b.dataset.g; if(S.acc.has(g)) return;
-    if(g==='backup') return ask('YPR',3);
-    if(g==='ask') return ask('JLH',2);
-    if(g==='xfer'){ S.xfer.YPR=1; S.xfer.RJN=1; }
-    S.acc.add(g); render(); });
-}
-
-function drawMap(v,tags){
-  const roads='<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 62 L450 40"/><path d="M-10 160 L450 140"/><path d="M-10 238 L450 222"/><path d="M120 -60 L156 290"/><path d="M300 -60 L276 290"/></g><g stroke="#F4F5F7" stroke-width="5" fill="none"><path d="M-10 110 L450 92"/><path d="M-10 -12 L450 -26"/><path d="M215 -60 L203 290"/><path d="M380 -60 L370 290"/><path d="M50 -60 L62 290"/></g>';
-  let g='';
-  if(S.mode!=='normal'&&!(S.streaming&&S.mode==='surge')&&v.some(d=>d.road)) g+='<ellipse cx="228" cy="110" rx="70" ry="52" fill="#C54343" fill-opacity=".06" stroke="#C54343" stroke-width="1.2" stroke-dasharray="4 4"/>';
-  if(S.acc.has('warn')) g+='<circle cx="396" cy="118" r="46" fill="#0066ff" fill-opacity=".05" stroke="#0066ff" stroke-width="1.4" stroke-dasharray="3 4"/><text x="396" y="178" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Sajag users warned</text>';
-  if(S.acc.has('route')) g+='<path d="M190 70 L225 98 L262 124" stroke="#287C55" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="168" cy="58" r="6" fill="#287C55"/><text x="150" y="44" font-family="Inter" font-size="10" font-weight="700" fill="#287C55" stroke="#fff" stroke-width="3" paint-order="stroke">Patrol 2</text>';
-  if(S.lent.JLH&&S.mode==='mob') g+='<path d="M396 -30 L396 92" stroke="#0066ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><text x="404" y="20" font-family="Inter" font-size="9" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Jalahalli ×'+S.lent.JLH+'</text>';
-  if(S.xfer.YPR||S.acc.has('xfer')) g+='<path d="M190 70 Q310 50 440 70" stroke="#0066ff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><text x="392" y="56" text-anchor="end" font-family="Inter" font-size="8.5" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Shifted → YPR</text>';
-  if(S.xfer.RJN||S.acc.has('xfer')) g+='<path d="M345 150 Q240 200 10 180" stroke="#0066ff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><text x="64" y="196" font-family="Inter" font-size="8.5" font-weight="700" fill="#0066ff" stroke="#fff" stroke-width="3" paint-order="stroke">Shifted → RJN</text>';
-  v.forEach(d=>{
-    const c=cnt(d), r=6+Math.sqrt(Math.max(1,c))*1.8, sel=S.sel===d.id, faded=(d.lane==='up'&&S.acc.has('civic'))||onHold(d)||isXfer(d);
-    const op=faded?' opacity=".35"':'';
-    g+=`<g data-id="${d.id}">`;
-    if(sel) g+=`<circle cx="${d.x}" cy="${d.y}" r="${r+7}" fill="none" stroke="#0066ff" stroke-width="2.5"/>`;
-    if(d.lane==='live') g+=`<circle cx="${d.x}" cy="${d.y}" r="${r+7}" fill="#C54343" fill-opacity="${d.mob?.25:.18}"><animate attributeName="r" values="${r+3};${r+(d.mob?18:11)};${r+3}" dur="${d.mob?1.1:1.6}s" repeatCount="indefinite"/></circle><circle cx="${d.x}" cy="${d.y}" r="${r}" fill="#C54343"/>`;
-    else if(d.lane==='crime'&&!d.raised) g+=`<rect x="${d.x-r*.8}" y="${d.y-r*.8}" width="${r*1.6}" height="${r*1.6}" rx="2" transform="rotate(45 ${d.x} ${d.y})" fill="#C54343"${op}/>`;
-    else g+=`<rect x="${d.x-r}" y="${d.y-r}" width="${r*2}" height="${r*2}" rx="5" fill="${d.raised?'#0066ff':'#53616C'}"${op}/>`;
-    if(c>1) g+=`<text x="${d.x}" y="${d.y+3.5}" text-anchor="middle" font-family="Inter" font-size="${c>9?9.5:10}" font-weight="700" fill="#fff"${op}>${c}</text>`;
-    if(S.big){ const left=d.x>350, lx=left?d.x-r-5:d.x+r+5;
-      g+=`<text x="${lx}" y="${d.y+3}" text-anchor="${left?'end':'start'}" font-family="Inter" font-size="7.5" font-weight="700" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke"${op}>${d.t}</text>`; }
-    g+='</g>';
-  });
-  const m=$('map'), box=$('mapBox');
-  if(S.big){ const h=440*box.offsetHeight/box.offsetWidth; m.setAttribute('viewBox',`0 ${Math.round(107-h/2)} 440 ${Math.round(h)}`); m.setAttribute('preserveAspectRatio','xMidYMid meet'); }
-  else { m.setAttribute('viewBox','0 0 440 214'); m.setAttribute('preserveAspectRatio','xMidYMid slice'); }
-  // your own station: everything on this map is measured from here
-  const me='<g class="st-me"><circle cx="240" cy="36" r="15" fill="#0E1A2B" fill-opacity=".1"/><rect x="230" y="26" width="20" height="20" rx="5" fill="#0E1A2B"/><text x="240" y="40.5" text-anchor="middle" font-size="12" fill="#fff">★</text><text x="240" y="17" text-anchor="middle" font-family="Inter" font-size="8.5" font-weight="800" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">Peenya station · you</text></g>';
-  m.innerHTML=roads+me+g;
-  m.querySelectorAll('g[data-id]').forEach(el=>el.onclick=()=>{ S.sel=S.sel===el.dataset.id?null:el.dataset.id; render(); });
-  $('mx').innerHTML=S.big?'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>Close map':'<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7"/></svg>Enlarge map';
-  const sd=null, pop=$('pop');
-  if(sd){ pop.className='pop'; pop.innerHTML=`<div class="r1"><span class="sh ${shape(sd)}"></span><b>${sd.t}</b><span class="due${sd.due==='Now'?' now':''}">${sd.due}</span></div><p>${sd.p}</p><div class="tags">${tags(sd)}</div>`; }
-  else { pop.className=''; pop.innerHTML=''; }
-  // neighbouring stations sit just off this map: an edge chip says which way, and how many patrols are free
-  $('stx').innerHTML=S.big&&S.mode!=='normal'?ST.map(s=>{ const f=stFree(s), arrow={top:'↑',right:'→',bottom:'↓',left:'←'}[s.pos];
-    return `<div class="stc ${s.pos}${f>0?'':' full'}">${arrow} ${s.name} · ${f>0?f+' free':'full'}${S.lent[s.id]?' · '+S.lent[s.id]+' with you':''}</div>`; }).join(''):'';
-}
-
-// what the officer sees when a case is opened: what we know, what AI suggests and how sure it is, who decides, and the next steps (all illustrative)
-const CASE={
-  M1:{facts:['23 reports in 2 minutes, same place','3 photos and 1 video','People are hurt: not confirmed yet'],ai:'Send 4 patrols and warn people nearby',conf:88,why:'23 reporters agree on the place and time',acts:['Ask Jalahalli for 2 patrols','Warn Sajag users near the market','Tell the city control room']},
-  L1:{facts:['SOS pressed at 9:12 PM','No answer when called back','2 Sajag helpers within 300 m'],ai:'Send the nearest patrol now and alert the 2 helpers',conf:94,why:'SOS, no answer, and her location is live',acts:['Send Patrol 1 · 4 min','Call her again','Alert the 2 nearby helpers']},
-  L2:{facts:['A hard fall, then still for 15 s','No answer to “Are you okay?”','Her contact is calling her'],ai:'Send a patrol and call an ambulance (108)',conf:81,why:'Fall and stillness; a dropped phone can look the same',acts:['Send a patrol','Call 108','Call her contact']},
-  C1:{facts:['Raised from a stranger’s lent phone','Her own phone is gone: no way to call her back','IMEI saved at sign-up'],ai:'Send a car to bring her to the station, then block the IMEI',conf:76,why:'Her police card and 3 more reports on this road · no photo',conf1:62,why1:'Only her police card · no photo yet',acts:['Send a car to pick her up','Prefill the CEIR block with her IMEI','Start the complaint'],
-      sms:'Sajag · Peenya Police: Patrol 3 is coming to the Peenya Rd bus stop to take you to the station to report it. Please stay there. About 6 min.'},
-  C2:{facts:['Gold chain, two men on a bike','Photo of the bike, no plate seen','Looks like 2 earlier reports'],ai:'Alert patrols on the exit roads',conf:64,why:'The bike match comes from one blurry photo',acts:['Alert patrols on the exit roads','Call the reporter','Link to the 2 earlier reports']},
-  C3:{facts:['3 women reported the same group','Last seen at 9:05 PM','Heading to the bus stop'],ai:'Send Patrol 2 past the bus stop',conf:70,why:'3 reports agree; nobody has been touched',acts:['Send Patrol 2','Tell the 3 reporters a patrol is coming']},
-  C4:{facts:['Bag with a wallet, no phone','No suspect seen','She is home now'],ai:'Take her statement by phone; no patrol needed',conf:83,why:'She is safe and there is nobody to chase',acts:['Call her for the statement','Open the complaint']},
-  R1:{facts:['38 reports, 14 streetlights out','2 snatchings within 200 m','Civic body told at 7:50 PM'],ai:'Raise it: a patrol passes every hour until the lights are back',conf:91,why:'38 reports agree; snatchings close by',acts:['Add hourly patrol passes','Ask the civic body to fix it first']},
-};
-function caseFor(d){
-  if(CASE[d.id]){ const c=CASE[d.id]; if(c.conf1&&cnt(d)<=1) return {...c,conf:c.conf1,why:c.why1}; return c; }
-  const conf={U1:96,U2:92,U3:88,U4:93,U5:95,U6:97}[d.id]||90, c=cnt(d);
-  return {facts:['Photos attached','Owner: the civic body','Due in 1–2 days'],ai:'Send it to the civic body',conf,why:c>1?`${c} reports of the same place agree`:'One report with a photo',acts:['Send to the civic body','Mark as a duplicate']};
-}
-// how far AI may go depends on how severe the case is, not only on how sure it is
-function whoDecides(d,conf){
-  if(d.lane==='live') return ['call','Your call · AI only drafts','Severe: you decide, whatever the %'];
-  if(d.lane==='crime') return ['confirm','You confirm each step','A crime: AI never acts alone'];
-  return conf>=90?['auto','AI can route it · you can undo','Low severity and over 90% sure']:['confirm','You confirm','Under 90% sure'];
-}
-function caseDone(d,i){
-  if(d.id==='M1'&&i===0) return !!S.lent.JLH; if(d.id==='M1'&&i===1) return S.acc.has('warn');
-  if(d.lane==='up'&&i===0) return S.acc.has('civic');
-  return S.done.has(d.id+':'+i);
-}
-function drawCase(v){
-  const box=$('case'), d=S.sel&&v.find(x=>x.id===S.sel);
-  if(!d){ box.className=''; box.innerHTML=''; return; }
-  const c=caseFor(d), [wc,wt,ws]=whoDecides(d,c.conf), col=c.conf>=85?'#287C55':c.conf>=70?'#0066ff':'#C54343';
-  const sms=c.sms&&S.done.has(d.id+':0')?`<div class="sms"><b>Sent to the lent phone</b>${c.sms}</div>`:'';
-  const acts=c.acts.map((a,i)=>{ const done=caseDone(d,i), wait=d.id==='M1'&&i===0&&S.asking.JLH; return `<button data-a="${i}" class="${done?'done':''}">${done?'✓ ':''}${wait?'Asking Jalahalli…':a}</button>`+(i===0?sms:''); }).join('');
-  const fresh=box.dataset.id!==d.id; box.dataset.id=d.id;
-  box.className='case'+(fresh?'':' still');
-  const doneCount=c.acts.filter((_,i)=>caseDone(d,i)).length;
-  const stp=['Reported','Assigned',doneCount?'En route':'Active',doneCount>=2?'Closing':'Open'];
-  box.innerHTML=`<div class="hd"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span><button class="x" aria-label="Close">✕</button></div>
-    <div class="meta">${d.p}${cnt(d)>1?' · '+cnt(d)+' reports':''}</div>
-    <div class="prog">${stp.map((t,i)=>`<span class="${i<=Math.min(3,1+doneCount)?'on':''}">${t}</span>`).join('')}</div>
-    <div class="chips">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>
-    <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}%</em><span class="wp ${wc}" title="${ws}">${{call:'Officer call',confirm:'Confirm step',auto:'Auto · undo'}[wc]}</span></div><p>${c.ai}</p></div>
-    ${INV[d.id]?`<button class="lead-card" data-inv="${d.id}"><span class="aib">AI</span><span class="lc-t"><b>${INV[d.id].cams.length} cameras · ${INV[d.id].recs.length} record matches</b><small>Inspect footage &amp; vehicle match</small></span><span class="lc-b">Open →</span></button>`:''}
+    // what the officer sees when a case is opened: what we know, what AI suggests and how sure it is, who decides, and the next steps (all illustrative)
+    const CASE = {
+      M1: { facts: ['23 reports in 2 minutes, same place', '3 photos and 1 video', 'People are hurt: not confirmed yet'], ai: 'Send 4 patrols and warn people nearby', conf: 88, why: '23 reporters agree on the place and time', acts: ['Ask Jalahalli for 2 patrols', 'Warn Sajag users near the market', 'Tell the city control room'] },
+      L1: { facts: ['SOS pressed at 9:12 PM', 'No answer when called back', '2 Sajag helpers within 300 m'], ai: 'Send the nearest patrol now and alert the 2 helpers', conf: 94, why: 'SOS, no answer, and her location is live', acts: ['Send Patrol 1 · 4 min', 'Call her again', 'Alert the 2 nearby helpers'] },
+      L2: { facts: ['A hard fall, then still for 15 s', 'No answer to “Are you okay?”', 'Her contact is calling her'], ai: 'Send a patrol and call an ambulance (108)', conf: 81, why: 'Fall and stillness; a dropped phone can look the same', acts: ['Send a patrol', 'Call 108', 'Call her contact'] },
+      C1: {
+        facts: ['Raised from a stranger’s lent phone', 'Her own phone is gone: no way to call her back', 'IMEI saved at sign-up'], ai: 'Send a car to bring her to the station, then block the IMEI', conf: 76, why: 'Her police card and 3 more reports on this road · no photo', conf1: 62, why1: 'Only her police card · no photo yet', acts: ['Send a car to pick her up', 'Prefill the CEIR block with her IMEI', 'Start the complaint'],
+        sms: 'Sajag · Peenya Police: Patrol 3 is coming to the Peenya Rd bus stop to take you to the station to report it. Please stay there. About 6 min.'
+      },
+      C2: { facts: ['Gold chain, two men on a bike', 'Photo of the bike, no plate seen', 'Looks like 2 earlier reports'], ai: 'Alert patrols on the exit roads', conf: 64, why: 'The bike match comes from one blurry photo', acts: ['Alert patrols on the exit roads', 'Call the reporter', 'Link to the 2 earlier reports'] },
+      C3: { facts: ['3 women reported the same group', 'Last seen at 9:05 PM', 'Heading to the bus stop'], ai: 'Send Patrol 2 past the bus stop', conf: 70, why: '3 reports agree; nobody has been touched', acts: ['Send Patrol 2', 'Tell the 3 reporters a patrol is coming'] },
+      C4: { facts: ['Bag with a wallet, no phone', 'No suspect seen', 'She is home now'], ai: 'Take her statement by phone; no patrol needed', conf: 83, why: 'She is safe and there is nobody to chase', acts: ['Call her for the statement', 'Open the complaint'] },
+      R1: { facts: ['38 reports, 14 streetlights out', '2 snatchings within 200 m', 'Civic body told at 7:50 PM'], ai: 'Raise it: a patrol passes every hour until the lights are back', conf: 91, why: '38 reports agree; snatchings close by', acts: ['Add hourly patrol passes', 'Push as Safety-Urgent → Civic Body'] },
+    };
+    function caseFor(d) {
+      if (CASE[d.id]) { const c = CASE[d.id]; if (c.conf1 && cnt(d) <= 1) return { ...c, conf: c.conf1, why: c.why1 }; return c; }
+      const conf = { U1: 96, U2: 92, U3: 88, U4: 93, U5: 95, U6: 97 }[d.id] || 90, c = cnt(d);
+      return { facts: ['Photos attached', 'Owner: the civic body', 'Due in 1–2 days'], ai: 'Send it to the civic body', conf, why: c > 1 ? `${c} reports of the same place agree` : 'One report with a photo', acts: ['Send to the civic body', 'Mark as a duplicate'] };
+    }
+    // how far AI may go depends on how severe the case is, not only on how sure it is
+    function whoDecides(d, conf) {
+      if (d.lane === 'live') return ['call', 'Your call · AI only drafts', 'Severe: you decide, whatever the %'];
+      if (d.lane === 'crime') return ['confirm', 'You confirm each step', 'A crime: AI never acts alone'];
+      return conf >= 90 ? ['auto', 'AI can route it · you can undo', 'Low severity and over 90% sure'] : ['confirm', 'You confirm', 'Under 90% sure'];
+    }
+    function caseDone(d, i) {
+      if (d.id === 'M1' && i === 0) return !!S.lent.JLH; if (d.id === 'M1' && i === 1) return S.acc.has('warn');
+      if (d.lane === 'up' && i === 0) return S.acc.has('civic');
+      return S.done.has(d.id + ':' + i);
+    }
+    function drawCase(v) {
+      const box = $('case'), d = S.sel && v.find(x => x.id === S.sel);
+      if (!d) { box.className = ''; box.innerHTML = ''; return; }
+      const c = caseFor(d), [wc, wt, ws] = whoDecides(d, c.conf), col = c.conf >= 85 ? '#287C55' : c.conf >= 70 ? '#0066ff' : '#C54343';
+      const sms = c.sms && S.done.has(d.id + ':0') ? `<div class="sms"><b>Sent to the lent phone</b>${c.sms}</div>` : '';
+      const acts = c.acts.map((a, i) => { const done = caseDone(d, i), wait = d.id === 'M1' && i === 0 && S.asking.JLH; return `<button data-a="${i}" class="${done ? 'done' : ''}">${done ? '✓ ' : ''}${wait ? 'Asking Jalahalli…' : a}</button>` + (i === 0 ? sms : ''); }).join('');
+      const fresh = box.dataset.id !== d.id; box.dataset.id = d.id;
+      box.className = 'case' + (fresh ? '' : ' still');
+      const doneCount = c.acts.filter((_, i) => caseDone(d, i)).length;
+      const stp = ['Reported', 'Assigned', doneCount ? 'En route' : 'Active', doneCount >= 2 ? 'Closing' : 'Open'];
+      box.innerHTML = `<div class="hd"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due === 'Now' ? ' now' : ''}">${d.due}</span><button class="x" aria-label="Close">✕</button></div>
+    <div class="meta">${d.p}${cnt(d) > 1 ? ' · ' + cnt(d) + ' reports' : ''}</div>
+    ${d.img ? `<img class="case-img" src="../images/${d.img}" alt="${d.t}">` : ''}
+    <div class="prog">${stp.map((t, i) => `<span class="${i <= Math.min(3, 1 + doneCount) ? 'on' : ''}">${t}</span>`).join('')}</div>
+    <div class="chips">${c.facts.map(f => `<span>${f}</span>`).join('')}</div>
+    <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}%</em><span class="wp ${wc}" title="${ws}">${{ call: 'Officer call', confirm: 'Confirm step', auto: 'Auto · undo' }[wc]}</span></div><p>${c.ai}</p></div>
+    ${INV[d.id] ? `<button class="lead-card" data-inv="${d.id}"><span class="aib">AI</span><span class="lc-t"><b>${INV[d.id].cams.length} cameras · ${INV[d.id].recs.length} record matches</b><small>Inspect footage &amp; vehicle match</small></span><span class="lc-b">Open →</span></button>` : ''}
     <div class="acts">${acts}</div>`;
-  if(sms&&box.dataset.sms!==d.id){ box.dataset.sms=d.id; box.scrollTop=box.scrollHeight; }
-  if(!fresh) box.style.animation='none';
-  else box.style.animation='';
-  box.querySelector('.x').onclick=()=>{ S.sel=null; render(); };
-  const invBtn=box.querySelector('[data-inv]');
-  if(invBtn) invBtn.onclick=()=>openInv(invBtn.dataset.inv);
-  box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.a; if(caseDone(d,i)) return;
-    if(d.id==='M1'&&i===0) return ask('JLH',2);
-    if(d.id==='M1'&&i===1){ S.acc.add('warn'); return render(); }
-    if(d.lane==='up'&&i===0){ S.acc.add('civic'); return render(); }
-    S.done.add(d.id+':'+i); render(); });
-}
+      if (sms && box.dataset.sms !== d.id) { box.dataset.sms = d.id; box.scrollTop = box.scrollHeight; }
+      if (!fresh) box.style.animation = 'none';
+      else box.style.animation = '';
+      box.querySelector('.x').onclick = () => { S.sel = null; render(); };
+      const invBtn = box.querySelector('[data-inv]');
+      if (invBtn) invBtn.onclick = () => openInv(invBtn.dataset.inv);
+      box.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.a; if (caseDone(d, i)) return;
+        if (d.id === 'M1' && i === 0) return ask('JLH', 2);
+        if (d.id === 'M1' && i === 1) { S.acc.add('warn'); return render(); }
+        if (d.lane === 'up' && i === 0) { S.acc.add('civic'); return render(); }
+        if (d.id === 'R1' && i === 1) { const a = JSON.parse(localStorage.getItem('sajag_civic_push') || '[]'); if (!a.includes('R1')) a.push('R1'); localStorage.setItem('sajag_civic_push', JSON.stringify(a)); }
+        S.done.add(d.id + ':' + i); render();
+      });
+    }
 
-function setMode(m){
-  clearInterval(S.timer); S.mode=m; S.sel=null; S.seen.clear(); S.lent={}; S.asking={}; S.xfer={}; S.tab='ai'; S.mobN=0; S.done=new Set(); $('case').dataset.sms='';
-  ['mNormal','mSurge','mMob'].forEach(id=>$(id).classList.toggle('on',id==={normal:'mNormal',surge:'mSurge',mob:'mMob'}[m]));
-  if(m==='normal'){ S.acc=new Set(); S.streaming=false; S.shown=D.filter(d=>d.nn>0).map(d=>d.id); render(); return; }
-  if(m==='surge'){
-    S.acc=new Set(); S.shown=[]; S.streaming=true; render();
-    let i=0; S.timer=setInterval(()=>{ S.shown.push(ORDER[i++]); if(i>=ORDER.length){ clearInterval(S.timer); S.streaming=false; } render(); },420);
-    return;
-  }
-  // later the same night: the surge is handled and the station is at its limit, then a fight breaks out at the market
-  S.acc=new Set(['civic','route','backup','tell']); S.lent={YPR:3}; S.shown=[...ORDER]; ORDER.forEach(id=>S.seen.add(id)); S.seen.add('sum');
-  S.streaming=true; render();
-  setTimeout(()=>{ S.shown.unshift('M1'); S.timer=setInterval(()=>{ S.mobN+=2; if(S.mobN>=23){ S.mobN=23; clearInterval(S.timer); S.streaming=false; } render(); },160); },900);
-}
-$('mNormal').onclick=()=>setMode('normal');
-$('mSurge').onclick=()=>setMode('surge');
-$('mMob').onclick=()=>setMode('mob');
-$('mx').onclick=()=>{ S.big=!S.big; document.querySelector('.main').classList.toggle('big',S.big); render(); };
+    function setMode(m) {
+      clearInterval(S.timer); S.mode = m; S.sel = null; S.seen.clear(); S.lent = {}; S.asking = {}; S.xfer = {}; S.xferAsking = {}; S.xferCases = {}; S.tab = 'ai'; S.mobN = 0; S.done = new Set(); $('case').dataset.sms = '';
+      ['mNormal', 'mSurge', 'mMob'].forEach(id => $(id).classList.toggle('on', id === { normal: 'mNormal', surge: 'mSurge', mob: 'mMob' }[m]));
+      if (m === 'normal') { S.acc = new Set(); S.streaming = false; S.shown = D.filter(d => d.nn > 0).map(d => d.id); render(); return; }
+      if (m === 'surge') {
+        S.acc = new Set(); S.shown = []; S.streaming = true; render();
+        let i = 0; S.timer = setInterval(() => { S.shown.push(ORDER[i++]); if (i >= ORDER.length) { clearInterval(S.timer); S.streaming = false; } render(); }, 420);
+        return;
+      }
+      // later the same night: the surge is handled and the station is at its limit, then a fight breaks out at the market
+      S.acc = new Set(['civic', 'route', 'backup', 'tell']); S.lent = { YPR: 3 }; S.shown = [...ORDER]; ORDER.forEach(id => S.seen.add(id)); S.seen.add('sum');
+      S.streaming = true; render();
+      setTimeout(() => { S.shown.unshift('M1'); S.timer = setInterval(() => { S.mobN += 2; if (S.mobN >= 23) { S.mobN = 23; clearInterval(S.timer); S.streaming = false; } render(); }, 160); }, 900);
+    }
+    $('mNormal').onclick = () => setMode('normal');
+    $('mSurge').onclick = () => setMode('surge');
+    $('mMob').onclick = () => setMode('mob');
+    $('mx').onclick = () => { S.big = !S.big; document.querySelector('.main').classList.toggle('big', S.big); render(); if (Pmap) setTimeout(() => Pmap.invalidateSize(), 60); };
 
-// ===== Patterns: officers compare areas over 12 weeks, with street upkeep laid over the incidents (all illustrative) =====
-const WK=['13 Sep','20 Sep','27 Sep','4 Oct','11 Oct','18 Oct','25 Oct','1 Nov','8 Nov','15 Nov','22 Nov','29 Nov'];
-const AREAS={
-  peenya:{n:'Peenya Rd',x:215,y:112,
-    inc:{snatch:[1,1,2,2,4,5,5,6,7,8,7,9],harass:[2,1,2,3,3,4,4,5,5,6,6,7],crash:[1,0,1,1,0,1,1,1,0,1,1,1]},
-    up:{lights:[2,2,3,5,7,8,10,12,14,14,14,14],pot:[3,3,4,4,4,5,5,5,6,6,6,6],water:[0,0,1,0,2,1,0,0,3,1,0,0]}},
-  market:{n:'Market square',x:340,y:122,fix:{w:7,t:'Lights fixed'},
-    inc:{snatch:[6,7,6,8,7,8,7,3,2,2,1,2],harass:[5,6,5,6,6,7,6,3,3,2,2,2],crash:[1,1,0,1,1,0,1,1,0,1,0,1]},
-    up:{lights:[9,10,11,11,12,12,12,3,1,1,0,1],pot:[2,2,2,3,3,3,3,3,3,4,4,4],water:[1,0,1,0,2,1,0,0,2,0,0,0]}},
-  metro:{n:'Metro exit',x:300,y:178,
-    inc:{snatch:[2,1,2,2,1,2,2,1,2,1,2,1],harass:[3,2,3,3,2,3,3,2,3,3,2,3],crash:[0,1,0,0,1,0,0,1,0,0,1,0]},
-    up:{lights:[1,1,1,0,1,1,2,1,1,1,1,1],pot:[1,1,1,1,2,2,1,1,1,1,1,1],water:[0,0,1,0,1,0,0,0,1,0,0,0]}},
-  ring:{n:'Ring Rd',x:90,y:56,fix:{w:9,t:'Potholes filled'},
-    inc:{snatch:[0,1,0,0,1,0,1,0,0,1,0,0],harass:[1,0,1,1,0,1,1,0,1,0,1,1],crash:[2,3,3,4,5,6,6,7,8,3,2,2]},
-    up:{lights:[1,1,2,1,1,1,2,1,1,1,1,2],pot:[6,8,9,11,14,16,18,21,24,4,3,3],water:[1,1,3,1,4,2,1,1,5,1,0,0]}},
-};
-// more types, filled from the hand-made ones with a small fixed wobble (illustrative)
-{ const w=(k,i)=>((k.length*7+i*13)%5)/4;
-  Object.entries(AREAS).forEach(([k,A])=>{
-    A.inc.chain=A.inc.snatch.map((v,i)=>Math.max(0,Math.round(v*.5+w(k,i)-.4)));
-    A.inc.vtheft=A.inc.snatch.map((_,i)=>1+Math.round(w(k,i+3)*2));
-    A.inc.fight=A.inc.harass.map((v,i)=>Math.round(v*.35+w(k,i+1)));
-    A.inc.follow=A.inc.harass.map((v,i)=>Math.max(0,Math.round(v*.6+w(k,i+2)-.5)));
-    A.up.garbage=A.up.pot.map((_,i)=>Math.round(3+w(k,i+2)*4));
-    A.up.foot=A.up.pot.map(v=>Math.round(v*.4+1));
-    A.up.drain=A.up.water.map((v,i)=>v+Math.round(w(k,i)));
-    A.up.tree=A.up.water.map(v=>Math.round(v*.7));
-  }); }
-const INC={snatch:'Phone snatchings',chain:'Chain snatchings',harass:'Harassment reports',follow:'Followed or stalked',fight:'Fights',vtheft:'Vehicle thefts',crash:'Crashes and falls'};
-const UP={lights:['Streetlights out',5],pot:['Potholes open',10],water:['Waterlogging reports',2],drain:['Open drains',3],foot:['Broken footpaths',4],garbage:['Garbage piles',6],tree:['Fallen trees',2]};
-const CAMS=[
-  {id:'cctv-1',cam:'Cam 14 · Peenya Rd, dark stretch',area:'peenya',t:'7:42 PM',
-   box:[61,51,10,30,'Bike · 2 riders · fast exit'],counts:[['Streetlights working','1 of 4'],['Bikes leaving fast, 7 to 9 PM','11 this week']]},
-  {id:'cctv-2',cam:'Cam 03 · Market square',area:'market',t:'9:31 PM',
-   box:[39,47,39,50,'Crowd forming · about 25'],counts:[['People in frame','25, rising'],['Streetlights working','4 of 4']]},
-  {id:'cctv-3',cam:'Cam 07 · Underpass',area:'ring',t:'8:05 PM',
-   box:[3,30,82,40,'Water across the road'],counts:[['Water depth, from the kerb','about 30 cm'],['Vehicles turning back','14 in 10 min']]},
-  {id:'cctv-4',cam:'Cam 15 · Peenya Rd, near the bus stop',area:'peenya',t:'8:48 PM',
-   box:[66,24,17,26,'Dark stretch · 2 lights out'],counts:[['Streetlights working','2 of 4'],['People walking past, 8 to 9 PM','64']]},
-];
-const P={view:'desk',f:null,explore:false,a:'peenya',b:null,inc:'snatch',up:'lights',side:'map',cam:0,hover:null,sent:new Set()};
+    // ===== Patterns: officers compare areas over 12 weeks, with street upkeep laid over the incidents (all illustrative) =====
+    const WK = ['13 Sep', '20 Sep', '27 Sep', '4 Oct', '11 Oct', '18 Oct', '25 Oct', '1 Nov', '8 Nov', '15 Nov', '22 Nov', '29 Nov'];
+    const AREAS = {
+      peenya: {
+        n: 'Peenya Rd', x: 215, y: 112,
+        inc: { snatch: [1, 1, 2, 2, 4, 5, 5, 6, 7, 8, 7, 9], harass: [2, 1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7], crash: [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1] },
+        up: { lights: [2, 2, 3, 5, 7, 8, 10, 12, 14, 14, 14, 14], pot: [3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6], water: [0, 0, 1, 0, 2, 1, 0, 0, 3, 1, 0, 0] }
+      },
+      market: {
+        n: 'Market square', x: 340, y: 122, fix: { w: 7, t: 'Lights fixed' },
+        inc: { snatch: [6, 7, 6, 8, 7, 8, 7, 3, 2, 2, 1, 2], harass: [5, 6, 5, 6, 6, 7, 6, 3, 3, 2, 2, 2], crash: [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1] },
+        up: { lights: [9, 10, 11, 11, 12, 12, 12, 3, 1, 1, 0, 1], pot: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4], water: [1, 0, 1, 0, 2, 1, 0, 0, 2, 0, 0, 0] }
+      },
+      metro: {
+        n: 'Metro exit', x: 300, y: 178,
+        inc: { snatch: [2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 1], harass: [3, 2, 3, 3, 2, 3, 3, 2, 3, 3, 2, 3], crash: [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0] },
+        up: { lights: [1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1], pot: [1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1], water: [0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0] }
+      },
+      ring: {
+        n: 'Ring Rd', x: 90, y: 56, fix: { w: 9, t: 'Potholes filled' },
+        inc: { snatch: [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], harass: [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1], crash: [2, 3, 3, 4, 5, 6, 6, 7, 8, 3, 2, 2] },
+        up: { lights: [1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2], pot: [6, 8, 9, 11, 14, 16, 18, 21, 24, 4, 3, 3], water: [1, 1, 3, 1, 4, 2, 1, 1, 5, 1, 0, 0] }
+      },
+    };
+    // more types, filled from the hand-made ones with a small fixed wobble (illustrative)
+    {
+      const w = (k, i) => ((k.length * 7 + i * 13) % 5) / 4;
+      Object.entries(AREAS).forEach(([k, A]) => {
+        A.inc.chain = A.inc.snatch.map((v, i) => Math.max(0, Math.round(v * .5 + w(k, i) - .4)));
+        A.inc.vtheft = A.inc.snatch.map((_, i) => 1 + Math.round(w(k, i + 3) * 2));
+        A.inc.fight = A.inc.harass.map((v, i) => Math.round(v * .35 + w(k, i + 1)));
+        A.inc.follow = A.inc.harass.map((v, i) => Math.max(0, Math.round(v * .6 + w(k, i + 2) - .5)));
+        A.up.garbage = A.up.pot.map((_, i) => Math.round(3 + w(k, i + 2) * 4));
+        A.up.foot = A.up.pot.map(v => Math.round(v * .4 + 1));
+        A.up.drain = A.up.water.map((v, i) => v + Math.round(w(k, i)));
+        A.up.tree = A.up.water.map(v => Math.round(v * .7));
+      });
+    }
+    const INC = { snatch: 'Phone snatchings', chain: 'Chain snatchings', harass: 'Harassment reports', follow: 'Followed or stalked', fight: 'Fights', vtheft: 'Vehicle thefts', crash: 'Crashes and falls' };
+    const UP = { lights: ['Streetlights out', 5], pot: ['Potholes open', 10], water: ['Waterlogging reports', 2], drain: ['Open drains', 3], foot: ['Broken footpaths', 4], garbage: ['Garbage piles', 6], tree: ['Fallen trees', 2] };
+    const CAMS = [
+      {
+        id: 'cctv-1', cam: 'Cam 14 · Peenya Rd, dark stretch', area: 'peenya', t: '7:42 PM',
+        box: [61, 51, 10, 30, 'Bike · 2 riders · fast exit'], counts: [['Streetlights working', '1 of 4'], ['Bikes leaving fast, 7 to 9 PM', '11 this week']]
+      },
+      {
+        id: 'cctv-2', cam: 'Cam 03 · Market square', area: 'market', t: '9:31 PM',
+        box: [39, 47, 39, 50, 'Crowd forming · about 25'], counts: [['People in frame', '25, rising'], ['Streetlights working', '4 of 4']]
+      },
+      {
+        id: 'cctv-3', cam: 'Cam 07 · Underpass', area: 'ring', t: '8:05 PM',
+        box: [3, 30, 82, 40, 'Water across the road'], counts: [['Water depth, from the kerb', 'about 30 cm'], ['Vehicles turning back', '14 in 10 min']]
+      },
+      {
+        id: 'cctv-4', cam: 'Cam 15 · Peenya Rd, near the bus stop', area: 'peenya', t: '8:48 PM',
+        box: [66, 24, 17, 26, 'Dark stretch · 2 lights out'], counts: [['Streetlights working', '2 of 4'], ['People walking past, 8 to 9 PM', '64']]
+      },
+    ];
+    const P = { view: 'desk', f: null, explore: false, a: 'peenya', b: null, inc: 'snatch', up: 'lights', side: 'map', cam: 0, hover: null, sent: new Set() };
 
-const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
-function pattern(k,ik=P.inc,uk=P.up){
-  const A=AREAS[k], inc=A.inc[ik], up=A.up[uk], th=UP[uk][1];
-  const hi=inc.filter((_,i)=>up[i]>=th), lo=inc.filter((_,i)=>up[i]<th);
-  if(hi.length<2||lo.length<2) return null;
-  const ratio=mean(hi)/Math.max(.5,mean(lo));
-  // how sure: more weeks on both sides and a bigger gap = surer; never above 90, since it is a pattern, not proof
-  const conf=Math.round(Math.min(90,40+Math.min(hi.length,lo.length)*5+Math.min(ratio,4)*7));
-  return {ratio,hi:hi.length,lo:lo.length,th,conf};
-}
-function fixLine(k,ik=P.inc){
-  const A=AREAS[k]; if(!A.fix) return '';
-  const inc=A.inc[ik], b=mean(inc.slice(0,A.fix.w)), a=mean(inc.slice(A.fix.w));
-  return {b,a,t:A.fix.t};
-}
+    const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+    function pattern(k, ik = P.inc, uk = P.up) {
+      const A = AREAS[k], inc = A.inc[ik], up = A.up[uk], th = UP[uk][1];
+      const hi = inc.filter((_, i) => up[i] >= th), lo = inc.filter((_, i) => up[i] < th);
+      if (hi.length < 2 || lo.length < 2) return null;
+      const ratio = mean(hi) / Math.max(.5, mean(lo));
+      // how sure: more weeks on both sides and a bigger gap = surer; never above 90, since it is a pattern, not proof
+      const conf = Math.round(Math.min(90, 40 + Math.min(hi.length, lo.length) * 5 + Math.min(ratio, 4) * 7));
+      return { ratio, hi: hi.length, lo: lo.length, th, conf };
+    }
+    function fixLine(k, ik = P.inc) {
+      const A = AREAS[k]; if (!A.fix) return '';
+      const inc = A.inc[ik], b = mean(inc.slice(0, A.fix.w)), a = mean(inc.slice(A.fix.w));
+      return { b, a, t: A.fix.t };
+    }
 
-function patMap(){
-  const roads='<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 62 L450 40"/><path d="M-10 160 L450 140"/><path d="M120 -60 L156 290"/><path d="M300 -60 L276 290"/></g><g stroke="#F4F5F7" stroke-width="5" fill="none"><path d="M-10 110 L450 92"/><path d="M215 -60 L203 290"/><path d="M380 -60 L370 290"/><path d="M50 -60 L62 290"/></g>';
-  let g='';
-  Object.entries(AREAS).forEach(([k,A])=>{
-    const inc=mean(A.inc[P.inc].slice(-4)), up=mean(A.up[P.up].slice(-4)), th=UP[P.up][1], both=inc>=3&&up>=th;
-    const ri=6+inc*1.5, ru=6+Math.min(up,24)*.75;
-    if(both) g+=`<circle cx="${A.x}" cy="${A.y}" r="${Math.max(ri,ru)+12}" fill="#C54343" fill-opacity=".06" stroke="#C54343" stroke-width="1.3" stroke-dasharray="4 4"/>`;
-    g+=`<g data-k="${k}" style="cursor:pointer"><rect x="${A.x-ru}" y="${A.y-ru}" width="${ru*2}" height="${ru*2}" rx="6" fill="#53616C" fill-opacity=".22"/>`;
-    g+=`<rect x="${A.x-ri*.75}" y="${A.y-ri*.75}" width="${ri*1.5}" height="${ri*1.5}" rx="2" transform="rotate(45 ${A.x} ${A.y})" fill="#C54343" fill-opacity=".85"/>`;
-    const sel=k===P.a?'#0066ff':k===P.b?'#E07A2E':null;
-    if(sel) g+=`<circle cx="${A.x}" cy="${A.y}" r="${Math.max(ri,ru)+4}" fill="none" stroke="${sel}" stroke-width="2.5"/>`;
-    const left=A.x>330||k==='metro'||k==='peenya'; g+=`<text x="${left?A.x-Math.max(ri,ru)-8:A.x+Math.max(ri,ru)+8}" y="${A.y+4}" text-anchor="${left?'end':'start'}" font-family="Inter" font-size="10" font-weight="700" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">${A.n}</text></g>`;
-  });
-  const me='<rect x="230" y="26" width="20" height="20" rx="5" fill="#0E1A2B"/><text x="240" y="40.5" text-anchor="middle" font-size="12" fill="#fff">★</text>';
-  return `<svg viewBox="0 -40 440 300" preserveAspectRatio="xMidYMid slice">${roads}${me}${g}</svg>
+    function patMap() {
+      const roads = '<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 62 L450 40"/><path d="M-10 160 L450 140"/><path d="M120 -60 L156 290"/><path d="M300 -60 L276 290"/></g><g stroke="#F4F5F7" stroke-width="5" fill="none"><path d="M-10 110 L450 92"/><path d="M215 -60 L203 290"/><path d="M380 -60 L370 290"/><path d="M50 -60 L62 290"/></g>';
+      let g = '';
+      Object.entries(AREAS).forEach(([k, A]) => {
+        const inc = mean(A.inc[P.inc].slice(-4)), up = mean(A.up[P.up].slice(-4)), th = UP[P.up][1], both = inc >= 3 && up >= th;
+        const ri = 6 + inc * 1.5, ru = 6 + Math.min(up, 24) * .75;
+        if (both) g += `<circle cx="${A.x}" cy="${A.y}" r="${Math.max(ri, ru) + 12}" fill="#C54343" fill-opacity=".06" stroke="#C54343" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+        g += `<g data-k="${k}" style="cursor:pointer"><rect x="${A.x - ru}" y="${A.y - ru}" width="${ru * 2}" height="${ru * 2}" rx="6" fill="#53616C" fill-opacity=".22"/>`;
+        g += `<rect x="${A.x - ri * .75}" y="${A.y - ri * .75}" width="${ri * 1.5}" height="${ri * 1.5}" rx="2" transform="rotate(45 ${A.x} ${A.y})" fill="#C54343" fill-opacity=".85"/>`;
+        const sel = k === P.a ? '#0066ff' : k === P.b ? '#E07A2E' : null;
+        if (sel) g += `<circle cx="${A.x}" cy="${A.y}" r="${Math.max(ri, ru) + 4}" fill="none" stroke="${sel}" stroke-width="2.5"/>`;
+        const left = A.x > 330 || k === 'metro' || k === 'peenya'; g += `<text x="${left ? A.x - Math.max(ri, ru) - 8 : A.x + Math.max(ri, ru) + 8}" y="${A.y + 4}" text-anchor="${left ? 'end' : 'start'}" font-family="Inter" font-size="10" font-weight="700" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">${A.n}</text></g>`;
+      });
+      const me = '<rect x="230" y="26" width="20" height="20" rx="5" fill="#0E1A2B"/><text x="240" y="40.5" text-anchor="middle" font-size="12" fill="#fff">★</text>';
+      return `<svg viewBox="0 -40 440 300" preserveAspectRatio="xMidYMid slice">${roads}${me}${g}</svg>
    <div class="leg"><span><i class="sh d"></i>${INC[P.inc]}</span><span><i class="sh" style="opacity:.45"></i>${UP[P.up][0]}</span><span><i class="ring"></i>Both high</span></div>`;
-}
-function camView(){
-  const c=CAMS[P.cam], [x,y,w,h,lab]=c.box;
-  return `<div class="cam"><img src="../images/${c.id}.jpg" alt="${c.cam}, sample image">
+    }
+    function camView() {
+      const c = CAMS[P.cam], [x, y, w, h, lab] = c.box;
+      return `<div class="cam"><img src="../images/${c.id}.jpg" alt="${c.cam}, sample image">
     <div class="ctop"><i></i>${c.cam}<span>${c.t}</span></div>
-    <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div>
+    <div class="cbox${x + w > 70 ? ' r' : ''}${y < 30 ? ' d' : ''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div>
     <div class="cgen">Sample image · AI generated</div></div>
-    <div class="cth">${CAMS.map((k,i)=>`<button data-cam="${i}" class="${i===P.cam?'on':''}"><img src="../images/${k.id}.jpg" alt=""></button>`).join('')}</div>
-    <div class="cct">${c.counts.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
-}
-const CA='#0066ff', CB='#E07A2E';
-const sum=a=>a.reduce((s,x)=>s+x,0);
-// smooth line without overshoot: each segment eases out of one point and into the next
-const smooth=pts=>pts.map(([x,y],i)=>{ if(!i) return `M${x} ${y}`; const p0=pts[i-2]||pts[i-1], [px,py]=pts[i-1], p3=pts[i+1]||[x,y], k=.2, lo=Math.min(py,y), hi=Math.max(py,y), c=v=>Math.max(lo,Math.min(hi,v));
-  return `C${px+(x-p0[0])*k} ${c(py+(y-p0[1])*k)} ${x-(p3[0]-px)*k} ${c(y-(p3[1]-py)*k)} ${x} ${y}`; }).join('');
-function spark(arr,col,w=120,h=34,fill=true){
-  const mx=Math.max(1,...arr), pts=arr.map((v,i)=>[i*w/(arr.length-1),h-3-(h-6)*v/mx]);
-  const id='g'+Math.random().toString(36).slice(2,7);
-  return `<svg viewBox="0 0 ${w} ${h}" class="spk"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${fill?`<path d="${smooth(pts)}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/>`:''}<path d="${smooth(pts)}" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${pts[pts.length-1][0]-2}" cy="${pts[pts.length-1][1]}" r="3" fill="${col}"/></svg>`;
-}
-// AI looks first: it scans every area, incident type and upkeep problem, and lists what it found. The officer checks the evidence and decides.
-const FIND=[
-  {id:'f1',a:'peenya',inc:'snatch',up:'lights',kind:'link',cam:0,short:'Dark streets, more snatchings',h:'Phone snatchings on Peenya Rd rise when the streetlights go out',acts:['Ask the civic body to fix the 14 lights first','Patrol Peenya Rd 7 to 9 PM until then']},
-  {id:'f2',a:'market',inc:'snatch',up:'lights',kind:'fix',short:'Lights fixed, fewer snatchings',h:'Fixing the lights in Market square cut snatchings',acts:['Ask for the same fix on Peenya Rd']},
-  {id:'f3',a:'ring',inc:'crash',up:'pot',kind:'fix',short:'Potholes filled, fewer crashes',h:'Filling the potholes on Ring Rd cut crashes and falls',acts:['Ask the civic body to check the next 2 km']},
-  {id:'f4',a:'peenya',inc:'harass',up:'lights',kind:'time',cam:3,short:'When harassment peaks',h:'Harassment near Peenya bus stop peaks 7 to 10 PM, Fridays to Sundays',acts:['Add a patrol pass 7 to 10 PM, Fri to Sun','Warn Sajag users walking there then']},
-];
-const NOLINK={a:'metro',h:'Metro exit: snatchings do not follow the lights'};
-function evidence(f){
-  const A=AREAS[f.a], inc=A.inc[f.inc];
-  if(f.kind==='link'){ const p=pattern(f.a,f.inc,f.up); return {line:`${p.ratio.toFixed(1)}× more in weeks with ${p.th}+ ${UP[f.up][0].toLowerCase()}`,conf:p.conf,
-    facts:[[sum(inc.slice(-4)),`${INC[f.inc].toLowerCase()} in the last 4 weeks`],[A.up[f.up][11],`${UP[f.up][0].toLowerCase()} now, up from ${A.up[f.up][0]}`]]}; }
-  if(f.kind==='fix'){ const x=fixLine(f.a,f.inc); const p=pattern(f.a,f.inc,f.up); return {line:`${Math.round((1-x.a/x.b)*100)}% fewer a week after “${A.fix.t.toLowerCase()}”`,conf:p?Math.max(80,p.conf):84,
-    facts:[[x.b.toFixed(1),'a week, before the fix'],[x.a.toFixed(1),'a week, after it']]}; }
-  return {line:'6 in 10 reports fall between 7 and 10 PM',conf:79,facts:[[sum(inc.slice(-4)),`${INC[f.inc].toLowerCase()} in the last 4 weeks`],['Fri to Sun','the worst days']]};
-}
-function chart(W,H){
-  const f=P.f?FIND.find(x=>x.id===P.f):null;
-  if(f&&f.kind==='time') return timeChart(W,H);
-  const l=28,r=24,t=40,b=78, cw=W-l-r, xs=i=>l+i*cw/11;
-  const s=AREAS[P.a].inc[P.inc], max=Math.max(4,...s)*1.15, ys=v=>t+(H-t-b)*(1-v/max), pts=s.map((v,i)=>[xs(i),ys(v)]);
-  let g=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CA}" stop-opacity=".18"/><stop offset="1" stop-color="${CA}" stop-opacity="0"/></linearGradient></defs>`;
-  g+=`<line x1="${l}" x2="${l+cw}" y1="${ys(0)}" y2="${ys(0)}" stroke="#E4E7EC"/>`;
-  // weeks where the upkeep problem was bad: quiet grey bands behind the line
-  const up=AREAS[P.a].up[P.up], th=UP[P.up][1];
-  up.forEach((v,i)=>{ if(v>=th) g+=`<rect x="${xs(i)-cw/24}" y="${t-8}" width="${cw/12}" height="${ys(0)-t+8}" fill="#53616C" fill-opacity=".045"/>`; });
-  g+=`<path d="${smooth(pts)}L${xs(11)} ${ys(0)}L${l} ${ys(0)}Z" fill="url(#fa)"/><path d="${smooth(pts)}" fill="none" stroke="${CA}" stroke-width="2.6"/>`;
-  g+=`<circle cx="${pts[11][0]}" cy="${pts[11][1]}" r="4.5" fill="${CA}" stroke="#fff" stroke-width="2"/>`;
-  const fx=fixLine(P.a);
-  if(fx&&fx.a<fx.b*.8){ const x=xs(AREAS[P.a].fix.w)-cw/22, pct=Math.round((fx.a-fx.b)/fx.b*100);
-    g+=`<line x1="${x}" x2="${x}" y1="${t-14}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".35" stroke-dasharray="3 4"/><g transform="translate(${x+8} ${t-30})"><rect width="112" height="34" rx="9" fill="#fff" stroke="#E4E7EC"/><text x="10" y="14" font-size="10" font-weight="600" fill="#5B6675">${AREAS[P.a].fix.t}</text><text x="10" y="28" font-size="12.5" font-weight="800" fill="#0E1A2B">${String(pct).replace('-','−')}% after</text></g>`; }
-  if(P.hover!=null){ const x=xs(P.hover); g+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".25"/><circle cx="${x}" cy="${pts[P.hover][1]}" r="5" fill="${CA}" stroke="#fff" stroke-width="2"/>`; }
-  [0,3,6,9,11].forEach(i=>g+=`<text x="${xs(i)}" y="${ys(0)+16}" text-anchor="middle" font-size="10.5" fill="#8A93A0">${WK[i]}</text>`);
-  const um=Math.max(1,...up), sy=ys(0)+26;
-  up.forEach((v,i)=>g+=`<rect x="${xs(i)-cw/24+1}" y="${sy}" width="${cw/12-2}" height="12" rx="3" fill="#53616C" fill-opacity="${.06+.6*v/um}"${P.hover===i?' stroke="#0E1A2B"':''}/>`);
-  g+=`<text x="${l}" y="${sy+30}" font-size="11" font-weight="600" fill="#5B6675">Above: ${INC[P.inc].toLowerCase()} per week · Below: ${UP[P.up][0].toLowerCase()}, darker = more · Grey bands: ${th}+</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-l="${l}" data-w="${cw}">${g}</svg>`;
-}
-function timeChart(W,H){
-  // one grid: days down, hours across, darker = more; bars on top and right give the totals (illustrative)
-  const hrs=['5 PM','6','7','8','9','10','11','12 AM'], days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const hv=[4,9,22,26,24,18,7,3], dv=[8,9,8,11,19,24,21], ht=hv.reduce((a,b)=>a+b,0);
-  const M=days.map((_,d)=>hrs.map((_,h)=>Math.round(dv[d]*hv[h]/ht*1.15)));
-  const col=hrs.map((_,h)=>M.reduce((s,r)=>s+r[h],0)), row=M.map(r=>r.reduce((a,b)=>a+b,0)), mx=Math.max(...M.flat());
-  let pk=[0,0]; M.forEach((r,d)=>r.forEach((v,h)=>{ if(v>M[pk[0]][pk[1]]) pk=[d,h]; }));
-  const ramp=['#FBEDED','#F4CACA','#E79898','#D66666','#C54343','#8F2B2B'];
-  const l=48, t=96, rb=150, gw=W-l-rb-20, gh=H-t-34, cw=gw/8, ch=gh/7, top=50, cmx=Math.max(...col), rmx=Math.max(...row);
-  let g=`<text x="${l}" y="14" font-size="11.5" font-weight="700" fill="#5B6675">Each square: reports at that hour on that day · last 12 weeks</text>`;
-  // hour totals on top
-  col.forEach((v,h)=>{ const bh=top*.9*v/cmx, x=l+h*cw+cw*.22, peak=v>=cmx*.7; g+=`<rect x="${x}" y="${t-8-bh}" width="${cw*.56}" height="${bh}" rx="4" fill="${peak?'#C54343':'#F0C4C4'}"/>`; });
-  // the grid
-  M.forEach((r,d)=>r.forEach((v,h)=>{ const x=l+h*cw, y=t+d*ch, k=Math.min(5,Math.floor(v/mx*5.99)), on=d===pk[0]&&h===pk[1];
-    g+=`<rect class="hc" data-tip="${days[d]}, ${hrs[h]}${h&&h<7?' PM':''}: ${v} reports" x="${x+2}" y="${y+2}" width="${cw-4}" height="${ch-4}" rx="7" fill="${ramp[k]}"${on?' stroke="#0E1A2B" stroke-width="2.5"':''}/>`;
-    if(k>=3) g+=`<text x="${x+cw/2}" y="${y+ch/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" pointer-events="none">${v}</text>`; }));
-  days.forEach((n,d)=>g+=`<text x="${l-10}" y="${t+d*ch+ch/2+4}" text-anchor="end" font-size="11" font-weight="${dv[d]>=19?800:500}" fill="${dv[d]>=19?'#0E1A2B':'#8A93A0'}">${n}</text>`);
-  hrs.forEach((n,h)=>g+=`<text x="${l+h*cw+cw/2}" y="${t+gh+18}" text-anchor="middle" font-size="10.5" font-weight="${hv[h]>=18?800:500}" fill="${hv[h]>=18?'#0E1A2B':'#8A93A0'}">${n}</text>`);
-  // day totals on the right
-  row.forEach((v,d)=>{ const bw=(rb-60)*v/rmx, y=t+d*ch+ch*.25, peak=v>=rmx*.7; g+=`<rect x="${l+gw+12}" y="${y}" width="${bw}" height="${ch*.5}" rx="4" fill="${peak?'#C54343':'#F0C4C4'}"/><text x="${l+gw+18+bw}" y="${y+ch*.25+4}" font-size="10.5" font-weight="700" fill="#5B6675">${v}</text>`; });
-  // the peak, named
-  g+=`<g transform="translate(${W-166} 0)"><rect width="160" height="34" rx="9" fill="#0E1A2B"/><text x="12" y="14" font-size="10" font-weight="600" fill="#fff" fill-opacity=".7">Peak · outlined</text><text x="12" y="28" font-size="12.5" font-weight="800" fill="#fff">${days[pk[0]]}, ${hrs[pk[1]]} PM · ${M[pk[0]][pk[1]]} reports</text></g>`;
-  return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-time="1">${g}</svg>`;
-}
-function camEv(i){
-  const c=CAMS[i], [x,y,w,h,lab]=c.box;
-  return `<div class="cam"><img src="../images/${c.id}.jpg" alt="${c.cam}, sample image"><div class="ctop"><i></i>${c.cam}<span>${c.t}</span></div>
-    <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div><div class="cgen">Sample image · AI generated</div></div>`;
-}
-function drawChart(){ const c=$('pcw'); c.innerHTML=chart(Math.max(400,c.offsetWidth),Math.max(200,c.offsetHeight)); bindHover(); }
-function bindHover(){
-  const svg=$('pcs'), tip=$('ptip');
-  if(svg.dataset.time){ svg.querySelectorAll('.hc').forEach(c=>{ c.onmouseenter=e=>{ const card=$('pcw').parentElement, br=card.getBoundingClientRect(), sc=br.width/card.offsetWidth, r=c.getBoundingClientRect(); tip.innerHTML='<b>'+c.dataset.tip+'</b>'; tip.style.display='block'; tip.style.minWidth='0'; tip.style.left=((r.right-br.left)/sc+6)+'px'; tip.style.top=((r.top-br.top)/sc-4)+'px'; }; c.onmouseleave=()=>{ tip.style.display='none'; tip.style.minWidth=''; }; }); return; }
-  svg.onmousemove=e=>{ const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)/r.width*svg.viewBox.baseVal.width, i=Math.round((sx-+svg.dataset.l)/(+svg.dataset.w/11));
-    if(i<0||i>11){ svg.onmouseleave(); return; }
-    if(i!==P.hover){ P.hover=i; drawChart(); }
-    const c=$('pcw').parentElement, br=c.getBoundingClientRect(), sc=br.width/c.offsetWidth;
-    tip.style.display='block'; tip.style.left=Math.min((e.clientX-br.left)/sc+14,c.offsetWidth-230)+'px'; tip.style.top=((e.clientY-br.top)/sc-20)+'px';
-    tip.innerHTML=`<b>Week of ${WK[i]} · ${AREAS[P.a].n}</b><div><i style="background:${CA}"></i>${INC[P.inc]}<span>${AREAS[P.a].inc[P.inc][i]}</span></div><div class="tu">${UP[P.up][0]}<span>${AREAS[P.a].up[P.up][i]}</span></div>`; };
-  svg.onmouseleave=()=>{ tip.style.display='none'; if(P.hover!=null){ P.hover=null; drawChart(); } };
-}
-function pickF(f){ P.f=f.id; P.a=f.a; P.inc=f.inc; P.up=f.up; P.b=null; P.hover=null; }
-function drawPat(){
-  if(!P.f&&!P.explore) pickF(FIND[0]);
-  const f=P.f?FIND.find(x=>x.id===P.f):null, ev=f&&evidence(f);
-  const ring=c=>{ const r=12, L=2*Math.PI*r; return `<svg class="rg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="${r}" fill="none" stroke="#EEF0F3" stroke-width="3.5"/><circle cx="16" cy="16" r="${r}" fill="none" stroke="#0066ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${L*c/100} ${L}" transform="rotate(-90 16 16)"/><text x="16" y="19.5" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#0E1A2B">${c}</text></svg>`; };
-  const mini=x=>x.kind==='time'?`<span class="mb">${[4,9,22,26,24,18,7,3].map(v=>`<i style="height:${4+v*.85}px;background:${v>=18?'#C54343':'#F0C4C4'}"></i>`).join('')}</span>`:spark(AREAS[x.a].inc[x.inc],x.kind==='fix'?'#287C55':'#C54343',64,28);
-  const list=FIND.map(x=>{ const e=evidence(x), st=x.kind==='link'?pattern(x.a,x.inc,x.up).ratio.toFixed(1)+'×':x.kind==='fix'?'−'+Math.round((1-fixLine(x.a,x.inc).a/fixLine(x.a,x.inc).b)*100)+'%':'7–10 PM', tone=x.kind==='fix'?'good':x.kind==='link'?'bad':'sm';
-    return `<button class="fc${x.id===P.f?' on':''}" data-f="${x.id}" title="${x.h}"><span class="fs ${tone}">${st}</span><span class="ft"><b>${x.short}</b><small>${AREAS[x.a].n}${x.kind==='time'?' bus stop':''}</small></span>${mini(x)}${ring(e.conf)}</button>`; }).join('');
-  const sel=(key,opts)=>`<select data-k="${key}">${opts.map(([v,n])=>`<option value="${v}"${P[key]===v?' selected':''}>${n}</option>`).join('')}</select>`;
-  const head=f?`<div class="eh"><span class="aib">AI</span><b>${f.h}</b><em>${ev.conf}% sure</em></div>
-      <div class="ef">${ev.facts.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}<span class="why">Why AI thinks so</span></div>`
-    :`<div class="eh"><b>Check it yourself</b><button class="lk" data-back="1">← Back to what AI found</button></div>
-      <div class="sent">${sel('inc',Object.entries(INC))}<span>on</span>${sel('a',Object.entries(AREAS).map(([k,A])=>[k,A.n]))}<span>with</span>${sel('up',Object.entries(UP).map(([k,v])=>[k,v[0]]))}</div>`;
-  const side=f?(f.cam!=null?camEv(f.cam):`<div class="map pm">${patMap()}</div>`):`<div class="map pm">${patMap()}</div>`;
-  const acts=f?f.acts.map((a,i)=>{ const id=f.id+':'+i, on=P.sent.has(id); return `<button data-send="${id}" class="${on?'done':''}">${on?'✓ Sent · you can undo':a}</button>`; }).join(''):'';
-  $('pat').innerHTML=`
+    <div class="cth">${CAMS.map((k, i) => `<button data-cam="${i}" class="${i === P.cam ? 'on' : ''}"><img src="../images/${k.id}.jpg" alt=""></button>`).join('')}</div>
+    <div class="cct">${c.counts.map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
+    }
+    const CA = '#0066ff', CB = '#E07A2E';
+    const sum = a => a.reduce((s, x) => s + x, 0);
+    // smooth line without overshoot: each segment eases out of one point and into the next
+    const smooth = pts => pts.map(([x, y], i) => {
+      if (!i) return `M${x} ${y}`; const p0 = pts[i - 2] || pts[i - 1], [px, py] = pts[i - 1], p3 = pts[i + 1] || [x, y], k = .2, lo = Math.min(py, y), hi = Math.max(py, y), c = v => Math.max(lo, Math.min(hi, v));
+      return `C${px + (x - p0[0]) * k} ${c(py + (y - p0[1]) * k)} ${x - (p3[0] - px) * k} ${c(y - (p3[1] - py) * k)} ${x} ${y}`;
+    }).join('');
+    function spark(arr, col, w = 120, h = 34, fill = true) {
+      const mx = Math.max(1, ...arr), pts = arr.map((v, i) => [i * w / (arr.length - 1), h - 3 - (h - 6) * v / mx]);
+      const id = 'g' + Math.random().toString(36).slice(2, 7);
+      return `<svg viewBox="0 0 ${w} ${h}" class="spk"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${fill ? `<path d="${smooth(pts)}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/>` : ''}<path d="${smooth(pts)}" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${pts[pts.length - 1][0] - 2}" cy="${pts[pts.length - 1][1]}" r="3" fill="${col}"/></svg>`;
+    }
+    // AI looks first: it scans every area, incident type and upkeep problem, and lists what it found. The officer checks the evidence and decides.
+    const FIND = [
+      { id: 'f1', a: 'peenya', inc: 'snatch', up: 'lights', kind: 'link', cam: 0, short: 'Dark streets, more snatchings', h: 'Phone snatchings on Peenya Rd rise when the streetlights go out', acts: ['Ask the civic body to fix the 14 lights first', 'Patrol Peenya Rd 7 to 9 PM until then'] },
+      { id: 'f2', a: 'market', inc: 'snatch', up: 'lights', kind: 'fix', short: 'Lights fixed, fewer snatchings', h: 'Fixing the lights in Market square cut snatchings', acts: ['Ask for the same fix on Peenya Rd'] },
+      { id: 'f3', a: 'ring', inc: 'crash', up: 'pot', kind: 'fix', short: 'Potholes filled, fewer crashes', h: 'Filling the potholes on Ring Rd cut crashes and falls', acts: ['Ask the civic body to check the next 2 km'] },
+      { id: 'f4', a: 'peenya', inc: 'harass', up: 'lights', kind: 'time', cam: 3, short: 'When harassment peaks', h: 'Harassment near Peenya bus stop peaks 7 to 10 PM, Fridays to Sundays', acts: ['Add a patrol pass 7 to 10 PM, Fri to Sun', 'Warn Sajag users walking there then'] },
+    ];
+    const NOLINK = { a: 'metro', h: 'Metro exit: snatchings do not follow the lights' };
+    function evidence(f) {
+      const A = AREAS[f.a], inc = A.inc[f.inc];
+      if (f.kind === 'link') {
+        const p = pattern(f.a, f.inc, f.up); return {
+          line: `${p.ratio.toFixed(1)}× more in weeks with ${p.th}+ ${UP[f.up][0].toLowerCase()}`, conf: p.conf,
+          facts: [[sum(inc.slice(-4)), `${INC[f.inc].toLowerCase()} in the last 4 weeks`], [A.up[f.up][11], `${UP[f.up][0].toLowerCase()} now, up from ${A.up[f.up][0]}`]]
+        };
+      }
+      if (f.kind === 'fix') {
+        const x = fixLine(f.a, f.inc); const p = pattern(f.a, f.inc, f.up); return {
+          line: `${Math.round((1 - x.a / x.b) * 100)}% fewer a week after “${A.fix.t.toLowerCase()}”`, conf: p ? Math.max(80, p.conf) : 84,
+          facts: [[x.b.toFixed(1), 'a week, before the fix'], [x.a.toFixed(1), 'a week, after it']]
+        };
+      }
+      return { line: '6 in 10 reports fall between 7 and 10 PM', conf: 79, facts: [[sum(inc.slice(-4)), `${INC[f.inc].toLowerCase()} in the last 4 weeks`], ['Fri to Sun', 'the worst days']] };
+    }
+    function chart(W, H) {
+      const f = P.f ? FIND.find(x => x.id === P.f) : null;
+      if (f && f.kind === 'time') return timeChart(W, H);
+      const l = 28, r = 24, t = 40, b = 78, cw = W - l - r, xs = i => l + i * cw / 11;
+      const s = AREAS[P.a].inc[P.inc], max = Math.max(4, ...s) * 1.15, ys = v => t + (H - t - b) * (1 - v / max), pts = s.map((v, i) => [xs(i), ys(v)]);
+      let g = `<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CA}" stop-opacity=".18"/><stop offset="1" stop-color="${CA}" stop-opacity="0"/></linearGradient></defs>`;
+      g += `<line x1="${l}" x2="${l + cw}" y1="${ys(0)}" y2="${ys(0)}" stroke="#E4E7EC"/>`;
+      // weeks where the upkeep problem was bad: quiet grey bands behind the line
+      const up = AREAS[P.a].up[P.up], th = UP[P.up][1];
+      up.forEach((v, i) => { if (v >= th) g += `<rect x="${xs(i) - cw / 24}" y="${t - 8}" width="${cw / 12}" height="${ys(0) - t + 8}" fill="#53616C" fill-opacity=".045"/>`; });
+      g += `<path d="${smooth(pts)}L${xs(11)} ${ys(0)}L${l} ${ys(0)}Z" fill="url(#fa)"/><path d="${smooth(pts)}" fill="none" stroke="${CA}" stroke-width="2.6"/>`;
+      g += `<circle cx="${pts[11][0]}" cy="${pts[11][1]}" r="4.5" fill="${CA}" stroke="#fff" stroke-width="2"/>`;
+      const fx = fixLine(P.a);
+      if (fx && fx.a < fx.b * .8) {
+        const x = xs(AREAS[P.a].fix.w) - cw / 22, pct = Math.round((fx.a - fx.b) / fx.b * 100);
+        g += `<line x1="${x}" x2="${x}" y1="${t - 14}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".35" stroke-dasharray="3 4"/><g transform="translate(${x + 8} ${t - 30})"><rect width="112" height="34" rx="9" fill="#fff" stroke="#E4E7EC"/><text x="10" y="14" font-size="10" font-weight="600" fill="#5B6675">${AREAS[P.a].fix.t}</text><text x="10" y="28" font-size="12.5" font-weight="800" fill="#0E1A2B">${String(pct).replace('-', '−')}% after</text></g>`;
+      }
+      if (P.hover != null) { const x = xs(P.hover); g += `<line x1="${x}" x2="${x}" y1="${t}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".25"/><circle cx="${x}" cy="${pts[P.hover][1]}" r="5" fill="${CA}" stroke="#fff" stroke-width="2"/>`; }
+      [0, 3, 6, 9, 11].forEach(i => g += `<text x="${xs(i)}" y="${ys(0) + 16}" text-anchor="middle" font-size="10.5" fill="#8A93A0">${WK[i]}</text>`);
+      const um = Math.max(1, ...up), sy = ys(0) + 26;
+      up.forEach((v, i) => g += `<rect x="${xs(i) - cw / 24 + 1}" y="${sy}" width="${cw / 12 - 2}" height="12" rx="3" fill="#53616C" fill-opacity="${.06 + .6 * v / um}"${P.hover === i ? ' stroke="#0E1A2B"' : ''}/>`);
+      g += `<text x="${l}" y="${sy + 30}" font-size="11" font-weight="600" fill="#5B6675">Above: ${INC[P.inc].toLowerCase()} per week · Below: ${UP[P.up][0].toLowerCase()}, darker = more · Grey bands: ${th}+</text>`;
+      return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-l="${l}" data-w="${cw}">${g}</svg>`;
+    }
+    function timeChart(W, H) {
+      // one grid: days down, hours across, darker = more; bars on top and right give the totals (illustrative)
+      const hrs = ['5 PM', '6', '7', '8', '9', '10', '11', '12 AM'], days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const hv = [4, 9, 22, 26, 24, 18, 7, 3], dv = [8, 9, 8, 11, 19, 24, 21], ht = hv.reduce((a, b) => a + b, 0);
+      const M = days.map((_, d) => hrs.map((_, h) => Math.round(dv[d] * hv[h] / ht * 1.15)));
+      const col = hrs.map((_, h) => M.reduce((s, r) => s + r[h], 0)), row = M.map(r => r.reduce((a, b) => a + b, 0)), mx = Math.max(...M.flat());
+      let pk = [0, 0]; M.forEach((r, d) => r.forEach((v, h) => { if (v > M[pk[0]][pk[1]]) pk = [d, h]; }));
+      const ramp = ['#FBEDED', '#F4CACA', '#E79898', '#D66666', '#C54343', '#8F2B2B'];
+      const l = 48, t = 96, rb = 150, gw = W - l - rb - 20, gh = H - t - 34, cw = gw / 8, ch = gh / 7, top = 50, cmx = Math.max(...col), rmx = Math.max(...row);
+      let g = `<text x="${l}" y="14" font-size="11.5" font-weight="700" fill="#5B6675">Each square: reports at that hour on that day · last 12 weeks</text>`;
+      // hour totals on top
+      col.forEach((v, h) => { const bh = top * .9 * v / cmx, x = l + h * cw + cw * .22, peak = v >= cmx * .7; g += `<rect x="${x}" y="${t - 8 - bh}" width="${cw * .56}" height="${bh}" rx="4" fill="${peak ? '#C54343' : '#F0C4C4'}"/>`; });
+      // the grid
+      M.forEach((r, d) => r.forEach((v, h) => {
+        const x = l + h * cw, y = t + d * ch, k = Math.min(5, Math.floor(v / mx * 5.99)), on = d === pk[0] && h === pk[1];
+        g += `<rect class="hc" data-tip="${days[d]}, ${hrs[h]}${h && h < 7 ? ' PM' : ''}: ${v} reports" x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="7" fill="${ramp[k]}"${on ? ' stroke="#0E1A2B" stroke-width="2.5"' : ''}/>`;
+        if (k >= 3) g += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" pointer-events="none">${v}</text>`;
+      }));
+      days.forEach((n, d) => g += `<text x="${l - 10}" y="${t + d * ch + ch / 2 + 4}" text-anchor="end" font-size="11" font-weight="${dv[d] >= 19 ? 800 : 500}" fill="${dv[d] >= 19 ? '#0E1A2B' : '#8A93A0'}">${n}</text>`);
+      hrs.forEach((n, h) => g += `<text x="${l + h * cw + cw / 2}" y="${t + gh + 18}" text-anchor="middle" font-size="10.5" font-weight="${hv[h] >= 18 ? 800 : 500}" fill="${hv[h] >= 18 ? '#0E1A2B' : '#8A93A0'}">${n}</text>`);
+      // day totals on the right
+      row.forEach((v, d) => { const bw = (rb - 60) * v / rmx, y = t + d * ch + ch * .25, peak = v >= rmx * .7; g += `<rect x="${l + gw + 12}" y="${y}" width="${bw}" height="${ch * .5}" rx="4" fill="${peak ? '#C54343' : '#F0C4C4'}"/><text x="${l + gw + 18 + bw}" y="${y + ch * .25 + 4}" font-size="10.5" font-weight="700" fill="#5B6675">${v}</text>`; });
+      // the peak, named
+      g += `<g transform="translate(${W - 166} 0)"><rect width="160" height="34" rx="9" fill="#0E1A2B"/><text x="12" y="14" font-size="10" font-weight="600" fill="#fff" fill-opacity=".7">Peak · outlined</text><text x="12" y="28" font-size="12.5" font-weight="800" fill="#fff">${days[pk[0]]}, ${hrs[pk[1]]} PM · ${M[pk[0]][pk[1]]} reports</text></g>`;
+      return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-time="1">${g}</svg>`;
+    }
+    function camEv(i) {
+      const c = CAMS[i], [x, y, w, h, lab] = c.box;
+      return `<div class="cam"><img src="../images/${c.id}.jpg" alt="${c.cam}, sample image"><div class="ctop"><i></i>${c.cam}<span>${c.t}</span></div>
+    <div class="cbox${x + w > 70 ? ' r' : ''}${y < 30 ? ' d' : ''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div><div class="cgen">Sample image · AI generated</div></div>`;
+    }
+    function drawChart() { const c = $('pcw'); c.innerHTML = chart(Math.max(400, c.offsetWidth), Math.max(200, c.offsetHeight)); bindHover(); }
+    function bindHover() {
+      const svg = $('pcs'), tip = $('ptip');
+      if (svg.dataset.time) { svg.querySelectorAll('.hc').forEach(c => { c.onmouseenter = e => { const card = $('pcw').parentElement, br = card.getBoundingClientRect(), sc = br.width / card.offsetWidth, r = c.getBoundingClientRect(); tip.innerHTML = '<b>' + c.dataset.tip + '</b>'; tip.style.display = 'block'; tip.style.minWidth = '0'; tip.style.left = ((r.right - br.left) / sc + 6) + 'px'; tip.style.top = ((r.top - br.top) / sc - 4) + 'px'; }; c.onmouseleave = () => { tip.style.display = 'none'; tip.style.minWidth = ''; }; }); return; }
+      svg.onmousemove = e => {
+        const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * svg.viewBox.baseVal.width, i = Math.round((sx - +svg.dataset.l) / (+svg.dataset.w / 11));
+        if (i < 0 || i > 11) { svg.onmouseleave(); return; }
+        if (i !== P.hover) { P.hover = i; drawChart(); }
+        const c = $('pcw').parentElement, br = c.getBoundingClientRect(), sc = br.width / c.offsetWidth;
+        tip.style.display = 'block'; tip.style.left = Math.min((e.clientX - br.left) / sc + 14, c.offsetWidth - 230) + 'px'; tip.style.top = ((e.clientY - br.top) / sc - 20) + 'px';
+        tip.innerHTML = `<b>Week of ${WK[i]} · ${AREAS[P.a].n}</b><div><i style="background:${CA}"></i>${INC[P.inc]}<span>${AREAS[P.a].inc[P.inc][i]}</span></div><div class="tu">${UP[P.up][0]}<span>${AREAS[P.a].up[P.up][i]}</span></div>`;
+      };
+      svg.onmouseleave = () => { tip.style.display = 'none'; if (P.hover != null) { P.hover = null; drawChart(); } };
+    }
+    function pickF(f) { P.f = f.id; P.a = f.a; P.inc = f.inc; P.up = f.up; P.b = null; P.hover = null; }
+    function drawPat() {
+      if (!P.f && !P.explore) pickF(FIND[0]);
+      const f = P.f ? FIND.find(x => x.id === P.f) : null, ev = f && evidence(f);
+      const ring = c => { const r = 12, L = 2 * Math.PI * r; return `<svg class="rg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="${r}" fill="none" stroke="#EEF0F3" stroke-width="3.5"/><circle cx="16" cy="16" r="${r}" fill="none" stroke="#0066ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${L * c / 100} ${L}" transform="rotate(-90 16 16)"/><text x="16" y="19.5" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#0E1A2B">${c}</text></svg>`; };
+      const mini = x => x.kind === 'time' ? `<span class="mb">${[4, 9, 22, 26, 24, 18, 7, 3].map(v => `<i style="height:${4 + v * .85}px;background:${v >= 18 ? '#C54343' : '#F0C4C4'}"></i>`).join('')}</span>` : spark(AREAS[x.a].inc[x.inc], x.kind === 'fix' ? '#287C55' : '#C54343', 64, 28);
+      const list = FIND.map(x => {
+        const e = evidence(x), st = x.kind === 'link' ? pattern(x.a, x.inc, x.up).ratio.toFixed(1) + '×' : x.kind === 'fix' ? '−' + Math.round((1 - fixLine(x.a, x.inc).a / fixLine(x.a, x.inc).b) * 100) + '%' : '7–10 PM', tone = x.kind === 'fix' ? 'good' : x.kind === 'link' ? 'bad' : 'sm';
+        return `<button class="fc${x.id === P.f ? ' on' : ''}" data-f="${x.id}" title="${x.h}"><span class="fs ${tone}">${st}</span><span class="ft"><b>${x.short}</b><small>${AREAS[x.a].n}${x.kind === 'time' ? ' bus stop' : ''}</small></span>${mini(x)}${ring(e.conf)}</button>`;
+      }).join('');
+      const sel = (key, opts) => `<select data-k="${key}">${opts.map(([v, n]) => `<option value="${v}"${P[key] === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+      const head = f ? `<div class="eh"><span class="aib">AI</span><b>${f.h}</b><em>${ev.conf}% sure</em></div>
+      <div class="ef">${ev.facts.map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join('')}<span class="why">Why AI thinks so</span></div>`
+        : `<div class="eh"><b>Check it yourself</b><button class="lk" data-back="1">← Back to what AI found</button></div>
+      <div class="sent">${sel('inc', Object.entries(INC))}<span>on</span>${sel('a', Object.entries(AREAS).map(([k, A]) => [k, A.n]))}<span>with</span>${sel('up', Object.entries(UP).map(([k, v]) => [k, v[0]]))}</div>`;
+      const side = f ? (f.cam != null ? camEv(f.cam) : `<div class="map pm">${patMap()}</div>`) : `<div class="map pm">${patMap()}</div>`;
+      const acts = f ? f.acts.map((a, i) => { const id = f.id + ':' + i, on = P.sent.has(id); return `<button data-send="${id}" class="${on ? 'done' : ''}">${on ? '✓ Sent · you can undo' : a}</button>`; }).join('') : '';
+      $('pat').innerHTML = `
    <div class="fl">
      <div class="flh"><span class="aib">AI</span><b>AI found ${FIND.length} patterns</b><small>Last 12 weeks · you decide</small></div>
      ${list}
      <div class="fc no"><span class="fs">–</span><span class="ft"><b>No link found</b><small>${AREAS[NOLINK.a].n} · lights and snatchings</small></span></div>
-     <button class="lk me${P.explore?' on':''}" data-explore="1">Check it yourself →</button>
+     <button class="lk me${P.explore ? ' on' : ''}" data-explore="1">Check it yourself →</button>
    </div>
    <div class="ev">
      ${head}
      <div class="pcard hero"><div id="pcw"></div><div class="tip" id="ptip"></div></div>
      <div class="eb">
        <div class="es">${side}</div>
-       ${f?`<div class="ea"><small>AI suggests</small>${acts}<p>A pattern, not proof. You decide.</p></div>`:`<div class="ea"><small>No AI here</small><p>Pick any incident, area and upkeep problem to see the weeks for yourself.</p></div>`}
+       ${f ? `<div class="ea"><small>AI suggests</small>${acts}<p>A pattern, not proof. You decide.</p></div>` : `<div class="ea"><small>No AI here</small><p>Pick any incident, area and upkeep problem to see the weeks for yourself.</p></div>`}
      </div>
    </div>`;
-  drawChart();
-  const root=$('pat');
-  root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ P.explore=false; pickF(FIND.find(x=>x.id===b.dataset.f)); drawPat(); });
-  root.querySelectorAll('[data-explore]').forEach(b=>b.onclick=()=>{ P.explore=true; P.f=null; drawPat(); });
-  root.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ P.explore=false; P.f=null; drawPat(); });
-  root.querySelectorAll('select').forEach(s=>s.onchange=()=>{ P[s.dataset.k]=s.value; drawPat(); });
-  root.querySelectorAll('g[data-k]').forEach(g=>g.onclick=()=>{ if(!P.explore) return; P.a=g.dataset.k; drawPat(); });
-  root.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{ const id=b.dataset.send; P.sent.has(id)?P.sent.delete(id):P.sent.add(id); drawPat(); });
-}
+      drawChart();
+      const root = $('pat');
+      root.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { P.explore = false; pickF(FIND.find(x => x.id === b.dataset.f)); drawPat(); });
+      root.querySelectorAll('[data-explore]').forEach(b => b.onclick = () => { P.explore = true; P.f = null; drawPat(); });
+      root.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { P.explore = false; P.f = null; drawPat(); });
+      root.querySelectorAll('select').forEach(s => s.onchange = () => { P[s.dataset.k] = s.value; drawPat(); });
+      root.querySelectorAll('g[data-k]').forEach(g => g.onclick = () => { if (!P.explore) return; P.a = g.dataset.k; drawPat(); });
+      root.querySelectorAll('[data-send]').forEach(b => b.onclick = () => { const id = b.dataset.send; P.sent.has(id) ? P.sent.delete(id) : P.sent.add(id); drawPat(); });
+    }
 
-// ===== Stations: every station, month by month, what happened and where (all illustrative) =====
-const MON=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'], MONF=['December 2025','January 2026','February 2026','March 2026','April 2026','May 2026','June 2026','July 2026','August 2026','September 2026','October 2026','November 2026'];
-const STN=[
-  {id:'PNY',n:'Peenya',you:1,x:165,y:112,spots:[['Peenya Rd, dark stretch',-22,4],['Peenya bus stop',18,-16],['Market square',26,18]]},
-  {id:'JLH',n:'Jalahalli',x:215,y:40,spots:[['Jalahalli Cross',-18,6],['HMT Layout gate',22,-6],['Ring Rd underpass',6,18]]},
-  {id:'YPR',n:'Yeshwanthpur',x:310,y:140,spots:[['Railway station exit',-20,-8],['Tumkur Rd flyover',20,8],['APMC yard',0,22]]},
-  {id:'NDL',n:'Nandini Layout',x:150,y:210,spots:[['1st Block bus stop',-20,-6],['Ward park',18,10],['Main Rd junction',4,-20]]},
-  {id:'RJN',n:'Rajajinagar',x:335,y:228,spots:[['Metro exit',-20,-8],['Navrang junction',18,6],['1st Block market',2,20]]},
-];
-const KIND={
-  crime:{n:'Crimes',ramp:['#FBEDED','#F4CACA','#E79898','#D66666','#C54343','#8F2B2B'],
-    types:[['phone','Phone snatched'],['chain','Chain snatched'],['bag','Bag snatched'],['harass','Harassment'],['follow','Followed or stalked'],['vtheft','Vehicle theft'],['breakin','House break-in'],['fight','Fight or assault']]},
-  up:{n:'Street upkeep',ramp:['#EEF1F4','#D3D9E0','#AEB8C3','#86929F','#5E6B78','#3B4652'],
-    types:[['lights','Streetlights out'],['pot','Potholes'],['water','Waterlogging'],['drain','Open drains'],['garbage','Garbage piles'],['foot','Broken footpaths'],['tree','Fallen trees'],['signal','Signal down']]},
-};
-const Q={kind:'crime',type:'all',st:'PNY',m:11};
-const hash=(...a)=>{ let s=0; a.join('|').split('').forEach((c,i)=>s+=c.charCodeAt(0)*(i+1)*31); const x=Math.sin(s*12.9898)*43758.5453; return x-Math.floor(x); };
-// base level per station and type, then seasons: rain June to September, festivals in October and November
-const BASE={PNY:{phone:4,chain:2,bag:1,harass:3,follow:2,vtheft:3,breakin:1,fight:2,lights:4,pot:6,water:2,drain:2,garbage:5,foot:3,tree:1,signal:1},
-  JLH:{phone:2,chain:1,bag:1,harass:2,follow:1,vtheft:4,breakin:2,fight:1,lights:2,pot:8,water:3,drain:2,garbage:4,foot:2,tree:2,signal:1},
-  YPR:{phone:6,chain:2,bag:3,harass:4,follow:2,vtheft:3,breakin:1,fight:3,lights:3,pot:7,water:5,drain:3,garbage:7,foot:4,tree:1,signal:2},
-  NDL:{phone:2,chain:2,bag:1,harass:2,follow:2,vtheft:2,breakin:3,fight:1,lights:3,pot:4,water:2,drain:4,garbage:3,foot:3,tree:2,signal:1},
-  RJN:{phone:3,chain:3,bag:2,harass:3,follow:1,vtheft:2,breakin:2,fight:2,lights:2,pot:3,water:2,drain:1,garbage:3,foot:2,tree:3,signal:1}};
-function count(st,t,m){
-  let v=BASE[st][t]*(.7+hash(st,t,m)*.7);
-  const rain=m>=6&&m<=9;
-  if(rain&&['water','pot','tree','drain'].includes(t)) v*=t==='water'?3.2:1.8;
-  if(m>=10&&['harass','follow','phone','chain','fight'].includes(t)) v*=1.3;
-  if(st==='PNY'&&t==='lights') v*=1+Math.max(0,m-7)*.9;
-  if(st==='PNY'&&['phone','chain'].includes(t)) v*=1+Math.max(0,m-8)*.5;
-  return Math.round(v);
-}
-const qtypes=()=>KIND[Q.kind].types.filter(([k])=>Q.type==='all'||k===Q.type);
-const total=(st,m)=>qtypes().reduce((s,[k])=>s+count(st,k,m),0);
-function shade(v,max,min=0){ const r=KIND[Q.kind].ramp; return r[Math.max(0,Math.min(5,Math.floor((v-min)/Math.max(1,max-min)*5.99)))]; }
-function grid(rows,cell,lab,sel){
-  // rows: [{id,label,vals[12]}]
-  const all=rows.flatMap(r=>r.vals), max=Math.max(...all), min=Math.min(...all);
-  return `<div class="sg2"><span></span>${MON.map((m,i)=>`<span class="mh${i===Q.m?' on':''}">${m}</span>`).join('')}<span class="mh">Total</span>
-   ${rows.map(r=>`<span class="rl">${r.label}</span>${r.vals.map((v,i)=>{ const bg=shade(v,max,min), dark=(v-min)/Math.max(1,max-min)>.55;
-      return `<i data-${cell}="${r.id}" data-m="${i}" class="${sel(r.id,i)?'sel':''}" style="background:${bg};color:${dark?'#fff':'#0E1A2B'}" data-tip="${r.tip}, ${MONF[i]}: ${v} ${lab}">${v}</i>`; }).join('')}<b class="rt">${r.vals.reduce((a,b)=>a+b,0)}</b>`).join('')}</div>`;
-}
-function stMap(){
-  const S0=STN.find(s=>s.id===Q.st);
-  let g='<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 70 L450 48"/><path d="M-10 176 L450 156"/><path d="M120 -20 L150 290"/><path d="M290 -20 L270 290"/></g>';
-  STN.forEach(s=>{ const on=s.id===Q.st;
-    g+=`<g data-stn="${s.id}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="${on?44:30}" fill="${on?'#0066ff':'#53616C'}" fill-opacity="${on?.07:.05}" stroke="${on?'#0066ff':'#C3C8CF'}" stroke-width="${on?1.5:1}" stroke-dasharray="${on?'':'3 3'}"/>`;
-    if(!on) g+=`<text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#5B6675">${s.n}</text>`;
-    g+='</g>'; });
-  // dots: each case this month in the chosen station, placed around its hot spots
-  const kinds=qtypes(), col=Q.kind==='crime'?'#C54343':'#53616C', spotN=[0,0,0];
-  kinds.forEach(([k],ti)=>{ const c=count(Q.st,k,Q.m); for(let j=0;j<c;j++){ const h1=hash(Q.st,k,j,'s'), sp=h1<.5?0:h1<.8?1:2; spotN[sp]++;
-      const [,dx,dy]=S0.spots[sp], a=hash(Q.st,k,j,Q.m)*6.28, r=3+hash(k,j,'r')*11, x=S0.x+dx+Math.cos(a)*r, y=S0.y+dy+Math.sin(a)*r;
-      g+=Q.kind==='crime'?`<rect x="${x-2.6}" y="${y-2.6}" width="5.2" height="5.2" transform="rotate(45 ${x} ${y})" fill="${col}" fill-opacity=".8"/>`:`<rect x="${x-2.6}" y="${y-2.6}" width="5.2" height="5.2" rx="1.2" fill="${col}" fill-opacity=".8"/>`; } });
-  const top=spotN.indexOf(Math.max(...spotN));
-  S0.spots.forEach(([n,dx,dy],i)=>{ if(i!==top) return; g+=`<text x="${S0.x}" y="${S0.y+58}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">${n} · ${spotN[i]}</text>`; });
-  if(S0.you) g+=`<rect x="${S0.x-8}" y="${S0.y-8}" width="16" height="16" rx="4" fill="#0E1A2B"/><text x="${S0.x}" y="${S0.y+4}" text-anchor="middle" font-size="10" fill="#fff">★</text>`;
-  return {svg:`<svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet">${g}</svg>`,top:S0.spots[top][0]};
-}
-function drawSt(){
-  const K=KIND[Q.kind], S0=STN.find(s=>s.id===Q.st), lab=Q.kind==='crime'?'cases':'reports';
-  const rows1=STN.map(s=>({id:s.id,label:`${s.n}${s.you?' <em>★ You</em>':''}`,tip:s.n,vals:MON.map((_,m)=>total(s.id,m))}));
-  const rows2=K.types.map(([k,n])=>({id:k,label:n,tip:`${S0.n} · ${n}`,vals:MON.map((_,m)=>count(Q.st,k,m))}));
-  const now=total(Q.st,Q.m), prev=Q.m?total(Q.st,Q.m-1):null, ch=prev?Math.round((now-prev)/prev*100):null;
-  const rank=qtypes().map(([k,n])=>[n,count(Q.st,k,Q.m)]).sort((a,b)=>b[1]-a[1]).slice(0,5), rmax=Math.max(1,...rank.map(r=>r[1]));
-  const mp=stMap();
-  // the biggest riser against the same station's average month
-  const ris=K.types.map(([k,n])=>{ const avg=MON.reduce((s,_,m)=>s+count(Q.st,k,m),0)/12; return [n,count(Q.st,k,Q.m)/Math.max(1,avg),count(Q.st,k,Q.m)]; }).filter(r=>r[2]>=5).sort((a,b)=>b[1]-a[1])[0];
-  $('stv').innerHTML=`
+    // ===== Stations: every station, month by month, what happened and where (all illustrative) =====
+    const MON = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], MONF = ['December 2025', 'January 2026', 'February 2026', 'March 2026', 'April 2026', 'May 2026', 'June 2026', 'July 2026', 'August 2026', 'September 2026', 'October 2026', 'November 2026'];
+    const STN = [
+      { id: 'PNY', n: 'Peenya', you: 1, x: 165, y: 112, spots: [['Peenya Rd, dark stretch', -22, 4], ['Peenya bus stop', 18, -16], ['Market square', 26, 18]] },
+      { id: 'JLH', n: 'Jalahalli', x: 215, y: 40, spots: [['Jalahalli Cross', -18, 6], ['HMT Layout gate', 22, -6], ['Ring Rd underpass', 6, 18]] },
+      { id: 'YPR', n: 'Yeshwanthpur', x: 310, y: 140, spots: [['Railway station exit', -20, -8], ['Tumkur Rd flyover', 20, 8], ['APMC yard', 0, 22]] },
+      { id: 'NDL', n: 'Nandini Layout', x: 150, y: 210, spots: [['1st Block bus stop', -20, -6], ['Ward park', 18, 10], ['Main Rd junction', 4, -20]] },
+      { id: 'RJN', n: 'Rajajinagar', x: 335, y: 228, spots: [['Metro exit', -20, -8], ['Navrang junction', 18, 6], ['1st Block market', 2, 20]] },
+    ];
+    const KIND = {
+      crime: {
+        n: 'Crimes', ramp: ['#FBEDED', '#F4CACA', '#E79898', '#D66666', '#C54343', '#8F2B2B'],
+        types: [['phone', 'Phone snatched'], ['chain', 'Chain snatched'], ['bag', 'Bag snatched'], ['harass', 'Harassment'], ['follow', 'Followed or stalked'], ['vtheft', 'Vehicle theft'], ['breakin', 'House break-in'], ['fight', 'Fight or assault']]
+      },
+      up: {
+        n: 'Street upkeep', ramp: ['#EEF1F4', '#D3D9E0', '#AEB8C3', '#86929F', '#5E6B78', '#3B4652'],
+        types: [['lights', 'Streetlights out'], ['pot', 'Potholes'], ['water', 'Waterlogging'], ['drain', 'Open drains'], ['garbage', 'Garbage piles'], ['foot', 'Broken footpaths'], ['tree', 'Fallen trees'], ['signal', 'Signal down']]
+      },
+    };
+    const Q = { kind: 'crime', type: 'all', st: 'PNY', m: 11 };
+    const hash = (...a) => { let s = 0; a.join('|').split('').forEach((c, i) => s += c.charCodeAt(0) * (i + 1) * 31); const x = Math.sin(s * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    // base level per station and type, then seasons: rain June to September, festivals in October and November
+    const BASE = {
+      PNY: { phone: 4, chain: 2, bag: 1, harass: 3, follow: 2, vtheft: 3, breakin: 1, fight: 2, lights: 4, pot: 6, water: 2, drain: 2, garbage: 5, foot: 3, tree: 1, signal: 1 },
+      JLH: { phone: 2, chain: 1, bag: 1, harass: 2, follow: 1, vtheft: 4, breakin: 2, fight: 1, lights: 2, pot: 8, water: 3, drain: 2, garbage: 4, foot: 2, tree: 2, signal: 1 },
+      YPR: { phone: 6, chain: 2, bag: 3, harass: 4, follow: 2, vtheft: 3, breakin: 1, fight: 3, lights: 3, pot: 7, water: 5, drain: 3, garbage: 7, foot: 4, tree: 1, signal: 2 },
+      NDL: { phone: 2, chain: 2, bag: 1, harass: 2, follow: 2, vtheft: 2, breakin: 3, fight: 1, lights: 3, pot: 4, water: 2, drain: 4, garbage: 3, foot: 3, tree: 2, signal: 1 },
+      RJN: { phone: 3, chain: 3, bag: 2, harass: 3, follow: 1, vtheft: 2, breakin: 2, fight: 2, lights: 2, pot: 3, water: 2, drain: 1, garbage: 3, foot: 2, tree: 3, signal: 1 }
+    };
+    function count(st, t, m) {
+      let v = BASE[st][t] * (.7 + hash(st, t, m) * .7);
+      const rain = m >= 6 && m <= 9;
+      if (rain && ['water', 'pot', 'tree', 'drain'].includes(t)) v *= t === 'water' ? 3.2 : 1.8;
+      if (m >= 10 && ['harass', 'follow', 'phone', 'chain', 'fight'].includes(t)) v *= 1.3;
+      if (st === 'PNY' && t === 'lights') v *= 1 + Math.max(0, m - 7) * .9;
+      if (st === 'PNY' && ['phone', 'chain'].includes(t)) v *= 1 + Math.max(0, m - 8) * .5;
+      return Math.round(v);
+    }
+    const qtypes = () => KIND[Q.kind].types.filter(([k]) => Q.type === 'all' || k === Q.type);
+    const total = (st, m) => qtypes().reduce((s, [k]) => s + count(st, k, m), 0);
+    function shade(v, max, min = 0) { const r = KIND[Q.kind].ramp; return r[Math.max(0, Math.min(5, Math.floor((v - min) / Math.max(1, max - min) * 5.99)))]; }
+    function grid(rows, cell, lab, sel) {
+      // rows: [{id,label,vals[12]}]
+      const all = rows.flatMap(r => r.vals), max = Math.max(...all), min = Math.min(...all);
+      return `<div class="sg2"><span></span>${MON.map((m, i) => `<span class="mh${i === Q.m ? ' on' : ''}">${m}</span>`).join('')}<span class="mh">Total</span>
+   ${rows.map(r => `<span class="rl">${r.label}</span>${r.vals.map((v, i) => {
+        const bg = shade(v, max, min), dark = (v - min) / Math.max(1, max - min) > .55;
+        return `<i data-${cell}="${r.id}" data-m="${i}" class="${sel(r.id, i) ? 'sel' : ''}" style="background:${bg};color:${dark ? '#fff' : '#0E1A2B'}" data-tip="${r.tip}, ${MONF[i]}: ${v} ${lab}">${v}</i>`;
+      }).join('')}<b class="rt">${r.vals.reduce((a, b) => a + b, 0)}</b>`).join('')}</div>`;
+    }
+    function stMap() {
+      const S0 = STN.find(s => s.id === Q.st);
+      let g = '<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 70 L450 48"/><path d="M-10 176 L450 156"/><path d="M120 -20 L150 290"/><path d="M290 -20 L270 290"/></g>';
+      STN.forEach(s => {
+        const on = s.id === Q.st;
+        g += `<g data-stn="${s.id}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="${on ? 44 : 30}" fill="${on ? '#0066ff' : '#53616C'}" fill-opacity="${on ? .07 : .05}" stroke="${on ? '#0066ff' : '#C3C8CF'}" stroke-width="${on ? 1.5 : 1}" stroke-dasharray="${on ? '' : '3 3'}"/>`;
+        if (!on) g += `<text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#5B6675">${s.n}</text>`;
+        g += '</g>';
+      });
+      // dots: each case this month in the chosen station, placed around its hot spots
+      const kinds = qtypes(), col = Q.kind === 'crime' ? '#C54343' : '#53616C', spotN = [0, 0, 0];
+      kinds.forEach(([k], ti) => {
+        const c = count(Q.st, k, Q.m); for (let j = 0; j < c; j++) {
+          const h1 = hash(Q.st, k, j, 's'), sp = h1 < .5 ? 0 : h1 < .8 ? 1 : 2; spotN[sp]++;
+          const [, dx, dy] = S0.spots[sp], a = hash(Q.st, k, j, Q.m) * 6.28, r = 3 + hash(k, j, 'r') * 11, x = S0.x + dx + Math.cos(a) * r, y = S0.y + dy + Math.sin(a) * r;
+          g += Q.kind === 'crime' ? `<rect x="${x - 2.6}" y="${y - 2.6}" width="5.2" height="5.2" transform="rotate(45 ${x} ${y})" fill="${col}" fill-opacity=".8"/>` : `<rect x="${x - 2.6}" y="${y - 2.6}" width="5.2" height="5.2" rx="1.2" fill="${col}" fill-opacity=".8"/>`;
+        }
+      });
+      const top = spotN.indexOf(Math.max(...spotN));
+      S0.spots.forEach(([n, dx, dy], i) => { if (i !== top) return; g += `<text x="${S0.x}" y="${S0.y + 58}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">${n} · ${spotN[i]}</text>`; });
+      if (S0.you) g += `<rect x="${S0.x - 8}" y="${S0.y - 8}" width="16" height="16" rx="4" fill="#0E1A2B"/><text x="${S0.x}" y="${S0.y + 4}" text-anchor="middle" font-size="10" fill="#fff">★</text>`;
+      return { svg: `<svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet">${g}</svg>`, top: S0.spots[top][0] };
+    }
+    function drawSt() {
+      const K = KIND[Q.kind], S0 = STN.find(s => s.id === Q.st), lab = Q.kind === 'crime' ? 'cases' : 'reports';
+      const rows1 = STN.map(s => ({ id: s.id, label: `${s.n}${s.you ? ' <em>★ You</em>' : ''}`, tip: s.n, vals: MON.map((_, m) => total(s.id, m)) }));
+      const rows2 = K.types.map(([k, n]) => ({ id: k, label: n, tip: `${S0.n} · ${n}`, vals: MON.map((_, m) => count(Q.st, k, m)) }));
+      const now = total(Q.st, Q.m), prev = Q.m ? total(Q.st, Q.m - 1) : null, ch = prev ? Math.round((now - prev) / prev * 100) : null;
+      const rank = qtypes().map(([k, n]) => [n, count(Q.st, k, Q.m)]).sort((a, b) => b[1] - a[1]).slice(0, 5), rmax = Math.max(1, ...rank.map(r => r[1]));
+      const mp = stMap();
+      // the biggest riser against the same station's average month
+      const ris = K.types.map(([k, n]) => { const avg = MON.reduce((s, _, m) => s + count(Q.st, k, m), 0) / 12; return [n, count(Q.st, k, Q.m) / Math.max(1, avg), count(Q.st, k, Q.m)]; }).filter(r => r[2] >= 5).sort((a, b) => b[1] - a[1])[0];
+      $('stv').innerHTML = `
    <div class="pl">
-     <div class="sent"><div class="seg2">${Object.entries(KIND).map(([k,v])=>`<button data-kind="${k}" class="${Q.kind===k?'on':''}">${v.n}</button>`).join('')}</div>
-       <select data-q="type"><option value="all">All types</option>${K.types.map(([k,n])=>`<option value="${k}"${Q.type===k?' selected':''}>${n}</option>`).join('')}</select>
+     <div class="sent"><div class="seg2">${Object.entries(KIND).map(([k, v]) => `<button data-kind="${k}" class="${Q.kind === k ? 'on' : ''}">${v.n}</button>`).join('')}</div>
+       <select data-q="type"><option value="all">All types</option>${K.types.map(([k, n]) => `<option value="${k}"${Q.type === k ? ' selected' : ''}>${n}</option>`).join('')}</select>
        <em class="rng">December 2025 to November 2026</em></div>
      <div class="pcard"><div class="ph"><b>Each station, month by month</b><span class="hint">Click a month to see what happened and where</span></div>
-       ${grid(rows1,'st',lab,(id,i)=>id===Q.st&&i===Q.m)}</div>
+       ${grid(rows1, 'st', lab, (id, i) => id === Q.st && i === Q.m)}</div>
      <div class="pcard"><div class="ph"><b>${S0.n}: what happened each month</b></div>
-       ${grid(rows2,'ty',lab,(id,i)=>i===Q.m&&(Q.type===id))}</div>
+       ${grid(rows2, 'ty', lab, (id, i) => i === Q.m && (Q.type === id))}</div>
    </div>
    <div class="pr">
-     <div class="sd"><small>${S0.n} station · ${MONF[Q.m]}</small><div class="bn"><b>${now}</b><span class="nt">${Q.type==='all'?K.n.toLowerCase():KIND[Q.kind].types.find(t=>t[0]===Q.type)[1].toLowerCase()}</span>${ch!=null?`<span class="${ch>0?'up':'dn'}">${ch>0?'↑':'↓'} ${Math.abs(ch)}% vs ${MON[Q.m-1]}</span>`:''}</div></div>
-     <div class="map sm2">${mp.svg}<div class="leg"><span><i class="sh ${Q.kind==='crime'?'d':''}"></i>One ${Q.kind==='crime'?'case':'report'}</span><span>Most: ${mp.top}</span></div></div>
-     <div class="pcard rk"><div class="ph"><b>Most common</b></div>${rank.map(([n,v])=>`<div class="rr"><span>${n}</span><i><b style="width:${v/rmax*100}%;background:${Q.kind==='crime'?'#C54343':'#53616C'}"></b></i><em>${v}</em></div>`).join('')}</div>
-     ${ris&&ris[1]>=1.4?`<div class="ins sm"><div class="il"><span class="aib">AI</span>Stands out</div><p>${ris[0]}: ${ris[2]} this month, ${ris[1].toFixed(1)}× a usual month</p></div>`:''}
+     <div class="sd"><small>${S0.n} station · ${MONF[Q.m]}</small><div class="bn"><b>${now}</b><span class="nt">${Q.type === 'all' ? K.n.toLowerCase() : KIND[Q.kind].types.find(t => t[0] === Q.type)[1].toLowerCase()}</span>${ch != null ? `<span class="${ch > 0 ? 'up' : 'dn'}">${ch > 0 ? '↑' : '↓'} ${Math.abs(ch)}% vs ${MON[Q.m - 1]}</span>` : ''}</div></div>
+     <div class="map sm2">${mp.svg}<div class="leg"><span><i class="sh ${Q.kind === 'crime' ? 'd' : ''}"></i>One ${Q.kind === 'crime' ? 'case' : 'report'}</span><span>Most: ${mp.top}</span></div></div>
+     <div class="pcard rk"><div class="ph"><b>Most common</b></div>${rank.map(([n, v]) => `<div class="rr"><span>${n}</span><i><b style="width:${v / rmax * 100}%;background:${Q.kind === 'crime' ? '#C54343' : '#53616C'}"></b></i><em>${v}</em></div>`).join('')}</div>
+     ${ris && ris[1] >= 1.4 ? `<div class="ins sm"><div class="il"><span class="aib">AI</span>Stands out</div><p>${ris[0]}: ${ris[2]} this month, ${ris[1].toFixed(1)}× a usual month</p></div>` : ''}
    </div>`;
-  const root=$('stv');
-  root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ Q.kind=b.dataset.kind; Q.type='all'; drawSt(); });
-  root.querySelector('[data-q="type"]').onchange=e=>{ Q.type=e.target.value; drawSt(); };
-  root.querySelectorAll('i[data-st]').forEach(c=>c.onclick=()=>{ Q.st=c.dataset.st; Q.m=+c.dataset.m; drawSt(); });
-  root.querySelectorAll('i[data-ty]').forEach(c=>c.onclick=()=>{ Q.type=c.dataset.ty; Q.m=+c.dataset.m; drawSt(); });
-  root.querySelectorAll('g[data-stn]').forEach(g=>g.onclick=()=>{ Q.st=g.dataset.stn; drawSt(); });
-  root.querySelectorAll('.sg2 i').forEach(c=>{ c.onmouseenter=()=>{ const t=$('htip'); t.textContent=c.dataset.tip; t.style.display='block'; const r=c.getBoundingClientRect(), ar=$('app').getBoundingClientRect(), sc=ar.width/1280; t.style.left=((r.left-ar.left)/sc)+'px'; t.style.top=((r.top-ar.top)/sc-34)+'px'; }; c.onmouseleave=()=>$('htip').style.display='none'; });
-}
+      const root = $('stv');
+      root.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { Q.kind = b.dataset.kind; Q.type = 'all'; drawSt(); });
+      root.querySelector('[data-q="type"]').onchange = e => { Q.type = e.target.value; drawSt(); };
+      root.querySelectorAll('i[data-st]').forEach(c => c.onclick = () => { Q.st = c.dataset.st; Q.m = +c.dataset.m; drawSt(); });
+      root.querySelectorAll('i[data-ty]').forEach(c => c.onclick = () => { Q.type = c.dataset.ty; Q.m = +c.dataset.m; drawSt(); });
+      root.querySelectorAll('g[data-stn]').forEach(g => g.onclick = () => { Q.st = g.dataset.stn; drawSt(); });
+      root.querySelectorAll('.sg2 i').forEach(c => { c.onmouseenter = () => { const t = $('htip'); t.textContent = c.dataset.tip; t.style.display = 'block'; const r = c.getBoundingClientRect(), ar = $('app').getBoundingClientRect(), sc = ar.width / 1280; t.style.left = ((r.left - ar.left) / sc) + 'px'; t.style.top = ((r.top - ar.top) / sc - 34) + 'px'; }; c.onmouseleave = () => $('htip').style.display = 'none'; });
+    }
 
-// ===== Case investigation: AI checks available nearby CCTV footage and matches against police records (illustrative) =====
-const INV={
-  C2:{
-    title:'Chain snatched · Peenya Rd, dark stretch',
-    meta:'Reported 9:04 PM · Gold chain, two men on a black bike',
-    clues:['Black 150cc bike','Pillion in dark red jacket','Partial plate KA-04-··-48··','Exit: Peenya Rd → Jalahalli'],
-    cams:[
-      {img:'cctv-snatch-1.jpg',cam:'Cam 14 · Peenya Rd, dark stretch',t:'9:03 PM',dist:'80 m from pin',
-       box:[44,42,24,34,'Bike · 2 riders · red jacket'],note:'Matches reporter’s time & direction'},
-      {img:'cctv-snatch-2.jpg',cam:'Cam 12 · 8th Cross junction',t:'9:06 PM',dist:'420 m east',
-       box:[48,48,22,28,'Partial plate KA-04-··-48··'],note:'Same bike heading toward Jalahalli'},
-      {img:'cctv-1.jpg',cam:'Cam 15 · Peenya bus stop',t:'8:58 PM',dist:'300 m west',
-       box:[61,51,10,30,'Same bike circling 6 min prior'],note:'Seen passing slowly before the snatching'},
-    ],
-    recs:[
-      {id:'r1',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:82,
-       ev:[
-         ['Vehicle no. matched','KA-04-EM-4812 · fits KA-04-··-48··',1],
-         ['Bike & clothing','Black 150cc · red jacket (Cam 14)',1],
-         ['Exit route','Peenya Rd → Jalahalli (Cam 12)',1],
-         ['Past record','2 prior chain snatchings · on bail',1]
-       ],
-       why:'Linked bike KA-04-EM-4812 matches the partial plate on Cam 12, and the Peenya–Jalahalli exit matches his Oct 14 & Oct 29 FIRs.',
-       meta:'Last known: Jalahalli Cross · Out on bail (Peenya PS)',
-       fir:'FIR #312/2025 (Peenya PS) & FIR #188/2025 (Jalahalli PS). Pillion snatching on black Pulsar, 8–10 PM window.'},
-      {id:'r2',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:64,
-       ev:[
-         ['Clothing & build','Dark red jacket · similar build',1],
-         ['Prior area','Booked near Ring Rd (Nov 4)',1],
-         ['Vehicle no.','No plate link confirmed yet',0],
-         ['Past record','1 prior theft · Yeshwanthpur PS',1]
-       ],
-       why:'Matches rider build and red-jacket description from an earlier Nov 4 complaint near Ring Rd. No vehicle plate match yet.',
-       meta:'Last known: Yeshwanthpur · History: 1 prior theft',
-       fir:'FIR #401/2025 (Yeshwanthpur PS). Two-wheeler snatching, dark stretch, no weapon.'},
-    ]
-  },
-  C1:{
-    title:'Phone snatched · Peenya Rd',
-    meta:'Reported 9:09 PM · Raised from a lent phone · IMEI saved',
-    clues:['Black commuter bike','Single rider · dark helmet','Heading north on Tumkur Rd','IMEI flagged for CEIR'],
-    cams:[
-      {img:'cctv-1.jpg',cam:'Cam 14 · Peenya Rd, dark stretch',t:'9:11 PM',dist:'110 m from pin',
-       box:[61,51,10,30,'Bike · fast exit · 9:11 PM'],note:'2 min after complaint timestamp'},
-      {img:'cctv-snatch-2.jpg',cam:'Cam 12 · 8th Cross junction',t:'9:14 PM',dist:'450 m north',
-       box:[48,48,22,28,'Same rider turning to Ring Rd'],note:'Tracked across 2 consecutive cameras'},
-      {img:'cctv-4.jpg',cam:'Cam 15 · Peenya bus stop',t:'9:05 PM',dist:'250 m south',
-       box:[66,24,17,26,'Dark stretch · 2 lights out'],note:'Low visibility where phone was snatched'},
-    ],
-    recs:[
-      {id:'r3',img:'rec-suspect-2.jpg',name:'Suresh M.',rec:'Record #BLR-2023-902',pct:74,
-       ev:[
-         ['Vehicle no. matched','KA-02-HQ-7194 · flagged Oct 22',1],
-         ['Exit route','Tumkur Rd → Ring Rd (Cam 12)',1],
-         ['Modus operandi','Bus-stop phone snatch · 8:30–10 PM',1],
-         ['Helmet / bike','Black commuter bike · dark helmet',1]
-       ],
-       why:'Linked bike KA-02-HQ-7194 was flagged in an Oct 22 phone snatching, and the fast exit toward Ring Rd matches his prior MO.',
-       meta:'Last known: Yeshwanthpur · Active lookout',
-       fir:'FIR #401/2025 (Yeshwanthpur PS). Phone snatching near bus stops, 8:30–10 PM.'},
-      {id:'r4',img:'rec-suspect-1.jpg',name:'Ramesh K.',rec:'Record #BLR-2024-418',pct:58,
-       ev:[
-         ['Active window','Peenya–Jalahalli after 9 PM',1],
-         ['Rider count','Usually 2 riders (1 seen here)',0]
-       ],
-       why:'Active in Peenya–Jalahalli corridor after 9 PM, though usually operates with a pillion rider.',
-       meta:'Last known: Jalahalli Cross · Out on bail',
-       fir:'FIR #312/2025 (Peenya PS). Usually two-person bike team.'},
-    ]
-  }
-};
-const IV={id:'C2',cam:0,flag:new Set(),dis:new Set(),fir:new Set(),from:'desk'};
-function openInv(id,from='desk'){ IV.id=INV[id]?id:'C2'; IV.cam=0; IV.from=from; setView('inv'); }
-function drawInv(){
-  const d=INV[IV.id], c=d.cams[IV.cam], [x,y,w,h,lab]=c.box;
-  $('inv').innerHTML=`
+    // ===== Case investigation: AI checks available nearby CCTV footage and matches against police records (illustrative) =====
+    const INV = {
+      C2: {
+        title: 'Chain snatched · Peenya Rd, dark stretch',
+        meta: 'Reported 9:04 PM · Gold chain, two men on a black bike',
+        clues: ['Black 150cc bike', 'Pillion in dark red jacket', 'Partial plate KA-04-··-48··', 'Exit: Peenya Rd → Jalahalli'],
+        cams: [
+          {
+            img: 'cctv-snatch-1.jpg', cam: 'Cam 14 · Peenya Rd, dark stretch', t: '9:03 PM', dist: '80 m from pin',
+            box: [44, 42, 24, 34, 'Bike · 2 riders · red jacket'], note: 'Matches reporter’s time & direction'
+          },
+          {
+            img: 'cctv-snatch-2.jpg', cam: 'Cam 12 · 8th Cross junction', t: '9:06 PM', dist: '420 m east',
+            box: [48, 48, 22, 28, 'Partial plate KA-04-··-48··'], note: 'Same bike heading toward Jalahalli'
+          },
+          {
+            img: 'cctv-1.jpg', cam: 'Cam 15 · Peenya bus stop', t: '8:58 PM', dist: '300 m west',
+            box: [61, 51, 10, 30, 'Same bike circling 6 min prior'], note: 'Seen passing slowly before the snatching'
+          },
+        ],
+        recs: [
+          {
+            id: 'r1', img: 'rec-suspect-1.jpg', name: 'Ramesh K.', rec: 'Record #BLR-2024-418', pct: 82,
+            ev: [
+              ['Vehicle no. matched', 'KA-04-EM-4812 · fits KA-04-··-48··', 1],
+              ['Bike & clothing', 'Black 150cc · red jacket (Cam 14)', 1],
+              ['Exit route', 'Peenya Rd → Jalahalli (Cam 12)', 1],
+              ['Past record', '2 prior chain snatchings · on bail', 1]
+            ],
+            why: 'Linked bike KA-04-EM-4812 matches the partial plate on Cam 12, and the Peenya–Jalahalli exit matches his Oct 14 & Oct 29 FIRs.',
+            meta: 'Last known: Jalahalli Cross · Out on bail (Peenya PS)',
+            fir: 'FIR #312/2025 (Peenya PS) & FIR #188/2025 (Jalahalli PS). Pillion snatching on black Pulsar, 8–10 PM window.'
+          },
+          {
+            id: 'r2', img: 'rec-suspect-2.jpg', name: 'Suresh M.', rec: 'Record #BLR-2023-902', pct: 64,
+            ev: [
+              ['Clothing & build', 'Dark red jacket · similar build', 1],
+              ['Prior area', 'Booked near Ring Rd (Nov 4)', 1],
+              ['Vehicle no.', 'No plate link confirmed yet', 0],
+              ['Past record', '1 prior theft · Yeshwanthpur PS', 1]
+            ],
+            why: 'Matches rider build and red-jacket description from an earlier Nov 4 complaint near Ring Rd. No vehicle plate match yet.',
+            meta: 'Last known: Yeshwanthpur · History: 1 prior theft',
+            fir: 'FIR #401/2025 (Yeshwanthpur PS). Two-wheeler snatching, dark stretch, no weapon.'
+          },
+        ]
+      },
+      C1: {
+        title: 'Phone snatched · Peenya Rd',
+        meta: 'Reported 9:09 PM · Raised from a lent phone · IMEI saved',
+        clues: ['Black commuter bike', 'Single rider · dark helmet', 'Heading north on Tumkur Rd', 'IMEI flagged for CEIR'],
+        cams: [
+          {
+            img: 'cctv-1.jpg', cam: 'Cam 14 · Peenya Rd, dark stretch', t: '9:11 PM', dist: '110 m from pin',
+            box: [61, 51, 10, 30, 'Bike · fast exit · 9:11 PM'], note: '2 min after complaint timestamp'
+          },
+          {
+            img: 'cctv-snatch-2.jpg', cam: 'Cam 12 · 8th Cross junction', t: '9:14 PM', dist: '450 m north',
+            box: [48, 48, 22, 28, 'Same rider turning to Ring Rd'], note: 'Tracked across 2 consecutive cameras'
+          },
+          {
+            img: 'cctv-4.jpg', cam: 'Cam 15 · Peenya bus stop', t: '9:05 PM', dist: '250 m south',
+            box: [66, 24, 17, 26, 'Dark stretch · 2 lights out'], note: 'Low visibility where phone was snatched'
+          },
+        ],
+        recs: [
+          {
+            id: 'r3', img: 'rec-suspect-2.jpg', name: 'Suresh M.', rec: 'Record #BLR-2023-902', pct: 74,
+            ev: [
+              ['Vehicle no. matched', 'KA-02-HQ-7194 · flagged Oct 22', 1],
+              ['Exit route', 'Tumkur Rd → Ring Rd (Cam 12)', 1],
+              ['Modus operandi', 'Bus-stop phone snatch · 8:30–10 PM', 1],
+              ['Helmet / bike', 'Black commuter bike · dark helmet', 1]
+            ],
+            why: 'Linked bike KA-02-HQ-7194 was flagged in an Oct 22 phone snatching, and the fast exit toward Ring Rd matches his prior MO.',
+            meta: 'Last known: Yeshwanthpur · Active lookout',
+            fir: 'FIR #401/2025 (Yeshwanthpur PS). Phone snatching near bus stops, 8:30–10 PM.'
+          },
+          {
+            id: 'r4', img: 'rec-suspect-1.jpg', name: 'Ramesh K.', rec: 'Record #BLR-2024-418', pct: 58,
+            ev: [
+              ['Active window', 'Peenya–Jalahalli after 9 PM', 1],
+              ['Rider count', 'Usually 2 riders (1 seen here)', 0]
+            ],
+            why: 'Active in Peenya–Jalahalli corridor after 9 PM, though usually operates with a pillion rider.',
+            meta: 'Last known: Jalahalli Cross · Out on bail',
+            fir: 'FIR #312/2025 (Peenya PS). Usually two-person bike team.'
+          },
+        ]
+      }
+    };
+    const IV = { id: 'C2', cam: 0, flag: new Set(), dis: new Set(), fir: new Set(), from: 'desk' };
+    function openInv(id, from = 'desk') { IV.id = INV[id] ? id : 'C2'; IV.cam = 0; IV.from = from; setView('inv'); }
+    function drawInv() {
+      const d = INV[IV.id], c = d.cams[IV.cam], [x, y, w, h, lab] = c.box;
+      $('inv').innerHTML = `
    <div class="inv-hd">
      <button class="inv-bk" id="invBack">← Live desk</button>
      <b>${d.title}</b>
@@ -1044,72 +1229,75 @@ function drawInv(){
        <div class="inv-cam">
          <img src="../images/${c.img}" alt="${c.cam}">
          <div class="ctop"><i></i>${c.cam}<span>${c.t} · ${c.dist}</span></div>
-         <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>${lab}</em></div>
+         <div class="cbox${x + w > 70 ? ' r' : ''}${y < 30 ? ' d' : ''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>${lab}</em></div>
        </div>
        <div class="inv-cams">
-         ${d.cams.map((m,i)=>`<button class="icm${i===IV.cam?' on':''}" data-icam="${i}"><img src="../images/${m.img}" alt="${m.cam}"><span><b>${m.cam.split('·')[0].trim()} · ${m.t}</b><small>${m.dist}</small></span></button>`).join('')}
+         ${d.cams.map((m, i) => `<button class="icm${i === IV.cam ? ' on' : ''}" data-icam="${i}"><img src="../images/${m.img}" alt="${m.cam}"><span><b>${m.cam.split('·')[0].trim()} · ${m.t}</b><small>${m.dist}</small></span></button>`).join('')}
        </div>
        <div class="tl">
          <div class="tl-n"><em>${d.cams[0].t}</em><b>${d.cams[0].cam.split('·')[0].trim()} · Spotted</b></div>
          <span class="tl-a">→</span>
-         <div class="tl-n"><em>Incident</em><b>${d.title.split('·')[1]?.trim()||'Pin'}</b></div>
+         <div class="tl-n"><em>Incident</em><b>${d.title.split('·')[1]?.trim() || 'Pin'}</b></div>
          <span class="tl-a">→</span>
          <div class="tl-n"><em>${d.cams[1].t}</em><b>${d.cams[1].cam.split('·')[0].trim()} · Exit</b></div>
        </div>
-       <div class="inv-clues"><em>Clues</em>${d.clues.map(t=>`<span>${t}</span>`).join('')}</div>
+       <div class="inv-clues"><em>Clues</em>${d.clues.map(t => `<span>${t}</span>`).join('')}</div>
      </div>
      <div class="inv-r">
        <div class="inv-rh"><span class="aib">AI</span><b>Record matches</b><small>Ranked by vehicle, MO &amp; route</small></div>
        <div class="rec-list">
-         ${d.recs.map(r=>{ const fl=IV.flag.has(r.id), dm=IV.dis.has(r.id), fr=IV.fir.has(r.id);
-           return `<div class="rec${dm?' dim':''}">
+         ${d.recs.map(r => {
+        const fl = IV.flag.has(r.id), dm = IV.dis.has(r.id), fr = IV.fir.has(r.id);
+        return `<div class="rec${dm ? ' dim' : ''}">
              <div class="rec-top">
                <img src="../images/${r.img}" alt="${r.name}">
                <div class="rec-id"><b>${r.name} · ${r.rec}</b><small>${r.meta}</small></div>
-               <span class="rec-pct${r.pct>=75?' hi':''}">${r.pct}% match</span>
+               <span class="rec-pct${r.pct >= 75 ? ' hi' : ''}">${r.pct}% match</span>
              </div>
-             <div class="rec-ev">${r.ev.map(([k,v,hit])=>`<div class="ev-i${hit?' hit':''}"><i>${hit?'✓':'?'}</i><span><b>${k}</b>${v}</span></div>`).join('')}</div>
-             ${fr?`<div class="rec-fir"><b>FIR:</b> ${r.fir}</div>`:''}
+             <div class="rec-ev">${r.ev.map(([k, v, hit]) => `<div class="ev-i${hit ? ' hit' : ''}"><i>${hit ? '✓' : '?'}</i><span><b>${k}</b>${v}</span></div>`).join('')}</div>
+             ${fr ? `<div class="rec-fir"><b>FIR:</b> ${r.fir}</div>` : ''}
              <div class="rec-acts">
-               <button class="${fl?'done':'pri'}" data-flag="${r.id}">${fl?'✓ Flagged to patrols · undo':'Flag for patrol & BOLO'}</button>
-               <button data-fir="${r.id}">${fr?'Hide FIR summary':'View FIR summary'}</button>
-               <button class="dis" data-dis="${r.id}">${dm?'Restore':'Dismiss'}</button>
+               <button class="${fl ? 'done' : 'pri'}" data-flag="${r.id}">${fl ? '✓ Flagged to patrols · undo' : 'Flag for patrol & BOLO'}</button>
+               <button data-fir="${r.id}">${fr ? 'Hide FIR summary' : 'View FIR summary'}</button>
+               <button class="dis" data-dis="${r.id}">${dm ? 'Restore' : 'Dismiss'}</button>
              </div>
-           </div>`; }).join('')}
+           </div>`;
+      }).join('')}
        </div>
        <div class="inv-rule">AI checks nearby cameras &amp; past records one step ahead. The officer verifies every lead before alerting patrols.</div>
      </div>
    </div>`;
-  const root=$('inv');
-  $('invBack').onclick=()=>setView('desk');
-  root.querySelectorAll('[data-icam]').forEach(b=>b.onclick=()=>{ IV.cam=+b.dataset.icam; drawInv(); });
-  root.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{ const id=b.dataset.flag; IV.flag.has(id)?IV.flag.delete(id):IV.flag.add(id); drawInv(); });
-  root.querySelectorAll('[data-fir]').forEach(b=>b.onclick=()=>{ const id=b.dataset.fir; IV.fir.has(id)?IV.fir.delete(id):IV.fir.add(id); drawInv(); });
-  root.querySelectorAll('[data-dis]').forEach(b=>b.onclick=()=>{ const id=b.dataset.dis; IV.dis.has(id)?IV.dis.delete(id):IV.dis.add(id); drawInv(); });
-}
+      const root = $('inv');
+      $('invBack').onclick = () => setView('desk');
+      root.querySelectorAll('[data-icam]').forEach(b => b.onclick = () => { IV.cam = +b.dataset.icam; drawInv(); });
+      root.querySelectorAll('[data-flag]').forEach(b => b.onclick = () => { const id = b.dataset.flag; IV.flag.has(id) ? IV.flag.delete(id) : IV.flag.add(id); drawInv(); });
+      root.querySelectorAll('[data-fir]').forEach(b => b.onclick = () => { const id = b.dataset.fir; IV.fir.has(id) ? IV.fir.delete(id) : IV.fir.add(id); drawInv(); });
+      root.querySelectorAll('[data-dis]').forEach(b => b.onclick = () => { const id = b.dataset.dis; IV.dis.has(id) ? IV.dis.delete(id) : IV.dis.add(id); drawInv(); });
+    }
 
-function setView(v){
-  P.view=v; [['vDesk','desk'],['vPat','pat'],['vSt','st']].forEach(([id,k])=>$(id).classList.toggle('on',v===k||(v==='inv'&&k==='desk')));
-  document.querySelector('.body').style.display=v==='desk'?'':'none'; $('pat').style.display=v==='pat'?'':'none'; $('stv').style.display=v==='st'?'':'none'; $('inv').style.display=v==='inv'?'':'none';
-  document.querySelector('.top .seg.modes').style.visibility=v==='desk'?'':'hidden';
-  if(v==='pat') drawPat(); if(v==='st') drawSt(); if(v==='inv') drawInv();
-}
-$('vDesk').onclick=()=>setView('desk');
-$('vPat').onclick=()=>setView('pat');
-$('vSt').onclick=()=>setView('st');
+    function setView(v) {
+      P.view = v;[['vDesk', 'desk'], ['vPat', 'pat'], ['vSt', 'st']].forEach(([id, k]) => $(id).classList.toggle('on', v === k || (v === 'inv' && k === 'desk')));
+      document.querySelector('.body').style.display = v === 'desk' ? '' : 'none'; $('pat').style.display = v === 'pat' ? '' : 'none'; $('stv').style.display = v === 'st' ? '' : 'none'; $('inv').style.display = v === 'inv' ? '' : 'none';
+      document.querySelector('.top .seg.modes').style.visibility = v === 'desk' ? '' : 'hidden';
+      if (v === 'pat') drawPat(); if (v === 'st') drawSt(); if (v === 'inv') drawInv();
+    }
+    $('vDesk').onclick = () => setView('desk');
+    $('vPat').onclick = () => setView('pat');
+    $('vSt').onclick = () => setView('st');
 
-function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a.style.transform=`scale(${s})`; a.style.left=(innerWidth-1280*s)/2+'px'; a.style.top=(innerHeight-720*s)/2+'px'; }
-addEventListener('resize',fit); fit();
-// inside the board: hand slide keys back to the deck
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sel){ e.preventDefault(); e.stopPropagation(); S.sel=null; render(); return; } if(e.key==='Escape'&&S.big){ e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if(parent!==window&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace','n','N'].includes(e.key)){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
-setMode(location.hash==='#mob'?'mob':'normal');
-if(location.hash==='#mob') setTimeout(()=>{ S.tab='st'; render(); },3600);
-if(location.hash==='#pat') setView('pat');
-if(location.hash.startsWith('#pat-')){ P.f=location.hash.slice(5); const f=FIND.find(x=>x.id===P.f); if(f) pickF(f); setView('pat'); }
-if(location.hash==='#st') setView('st');
-if(location.hash.startsWith('#inv-')){ setMode('surge'); S.streaming=false; S.shown=[...ORDER]; S.sel=location.hash.slice(5); render(); openInv(S.sel); }
-if(location.hash.startsWith('#case-')){ S.sel=location.hash.slice(6); render(); }
-if(location.hash==='#cam'){ P.side='cam'; P.cam=3; setView('pat'); }
-</script>
+    function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720), a = $('app'); a.style.transform = `scale(${s})`; a.style.left = (innerWidth - 1280 * s) / 2 + 'px'; a.style.top = (innerHeight - 720 * s) / 2 + 'px'; }
+    addEventListener('resize', fit); fit();
+    // inside the board: hand slide keys back to the deck
+    addEventListener('keydown', e => { if (e.key === 'Escape' && S.sel) { e.preventDefault(); e.stopPropagation(); S.sel = null; render(); return; } if (e.key === 'Escape' && S.big) { e.preventDefault(); e.stopPropagation(); $('mx').click(); return; } if (parent !== window && ['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' ', 'Enter', 'Backspace', 'n', 'N'].includes(e.key)) { e.preventDefault(); try { parent.dispatchEvent(new KeyboardEvent('keydown', { key: e.key })); } catch (_) { } } });
+    setMode(location.hash === '#mob' ? 'mob' : 'normal');
+    if (location.hash === '#mob') setTimeout(() => { S.tab = 'st'; render(); }, 3600);
+    if (location.hash === '#pat') setView('pat');
+    if (location.hash.startsWith('#pat-')) { P.f = location.hash.slice(5); const f = FIND.find(x => x.id === P.f); if (f) pickF(f); setView('pat'); }
+    if (location.hash === '#st') setView('st');
+    if (location.hash.startsWith('#inv-')) { setMode('surge'); S.streaming = false; S.shown = [...ORDER]; S.sel = location.hash.slice(5); render(); openInv(S.sel); }
+    if (location.hash.startsWith('#case-')) { S.sel = location.hash.slice(6); render(); }
+    if (location.hash === '#cam') { P.side = 'cam'; P.cam = 3; setView('pat'); }
+  </script>
 </body>
+
 </html>
