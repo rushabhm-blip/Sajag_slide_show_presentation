@@ -129,27 +129,25 @@
   .case .hd b{flex:1;font:800 17px var(--d)}
   .case .x{border:0;background:#F1F2F4;border-radius:99px;width:26px;height:26px;font:700 13px Inter;cursor:pointer;color:var(--ink)}
   .case .meta{font:500 11.5px Inter;color:var(--ink2);margin-top:-6px}
-  .case ul{list-style:none;margin:0;padding:0}
-  .case li{font:600 12px/1.3 Inter;padding:4px 0 4px 14px;border-bottom:1px solid #EEF0F3;position:relative}
-  .case li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--ink2)}
-  .cai{border-radius:14px;background:#EAF1FF;padding:9px 12px}
-  .cai .lab{display:flex;align-items:center;gap:8px;font:700 9.5px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
-  .cai .lab em{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;font:800 15px var(--d);color:var(--ink)}
-  .cai p{margin:5px 0 7px;font:700 13px/1.3 var(--d);color:var(--ink)}
+  .facts{display:flex;flex-direction:column;gap:3px}
+  .facts span{font:500 12px/1.35 Inter;color:var(--ink2)}
+  .cai{border-radius:14px;background:#F5F8FF;box-shadow:inset 0 0 0 1px #DCE7FF;padding:10px 12px}
+  .cai .lab{display:flex;align-items:center;gap:8px}
+  .cai .lab em{font:800 15px var(--d);font-style:normal}
+  .wp{margin-left:auto;font:700 10.5px Inter;padding:3px 9px;border-radius:99px;cursor:help}
+  .wp.call{background:#FDEDED;color:var(--red)}.wp.confirm{background:#F1F2F4;color:var(--ink)}.wp.auto{background:#E7F4EC;color:var(--green)}
+  .cai p{margin:7px 0 2px;font:700 14px/1.3 var(--d);color:var(--ink)}
   .bar{height:6px;border-radius:99px;background:rgba(14,26,43,.1);overflow:hidden}
   .bar i{display:block;height:100%;border-radius:99px}
-  .cai small{display:block;margin-top:6px;font:500 10.5px/1.35 Inter;color:var(--ink2)}
-  .who{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;font:700 11.5px Inter}
-  .who.call{background:#FDEDED;color:var(--red)}.who.confirm{background:#F1F2F4;color:var(--ink)}.who.auto{background:#E7F4EC;color:var(--green)}
-  .who span{font:500 10.5px Inter;opacity:.85;margin-left:auto;text-align:right}
+  .cai small{display:block;font:500 11px/1.35 Inter;color:var(--ink2)}
   .acts{display:flex;flex-direction:column;gap:6px}
-  .acts button{text-align:left;border:0;border-radius:10px;padding:8px 12px;background:var(--ink);color:#fff;font:700 12px Inter;cursor:pointer}
-  .acts button.done{background:#E7F4EC;color:var(--green);cursor:default}
-  .acts .h{font:700 9.5px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2)}
+  .acts button{text-align:left;border:0;border-radius:10px;padding:8px 12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 12px Inter;cursor:pointer}
+  .acts button:first-of-type{background:var(--ink);color:#fff;box-shadow:none;font-weight:700}
+  .acts button.done,.acts button.done:first-of-type{background:#E7F4EC;color:var(--green);box-shadow:none;cursor:default}
   .sms{align-self:flex-start;max-width:92%;border-radius:14px 14px 14px 4px;background:#F1F2F4;padding:9px 11px;font:500 11.5px/1.4 Inter;animation:in .3s both}
   .sms b{display:block;font:700 9.5px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
   .seg.view button.on{background:var(--blue);color:#fff}
-  #pat{flex:1;display:grid;grid-template-columns:1fr 400px;gap:14px;padding:16px 18px;min-height:0}
+  #pat{flex:1;display:grid;grid-template-columns:380px 1fr;gap:14px;padding:16px 18px;min-height:0}
   .pl,.pr{display:flex;flex-direction:column;gap:12px;min-height:0}
   .sent{display:flex;align-items:center;gap:7px;white-space:nowrap;font:500 13px Inter;color:var(--ink2);height:36px}
   .sent select{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;padding:6px 28px 6px 13px;font:700 13px var(--d);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235B6675' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;box-shadow:0 0 0 1px var(--line);cursor:pointer}
@@ -204,12 +202,67 @@
   .ins button{align-self:flex-start;border:0;border-radius:99px;padding:8px 14px;background:var(--ink);color:#fff;font:700 12px Inter;cursor:pointer}
   .ins button.done{background:#E7F4EC;color:var(--green)}
   .ins small{font:500 10.5px Inter;color:#8A93A0}
+  #stv{flex:1;display:grid;grid-template-columns:1fr 400px;gap:14px;padding:16px 18px;min-height:0}
+  .htip{display:none;position:absolute;z-index:9;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:7px 10px;font:600 11.5px Inter;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(14,26,43,.5)}
+  .seg2{display:flex;gap:3px;padding:3px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .seg2 button{border:0;border-radius:99px;padding:6px 14px;background:none;font:700 13px var(--d);color:var(--ink2);cursor:pointer}
+  .seg2 button.on{background:var(--ink);color:#fff}
+  .ph .hint{font:500 11.5px Inter;color:#8A93A0;margin-left:auto}
+  .ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .sg2{display:grid;grid-template-columns:150px repeat(12,1fr) 44px;gap:3px;align-items:center}
+  .sg2 .mh{font:600 10.5px Inter;color:#8A93A0;text-align:center;padding-bottom:2px}.sg2 .mh.on{color:var(--blue);font-weight:800}
+  .sg2 .rl{font:600 12px Inter;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg2 .rl em{font:700 10px Inter;font-style:normal;color:var(--blue);margin-left:4px}
+  .sg2 i{font:600 11px Inter;font-style:normal;text-align:center;border-radius:6px;padding:6px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+  .sg2 i:hover{box-shadow:inset 0 0 0 2px rgba(14,26,43,.35)}
+  .sg2 i.sel{box-shadow:inset 0 0 0 2.5px #0066ff,0 0 0 2px #fff}
+  .sg2 .rt{font:700 12px Inter;text-align:right;color:var(--ink2)}
+  .sd{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:14px 16px}
+  .sd small{font:600 12px Inter;color:var(--ink2)}
+  .map.sm2{flex:1;min-height:180px;height:auto;border-radius:18px}
+  .rk .rr{display:grid;grid-template-columns:130px 1fr 26px;align-items:center;gap:8px;padding:3px 0;font:600 12px Inter}
+  .rk .rr i{height:8px;border-radius:99px;background:#F1F2F4;overflow:hidden}.rk .rr i b{display:block;height:100%;border-radius:99px}
+  .rk .rr em{font-style:normal;font-weight:800;text-align:right}
+  .ins.sm p{font-size:14px}
+  .fl{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .flh{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:2px 2px 6px}
+  .flh b{font:800 19px var(--d);letter-spacing:-.3px}.flh small{grid-column:1/-1;font:500 11.5px Inter;color:var(--ink2);margin-top:3px}
+  .fc{display:flex;align-items:flex-start;gap:10px;text-align:left;border:0;background:#fff;border-radius:16px;padding:11px 14px;box-shadow:0 0 0 1px var(--line);cursor:pointer;font-family:inherit}
+  .fc.on{box-shadow:0 0 0 2px var(--blue),0 8px 20px -12px rgba(0,102,255,.5)}
+  .fc .fn{flex:none;width:22px;height:22px;border-radius:50%;background:#EAF1FF;color:var(--blue);font:800 11px Inter;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .fc .ft{flex:1}.fc .ft b{display:block;font:700 13px/1.3 var(--d);color:var(--ink)}.fc .ft small{display:block;font:500 11px/1.35 Inter;color:var(--ink2);margin-top:3px}
+  .fc em{flex:none;font:800 13px var(--d);font-style:normal;color:var(--ink)}
+  .fc.no{background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:default;opacity:.75}.fc.no .fn{background:#F1F2F4;color:var(--ink2)}
+  .lk{border:0;background:none;font:700 12px Inter;color:var(--blue);cursor:pointer;padding:6px 4px;text-align:left}
+  .lk.me{margin-top:auto}.lk.me.on{color:var(--ink)}
+  .ev{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .eh{display:flex;align-items:center;gap:10px}.eh b{flex:1;font:800 19px/1.25 var(--d);letter-spacing:-.3px}.eh em{flex:none;font:800 15px var(--d);font-style:normal;color:var(--green);background:#E7F4EC;border-radius:99px;padding:4px 12px}
+  .eh .lk{flex:none}
+  .ef{display:flex;align-items:center;gap:22px}
+  .ef span{font:500 12px Inter;color:var(--ink2)}.ef span b{font:800 20px var(--d);color:var(--ink);margin-right:6px}
+  .ef .why{margin-left:auto;font:700 10px Inter;letter-spacing:1.3px;text-transform:uppercase;color:#8A93A0}
+  .eb{flex:none;display:grid;grid-template-columns:340px 1fr;gap:12px;height:192px}
+  .es{border-radius:16px;overflow:hidden;position:relative}.es .cam{height:100%;aspect-ratio:auto}.es .map.pm{height:100%}
+  .ea{background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .ea small{font:700 10px Inter;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}
+  .ea button{align-self:flex-start;border:0;border-radius:99px;padding:8px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 12px Inter;cursor:pointer}
+  .ea button:first-of-type{background:var(--ink);color:#fff;box-shadow:none;font-weight:700}
+  .ea button.done{background:#E7F4EC!important;color:var(--green)!important;box-shadow:none}
+  .ea p{margin:auto 0 0;font:500 11px Inter;color:#8A93A0}
+  .fc{align-items:center!important;gap:12px!important;padding:12px 14px!important}
+  .fc .fs{flex:none;width:84px;white-space:nowrap;font:800 22px/1 var(--d);letter-spacing:-.6px;color:var(--ink)}
+  .fc .fs.sm{font-size:17px;letter-spacing:-.3px}
+  .fc .fs.bad{color:var(--red)}.fc .fs.good{color:var(--green)}
+  .fc .ft b{font:700 13px/1.25 var(--d)!important}.fc .ft small{font:500 11px Inter!important;color:#8A93A0!important;margin-top:2px!important}
+  .fc .spk{flex:none;width:64px;height:28px}
+  .fc .mb{flex:none;width:64px;height:28px;display:flex;align-items:flex-end;gap:2px}.fc .mb i{flex:1;border-radius:2px}
+  .fc .rg{flex:none;width:32px;height:32px}
+  .fc.no .fs{color:#B4BBC4}
 </style>
 </head>
 <body>
 <div id="app">
   <div class="top">Sajag · Control room, Peenya
-    <div class="seg view"><button id="vDesk" class="on">Live desk</button><button id="vPat">Patterns</button></div>
+    <div class="seg view"><button id="vDesk" class="on">Live desk</button><button id="vPat">Patterns</button><button id="vSt">Stations</button></div>
     <div class="seg modes"><button id="mNormal" class="on">A usual night</button><button id="mSurge">Heavy rain, 9 PM</button><button id="mMob">Then, a crowd fight</button></div>
     <span class="sp"></span><span class="ill">Prototype · illustrative data · not built</span>
   </div>
@@ -239,6 +292,7 @@
     </div>
   </div>
   <div id="pat" style="display:none"></div>
+  <div id="stv" style="display:none"></div>
   <div class="htip" id="htip"></div>
 </div>
 <script>
@@ -435,7 +489,7 @@ const CASE={
 function caseFor(d){
   if(CASE[d.id]){ const c=CASE[d.id]; if(c.conf1&&cnt(d)<=1) return {...c,conf:c.conf1,why:c.why1}; return c; }
   const conf={U1:96,U2:92,U3:88,U4:93,U5:95,U6:97}[d.id]||90, c=cnt(d);
-  return {facts:[`${c} report${c>1?'s':''}, with photos`,'Owner: the civic body','Due in 1–2 days'],ai:'Send it to the civic body',conf,why:c>1?`${c} reports of the same place agree`:'One report with a photo',acts:['Send to the civic body','Mark as a duplicate']};
+  return {facts:['Photos attached','Owner: the civic body','Due in 1–2 days'],ai:'Send it to the civic body',conf,why:c>1?`${c} reports of the same place agree`:'One report with a photo',acts:['Send to the civic body','Mark as a duplicate']};
 }
 // how far AI may go depends on how severe the case is, not only on how sure it is
 function whoDecides(d,conf){
@@ -458,10 +512,9 @@ function drawCase(v){
   box.className='case'+(fresh?'':' still');
   box.innerHTML=`<div class="hd"><span class="sh ${shape(d)}"></span><b>${d.t}</b><span class="due${d.due==='Now'?' now':''}">${d.due}</span><button class="x" aria-label="Close">✕</button></div>
     <div class="meta">${d.p}${cnt(d)>1?' · '+cnt(d)+' reports':''}</div>
-    <ul>${c.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
-    <div class="cai"><div class="lab">AI suggests<em>${c.conf}% sure</em></div><p>${c.ai}</p><div class="bar"><i style="width:${c.conf}%;background:${col}"></i></div><small>Based on: ${c.why}</small></div>
-    <div class="who ${wc}">${wt}<span>${ws}</span></div>
-    <div class="acts"><div class="h">Next steps</div>${acts}</div>`;
+    <div class="facts">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+    <div class="cai"><div class="lab"><span class="aib">AI</span><em style="color:${col}">${c.conf}% sure</em><span class="wp ${wc}" title="${ws}">${{call:'You decide · severe',confirm:'You confirm each step',auto:'AI may route it · undo'}[wc]}</span></div><p>${c.ai}</p><small>${c.why}</small></div>
+    <div class="acts">${acts}</div>`;
   if(sms&&box.dataset.sms!==d.id){ box.dataset.sms=d.id; box.scrollTop=box.scrollHeight; }
   if(!fresh) box.style.animation='none';
   else box.style.animation='';
@@ -508,8 +561,20 @@ const AREAS={
     inc:{snatch:[0,1,0,0,1,0,1,0,0,1,0,0],harass:[1,0,1,1,0,1,1,0,1,0,1,1],crash:[2,3,3,4,5,6,6,7,8,3,2,2]},
     up:{lights:[1,1,2,1,1,1,2,1,1,1,1,2],pot:[6,8,9,11,14,16,18,21,24,4,3,3],water:[1,1,3,1,4,2,1,1,5,1,0,0]}},
 };
-const INC={snatch:'Snatchings',harass:'Harassment reports',crash:'Crashes and falls'};
-const UP={lights:['Streetlights out',5],pot:['Potholes open',10],water:['Waterlogging reports',2]};
+// more types, filled from the hand-made ones with a small fixed wobble (illustrative)
+{ const w=(k,i)=>((k.length*7+i*13)%5)/4;
+  Object.entries(AREAS).forEach(([k,A])=>{
+    A.inc.chain=A.inc.snatch.map((v,i)=>Math.max(0,Math.round(v*.5+w(k,i)-.4)));
+    A.inc.vtheft=A.inc.snatch.map((_,i)=>1+Math.round(w(k,i+3)*2));
+    A.inc.fight=A.inc.harass.map((v,i)=>Math.round(v*.35+w(k,i+1)));
+    A.inc.follow=A.inc.harass.map((v,i)=>Math.max(0,Math.round(v*.6+w(k,i+2)-.5)));
+    A.up.garbage=A.up.pot.map((_,i)=>Math.round(3+w(k,i+2)*4));
+    A.up.foot=A.up.pot.map(v=>Math.round(v*.4+1));
+    A.up.drain=A.up.water.map((v,i)=>v+Math.round(w(k,i)));
+    A.up.tree=A.up.water.map(v=>Math.round(v*.7));
+  }); }
+const INC={snatch:'Phone snatchings',chain:'Chain snatchings',harass:'Harassment reports',follow:'Followed or stalked',fight:'Fights',vtheft:'Vehicle thefts',crash:'Crashes and falls'};
+const UP={lights:['Streetlights out',5],pot:['Potholes open',10],water:['Waterlogging reports',2],drain:['Open drains',3],foot:['Broken footpaths',4],garbage:['Garbage piles',6],tree:['Fallen trees',2]};
 const CAMS=[
   {id:'cctv-1',cam:'Cam 14 · Peenya Rd, dark stretch',area:'peenya',t:'7:42 PM',
    box:[61,51,10,30,'Bike · 2 riders · fast exit'],counts:[['Streetlights working','1 of 4'],['Bikes leaving fast, 7 to 9 PM','11 this week']]},
@@ -520,11 +585,11 @@ const CAMS=[
   {id:'cctv-4',cam:'Cam 15 · Peenya Rd, near the bus stop',area:'peenya',t:'8:48 PM',
    box:[66,24,17,26,'Dark stretch · 2 lights out'],counts:[['Streetlights working','2 of 4'],['People walking past, 8 to 9 PM','64']]},
 ];
-const P={view:'desk',a:'peenya',b:'market',inc:'snatch',up:'lights',side:'map',cam:0,hover:null,sent:new Set()};
+const P={view:'desk',f:null,explore:false,a:'peenya',b:null,inc:'snatch',up:'lights',side:'map',cam:0,hover:null,sent:new Set()};
 
 const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
-function pattern(k){
-  const A=AREAS[k], inc=A.inc[P.inc], up=A.up[P.up], th=UP[P.up][1];
+function pattern(k,ik=P.inc,uk=P.up){
+  const A=AREAS[k], inc=A.inc[ik], up=A.up[uk], th=UP[uk][1];
   const hi=inc.filter((_,i)=>up[i]>=th), lo=inc.filter((_,i)=>up[i]<th);
   if(hi.length<2||lo.length<2) return null;
   const ratio=mean(hi)/Math.max(.5,mean(lo));
@@ -532,9 +597,9 @@ function pattern(k){
   const conf=Math.round(Math.min(90,40+Math.min(hi.length,lo.length)*5+Math.min(ratio,4)*7));
   return {ratio,hi:hi.length,lo:lo.length,th,conf};
 }
-function fixLine(k){
+function fixLine(k,ik=P.inc){
   const A=AREAS[k]; if(!A.fix) return '';
-  const inc=A.inc[P.inc], b=mean(inc.slice(0,A.fix.w)), a=mean(inc.slice(A.fix.w));
+  const inc=A.inc[ik], b=mean(inc.slice(0,A.fix.w)), a=mean(inc.slice(A.fix.w));
   return {b,a,t:A.fix.t};
 }
 
@@ -574,89 +639,227 @@ function spark(arr,col,w=120,h=34,fill=true){
   const id='g'+Math.random().toString(36).slice(2,7);
   return `<svg viewBox="0 0 ${w} ${h}" class="spk"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${fill?`<path d="${smooth(pts)}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/>`:''}<path d="${smooth(pts)}" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${pts[pts.length-1][0]-2}" cy="${pts[pts.length-1][1]}" r="3" fill="${col}"/></svg>`;
 }
-function tiles(){
-  const A=AREAS[P.a], inc=A.inc[P.inc], up=A.up[P.up], now=sum(inc.slice(-4)), was=sum(inc.slice(-8,-4)), ch=was?Math.round((now-was)/was*100):0;
-  const hrs=[.6,1.6,3,3,3,1.6,.6,.4], hl=['5','6','7','8','9','10','11','12'], pk=P.inc==='crash'?'6 to 9 PM':'7 to 10 PM';
-  const hb=hrs.map((v,i)=>`<i style="height:${6+v*8}px;background:${v>=3?'#C54343':'#F0C4C4'}"></i>`).join('');
-  return `<div class="bt"><small>${INC[P.inc]} · last 4 weeks</small><div class="bn"><b>${now}</b><span class="${ch>0?'up':'dn'}">${ch>0?'↑':'↓'} ${Math.abs(ch)}%</span></div><em>vs the 4 weeks before</em>${spark(inc,CA,90)}</div>
-    <div class="bt"><small>${UP[P.up][0]} · now</small><div class="bn"><b>${up[11]}</b><span class="nt">was ${up[0]} in September</span></div><em>${A.n}</em>${spark(up,'#53616C',90)}</div>
-    <div class="bt"><small>When it happens</small><div class="bn"><b class="sm">${pk}</b></div><em>Fridays to Sundays are worst</em><div class="hb">${hb}</div></div>`;
+// AI looks first: it scans every area, incident type and upkeep problem, and lists what it found. The officer checks the evidence and decides.
+const FIND=[
+  {id:'f1',a:'peenya',inc:'snatch',up:'lights',kind:'link',cam:0,short:'Dark streets, more snatchings',h:'Phone snatchings on Peenya Rd rise when the streetlights go out',acts:['Ask the civic body to fix the 14 lights first','Patrol Peenya Rd 7 to 9 PM until then']},
+  {id:'f2',a:'market',inc:'snatch',up:'lights',kind:'fix',short:'Lights fixed, fewer snatchings',h:'Fixing the lights in Market square cut snatchings',acts:['Ask for the same fix on Peenya Rd']},
+  {id:'f3',a:'ring',inc:'crash',up:'pot',kind:'fix',short:'Potholes filled, fewer crashes',h:'Filling the potholes on Ring Rd cut crashes and falls',acts:['Ask the civic body to check the next 2 km']},
+  {id:'f4',a:'peenya',inc:'harass',up:'lights',kind:'time',cam:3,short:'When harassment peaks',h:'Harassment near Peenya bus stop peaks 7 to 10 PM, Fridays to Sundays',acts:['Add a patrol pass 7 to 10 PM, Fri to Sun','Warn Sajag users walking there then']},
+];
+const NOLINK={a:'metro',h:'Metro exit: snatchings do not follow the lights'};
+function evidence(f){
+  const A=AREAS[f.a], inc=A.inc[f.inc];
+  if(f.kind==='link'){ const p=pattern(f.a,f.inc,f.up); return {line:`${p.ratio.toFixed(1)}× more in weeks with ${p.th}+ ${UP[f.up][0].toLowerCase()}`,conf:p.conf,
+    facts:[[sum(inc.slice(-4)),`${INC[f.inc].toLowerCase()} in the last 4 weeks`],[A.up[f.up][11],`${UP[f.up][0].toLowerCase()} now, up from ${A.up[f.up][0]}`]]}; }
+  if(f.kind==='fix'){ const x=fixLine(f.a,f.inc); const p=pattern(f.a,f.inc,f.up); return {line:`${Math.round((1-x.a/x.b)*100)}% fewer a week after “${A.fix.t.toLowerCase()}”`,conf:p?Math.max(80,p.conf):84,
+    facts:[[x.b.toFixed(1),'a week, before the fix'],[x.a.toFixed(1),'a week, after it']]}; }
+  return {line:'6 in 10 reports fall between 7 and 10 PM',conf:79,facts:[[sum(inc.slice(-4)),`${INC[f.inc].toLowerCase()} in the last 4 weeks`],['Fri to Sun','the worst days']]};
 }
 function chart(W,H){
-  const l=28,r=110,t=34,b=80, cw=W-l-r, xs=i=>l+i*cw/11;
-  const sA=AREAS[P.a].inc[P.inc], sB=AREAS[P.b].inc[P.inc], max=Math.max(4,...sA,...sB)*1.15, ys=v=>t+(H-t-b)*(1-v/max);
-  const pA=sA.map((v,i)=>[xs(i),ys(v)]), pB=sB.map((v,i)=>[xs(i),ys(v)]);
+  const f=P.f?FIND.find(x=>x.id===P.f):null;
+  if(f&&f.kind==='time') return timeChart(W,H);
+  const l=28,r=24,t=40,b=78, cw=W-l-r, xs=i=>l+i*cw/11;
+  const s=AREAS[P.a].inc[P.inc], max=Math.max(4,...s)*1.15, ys=v=>t+(H-t-b)*(1-v/max), pts=s.map((v,i)=>[xs(i),ys(v)]);
   let g=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CA}" stop-opacity=".18"/><stop offset="1" stop-color="${CA}" stop-opacity="0"/></linearGradient></defs>`;
   g+=`<line x1="${l}" x2="${l+cw}" y1="${ys(0)}" y2="${ys(0)}" stroke="#E4E7EC"/>`;
-  g+=`<path d="${smooth(pA)}L${xs(11)} ${ys(0)}L${l} ${ys(0)}Z" fill="url(#fa)"/>`;
-  g+=`<path d="${smooth(pB)}" fill="none" stroke="${CB}" stroke-width="2.2"/><path d="${smooth(pA)}" fill="none" stroke="${CA}" stroke-width="2.6"/>`;
-  // end labels instead of a busy legend
-  [[P.a,pA,CA],[P.b,pB,CB]].forEach(([k,p,c])=>{ const [x,y]=p[11]; g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x+12}" y="${y+4}" font-size="12" font-weight="700" fill="#0E1A2B">${AREAS[k].n}</text>`; });
-  // one callout pinned on the chart where a fix happened
-  [P.a,P.b].forEach((k,si)=>{ const f=fixLine(k); if(!f||f.a>=f.b*.8) return; const w=AREAS[k].fix.w, x=xs(w)-cw/22, c=si?CB:CA, pct=Math.round((f.a-f.b)/f.b*100);
-    g+=`<line x1="${x}" x2="${x}" y1="${t-6}" y2="${ys(0)}" stroke="${c}" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
-    g+=`<g transform="translate(${x+8} ${t-24})"><rect width="110" height="34" rx="9" fill="#fff" stroke="#E4E7EC"/><text x="10" y="14" font-size="10" font-weight="600" fill="#5B6675">${AREAS[k].fix.t}</text><text x="10" y="28" font-size="12.5" font-weight="800" fill="#0E1A2B">${String(pct).replace('-','−')}% after</text></g>`; });
-  if(P.hover!=null){ const x=xs(P.hover); g+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".25"/>`+[[pA,CA],[pB,CB]].map(([p,c])=>`<circle cx="${x}" cy="${p[P.hover][1]}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`).join(''); }
+  // weeks where the upkeep problem was bad: quiet grey bands behind the line
+  const up=AREAS[P.a].up[P.up], th=UP[P.up][1];
+  up.forEach((v,i)=>{ if(v>=th) g+=`<rect x="${xs(i)-cw/24}" y="${t-8}" width="${cw/12}" height="${ys(0)-t+8}" fill="#53616C" fill-opacity=".045"/>`; });
+  g+=`<path d="${smooth(pts)}L${xs(11)} ${ys(0)}L${l} ${ys(0)}Z" fill="url(#fa)"/><path d="${smooth(pts)}" fill="none" stroke="${CA}" stroke-width="2.6"/>`;
+  g+=`<circle cx="${pts[11][0]}" cy="${pts[11][1]}" r="4.5" fill="${CA}" stroke="#fff" stroke-width="2"/>`;
+  const fx=fixLine(P.a);
+  if(fx&&fx.a<fx.b*.8){ const x=xs(AREAS[P.a].fix.w)-cw/22, pct=Math.round((fx.a-fx.b)/fx.b*100);
+    g+=`<line x1="${x}" x2="${x}" y1="${t-14}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".35" stroke-dasharray="3 4"/><g transform="translate(${x+8} ${t-30})"><rect width="112" height="34" rx="9" fill="#fff" stroke="#E4E7EC"/><text x="10" y="14" font-size="10" font-weight="600" fill="#5B6675">${AREAS[P.a].fix.t}</text><text x="10" y="28" font-size="12.5" font-weight="800" fill="#0E1A2B">${String(pct).replace('-','−')}% after</text></g>`; }
+  if(P.hover!=null){ const x=xs(P.hover); g+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${ys(0)}" stroke="#0E1A2B" stroke-opacity=".25"/><circle cx="${x}" cy="${pts[P.hover][1]}" r="5" fill="${CA}" stroke="#fff" stroke-width="2"/>`; }
   [0,3,6,9,11].forEach(i=>g+=`<text x="${xs(i)}" y="${ys(0)+16}" text-anchor="middle" font-size="10.5" fill="#8A93A0">${WK[i]}</text>`);
-  // the upkeep problem as a quiet strip under the weeks, darker = worse
-  const up=AREAS[P.a].up[P.up], um=Math.max(1,...up), sy=ys(0)+26;
-  up.forEach((v,i)=>g+=`<rect x="${xs(i)-cw/24}" y="${sy}" width="${cw/12}" height="12" rx="3" fill="#53616C" fill-opacity="${.06+.6*v/um}"${P.hover===i?' stroke="#0E1A2B"':''}/>`);
-  g+=`<text x="${l-cw/24}" y="${sy+30}" font-size="11" font-weight="600" fill="#5B6675">${UP[P.up][0]} on ${AREAS[P.a].n} · darker = more</text>`;
+  const um=Math.max(1,...up), sy=ys(0)+26;
+  up.forEach((v,i)=>g+=`<rect x="${xs(i)-cw/24+1}" y="${sy}" width="${cw/12-2}" height="12" rx="3" fill="#53616C" fill-opacity="${.06+.6*v/um}"${P.hover===i?' stroke="#0E1A2B"':''}/>`);
+  g+=`<text x="${l}" y="${sy+30}" font-size="11" font-weight="600" fill="#5B6675">Above: ${INC[P.inc].toLowerCase()} per week · Below: ${UP[P.up][0].toLowerCase()}, darker = more · Grey bands: ${th}+</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-l="${l}" data-w="${cw}">${g}</svg>`;
 }
-function insight(){
-  const A=AREAS[P.a], p=pattern(P.a), f=fixLine(P.a), fb=fixLine(P.b);
-  let h,act,conf,id;
-  if(f&&f.a<f.b*.8){ h=`${INC[P.inc]} fell ${Math.round((1-f.a/f.b)*100)}% after “${A.fix.t.toLowerCase()}”`; act='Try the same fix on the next worst road'; conf=p?p.conf:80; id=P.a+'fix'; }
-  else if(p&&p.ratio>=1.6){ h=`${p.ratio.toFixed(1)}× more ${INC[P.inc].toLowerCase()} when ${UP[P.up][0].toLowerCase()} pass ${p.th}`; act=P.a==='peenya'&&P.up==='lights'?'Fix the 14 lights · patrol 7 to 9 PM till then':'Ask the civic body to fix it first'; conf=p.conf; id=P.a+P.inc+P.up; }
-  else { h=`No clear link with ${UP[P.up][0].toLowerCase()} here`; act=''; conf=null; id=''; }
-  const also=fb&&fb.a<fb.b*.8?`<div class="also"><i style="background:${CB}"></i>${AREAS[P.b].n}: ${Math.round((1-fb.a/fb.b)*100)}% fewer after “${AREAS[P.b].fix.t.toLowerCase()}”</div>`:'';
-  return `<div class="ins"><div class="il"><span class="aib">AI</span>${A.n}${conf?`<em>${conf}% sure</em>`:''}</div><p>${h}</p>${conf?`<div class="bar"><i style="width:${conf}%;background:${CA}"></i></div>`:''}${also}
-    ${act?`<button data-send="${id}" class="${P.sent.has(id)?'done':''}">${P.sent.has(id)?'✓ Sent · you can undo':act}</button>`:''}<small>A pattern, not proof. You decide.</small></div>`;
+function timeChart(W,H){
+  // one grid: days down, hours across, darker = more; bars on top and right give the totals (illustrative)
+  const hrs=['5 PM','6','7','8','9','10','11','12 AM'], days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const hv=[4,9,22,26,24,18,7,3], dv=[8,9,8,11,19,24,21], ht=hv.reduce((a,b)=>a+b,0);
+  const M=days.map((_,d)=>hrs.map((_,h)=>Math.round(dv[d]*hv[h]/ht*1.15)));
+  const col=hrs.map((_,h)=>M.reduce((s,r)=>s+r[h],0)), row=M.map(r=>r.reduce((a,b)=>a+b,0)), mx=Math.max(...M.flat());
+  let pk=[0,0]; M.forEach((r,d)=>r.forEach((v,h)=>{ if(v>M[pk[0]][pk[1]]) pk=[d,h]; }));
+  const ramp=['#FBEDED','#F4CACA','#E79898','#D66666','#C54343','#8F2B2B'];
+  const l=48, t=96, rb=150, gw=W-l-rb-20, gh=H-t-34, cw=gw/8, ch=gh/7, top=50, cmx=Math.max(...col), rmx=Math.max(...row);
+  let g=`<text x="${l}" y="14" font-size="11.5" font-weight="700" fill="#5B6675">Each square: reports at that hour on that day · last 12 weeks</text>`;
+  // hour totals on top
+  col.forEach((v,h)=>{ const bh=top*.9*v/cmx, x=l+h*cw+cw*.22, peak=v>=cmx*.7; g+=`<rect x="${x}" y="${t-8-bh}" width="${cw*.56}" height="${bh}" rx="4" fill="${peak?'#C54343':'#F0C4C4'}"/>`; });
+  // the grid
+  M.forEach((r,d)=>r.forEach((v,h)=>{ const x=l+h*cw, y=t+d*ch, k=Math.min(5,Math.floor(v/mx*5.99)), on=d===pk[0]&&h===pk[1];
+    g+=`<rect class="hc" data-tip="${days[d]}, ${hrs[h]}${h&&h<7?' PM':''}: ${v} reports" x="${x+2}" y="${y+2}" width="${cw-4}" height="${ch-4}" rx="7" fill="${ramp[k]}"${on?' stroke="#0E1A2B" stroke-width="2.5"':''}/>`;
+    if(k>=3) g+=`<text x="${x+cw/2}" y="${y+ch/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" pointer-events="none">${v}</text>`; }));
+  days.forEach((n,d)=>g+=`<text x="${l-10}" y="${t+d*ch+ch/2+4}" text-anchor="end" font-size="11" font-weight="${dv[d]>=19?800:500}" fill="${dv[d]>=19?'#0E1A2B':'#8A93A0'}">${n}</text>`);
+  hrs.forEach((n,h)=>g+=`<text x="${l+h*cw+cw/2}" y="${t+gh+18}" text-anchor="middle" font-size="10.5" font-weight="${hv[h]>=18?800:500}" fill="${hv[h]>=18?'#0E1A2B':'#8A93A0'}">${n}</text>`);
+  // day totals on the right
+  row.forEach((v,d)=>{ const bw=(rb-60)*v/rmx, y=t+d*ch+ch*.25, peak=v>=rmx*.7; g+=`<rect x="${l+gw+12}" y="${y}" width="${bw}" height="${ch*.5}" rx="4" fill="${peak?'#C54343':'#F0C4C4'}"/><text x="${l+gw+18+bw}" y="${y+ch*.25+4}" font-size="10.5" font-weight="700" fill="#5B6675">${v}</text>`; });
+  // the peak, named
+  g+=`<g transform="translate(${W-166} 0)"><rect width="160" height="34" rx="9" fill="#0E1A2B"/><text x="12" y="14" font-size="10" font-weight="600" fill="#fff" fill-opacity=".7">Peak · outlined</text><text x="12" y="28" font-size="12.5" font-weight="800" fill="#fff">${days[pk[0]]}, ${hrs[pk[1]]} PM · ${M[pk[0]][pk[1]]} reports</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" id="pcs" data-time="1">${g}</svg>`;
+}
+function camEv(i){
+  const c=CAMS[i], [x,y,w,h,lab]=c.box;
+  return `<div class="cam"><img src="../images/${c.id}.jpg" alt="${c.cam}, sample image"><div class="ctop"><i></i>${c.cam}<span>${c.t}</span></div>
+    <div class="cbox${x+w>70?' r':''}${y<30?' d':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><em>AI · ${lab}</em></div><div class="cgen">Sample image · AI generated</div></div>`;
 }
 function drawChart(){ const c=$('pcw'); c.innerHTML=chart(Math.max(400,c.offsetWidth),Math.max(200,c.offsetHeight)); bindHover(); }
 function bindHover(){
   const svg=$('pcs'), tip=$('ptip');
+  if(svg.dataset.time){ svg.querySelectorAll('.hc').forEach(c=>{ c.onmouseenter=e=>{ const card=$('pcw').parentElement, br=card.getBoundingClientRect(), sc=br.width/card.offsetWidth, r=c.getBoundingClientRect(); tip.innerHTML='<b>'+c.dataset.tip+'</b>'; tip.style.display='block'; tip.style.minWidth='0'; tip.style.left=((r.right-br.left)/sc+6)+'px'; tip.style.top=((r.top-br.top)/sc-4)+'px'; }; c.onmouseleave=()=>{ tip.style.display='none'; tip.style.minWidth=''; }; }); return; }
   svg.onmousemove=e=>{ const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)/r.width*svg.viewBox.baseVal.width, i=Math.round((sx-+svg.dataset.l)/(+svg.dataset.w/11));
     if(i<0||i>11){ svg.onmouseleave(); return; }
     if(i!==P.hover){ P.hover=i; drawChart(); }
     const c=$('pcw').parentElement, br=c.getBoundingClientRect(), sc=br.width/c.offsetWidth;
     tip.style.display='block'; tip.style.left=Math.min((e.clientX-br.left)/sc+14,c.offsetWidth-230)+'px'; tip.style.top=((e.clientY-br.top)/sc-20)+'px';
-    tip.innerHTML=`<b>Week of ${WK[i]}</b>`+[[P.a,CA],[P.b,CB]].map(([k,c])=>`<div><i style="background:${c}"></i>${AREAS[k].n}<span>${AREAS[k].inc[P.inc][i]}</span></div>`).join('')+`<div class="tu">${UP[P.up][0]}, ${AREAS[P.a].n}<span>${AREAS[P.a].up[P.up][i]}</span></div>`; };
+    tip.innerHTML=`<b>Week of ${WK[i]} · ${AREAS[P.a].n}</b><div><i style="background:${CA}"></i>${INC[P.inc]}<span>${AREAS[P.a].inc[P.inc][i]}</span></div><div class="tu">${UP[P.up][0]}<span>${AREAS[P.a].up[P.up][i]}</span></div>`; };
   svg.onmouseleave=()=>{ tip.style.display='none'; if(P.hover!=null){ P.hover=null; drawChart(); } };
 }
+function pickF(f){ P.f=f.id; P.a=f.a; P.inc=f.inc; P.up=f.up; P.b=null; P.hover=null; }
 function drawPat(){
-  const sel=(key,opts,cls)=>`<select data-k="${key}" class="${cls||''}">${opts.map(([v,n])=>`<option value="${v}"${P[key]===v?' selected':''}>${n}</option>`).join('')}</select>`;
-  const areas=Object.entries(AREAS).map(([k,A])=>[k,A.n]);
+  if(!P.f&&!P.explore) pickF(FIND[0]);
+  const f=P.f?FIND.find(x=>x.id===P.f):null, ev=f&&evidence(f);
+  const ring=c=>{ const r=12, L=2*Math.PI*r; return `<svg class="rg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="${r}" fill="none" stroke="#EEF0F3" stroke-width="3.5"/><circle cx="16" cy="16" r="${r}" fill="none" stroke="#0066ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${L*c/100} ${L}" transform="rotate(-90 16 16)"/><text x="16" y="19.5" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#0E1A2B">${c}</text></svg>`; };
+  const mini=x=>x.kind==='time'?`<span class="mb">${[4,9,22,26,24,18,7,3].map(v=>`<i style="height:${4+v*.85}px;background:${v>=18?'#C54343':'#F0C4C4'}"></i>`).join('')}</span>`:spark(AREAS[x.a].inc[x.inc],x.kind==='fix'?'#287C55':'#C54343',64,28);
+  const list=FIND.map(x=>{ const e=evidence(x), st=x.kind==='link'?pattern(x.a,x.inc,x.up).ratio.toFixed(1)+'×':x.kind==='fix'?'−'+Math.round((1-fixLine(x.a,x.inc).a/fixLine(x.a,x.inc).b)*100)+'%':'7–10 PM', tone=x.kind==='fix'?'good':x.kind==='link'?'bad':'sm';
+    return `<button class="fc${x.id===P.f?' on':''}" data-f="${x.id}" title="${x.h}"><span class="fs ${tone}">${st}</span><span class="ft"><b>${x.short}</b><small>${AREAS[x.a].n}${x.kind==='time'?' bus stop':''}</small></span>${mini(x)}${ring(e.conf)}</button>`; }).join('');
+  const sel=(key,opts)=>`<select data-k="${key}">${opts.map(([v,n])=>`<option value="${v}"${P[key]===v?' selected':''}>${n}</option>`).join('')}</select>`;
+  const head=f?`<div class="eh"><span class="aib">AI</span><b>${f.h}</b><em>${ev.conf}% sure</em></div>
+      <div class="ef">${ev.facts.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}<span class="why">Why AI thinks so</span></div>`
+    :`<div class="eh"><b>Check it yourself</b><button class="lk" data-back="1">← Back to what AI found</button></div>
+      <div class="sent">${sel('inc',Object.entries(INC))}<span>on</span>${sel('a',Object.entries(AREAS).map(([k,A])=>[k,A.n]))}<span>with</span>${sel('up',Object.entries(UP).map(([k,v])=>[k,v[0]]))}</div>`;
+  const side=f?(f.cam!=null?camEv(f.cam):`<div class="map pm">${patMap()}</div>`):`<div class="map pm">${patMap()}</div>`;
+  const acts=f?f.acts.map((a,i)=>{ const id=f.id+':'+i, on=P.sent.has(id); return `<button data-send="${id}" class="${on?'done':''}">${on?'✓ Sent · you can undo':a}</button>`; }).join(''):'';
   $('pat').innerHTML=`
-   <div class="pl">
-     <div class="sent">${sel('inc',Object.entries(INC))}<span>on</span>${sel('a',areas,'a')}<span>vs</span>${sel('b',areas.filter(([k])=>k!==P.a),'b')}<span>with</span>${sel('up',Object.entries(UP).map(([k,v])=>[k,v[0]]))}<em class="rng">Last 12 weeks</em></div>
-     <div class="bento">${tiles()}</div>
-     <div class="pcard hero"><div class="ph"><b>${INC[P.inc]} per week</b></div><div id="pcw"></div><div class="tip" id="ptip"></div></div>
+   <div class="fl">
+     <div class="flh"><span class="aib">AI</span><b>AI found ${FIND.length} patterns</b><small>Last 12 weeks · you decide</small></div>
+     ${list}
+     <div class="fc no"><span class="fs">–</span><span class="ft"><b>No link found</b><small>${AREAS[NOLINK.a].n} · lights and snatchings</small></span></div>
+     <button class="lk me${P.explore?' on':''}" data-explore="1">Check it yourself →</button>
    </div>
-   <div class="pr">
-     <div class="tabs"><button data-side="map" class="${P.side==='map'?'on':''}">Map</button><button data-side="cam" class="${P.side==='cam'?'on':''}">CCTV</button></div>
-     <div class="pside ${P.side==='cam'?'cv':P.side}">${P.side==='map'?`<div class="map pm">${patMap()}</div>`:camView()}</div>
-     ${P.side==='cam'?'<div class="priv">No face recognition · opens only for a case · every view logged</div>':''}
-     ${insight()}
+   <div class="ev">
+     ${head}
+     <div class="pcard hero"><div id="pcw"></div><div class="tip" id="ptip"></div></div>
+     <div class="eb">
+       <div class="es">${side}</div>
+       ${f?`<div class="ea"><small>AI suggests</small>${acts}<p>A pattern, not proof. You decide.</p></div>`:`<div class="ea"><small>No AI here</small><p>Pick any incident, area and upkeep problem to see the weeks for yourself.</p></div>`}
+     </div>
    </div>`;
   drawChart();
   const root=$('pat');
-  root.querySelectorAll('select').forEach(s=>s.onchange=()=>{ const k=s.dataset.k, v=s.value; if(k==='a'&&v===P.b) P.b=P.a; P[k]=v; drawPat(); });
-  root.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{ P.side=b.dataset.side; drawPat(); });
-  root.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{ P.cam=+b.dataset.cam; drawPat(); });
-  root.querySelectorAll('g[data-k]').forEach(g=>g.onclick=()=>{ const k=g.dataset.k; if(k===P.a) return; if(k===P.b) P.b=P.a; P.a=k; drawPat(); });
+  root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ P.explore=false; pickF(FIND.find(x=>x.id===b.dataset.f)); drawPat(); });
+  root.querySelectorAll('[data-explore]').forEach(b=>b.onclick=()=>{ P.explore=true; P.f=null; drawPat(); });
+  root.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ P.explore=false; P.f=null; drawPat(); });
+  root.querySelectorAll('select').forEach(s=>s.onchange=()=>{ P[s.dataset.k]=s.value; drawPat(); });
+  root.querySelectorAll('g[data-k]').forEach(g=>g.onclick=()=>{ if(!P.explore) return; P.a=g.dataset.k; drawPat(); });
   root.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{ const id=b.dataset.send; P.sent.has(id)?P.sent.delete(id):P.sent.add(id); drawPat(); });
 }
 
+// ===== Stations: every station, month by month, what happened and where (all illustrative) =====
+const MON=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'], MONF=['December 2025','January 2026','February 2026','March 2026','April 2026','May 2026','June 2026','July 2026','August 2026','September 2026','October 2026','November 2026'];
+const STN=[
+  {id:'PNY',n:'Peenya',you:1,x:165,y:112,spots:[['Peenya Rd, dark stretch',-22,4],['Peenya bus stop',18,-16],['Market square',26,18]]},
+  {id:'JLH',n:'Jalahalli',x:215,y:40,spots:[['Jalahalli Cross',-18,6],['HMT Layout gate',22,-6],['Ring Rd underpass',6,18]]},
+  {id:'YPR',n:'Yeshwanthpur',x:310,y:140,spots:[['Railway station exit',-20,-8],['Tumkur Rd flyover',20,8],['APMC yard',0,22]]},
+  {id:'NDL',n:'Nandini Layout',x:150,y:210,spots:[['1st Block bus stop',-20,-6],['Ward park',18,10],['Main Rd junction',4,-20]]},
+  {id:'RJN',n:'Rajajinagar',x:335,y:228,spots:[['Metro exit',-20,-8],['Navrang junction',18,6],['1st Block market',2,20]]},
+];
+const KIND={
+  crime:{n:'Crimes',ramp:['#FBEDED','#F4CACA','#E79898','#D66666','#C54343','#8F2B2B'],
+    types:[['phone','Phone snatched'],['chain','Chain snatched'],['bag','Bag snatched'],['harass','Harassment'],['follow','Followed or stalked'],['vtheft','Vehicle theft'],['breakin','House break-in'],['fight','Fight or assault']]},
+  up:{n:'Street upkeep',ramp:['#EEF1F4','#D3D9E0','#AEB8C3','#86929F','#5E6B78','#3B4652'],
+    types:[['lights','Streetlights out'],['pot','Potholes'],['water','Waterlogging'],['drain','Open drains'],['garbage','Garbage piles'],['foot','Broken footpaths'],['tree','Fallen trees'],['signal','Signal down']]},
+};
+const Q={kind:'crime',type:'all',st:'PNY',m:11};
+const hash=(...a)=>{ let s=0; a.join('|').split('').forEach((c,i)=>s+=c.charCodeAt(0)*(i+1)*31); const x=Math.sin(s*12.9898)*43758.5453; return x-Math.floor(x); };
+// base level per station and type, then seasons: rain June to September, festivals in October and November
+const BASE={PNY:{phone:4,chain:2,bag:1,harass:3,follow:2,vtheft:3,breakin:1,fight:2,lights:4,pot:6,water:2,drain:2,garbage:5,foot:3,tree:1,signal:1},
+  JLH:{phone:2,chain:1,bag:1,harass:2,follow:1,vtheft:4,breakin:2,fight:1,lights:2,pot:8,water:3,drain:2,garbage:4,foot:2,tree:2,signal:1},
+  YPR:{phone:6,chain:2,bag:3,harass:4,follow:2,vtheft:3,breakin:1,fight:3,lights:3,pot:7,water:5,drain:3,garbage:7,foot:4,tree:1,signal:2},
+  NDL:{phone:2,chain:2,bag:1,harass:2,follow:2,vtheft:2,breakin:3,fight:1,lights:3,pot:4,water:2,drain:4,garbage:3,foot:3,tree:2,signal:1},
+  RJN:{phone:3,chain:3,bag:2,harass:3,follow:1,vtheft:2,breakin:2,fight:2,lights:2,pot:3,water:2,drain:1,garbage:3,foot:2,tree:3,signal:1}};
+function count(st,t,m){
+  let v=BASE[st][t]*(.7+hash(st,t,m)*.7);
+  const rain=m>=6&&m<=9;
+  if(rain&&['water','pot','tree','drain'].includes(t)) v*=t==='water'?3.2:1.8;
+  if(m>=10&&['harass','follow','phone','chain','fight'].includes(t)) v*=1.3;
+  if(st==='PNY'&&t==='lights') v*=1+Math.max(0,m-7)*.9;
+  if(st==='PNY'&&['phone','chain'].includes(t)) v*=1+Math.max(0,m-8)*.5;
+  return Math.round(v);
+}
+const qtypes=()=>KIND[Q.kind].types.filter(([k])=>Q.type==='all'||k===Q.type);
+const total=(st,m)=>qtypes().reduce((s,[k])=>s+count(st,k,m),0);
+function shade(v,max,min=0){ const r=KIND[Q.kind].ramp; return r[Math.max(0,Math.min(5,Math.floor((v-min)/Math.max(1,max-min)*5.99)))]; }
+function grid(rows,cell,lab,sel){
+  // rows: [{id,label,vals[12]}]
+  const all=rows.flatMap(r=>r.vals), max=Math.max(...all), min=Math.min(...all);
+  return `<div class="sg2"><span></span>${MON.map((m,i)=>`<span class="mh${i===Q.m?' on':''}">${m}</span>`).join('')}<span class="mh">Total</span>
+   ${rows.map(r=>`<span class="rl">${r.label}</span>${r.vals.map((v,i)=>{ const bg=shade(v,max,min), dark=(v-min)/Math.max(1,max-min)>.55;
+      return `<i data-${cell}="${r.id}" data-m="${i}" class="${sel(r.id,i)?'sel':''}" style="background:${bg};color:${dark?'#fff':'#0E1A2B'}" data-tip="${r.tip}, ${MONF[i]}: ${v} ${lab}">${v}</i>`; }).join('')}<b class="rt">${r.vals.reduce((a,b)=>a+b,0)}</b>`).join('')}</div>`;
+}
+function stMap(){
+  const S0=STN.find(s=>s.id===Q.st);
+  let g='<g stroke="#EEF0F3" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 70 L450 48"/><path d="M-10 176 L450 156"/><path d="M120 -20 L150 290"/><path d="M290 -20 L270 290"/></g>';
+  STN.forEach(s=>{ const on=s.id===Q.st;
+    g+=`<g data-stn="${s.id}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="${on?44:30}" fill="${on?'#0066ff':'#53616C'}" fill-opacity="${on?.07:.05}" stroke="${on?'#0066ff':'#C3C8CF'}" stroke-width="${on?1.5:1}" stroke-dasharray="${on?'':'3 3'}"/>`;
+    if(!on) g+=`<text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#5B6675">${s.n}</text>`;
+    g+='</g>'; });
+  // dots: each case this month in the chosen station, placed around its hot spots
+  const kinds=qtypes(), col=Q.kind==='crime'?'#C54343':'#53616C', spotN=[0,0,0];
+  kinds.forEach(([k],ti)=>{ const c=count(Q.st,k,Q.m); for(let j=0;j<c;j++){ const h1=hash(Q.st,k,j,'s'), sp=h1<.5?0:h1<.8?1:2; spotN[sp]++;
+      const [,dx,dy]=S0.spots[sp], a=hash(Q.st,k,j,Q.m)*6.28, r=3+hash(k,j,'r')*11, x=S0.x+dx+Math.cos(a)*r, y=S0.y+dy+Math.sin(a)*r;
+      g+=Q.kind==='crime'?`<rect x="${x-2.6}" y="${y-2.6}" width="5.2" height="5.2" transform="rotate(45 ${x} ${y})" fill="${col}" fill-opacity=".8"/>`:`<rect x="${x-2.6}" y="${y-2.6}" width="5.2" height="5.2" rx="1.2" fill="${col}" fill-opacity=".8"/>`; } });
+  const top=spotN.indexOf(Math.max(...spotN));
+  S0.spots.forEach(([n,dx,dy],i)=>{ if(i!==top) return; g+=`<text x="${S0.x}" y="${S0.y+58}" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#0E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">${n} · ${spotN[i]}</text>`; });
+  if(S0.you) g+=`<rect x="${S0.x-8}" y="${S0.y-8}" width="16" height="16" rx="4" fill="#0E1A2B"/><text x="${S0.x}" y="${S0.y+4}" text-anchor="middle" font-size="10" fill="#fff">★</text>`;
+  return {svg:`<svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet">${g}</svg>`,top:S0.spots[top][0]};
+}
+function drawSt(){
+  const K=KIND[Q.kind], S0=STN.find(s=>s.id===Q.st), lab=Q.kind==='crime'?'cases':'reports';
+  const rows1=STN.map(s=>({id:s.id,label:`${s.n}${s.you?' <em>★ You</em>':''}`,tip:s.n,vals:MON.map((_,m)=>total(s.id,m))}));
+  const rows2=K.types.map(([k,n])=>({id:k,label:n,tip:`${S0.n} · ${n}`,vals:MON.map((_,m)=>count(Q.st,k,m))}));
+  const now=total(Q.st,Q.m), prev=Q.m?total(Q.st,Q.m-1):null, ch=prev?Math.round((now-prev)/prev*100):null;
+  const rank=qtypes().map(([k,n])=>[n,count(Q.st,k,Q.m)]).sort((a,b)=>b[1]-a[1]).slice(0,5), rmax=Math.max(1,...rank.map(r=>r[1]));
+  const mp=stMap();
+  // the biggest riser against the same station's average month
+  const ris=K.types.map(([k,n])=>{ const avg=MON.reduce((s,_,m)=>s+count(Q.st,k,m),0)/12; return [n,count(Q.st,k,Q.m)/Math.max(1,avg),count(Q.st,k,Q.m)]; }).filter(r=>r[2]>=5).sort((a,b)=>b[1]-a[1])[0];
+  $('stv').innerHTML=`
+   <div class="pl">
+     <div class="sent"><div class="seg2">${Object.entries(KIND).map(([k,v])=>`<button data-kind="${k}" class="${Q.kind===k?'on':''}">${v.n}</button>`).join('')}</div>
+       <select data-q="type"><option value="all">All types</option>${K.types.map(([k,n])=>`<option value="${k}"${Q.type===k?' selected':''}>${n}</option>`).join('')}</select>
+       <em class="rng">December 2025 to November 2026</em></div>
+     <div class="pcard"><div class="ph"><b>Each station, month by month</b><span class="hint">Click a month to see what happened and where</span></div>
+       ${grid(rows1,'st',lab,(id,i)=>id===Q.st&&i===Q.m)}</div>
+     <div class="pcard"><div class="ph"><b>${S0.n}: what happened each month</b></div>
+       ${grid(rows2,'ty',lab,(id,i)=>i===Q.m&&(Q.type===id))}</div>
+   </div>
+   <div class="pr">
+     <div class="sd"><small>${S0.n} station · ${MONF[Q.m]}</small><div class="bn"><b>${now}</b><span class="nt">${Q.type==='all'?K.n.toLowerCase():KIND[Q.kind].types.find(t=>t[0]===Q.type)[1].toLowerCase()}</span>${ch!=null?`<span class="${ch>0?'up':'dn'}">${ch>0?'↑':'↓'} ${Math.abs(ch)}% vs ${MON[Q.m-1]}</span>`:''}</div></div>
+     <div class="map sm2">${mp.svg}<div class="leg"><span><i class="sh ${Q.kind==='crime'?'d':''}"></i>One ${Q.kind==='crime'?'case':'report'}</span><span>Most: ${mp.top}</span></div></div>
+     <div class="pcard rk"><div class="ph"><b>Most common</b></div>${rank.map(([n,v])=>`<div class="rr"><span>${n}</span><i><b style="width:${v/rmax*100}%;background:${Q.kind==='crime'?'#C54343':'#53616C'}"></b></i><em>${v}</em></div>`).join('')}</div>
+     ${ris&&ris[1]>=1.4?`<div class="ins sm"><div class="il"><span class="aib">AI</span>Stands out</div><p>${ris[0]}: ${ris[2]} this month, ${ris[1].toFixed(1)}× a usual month</p></div>`:''}
+   </div>`;
+  const root=$('stv');
+  root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ Q.kind=b.dataset.kind; Q.type='all'; drawSt(); });
+  root.querySelector('[data-q="type"]').onchange=e=>{ Q.type=e.target.value; drawSt(); };
+  root.querySelectorAll('i[data-st]').forEach(c=>c.onclick=()=>{ Q.st=c.dataset.st; Q.m=+c.dataset.m; drawSt(); });
+  root.querySelectorAll('i[data-ty]').forEach(c=>c.onclick=()=>{ Q.type=c.dataset.ty; Q.m=+c.dataset.m; drawSt(); });
+  root.querySelectorAll('g[data-stn]').forEach(g=>g.onclick=()=>{ Q.st=g.dataset.stn; drawSt(); });
+  root.querySelectorAll('.sg2 i').forEach(c=>{ c.onmouseenter=()=>{ const t=$('htip'); t.textContent=c.dataset.tip; t.style.display='block'; const r=c.getBoundingClientRect(), ar=$('app').getBoundingClientRect(), sc=ar.width/1280; t.style.left=((r.left-ar.left)/sc)+'px'; t.style.top=((r.top-ar.top)/sc-34)+'px'; }; c.onmouseleave=()=>$('htip').style.display='none'; });
+}
+
 function setView(v){
-  P.view=v; $('vDesk').classList.toggle('on',v==='desk'); $('vPat').classList.toggle('on',v==='pat');
-  document.querySelector('.body').style.display=v==='desk'?'':'none'; $('pat').style.display=v==='pat'?'':'none';
+  P.view=v; [['vDesk','desk'],['vPat','pat'],['vSt','st']].forEach(([id,k])=>$(id).classList.toggle('on',v===k));
+  document.querySelector('.body').style.display=v==='desk'?'':'none'; $('pat').style.display=v==='pat'?'':'none'; $('stv').style.display=v==='st'?'':'none';
   document.querySelector('.top .seg.modes').style.visibility=v==='desk'?'':'hidden';
-  if(v==='pat') drawPat();
+  if(v==='pat') drawPat(); if(v==='st') drawSt();
 }
 $('vDesk').onclick=()=>setView('desk');
 $('vPat').onclick=()=>setView('pat');
+$('vSt').onclick=()=>setView('st');
 
 function fit(){ const s=Math.min(innerWidth/1280,innerHeight/720), a=$('app'); a.style.transform=`scale(${s})`; a.style.left=(innerWidth-1280*s)/2+'px'; a.style.top=(innerHeight-720*s)/2+'px'; }
 addEventListener('resize',fit); fit();
@@ -665,6 +868,9 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sel){ e.preventDefault();
 setMode(location.hash==='#mob'?'mob':'normal');
 if(location.hash==='#mob') setTimeout(()=>{ S.tab='st'; render(); },3600);
 if(location.hash==='#pat') setView('pat');
+if(location.hash.startsWith('#pat-')){ P.f=location.hash.slice(5); const f=FIND.find(x=>x.id===P.f); if(f) pickF(f); setView('pat'); }
+if(location.hash==='#st') setView('st');
+if(location.hash.startsWith('#case-')){ S.sel=location.hash.slice(6); render(); }
 if(location.hash==='#cam'){ P.side='cam'; P.cam=3; setView('pat'); }
 </script>
 </body>
