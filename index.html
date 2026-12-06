@@ -177,8 +177,9 @@
   #pol0,#pol1,#pol2{left:4600px;width:1900px;display:flex;flex-direction:column}
   #pol0{top:4100px;height:950px}#pol1{top:5350px;height:1250px}#pol2{top:6900px;height:1000px}
   #pol3{left:5800px;top:8200px;width:1900px;height:1250px;display:flex;flex-direction:column}
-  #pol3 h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 56px}
-  #pol3 h2 em{font-style:italic;font-weight:400}
+  #pol4{left:5800px;top:9700px;width:1900px;height:1250px;display:flex;flex-direction:column}
+  #pol3 h2,#pol4 h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 56px}
+  #pol3 h2 em,#pol4 h2 em{font-style:italic;font-weight:400}
   .pol-frame{width:1820px;height:1024px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid #e2e8f0;background:#F4F3F0}
   .pol-frame iframe{display:block;width:100%;height:100%;border:0}
   #pol0 h2,#pol1 h2,#pol2 h2{font-family:var(--display);font-size:80px;font-weight:700;letter-spacing:-3px;line-height:1.02;margin:0 0 64px}
@@ -781,6 +782,11 @@
     <h2>A heavy rain night, <em>when reports pile up</em></h2>
     <div class="pol-frame"><iframe data-src="police/index.html" title="Control room overload prototype" loading="lazy"></iframe></div>
   </section>
+  <section class="scene" id="pol4">
+    <p class="kicker">The police side · working prototype, illustrative data, sample CCTV images</p>
+    <h2>Patterns: <em>fix the street, not only the crime</em></h2>
+    <div class="pol-frame"><iframe data-src="police/index.html#pat" title="Control room patterns prototype" loading="lazy"></iframe></div>
+  </section>
 
   <!-- People: illustration from the case study (06_people_and_journeys) -->
   <section class="scene" id="people">
@@ -1315,6 +1321,7 @@ const STEPS=[
   {t:'One queue, sorted by what is due first', els:['pol1'], n:'The control room as one screen. Shape says the type: circle live, diamond crime, square upkeep. Colour says severity. The queue is sorted by what is due soonest, not by type, so an overdue broken light still shows up. The map shows the same shapes, with a dashed ring where crime repeats and an unlit lane inside it raised to police. The open case is a phone snatching: the place, the saved IMEI, the nearest patrol, one line of AI, and the steps from reported to traced. Block IMEI follows the CEIR process the app already guides her through. Mock only: made-up entries, not built, not tested with police.'},
   {t:'One screen, a different panel for each report', els:['pol2'], n:'The same screen opens a different panel per report. A phone snatching: her pin, the IMEI and last location, a block-the-IMEI action. A chain snatching: photo and description, direction, witnesses, and an alert to nearby patrols. Upkeep: photo and pin, the civic body, due in 1 to 2 days, with escalation only if it is overdue. AI groups duplicates, links similar snatchings and flags patterns. An officer decides, and doubtful reports are held for review, never deleted. Designed, not built, and the examples are illustrative.'},
   {t:'When reports pile up', els:['pol3'], n:'What happens when it overloads. Switch to the heavy rain night: reports pour in, 149 of them, and AI groups the ones about the same thing into 13 incidents. Patrols needed outrun patrols free, so the strip turns red. Live alerts are pinned and never wait. AI then suggests four moves and the officer accepts each one: send the 6 upkeep jobs to the civic body, give Patrol 2 one route for the three crimes on Peenya Road, ask Yeshwanthpur for 3 patrols, and tell every reporter it is seen, with who has it and by when. Patrols needed now match patrols on hand. Then, later the same night, a crowd fight breaks out at the market while the station is already at its limit: 23 reports in two minutes become one Critical incident that needs 4 patrols, and the station is 4 short. The Nearby stations tab shows the patrols of each neighbouring station as busy, lent or free, with the distance; Nandini Layout is full, Jalahalli has 3 free. AI suggests holding two low follow-ups for an hour (their reporters are told), asking Jalahalli for 2 patrols, and warning Sajag users near the market so walks are rerouted. The desk at the other station approves each ask; nothing is taken without it. On the big map, each neighbouring station sits at the edge with its free patrols. Clicking any case opens it: what we know, what AI suggests and how sure it is, who decides, and the next steps. How far AI may go depends on severity, not only on the percentage: for live emergencies AI only drafts and the officer decides whatever the percentage; for crime the officer confirms each step; only low-severity upkeep over 90 percent sure is routed by AI on its own, and can be undone. For a phone snatching, she has no phone, so the officer can send a car to pick her up and the message goes to the lent phone she raised the police card from. It is a clickable prototype with made-up numbers, not built into Sajag and not tested with police. Layout taken from two Pinterest references: incident.io (tinted stat tiles over card columns) and a logistics bento dashboard (map tile and a capacity tile).'},
+  {t:'Patterns: fix the street, not only the crime', els:['pol4'], n:'The live desk handles tonight. Patterns is for the weeks after. The filter reads as one sentence: snatchings on Peenya Road versus Market square, with streetlights out laid over. Three tiles give the headline: snatchings up 55 percent in the last 4 weeks, 14 lights out now against 2 in September, and the peak, 7 to 10 PM on Fridays to Sundays. The big chart compares the two areas week by week; under it, a quiet strip shows the upkeep problem, darker when worse, on the same weeks, so there is never a second axis. On Peenya Road, snatchings climb as the lights go out. In Market square the lights were fixed and snatchings fell by about 70 percent. AI says what it sees and how sure it is, and suggests a step: fix the 14 lights, and patrol 7 to 9 PM until then. It is a pattern, not proof, and the officer decides. CCTV helps in two ways: cameras count things, such as lights not working, water across the road or a crowd forming, and those counts feed the same charts; and an officer can open a camera for a case. No face recognition, footage opens only for a case, and every view is logged. The camera frames are sample images made with Gemini, and all numbers are made up. Layout from Pinterest references: widget cards with one big number and a soft curve, and a single hero chart with a callout pinned on it.'},
   {t:'Her walk home: the core persona', els:['persona'], n:'The core persona, as a storyboard. A woman who works late and walks the last stretch home alone. The bus stop, an empty street, the stretch with no light, a group standing where she has to pass, and she hurries on. Home, relieved. Drawn for this deck to show the moment, not a recorded case. What I did find: 12 of 18 who felt unsafe said it was after 9 PM. She is the person the next slide is about.'},
   {t:'Nobody faces the city alone', els:['core'], n:'One problem: feeling unsafe in the city, and facing it alone. 18 of 24 people had felt unsafe or wanted to leave a place. It shows up in three moments, and Sajag answers each. On the way home: walk with someone from your bus, share an auto, a contact follows the trip. In the moment: SOS and 112 in one tap, help from people nearby, and a lent phone in stranger mode if hers is snatched. After it happens: report with a photo and a pin, see it move to fixed, Heads-up warns the next person.'},
   {t:'Design brief', els:['brief'], n:'For residents, commuters and visitors: an inclusive companion, enabling informed travel and safer public spaces.'},
@@ -1378,7 +1385,7 @@ const STEPS=[
   // the police side sits just before trust and privacy
   // the static dashboard mock is replaced by the working prototype ('When reports pile up'); its page stays on the board, out of the talk
   { const q=pick('One queue, sorted by what is due first'); STEPS.splice(STEPS.indexOf(q),1); const e=document.getElementById('pol1'); if(e) e.style.display='none'; }
-  const polS=['Not every report is the same','One screen, a different panel for each report','When reports pile up'].map(pick);
+  const polS=['Not every report is the same','One screen, a different panel for each report','When reports pile up','Patterns: fix the street, not only the crime'].map(pick);
   polS.forEach(x=>STEPS.splice(STEPS.indexOf(x),1));
   STEPS.splice(STEPS.indexOf(pick('Trust, safety and privacy')),0,...polS);
   // the phone-gone page follows the lend-my-phone screens, so the snatching reads as one flow; the step-by-step page repeats it and is hidden
@@ -1490,6 +1497,7 @@ function go(i){
     if(window.onStepChange) onStepChange(s);
     if(s.els.includes('demo')){ const f=$('#demo iframe'); if(!f.src) f.src=f.dataset.src; }
     if(s.els.includes('pol3')){ const f=$('#pol3 iframe'); if(!f.src) f.src=f.dataset.src; }
+    if(s.els.includes('pol4')){ const f=$('#pol4 iframe'); if(!f.src) f.src=f.dataset.src; }
     document.querySelectorAll('.clip.active,.detail.on').forEach(e=>e.classList.remove('active','on'));
     document.querySelectorAll('.clip').forEach(c=>{ const it=INCIDENTS.find(x=>'clip-'+x.id===c.id); c.style.transform=`rotate(${it.r}deg)`; });
     if(s.clip){
